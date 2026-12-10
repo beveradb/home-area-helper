@@ -255,6 +255,31 @@ the Great Britain and Netherlands figures above say nothing about this region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Austria (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured** (no reference isochrones;
+TravelTime is not called without Andrew).
+
+- Austria (`at`) uses the `at` road profile: motorways 130, Autostraßen (mostly `trunk`) 100
+  where tagged, open roads 100, built-up 50, residential 30; implied limits `at:urban`,
+  `at:rural`, `at:motorway`, `at:trunk`, `at:zone:30`. Alpine roads are as fast as their class
+  says. No tuning file.
+- Timetables: only Vienna's city network and ÖBB's trains (keyless), Thursday 2026-12-10.
+  `hah plausible` on the build (km², from each town's GeoNames point):
+
+  | Town | Walk 30 | Cycle 20 | Drive 20 | Bus 30 | Train 30 | Transit 30 |
+  |---|---|---|---|---|---|---|
+  | Vienna | 13.4 | 55.5 | 486.4 | 17.2 | 76.3 | 87.2 |
+  | Graz | 13.2 | 49.5 | 534.2 | 3.3 | 23.8 | 23.8 |
+  | Linz | 11.0 | 44.9 | 698.2 | 2.3 | 5.3 | 5.3 |
+  | Salzburg | 12.3 | 49.9 | 430.6 | 3.5 | 8.2 | 8.2 |
+  | Innsbruck | 11.3 | 35.9 | 258.1 | 2.7 | 17.8 | 17.8 |
+
+  Vienna's transit reaches 6.5 times walking. Outside Vienna only trains run (no city buses or
+  trams), so Linz and Salzburg reach less by "transit" than on foot: **`hah plausible` fails the
+  region** (`transit-region`: Linz 0.5×) until the Verbünde's timetables come in.
+- Walking and cycling use the same speeds as GB.
+
 ## Switzerland (unmeasured)
 
 Built 2026-12-09. **Driving and public transport are unmeasured.** There are no reference

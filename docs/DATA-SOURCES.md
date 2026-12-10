@@ -3961,7 +3961,11 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   could log in with an account's e-mail and password) and an accepted licence agreement. **A
   sign-up was tried (2026-12-09) and stopped at its reCAPTCHA**; no account exists. With an
   account, every city and regional bus would come in: Graz's, Linz's and Innsbruck's trams too.
-  Transitland and the Mobility Database hold no keyless copy.
+  The build is ready for it: with `MVO_EMAIL` and `MVO_PASSWORD` in its environment it logs in
+  (password grant), downloads data sets 52–58, 66 and 69 for 2027 and reads them on 2027-01-12
+  (`regions/at.py`). Transitland mirrors them (redistribution allowed) but only with its own API
+  token; the Mobility Database holds no copy. **Without them `hah plausible` fails the region**
+  (Linz: transit 30 reaches half of walk 30), so Austria is built but not published (2026-12-09).
 
 **Roads:** Geofabrik's Austria extract; profile `at`: 50 in town, 100 outside, motorways 130
 (Autostraßen, mostly `trunk`, 100); `AT:urban`, `AT:rural`, `AT:motorway`, `AT:trunk`,

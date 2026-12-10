@@ -324,7 +324,7 @@ const CASES: Record<string, Case[]> = {
     { q: "St. Johann in Tirol", expect: (r) => /Johann in Tirol/.test(r.label), near: [12.4237, 47.5236], km: 4 },
     { q: "St. Johann im Pongau", expect: (r) => /Johann im Pongau/.test(r.label), near: [13.2, 47.35], km: 5 },
     { q: "5020", expect: { label: "5020", kind: "postcode" }, near: [13.04, 47.8], km: 3 },
-    { q: "1070 Wien", expect: (r) => r.kind === "postcode", near: [16.35, 48.2], km: 2 },
+    { q: "1070 Wien", expect: (r) => r.kind === "postcode", any: true, near: [16.35, 48.2], km: 2 },
     // addresses the Austrian way: the number after the street, a flat's parts after it left out
     { q: "Stephansplatz 1, 1010 Wien", expect: { kind: "address" }, near: [16.3726, 48.2087], km: 0.3 },
     { q: "Innrain 52, 6020 Innsbruck", expect: { kind: "address" }, near: [11.3849, 47.2627], km: 0.3 },

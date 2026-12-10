@@ -1,0 +1,560 @@
+{"q": "Josef Kollmann-Straße 26, Baden", "cat": "address", "at": [16.2572, 48.0057], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Im Porst 43, Dornbirn", "cat": "address", "at": [9.72613, 47.41988], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Beethovengasse 10, Baden", "cat": "address", "at": [16.2324, 48.00812], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "schützengasse 20 baden", "cat": "address-typed", "at": [16.24745, 47.99906], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "eschenau 1a dornbirn", "cat": "address-typed", "at": [9.76177, 47.40366], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bürglegasse 32, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74565, 47.39878], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Ignaz-Rüsch-Straße 4, Dornbirn", "cat": "address", "at": [9.74889, 47.43536], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bürglegasse 27d, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74628, 47.40035], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "augustinergasse 13 baden", "cat": "address-typed", "at": [16.25094, 48.00071], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Höchsterstraße 55, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72573, 47.41325], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Zieglergasse 42a, Dornbirn", "cat": "address", "at": [9.73877, 47.39527], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "eugengasse 28 baden", "cat": "address-typed", "at": [16.2147, 48.00146], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Klosafang 7, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72358, 47.3968], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Weidengasse 7, 2500 Baden, Austria", "cat": "address-full", "at": [16.27437, 47.98096], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "weilburgstraße 95 baden", "cat": "address-typed", "at": [16.21226, 48.00494], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Johann Wagenhofer-Straße 10, 2500 Baden, Austria", "cat": "address-full", "at": [16.22315, 48.01544], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Helenenstraße 83, 2500 Baden, Austria", "cat": "address-full", "at": [16.19988, 48.01447], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "klosafang 13b dornbirn", "cat": "address-typed", "at": [9.7234, 47.39654], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "im porst 34 dornbirn", "cat": "address-typed", "at": [9.72865, 47.41951], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Nachbauerstraße 43, Dornbirn", "cat": "address", "at": [9.74894, 47.41817], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Haidach 5, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.76219, 47.40377], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sandquelle 15, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72792, 47.41592], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Birkenwiese 34, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72692, 47.4149], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Stüben 12, Dornbirn", "cat": "address", "at": [9.76269, 47.42561], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Ludwig-Kofler-Straße 1, Dornbirn", "cat": "address", "at": [9.74293, 47.42208], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Haslachgasse 15b, Dornbirn", "cat": "address", "at": [9.74374, 47.39378], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "schwefel 98 dornbirn", "cat": "address-typed", "at": [9.73879, 47.43319], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rathgasse 13a, Baden", "cat": "address", "at": [16.24957, 48.00147], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Pfeller 32a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75171, 47.43464], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Johann-Baptist-Salzmann-Straße 15, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72501, 47.39255], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "steinbruchgasse 1 baden", "cat": "address-typed", "at": [16.2112, 48.00223], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Niederbahn 27, Dornbirn", "cat": "address", "at": [9.72544, 47.40039], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "zieglergasse 2 dornbirn", "cat": "address-typed", "at": [9.73188, 47.39551], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "am haidhofteich 13 baden", "cat": "address-typed", "at": [16.27645, 47.97571], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Lustenauerstraße 72, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.71719, 47.41087], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Am Karlesgraben 23, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73218, 47.42948], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Hägleweg 5, Dornbirn", "cat": "address", "at": [9.72505, 47.40914], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Wiesenrain 6, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72162, 47.40766], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "zanzenberg 14 dornbirn", "cat": "address-typed", "at": [9.7511, 47.40574], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "angelika-kauffmann-straße 7 dornbirn", "cat": "address-typed", "at": [9.74771, 47.41317], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Schweizerstraße 17b, Dornbirn", "cat": "address", "at": [9.72766, 47.39624], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "kehlerstraße 81 dornbirn", "cat": "address-typed", "at": [9.75611, 47.42376], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "beckenhag 18 dornbirn", "cat": "address-typed", "at": [9.72833, 47.40666], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kaiser Franz Joseph-Ring 22, 2500 Baden, Austria", "cat": "address-full", "at": [16.23624, 48.00458], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Mühlgasse 1, 2500 Baden, Austria", "cat": "address-full", "at": [16.24137, 48.00941], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "gütlestraße 19 dornbirn", "cat": "address-typed", "at": [9.76059, 47.39775], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "franz-michael-felder-straße 10a dornbirn", "cat": "address-typed", "at": [9.74028, 47.41717], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sebastianstraße 1, Dornbirn", "cat": "address", "at": [9.74678, 47.40798], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "marktstraße 51 dornbirn", "cat": "address-typed", "at": [9.74233, 47.40975], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "pfeller 9 dornbirn", "cat": "address-typed", "at": [9.75379, 47.43351], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Weißachergasse 13, Dornbirn", "cat": "address", "at": [9.75035, 47.40683], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "häfenberg 7c dornbirn", "cat": "address-typed", "at": [9.75903, 47.40797], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "förstergasse 12 dornbirn", "cat": "address-typed", "at": [9.74796, 47.40693], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "volkergasse 16 dornbirn", "cat": "address-typed", "at": [9.71565, 47.41529], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "weidengasse 26 baden", "cat": "address-typed", "at": [16.2767, 47.97997], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Grändelweg 16, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.71593, 47.41613], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Widagasse 2a, Dornbirn", "cat": "address", "at": [9.74747, 47.41549], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Am Lorenzteich 1a, 2500 Baden, Austria", "cat": "address-full", "at": [16.2639, 47.98284], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Rohrbach 3a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74128, 47.41966], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Altweg 2a, Dornbirn", "cat": "address", "at": [9.73852, 47.41588], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Wichnerstraße 78c, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72999, 47.42855], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "im horn 9a dornbirn", "cat": "address-typed", "at": [9.7279, 47.4023], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Pfaffstättner Straße 1, 2500 Baden, Austria", "cat": "address-full", "at": [16.25238, 48.01358], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Niederbahn 29, Dornbirn", "cat": "address", "at": [9.72513, 47.4005], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Ulrich-Ilg-Straße 1a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72471, 47.39583], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Roseggerstraße 20, 2500 Baden, Austria", "cat": "address-full", "at": [16.23666, 48.00196], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Radetzkystraße 31, 2500 Baden, Austria", "cat": "address-full", "at": [16.21995, 48.00203], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Helenenstraße 77, Baden", "cat": "address", "at": [16.2009, 48.01386], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Hugo-Kleinbrod-Straße 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73212, 47.42608], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kaufmännen 24, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.722, 47.4135], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "wiener straße 117 baden", "cat": "address-typed", "at": [16.25678, 48.01372], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Unterer Beckenhag 5d, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72767, 47.40694], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "isidor trauzl-straße 6 baden", "cat": "address-typed", "at": [16.24021, 47.99682], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Unterer Porst 29, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72642, 47.42054], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eisplatzgasse 34, Dornbirn", "cat": "address", "at": [9.75224, 47.4179], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bremenmahd 4 dornbirn", "cat": "address-typed", "at": [9.72775, 47.39073], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Roßmähder 23b, Dornbirn", "cat": "address", "at": [9.71632, 47.4079], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kehlerstraße 50c, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75595, 47.4216], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "leitzenbergerstraße 6 baden", "cat": "address-typed", "at": [16.24556, 48.00331], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Trimplinggasse 23, 2500 Baden, Austria", "cat": "address-full", "at": [16.2213, 47.99983], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "schwefel 67 dornbirn", "cat": "address-typed", "at": [9.73928, 47.42893], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Vogelweidergasse 13, Dornbirn", "cat": "address", "at": [9.72089, 47.41611], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "dr. julius hahn-straße 7 baden", "cat": "address-typed", "at": [16.25629, 48.00485], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Haferweg 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.7221, 47.4037], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Adlergasse 28, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72875, 47.40075], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Scheffelgasse 2, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73297, 47.40025], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "in fängen 4 dornbirn", "cat": "address-typed", "at": [9.72561, 47.39566], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Helenenstraße 59, Baden", "cat": "address", "at": [16.20381, 48.01198], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Oberdorferstraße 11a, Dornbirn", "cat": "address", "at": [9.75182, 47.40957], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Schoren 1, Dornbirn", "cat": "address", "at": [9.72772, 47.4092], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "rosenstraße 23 dornbirn", "cat": "address-typed", "at": [9.74985, 47.40922], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Gütle 28, Dornbirn", "cat": "address", "at": [9.77559, 47.39305], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "rohrgasse 29 baden", "cat": "address-typed", "at": [16.24228, 47.99973], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "hanggasse 8 dornbirn", "cat": "address-typed", "at": [9.73945, 47.40507], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Forachstraße 33c, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73537, 47.42622], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "weidengasse 48 baden", "cat": "address-typed", "at": [16.27995, 47.97877], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Armin-Diem-Gasse 5a, Dornbirn", "cat": "address", "at": [9.7543, 47.43036], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Isidor Trauzl-Straße 5, Baden", "cat": "address", "at": [16.24037, 47.9972], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Schrammelgasse 22, Dornbirn", "cat": "address", "at": [9.72757, 47.42148], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Gaminger Berg 5, 2500 Baden, Austria", "cat": "address-full", "at": [16.2297, 48.01785], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "böngern 7 dornbirn", "cat": "address-typed", "at": [9.75544, 47.40401], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Stiglingen 4c, Dornbirn", "cat": "address", "at": [9.75455, 47.43118], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sandwirtgasse 35, Baden", "cat": "address", "at": [16.21921, 48.00059], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Dörflergasse 56, 2500 Baden, Austria", "cat": "address-full", "at": [16.21764, 47.99788], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "palffygasse 36 baden", "cat": "address-typed", "at": [16.24086, 48.00864], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "bremenmahd 18 dornbirn", "cat": "address-typed", "at": [9.728, 47.38948], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "wiesenstraße 9 dornbirn", "cat": "address-typed", "at": [9.73406, 47.41288], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "In Fängen 21a, Dornbirn", "cat": "address", "at": [9.72549, 47.39492], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sandgasse 8, Dornbirn", "cat": "address", "at": [9.73659, 47.41942], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "am haidhofteich 29 baden", "cat": "address-typed", "at": [16.27436, 47.97398], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Schwefel 87, Dornbirn", "cat": "address", "at": [9.73827, 47.43311], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "gabelsbergerstraße 4 dornbirn", "cat": "address-typed", "at": [9.74848, 47.41403], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "In der Enz 1, Dornbirn", "cat": "address", "at": [9.755, 47.4015], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Riedgasse 54, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74268, 47.41787], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "fluh 11 dornbirn", "cat": "address-typed", "at": [9.77121, 47.42974], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bäumlegasse 25 dornbirn", "cat": "address-typed", "at": [9.7316, 47.40597], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "antonsgasse 20a baden", "cat": "address-typed", "at": [16.24025, 48.00942], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Forachstraße 76b, Dornbirn", "cat": "address", "at": [9.732, 47.43084], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Marktstraße 39, Dornbirn", "cat": "address", "at": [9.74233, 47.41116], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Frauengasse 8, Baden", "cat": "address", "at": [16.23421, 48.007], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Frauenfeld 9c, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75187, 47.43246], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "elisabethstraße 15 baden", "cat": "address-typed", "at": [16.23397, 48.00279], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Hatlerstraße 38, Dornbirn", "cat": "address", "at": [9.73577, 47.40158], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Riedgasse 39, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.7425, 47.41707], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Roßmähder 23c, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.71655, 47.40784], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "schrammelgasse 12 dornbirn", "cat": "address-typed", "at": [9.72573, 47.42261], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kaiser Franz Joseph-Ring 3, Baden", "cat": "address", "at": [16.23916, 48.00396], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "roßmähder 26a dornbirn", "cat": "address-typed", "at": [9.71488, 47.40783], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "mähdergasse 26 dornbirn", "cat": "address-typed", "at": [9.75144, 47.42359], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kreuzgasse 13, Dornbirn", "cat": "address", "at": [9.74504, 47.41714], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Schwefelmahd 26b, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74326, 47.4234], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bogengasse 4 dornbirn", "cat": "address-typed", "at": [9.73924, 47.40465], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "unterer kirchweg 5 dornbirn", "cat": "address-typed", "at": [9.73969, 47.40222], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "annagasse 8 baden", "cat": "address-typed", "at": [16.2377, 48.00786], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Dr. Rudolf Klafsky-Straße 35, Baden", "cat": "address", "at": [16.21721, 48.0134], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Erzherzogin Isabelle-Straße 90b, Baden", "cat": "address", "at": [16.2099, 47.99558], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Lange Mähder 500, Dornbirn", "cat": "address", "at": [9.71001, 47.40371], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Pötschnergasse 33, 2500 Baden, Austria", "cat": "address-full", "at": [16.22718, 47.99893], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "am wall 4 dornbirn", "cat": "address-typed", "at": [9.75255, 47.41363], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Max Schönherr-Gasse 5, Baden", "cat": "address", "at": [16.21747, 48.01265], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "schoren 9 dornbirn", "cat": "address-typed", "at": [9.72854, 47.40964], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Emil Raab-Straße 33, Baden", "cat": "address", "at": [16.23319, 47.99839], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Neumistergasse 29, Baden", "cat": "address", "at": [16.24675, 48.01221], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Ebensand 1a, Dornbirn", "cat": "address", "at": [9.77696, 47.37828], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Wiener Straße 26, Baden", "cat": "address", "at": [16.24435, 48.01099], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Tobelgasse 25, Dornbirn", "cat": "address", "at": [9.76045, 47.43121], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rohrbachau 1a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.727, 47.42507], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bachmähdle 13 dornbirn", "cat": "address-typed", "at": [9.73296, 47.39312], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Höchsterstraße 11, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73281, 47.40836], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Fang 15, Dornbirn", "cat": "address", "at": [9.74882, 47.42853], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Mautner Markhof-Straße 1, Baden", "cat": "address", "at": [16.23559, 48.0132], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Marchetstraße 20, 2500 Baden, Austria", "cat": "address-full", "at": [16.2287, 48.00965], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Haidhofstraße 95a, 2500 Baden, Austria", "cat": "address-full", "at": [16.2594, 47.98811], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Am Eisweiher 8a, Dornbirn", "cat": "address", "at": [9.72698, 47.42634], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rudolf Zöllner-Straße 32, Baden", "cat": "address", "at": [16.24007, 47.99774], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "lannerstraße 32 dornbirn", "cat": "address-typed", "at": [9.72502, 47.41011], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Siegfried-Fußenegger-Straße 2, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74533, 47.4224], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Klaudiastraße 11, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74654, 47.41484], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Wuhrmeisterstraße 18, Dornbirn", "cat": "address", "at": [9.71818, 47.41299], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rathgasse 7, 2500 Baden, Austria", "cat": "address-full", "at": [16.24895, 48.00161], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "marktstraße 16a dornbirn", "cat": "address-typed", "at": [9.74208, 47.41212], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eisplatzgasse 28a, Dornbirn", "cat": "address", "at": [9.75175, 47.41838], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Romberg 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75838, 47.41435], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kellenbühel 13, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.7565, 47.41068], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Biondekgasse 8, 2500 Baden, Austria", "cat": "address-full", "at": [16.24673, 48.01025], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Kalben 7, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.77769, 47.43463], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "erzherzogin isabelle-straße 68 baden", "cat": "address-typed", "at": [16.21119, 47.99816], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Schmelzhütterstraße 62, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72727, 47.4163], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "wölfleweg 3 dornbirn", "cat": "address-typed", "at": [9.73312, 47.41988], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Schauner 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.78105, 47.4095], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sandgasse 30a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73065, 47.41756], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Höchsterstraße 43, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72763, 47.41186], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Klosafang 13c, Dornbirn", "cat": "address", "at": [9.72346, 47.39651], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kehlegg 126, Dornbirn", "cat": "address", "at": [9.77937, 47.40121], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "kehlegg 49 dornbirn", "cat": "address-typed", "at": [9.77866, 47.39926], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "elsterweg 20c dornbirn", "cat": "address-typed", "at": [9.73219, 47.4325], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Gabelsbergerstraße 12, Baden", "cat": "address", "at": [16.25002, 48.00917], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Mühlegasse 15a, Dornbirn", "cat": "address", "at": [9.75884, 47.42953], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Ackergasse 3, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74958, 47.43162], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eisengasse 45, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74704, 47.41939], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Heinrich Strecker-Gasse 4a, Baden", "cat": "address", "at": [16.21806, 48.01133], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Frauenfeld 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75188, 47.43262], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "meiereigasse 16 baden", "cat": "address-typed", "at": [16.25738, 48.00433], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "werbenau 3 dornbirn", "cat": "address-typed", "at": [9.7236, 47.43572], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bahngasse 28, Dornbirn", "cat": "address", "at": [9.72584, 47.39733], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Haselstauderstraße 61, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75626, 47.43512], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bobletten 26, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.71482, 47.38775], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "kellenbühel 7 dornbirn", "cat": "address-typed", "at": [9.75664, 47.41075], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "neugrüt 15b dornbirn", "cat": "address-typed", "at": [9.71944, 47.41627], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "wiesenrain 9f dornbirn", "cat": "address-typed", "at": [9.71986, 47.40757], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rohrgasse 21, 2500 Baden, Austria", "cat": "address-full", "at": [16.24256, 48.00032], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "birkenwiese 8 dornbirn", "cat": "address-typed", "at": [9.72516, 47.41464], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bahnhofstraße 15 dornbirn", "cat": "address-typed", "at": [9.73955, 47.41567], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Gechelbachgasse 20, Dornbirn", "cat": "address", "at": [9.7557, 47.40211], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Tobelgasse 3, Dornbirn", "cat": "address", "at": [9.75776, 47.43055], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "michael tauscher-gasse 21 baden", "cat": "address-typed", "at": [16.22437, 47.9995], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "grändelweg 15c dornbirn", "cat": "address-typed", "at": [9.71618, 47.41543], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eichwaldgasse 21, Baden", "cat": "address", "at": [16.23388, 48.00019], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Mühlegasse 7, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75589, 47.42765], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Beethovengasse 2, 2500 Baden, Austria", "cat": "address-full", "at": [16.23381, 48.00832], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Montfortstraße 6, Dornbirn", "cat": "address", "at": [9.75248, 47.42015], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "In Steinen 1, Dornbirn", "cat": "address", "at": [9.73129, 47.38625], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Peterhofgasse 14, Baden", "cat": "address", "at": [16.2309, 48.00457], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Müllerstraße 11, Dornbirn", "cat": "address", "at": [9.75661, 47.40704], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "webergasse 19 dornbirn", "cat": "address-typed", "at": [9.7371, 47.41227], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Paracelsusweg 11a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75566, 47.4256], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "erzherzog wilhelm-ring 47 baden", "cat": "address-typed", "at": [16.24375, 48.01056], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "siegfried-fußenegger-straße 103 dornbirn", "cat": "address-typed", "at": [9.74471, 47.42932], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kastenlangen 17, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74426, 47.42883], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "sonnhalde 9 dornbirn", "cat": "address-typed", "at": [9.74404, 47.39782], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sagerbachgasse 2, 2500 Baden, Austria", "cat": "address-full", "at": [16.27334, 47.98131], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "ebnit 71 dornbirn", "cat": "address-typed", "at": [9.75534, 47.35189], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eisengasse 23, Dornbirn", "cat": "address", "at": [9.74518, 47.41668], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Frauenfeld 9b, Dornbirn", "cat": "address", "at": [9.75186, 47.43252], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bürgle 13a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75232, 47.39759], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "föhrenweg 12 dornbirn", "cat": "address-typed", "at": [9.74204, 47.42641], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "vesenweg 9 dornbirn", "cat": "address-typed", "at": [9.72197, 47.40492], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Siegfried-Fußenegger-Straße 5b, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74717, 47.42425], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eisenhammerstraße 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73539, 47.41038], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Am Gerbergraben 5, Dornbirn", "cat": "address", "at": [9.75195, 47.42567], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Forachstraße 46, Dornbirn", "cat": "address", "at": [9.73386, 47.4297], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "rohrmoos 53 dornbirn", "cat": "address-typed", "at": [9.72738, 47.42775], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Friedrichstraße 31, Baden", "cat": "address", "at": [16.21568, 48.00058], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Härte 5, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72387, 47.40919], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "trimplinggasse 1 baden", "cat": "address-typed", "at": [16.22217, 48.0012], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "bäumlegasse 27b dornbirn", "cat": "address-typed", "at": [9.73248, 47.40573], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Beckenmann 3, Dornbirn", "cat": "address", "at": [9.78088, 47.38997], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Dritteläckerweg 11, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72077, 47.40235], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "winsau 2 dornbirn", "cat": "address-typed", "at": [9.80847, 47.4406], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Hildegardgasse 24, Baden", "cat": "address", "at": [16.24024, 48.00495], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Hamerlingstraße 20, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74934, 47.4186], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rohrfeldgasse 45, Baden", "cat": "address", "at": [16.24555, 47.99687], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "erzherzog wilhelm-ring 5a baden", "cat": "address-typed", "at": [16.24413, 48.00576], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Reuteweg 24, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74118, 47.39404], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Zellerweg 9, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72938, 47.42293], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Weidengasse 3a, Baden", "cat": "address", "at": [16.27402, 47.98109], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Ebnit 58, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75276, 47.35075], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Pfarrer-Gierer-Weg 11, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74389, 47.39947], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "am karlesgraben 8 dornbirn", "cat": "address-typed", "at": [9.73372, 47.42909], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Haslachgasse 16a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74344, 47.39337], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kaiser Franz-Ring 38, 2500 Baden, Austria", "cat": "address-full", "at": [16.23952, 48.01044], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Mühlgasse 59, Baden", "cat": "address", "at": [16.25035, 48.00821], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Steinacker 21a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73639, 47.39698], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Sandgasse 27a, Dornbirn", "cat": "address", "at": [9.73126, 47.41643], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Franz Gehrer-Straße 6, 2500 Baden, Austria", "cat": "address-full", "at": [16.24821, 47.99826], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Elisabethstraße 43a, Baden", "cat": "address", "at": [16.22897, 48.00274], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Erzherzogin Isabelle-Straße 34, 2500 Baden, Austria", "cat": "address-full", "at": [16.21222, 48.00082], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "stockach 2 dornbirn", "cat": "address-typed", "at": [9.74353, 47.42637], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bergsteiggasse 52, Baden", "cat": "address", "at": [16.21424, 48.0118], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "habsburgerstraße 82 baden", "cat": "address-typed", "at": [16.22551, 48.00182], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Burg 3a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.76693, 47.43791], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "grabenweg 4b dornbirn", "cat": "address-typed", "at": [9.74142, 47.41606], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "leesdorfer hauptstraße 81 baden", "cat": "address-typed", "at": [16.25053, 48.00708], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "porstmahd 6 dornbirn", "cat": "address-typed", "at": [9.72853, 47.41858], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Albert-Lortzing-Straße 19, Dornbirn", "cat": "address", "at": [9.72497, 47.42325], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Waldgasse 29, 2500 Baden, Austria", "cat": "address-full", "at": [16.20459, 47.9982], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "josef koch-straße 20 baden", "cat": "address-typed", "at": [16.2186, 48.00123], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Schwefel 24, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.7422, 47.4229], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "hartergasse 34a baden", "cat": "address-typed", "at": [16.24721, 47.9953], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Eichwaldgasse 18, 2500 Baden, Austria", "cat": "address-full", "at": [16.2329, 48.00081], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "sandquelle 6 dornbirn", "cat": "address-typed", "at": [9.7289, 47.41592], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "heumöser 29 dornbirn", "cat": "address-typed", "at": [9.7462, 47.34551], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "goethegasse 1 baden", "cat": "address-typed", "at": [16.2504, 48.0127], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Kellenbühel 11b, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75554, 47.41167], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "johannesgasse 8 baden", "cat": "address-typed", "at": [16.2284, 48.00663], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Wörthgasse 5, 2500 Baden, Austria", "cat": "address-full", "at": [16.24236, 48.00758], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "achmähder 503 dornbirn", "cat": "address-typed", "at": [9.71538, 47.42282], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "kehlegg 102 dornbirn", "cat": "address-typed", "at": [9.77831, 47.39918], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Stüben 23, Dornbirn", "cat": "address", "at": [9.76462, 47.42471], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Gabelsbergerstraße 1, 2500 Baden, Austria", "cat": "address-full", "at": [16.24944, 48.00927], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Wallenmahd 1b, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73176, 47.39585], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Eschbühel 14a, Dornbirn", "cat": "address", "at": [9.75863, 47.42654], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "marchetstraße 42 baden", "cat": "address-typed", "at": [16.22459, 48.00968], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Bürgle 10a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.75149, 47.39759], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Franz-Martin-Drexel-Weg 10, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73625, 47.40444], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "ebnit 46 dornbirn", "cat": "address-typed", "at": [9.75306, 47.34986], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "weißachergasse 10 dornbirn", "cat": "address-typed", "at": [9.74961, 47.40772], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Friedrichstraße 17, 2500 Baden, Austria", "cat": "address-full", "at": [16.21675, 48.00166], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Robert-Stolz-Gasse 1, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.72877, 47.42279], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Grillenweg 14, Dornbirn", "cat": "address", "at": [9.71751, 47.41638], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Förstergasse 10, Dornbirn", "cat": "address", "at": [9.74811, 47.40707], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "dr.-franz-häfele-straße 4a dornbirn", "cat": "address-typed", "at": [9.735, 47.4064], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Prinz Solms-Straße 23, 2500 Baden, Austria", "cat": "address-full", "at": [16.24746, 48.00286], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Achrain 9, Dornbirn", "cat": "address", "at": [9.77853, 47.44105], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "braitner straße 32 baden", "cat": "address-typed", "at": [16.23661, 48.00323], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Halsriegelstraße 47, 2500 Baden, Austria", "cat": "address-full", "at": [16.24309, 47.99501], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Marienweg 1, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.74383, 47.40397], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "steinacker 30a dornbirn", "cat": "address-typed", "at": [9.73794, 47.39676], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Franz Gehrer-Straße 23, Baden", "cat": "address", "at": [16.24621, 47.99686], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "obere härte 27b dornbirn", "cat": "address-typed", "at": [9.72558, 47.40553], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "hählingen 9 dornbirn", "cat": "address-typed", "at": [9.75286, 47.42403], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Feldgraben 20, Dornbirn", "cat": "address", "at": [9.72663, 47.4063], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Rohrbach 23, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73617, 47.42056], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "kreuzen 5 dornbirn", "cat": "address-typed", "at": [9.7864, 47.43746], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "bürgle 3g dornbirn", "cat": "address-typed", "at": [9.74994, 47.40017], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Klesheimstraße 67, Baden", "cat": "address", "at": [16.23981, 47.9966], "km": 0.3, "src": "register-held-out", "county": "Baden"}
+{"q": "Rochusweg 3a, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73637, 47.42459], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Kastenlangen 51, Dornbirn", "cat": "address", "at": [9.74513, 47.42896], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "lerchenfeld 2 dornbirn", "cat": "address-typed", "at": [9.731, 47.41927], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Wieden 102, 6850 Dornbirn, Austria", "cat": "address-full", "at": [9.73406, 47.43216], "km": 0.3, "src": "register-held-out", "county": "Dornbirn"}
+{"q": "Bramberg am Wildkogel", "cat": "village-bare", "at": [12.3385, 47.26979], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Völs", "cat": "town-bare", "at": [11.33333, 47.25], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Micheldorf in Oberösterreich", "cat": "town-bare", "at": [14.13357, 47.87764], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Feldbach", "cat": "village-bare", "at": [15.88833, 46.95306], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Horn", "cat": "town-bare", "at": [15.65663, 48.66274], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Altenmarkt im Pongau", "cat": "village-bare", "at": [13.41667, 47.38333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Frastanz", "cat": "town-bare", "at": [9.62995, 47.21735], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kindberg", "cat": "town-bare", "at": [15.45, 47.5], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Schwarzach", "cat": "village-bare", "at": [9.76213, 47.44904], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laakirchen", "cat": "town-bare", "at": [13.82166, 47.98188], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neuhofen an der Krems", "cat": "town-bare", "at": [14.22764, 48.13866], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pichling bei Köflach", "cat": "village-bare", "at": [15.07098, 47.04785], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Längenfeld", "cat": "village-bare", "at": [10.96951, 47.07398], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pfaffstätten", "cat": "village-bare", "at": [16.26354, 48.01737], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vomp", "cat": "village-bare", "at": [11.68333, 47.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hof bei Salzburg", "cat": "village-bare", "at": [13.21488, 47.81929], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bad Hall", "cat": "town-bare", "at": [14.20773, 48.03832], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Parndorf", "cat": "town-bare", "at": [16.86049, 47.99963], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Seiersberg", "cat": "town-bare", "at": [15.4, 47.0], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ferlach", "cat": "village-bare", "at": [14.30194, 46.52694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Köflach", "cat": "village-bare", "at": [15.08333, 47.06667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pöchlarn", "cat": "village-bare", "at": [15.213, 48.21], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schruns", "cat": "village-bare", "at": [9.91917, 47.08028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hart bei Graz", "cat": "town-bare", "at": [15.51527, 47.04311], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bad Vöslau", "cat": "town-bare", "at": [16.21359, 47.96533], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Salzburg", "cat": "town-bare", "at": [13.04399, 47.79941], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tribuswinkel", "cat": "village-bare", "at": [16.27075, 48.00623], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hinterbrühl", "cat": "village-bare", "at": [16.24809, 48.08611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wattens", "cat": "town-bare", "at": [11.5907, 47.29419], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strasswalchen", "cat": "village-bare", "at": [13.25535, 47.97947], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "WÖS", "cat": "town-bare", "at": [14.03651, 48.16553], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sankt Valentin", "cat": "town-bare", "at": [14.51667, 48.16667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Thalheim bei Wels", "cat": "village-bare", "at": [14.03333, 48.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spittal an der Drau", "cat": "town-bare", "at": [13.5, 46.8], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lieboch", "cat": "village-bare", "at": [15.3375, 46.97417], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Traiskirchen", "cat": "town-bare", "at": [16.29324, 48.01485], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wieselburg", "cat": "village-bare", "at": [15.13333, 48.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberwart", "cat": "town-bare", "at": [16.20595, 47.28971], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Imst", "cat": "town-bare", "at": [10.73974, 47.24504], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lustenau", "cat": "town-bare", "at": [9.65851, 47.42642], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Feldkirch", "cat": "town-bare", "at": [9.59734, 47.23645], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alberschwende", "cat": "village-bare", "at": [9.83152, 47.45025], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leitring", "cat": "village-bare", "at": [15.55915, 46.77957], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jenbach", "cat": "town-bare", "at": [11.77245, 47.39173], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Stadl-Traun", "cat": "village-bare", "at": [13.8614, 48.07963], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neulengbach", "cat": "village-bare", "at": [15.90219, 48.19745], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pottendorf", "cat": "town-bare", "at": [16.38333, 47.9], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Schwanenstadt", "cat": "village-bare", "at": [13.77505, 48.05537], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Völkermarkt", "cat": "village-bare", "at": [14.63444, 46.66222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saalfelden am Steinernen Meer", "cat": "town-bare", "at": [12.848, 47.42681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strasshof an der Nordbahn", "cat": "town-bare", "at": [16.66667, 48.31667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Attnang-Puchheim", "cat": "town-bare", "at": [13.71667, 48.00833], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ennsdorf", "cat": "village-bare", "at": [14.5029, 48.21181], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Weiz", "cat": "town-bare", "at": [15.61667, 47.21667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neustift im Stubaital", "cat": "town-bare", "at": [11.31667, 47.11667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mattighofen", "cat": "town-bare", "at": [13.15081, 48.10732], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vasoldsberg", "cat": "village-bare", "at": [15.55835, 47.01634], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perchtoldsdorf", "cat": "town-bare", "at": [16.26607, 48.11935], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Finkenstein am Faaker See", "cat": "town-bare", "at": [13.87115, 46.56081], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ybbs an der Donau", "cat": "village-bare", "at": [15.08333, 48.16667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mattersburg", "cat": "town-bare", "at": [16.4, 47.73333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dornbirn", "cat": "town-bare", "at": [9.74195, 47.41427], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lienz", "cat": "town-bare", "at": [12.76903, 46.8289], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wals", "cat": "village-bare", "at": [12.96667, 47.78333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stockerau", "cat": "town-bare", "at": [16.21667, 48.38333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Henndorf am Wallersee", "cat": "town-bare", "at": [13.18333, 47.9], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Steyr", "cat": "town-bare", "at": [14.42127, 48.04274], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wiener Neudorf", "cat": "town-bare", "at": [16.31384, 48.08278], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gablitz", "cat": "town-bare", "at": [16.15437, 48.22856], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mayrhofen", "cat": "village-bare", "at": [11.86667, 47.16667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leopoldsdorf", "cat": "town-bare", "at": [16.39126, 48.11557], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Leobersdorf", "cat": "town-bare", "at": [16.21651, 47.92796], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Theresienfeld", "cat": "village-bare", "at": [16.23333, 47.85], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Landeck", "cat": "town-bare", "at": [10.56593, 47.13988], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neumarkt am Wallersee", "cat": "village-bare", "at": [13.23333, 47.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vienna", "cat": "town-bare", "at": [16.37208, 48.20849], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Obertrum am See", "cat": "village-bare", "at": [13.07722, 47.93722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sankt Pölten", "cat": "town-bare", "at": [15.63725, 48.20762], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kirchbichl", "cat": "town-bare", "at": [12.09629, 47.51743], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neu-Guntramsdorf", "cat": "town-bare", "at": [16.31573, 48.0642], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sierning", "cat": "village-bare", "at": [14.30935, 48.04343], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Deutschlandsberg", "cat": "town-bare", "at": [15.215, 46.816], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Trofaiach", "cat": "town-bare", "at": [15.00681, 47.42524], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fürstenfeld", "cat": "town-bare", "at": [16.08333, 47.05], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hart", "cat": "town-bare", "at": [14.25691, 48.26526], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Höchst", "cat": "town-bare", "at": [9.6405, 47.45934], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Altach", "cat": "town-bare", "at": [9.65207, 47.35438], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tamsweg", "cat": "village-bare", "at": [13.81102, 47.12808], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laa an der Thaya", "cat": "village-bare", "at": [16.38333, 48.71667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberndorf bei Salzburg", "cat": "town-bare", "at": [12.95108, 47.93911], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lauterach", "cat": "town-bare", "at": [9.72941, 47.47572], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gmünd", "cat": "village-bare", "at": [14.9808, 48.7683], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pottschach", "cat": "village-bare", "at": [16.00725, 47.69856], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hainburg an der Donau", "cat": "town-bare", "at": [16.94504, 48.14627], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Langenzersdorf", "cat": "town-bare", "at": [16.36143, 48.30432], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Schwechat", "cat": "town-bare", "at": [16.46667, 48.13333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gänserndorf", "cat": "town-bare", "at": [16.72016, 48.33925], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wölfnitz", "cat": "town-bare", "at": [14.25806, 46.66639], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kufstein", "cat": "town-bare", "at": [12.16667, 47.58333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Haag", "cat": "town-bare", "at": [14.56753, 48.11362], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Desselbrunn", "cat": "village-bare", "at": [13.77027, 48.02145], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sankt Jakob", "cat": "village-bare", "at": [14.05722, 46.54778], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Berg", "cat": "village-bare", "at": [13.13111, 46.74889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kraig", "cat": "village-bare", "at": [14.36861, 46.81306], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eggelsberg", "cat": "village-bare", "at": [12.99047, 48.07911], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Niederrußbach", "cat": "village-bare", "at": [16.03333, 48.45], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mitterndorf im Steirischen Salzkammergut", "cat": "village-bare", "at": [13.93187, 47.55556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gramastetten", "cat": "village-bare", "at": [14.19185, 48.38028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Karnerviertel", "cat": "village-bare", "at": [15.89387, 47.46849], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schiltern", "cat": "village-bare", "at": [15.61667, 48.51667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Weikendorf", "cat": "village-bare", "at": [16.76651, 48.34438], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grimmenstein", "cat": "village-bare", "at": [16.12724, 47.61635], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fressnitz", "cat": "village-bare", "at": [15.5343, 47.5446], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Irnfritz", "cat": "village-bare", "at": [15.55613, 48.74113], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aufhausen", "cat": "village-bare", "at": [12.76182, 47.29716], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Haslach an der Mühl", "cat": "village-bare", "at": [14.03984, 48.5757], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eben im Pongau", "cat": "village-bare", "at": [13.4, 47.4], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Markstein", "cat": "village-bare", "at": [14.11408, 46.69629], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Velm", "cat": "village-bare", "at": [16.43333, 48.03333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Artstetten", "cat": "village-bare", "at": [15.20559, 48.24548], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberpullendorf", "cat": "village-bare", "at": [16.50447, 47.50352], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vorderweissenbach", "cat": "village-bare", "at": [14.21794, 48.55207], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sticklberg", "cat": "village-bare", "at": [15.77911, 47.53036], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sautens", "cat": "village-bare", "at": [10.86452, 47.20775], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Naarn im Machlande", "cat": "village-bare", "at": [14.60838, 48.22553], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Andau", "cat": "village-bare", "at": [17.03293, 47.77441], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Annaberg im Lammertal", "cat": "village-bare", "at": [13.43164, 47.51453], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schönbach", "cat": "village-bare", "at": [15.03333, 48.45], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Turnau", "cat": "village-bare", "at": [15.33739, 47.55776], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Allentsteig", "cat": "village-bare", "at": [15.32756, 48.69725], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perchau am Sattel", "cat": "village-bare", "at": [14.45, 47.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leogang", "cat": "village-bare", "at": [12.76109, 47.43906], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sölden", "cat": "village-bare", "at": [11.0, 46.96667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rutzing", "cat": "village-bare", "at": [14.18524, 48.20511], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neufelden", "cat": "village-bare", "at": [13.9965, 48.48333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rohrbach", "cat": "village-bare", "at": [15.288, 47.054], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neusiedl", "cat": "village-bare", "at": [15.96313, 47.88769], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tannheim", "cat": "village-bare", "at": [10.51641, 47.49934], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gaishorn", "cat": "village-bare", "at": [14.54801, 47.49087], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mauthen", "cat": "village-bare", "at": [12.99863, 46.66534], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bergheim", "cat": "village-bare", "at": [13.02914, 47.8472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ehrenhausen", "cat": "village-bare", "at": [15.58667, 46.72417], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Unken", "cat": "village-bare", "at": [12.72946, 47.64966], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jadorf", "cat": "village-bare", "at": [13.14815, 47.63804], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sibratsgfäll", "cat": "village-bare", "at": [10.03806, 47.42667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bürserberg", "cat": "village-bare", "at": [9.77736, 47.14644], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sankt Marein bei Graz-Umgebung", "cat": "village-bare", "at": [15.69916, 47.02231], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oehling", "cat": "village-bare", "at": [14.8, 48.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Diesseits", "cat": "village-bare", "at": [13.43546, 48.29216], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glödnitz", "cat": "village-bare", "at": [14.11915, 46.87398], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Klein-Pöchlarn", "cat": "village-bare", "at": [15.21667, 48.21667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hohentauern", "cat": "village-bare", "at": [14.48333, 47.43333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dobldorf", "cat": "village-bare", "at": [15.36667, 46.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kopfing im Innkreis", "cat": "village-bare", "at": [13.65841, 48.43991], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wolfsthal", "cat": "village-bare", "at": [17.0, 48.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leibsdorf", "cat": "village-bare", "at": [14.4752, 46.65335], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sankt Martin am Grimming", "cat": "village-bare", "at": [13.98105, 47.48873], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spatenhof", "cat": "village-bare", "at": [15.36111, 46.9625], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stockenboi", "cat": "village-bare", "at": [13.49213, 46.72385], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Krispl", "cat": "village-bare", "at": [13.18333, 47.71667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hippach-Schwendberg", "cat": "village-bare", "at": [11.85073, 47.20318], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Flirsch", "cat": "village-bare", "at": [10.4, 47.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Randegg", "cat": "village-bare", "at": [14.97334, 48.01198], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Virgen", "cat": "village-bare", "at": [12.45741, 47.00367], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Preitenegg", "cat": "village-bare", "at": [14.92583, 46.94], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Seebenstein", "cat": "village-bare", "at": [16.14484, 47.69936], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bierbaum am Auersbach", "cat": "village-bare", "at": [15.79237, 46.82949], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Peuerbach", "cat": "village-bare", "at": [13.77205, 48.3453], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Viehhausen", "cat": "village-bare", "at": [12.98333, 47.78333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Unteramt", "cat": "village-bare", "at": [15.03908, 47.99796], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gleichenberg Dorf", "cat": "village-bare", "at": [15.9, 46.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kaprun", "cat": "village-bare", "at": [12.75985, 47.27239], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Puchenstuben", "cat": "village-bare", "at": [15.28748, 47.92819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pertisau", "cat": "village-bare", "at": [11.6923, 47.4406], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zwentendorf", "cat": "village-bare", "at": [15.91026, 48.3453], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wald", "cat": "village-bare", "at": [10.76667, 47.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aich", "cat": "village-bare", "at": [13.82145, 47.4228], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ainet", "cat": "village-bare", "at": [12.68968, 46.86603], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gottsdorf", "cat": "village-bare", "at": [15.10805, 48.18961], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Loipersdorf im Burgenland", "cat": "village-bare", "at": [16.08333, 47.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Payerbach", "cat": "village-bare", "at": [15.8634, 47.69209], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oggau", "cat": "village-bare", "at": [16.66667, 47.83333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kapfenberg", "cat": "village-bare", "at": [15.29331, 47.44458], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kierling", "cat": "village-bare", "at": [16.27616, 48.30997], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wörterberg", "cat": "village-bare", "at": [16.1, 47.21667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kürnberg", "cat": "village-bare", "at": [14.53333, 48.0], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Haslau an der Donau", "cat": "village-bare", "at": [16.71667, 48.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Au", "cat": "village-bare", "at": [13.34008, 47.55704], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Liesfeld", "cat": "village-bare", "at": [11.99716, 47.4758], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vomperbach", "cat": "village-bare", "at": [11.66667, 47.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aichkirchen", "cat": "village-bare", "at": [13.79158, 48.10944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rohr im Gebirge", "cat": "village-bare", "at": [15.73603, 47.89471], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laimbach am Ostrong", "cat": "village-bare", "at": [15.11667, 48.31667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bad Hofgastein", "cat": "village-bare", "at": [13.09871, 47.17274], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ellmau", "cat": "village-bare", "at": [12.29937, 47.51378], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Weissenbach am Lech", "cat": "village-bare", "at": [10.64071, 47.44162], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kirchschlag in der Buckligen Welt", "cat": "village-bare", "at": [16.28333, 47.5], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schönberg", "cat": "village-bare", "at": [15.7, 48.51667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dünserberg", "cat": "village-bare", "at": [9.72372, 47.22752], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Uttendorf", "cat": "village-bare", "at": [13.1218, 48.15887], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "2831", "cat": "postcode", "at": [16.11364, 47.65867], "km": 0.5, "src": "built-postcodes"}
+{"q": "4452", "cat": "postcode", "at": [14.35454, 47.95134], "km": 0.5, "src": "built-postcodes"}
+{"q": "9201", "cat": "postcode", "at": [14.21375, 46.62784], "km": 0.5, "src": "built-postcodes"}
+{"q": "2203", "cat": "postcode", "at": [16.45824, 48.36822], "km": 0.5, "src": "built-postcodes"}
+{"q": "5522", "cat": "postcode", "at": [13.37834, 47.46571], "km": 0.5, "src": "built-postcodes"}
+{"q": "9422", "cat": "postcode", "at": [14.88699, 46.7408], "km": 0.5, "src": "built-postcodes"}
+{"q": "3123", "cat": "postcode", "at": [15.6089, 48.27726], "km": 0.5, "src": "built-postcodes"}
+{"q": "8051", "cat": "postcode", "at": [15.38538, 47.09329], "km": 0.5, "src": "built-postcodes"}
+{"q": "5303", "cat": "postcode", "at": [13.24563, 47.84283], "km": 0.5, "src": "built-postcodes"}
+{"q": "6210", "cat": "postcode", "at": [11.79906, 47.40664], "km": 0.5, "src": "built-postcodes"}
+{"q": "8422", "cat": "postcode", "at": [15.65937, 46.80823], "km": 0.5, "src": "built-postcodes"}
+{"q": "4531", "cat": "postcode", "at": [14.19004, 48.10986], "km": 0.5, "src": "built-postcodes"}
+{"q": "3543", "cat": "postcode", "at": [15.4522, 48.58841], "km": 0.5, "src": "built-postcodes"}
+{"q": "4113", "cat": "postcode", "at": [14.03989, 48.41777], "km": 0.5, "src": "built-postcodes"}
+{"q": "5223", "cat": "postcode", "at": [13.14342, 48.07776], "km": 0.5, "src": "built-postcodes"}
+{"q": "2111", "cat": "postcode", "at": [16.37651, 48.39947], "km": 0.5, "src": "built-postcodes"}
+{"q": "7123", "cat": "postcode", "at": [16.94363, 47.87752], "km": 0.5, "src": "built-postcodes"}
+{"q": "2533", "cat": "postcode", "at": [16.00558, 48.09335], "km": 0.5, "src": "built-postcodes"}
+{"q": "5020", "cat": "postcode", "at": [13.03642, 47.80061], "km": 0.5, "src": "built-postcodes"}
+{"q": "5730", "cat": "postcode", "at": [12.47546, 47.28149], "km": 0.5, "src": "built-postcodes"}
+{"q": "2700", "cat": "postcode", "at": [16.23864, 47.8162], "km": 0.5, "src": "built-postcodes"}
+{"q": "2326", "cat": "postcode", "at": [16.4282, 48.10351], "km": 0.5, "src": "built-postcodes"}
+{"q": "2604", "cat": "postcode", "at": [16.24816, 47.86246], "km": 0.5, "src": "built-postcodes"}
+{"q": "7501", "cat": "postcode", "at": [16.24104, 47.24284], "km": 0.5, "src": "built-postcodes"}
+{"q": "6644", "cat": "postcode", "at": [10.54248, 47.34234], "km": 0.5, "src": "built-postcodes"}
+{"q": "6324", "cat": "postcode", "at": [12.05605, 47.52751], "km": 0.5, "src": "built-postcodes"}
+{"q": "6430", "cat": "postcode", "at": [10.85854, 47.23696], "km": 0.5, "src": "built-postcodes"}
+{"q": "3613", "cat": "postcode", "at": [15.36162, 48.45216], "km": 0.5, "src": "built-postcodes"}
+{"q": "5603", "cat": "postcode", "at": [13.32009, 47.27448], "km": 0.5, "src": "built-postcodes"}
+{"q": "4616", "cat": "postcode", "at": [14.1198, 48.16199], "km": 0.5, "src": "built-postcodes"}
+{"q": "3823", "cat": "postcode", "at": [15.4639, 48.9185], "km": 0.5, "src": "built-postcodes"}
+{"q": "4060", "cat": "postcode", "at": [14.25198, 48.2717], "km": 0.5, "src": "built-postcodes"}
+{"q": "3913", "cat": "postcode", "at": [15.18845, 48.542], "km": 0.5, "src": "built-postcodes"}
+{"q": "6922", "cat": "postcode", "at": [9.74905, 47.46948], "km": 0.5, "src": "built-postcodes"}
+{"q": "7420", "cat": "postcode", "at": [16.03017, 47.36688], "km": 0.5, "src": "built-postcodes"}
+{"q": "2412", "cat": "postcode", "at": [17.00743, 48.13358], "km": 0.5, "src": "built-postcodes"}
+{"q": "6842", "cat": "postcode", "at": [9.60754, 47.32582], "km": 0.5, "src": "built-postcodes"}
+{"q": "9813", "cat": "postcode", "at": [13.37238, 46.83773], "km": 0.5, "src": "built-postcodes"}
+{"q": "9061", "cat": "postcode", "at": [14.25873, 46.66827], "km": 0.5, "src": "built-postcodes"}
+{"q": "9613", "cat": "postcode", "at": [13.61309, 46.57006], "km": 0.5, "src": "built-postcodes"}
+{"q": "8911", "cat": "postcode", "at": [14.45926, 47.58322], "km": 0.5, "src": "built-postcodes"}
+{"q": "8510", "cat": "postcode", "at": [15.25908, 46.89278], "km": 0.5, "src": "built-postcodes"}
+{"q": "7302", "cat": "postcode", "at": [16.65493, 47.53267], "km": 0.5, "src": "built-postcodes"}
+{"q": "9520", "cat": "postcode", "at": [13.91157, 46.66246], "km": 0.5, "src": "built-postcodes"}
+{"q": "1200", "cat": "postcode", "at": [16.37552, 48.23471], "km": 0.5, "src": "built-postcodes"}
+{"q": "3233", "cat": "postcode", "at": [15.40484, 48.09649], "km": 0.5, "src": "built-postcodes"}
+{"q": "8244", "cat": "postcode", "at": [16.11002, 47.46901], "km": 0.5, "src": "built-postcodes"}
+{"q": "3335", "cat": "postcode", "at": [14.66885, 47.85864], "km": 0.5, "src": "built-postcodes"}
+{"q": "8332", "cat": "postcode", "at": [15.8332, 46.9954], "km": 0.5, "src": "built-postcodes"}
+{"q": "1300", "cat": "postcode", "at": [16.55476, 48.12563], "km": 0.5, "src": "built-postcodes"}
+{"q": "3011", "cat": "postcode", "at": [16.12075, 48.19787], "km": 0.5, "src": "built-postcodes"}
+{"q": "3710", "cat": "postcode", "at": [15.93401, 48.52982], "km": 0.5, "src": "built-postcodes"}
+{"q": "8103", "cat": "postcode", "at": [15.29101, 47.13552], "km": 0.5, "src": "built-postcodes"}
+{"q": "2002", "cat": "postcode", "at": [16.23395, 48.50417], "km": 0.5, "src": "built-postcodes"}
+{"q": "5132", "cat": "postcode", "at": [12.93943, 48.08851], "km": 0.5, "src": "built-postcodes"}
+{"q": "1120", "cat": "postcode", "at": [16.32138, 48.17217], "km": 0.5, "src": "built-postcodes"}
+{"q": "4800", "cat": "postcode", "at": [13.72014, 48.01245], "km": 0.5, "src": "built-postcodes"}
+{"q": "3435", "cat": "postcode", "at": [15.91104, 48.33926], "km": 0.5, "src": "built-postcodes"}
+{"q": "9111", "cat": "postcode", "at": [14.66782, 46.68486], "km": 0.5, "src": "built-postcodes"}
+{"q": "7202", "cat": "postcode", "at": [16.33299, 47.77315], "km": 0.5, "src": "built-postcodes"}

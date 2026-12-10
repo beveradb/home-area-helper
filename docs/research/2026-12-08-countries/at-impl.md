@@ -44,7 +44,11 @@ cloud (`hah cloud`, a small builder). The research this follows: `at.md` beside 
    put `MVO_EMAIL`/`MVO_PASSWORD` in `.envrc`**; a build can then get a token by the password
    grant (realm `dbp-public`, client `dbp-public-ui`) and read each Verbund's GTFS from
    `/api/public/v1/data-sets/{id}/{year}/file` (ids 52–58 for the Verbünde, 66 rail, 69 Linz AG).
-   Not written: there was no account to test it against.
+   **Written** (`mvo_account`, `mvo_download`, `feeds()` in `regions/at.py`; stubbed tests): with
+   `MVO_EMAIL` and `MVO_PASSWORD` set (`hah cloud secrets push MVO_EMAIL MVO_PASSWORD`) the build
+   reads the eight Verbünde's files and the rail file for 2027 on Tuesday 2027-01-12 instead of the
+   keyless ones. Untested against the real service (no account); check on the first build that
+   VOR's file holds Wiener Linien (Transitland treats it as replacing Wiener Linien's).
 5. **Homes: willhaben's search pages**, nearest first from the cell's middle. Its robots.txt
    forbids automated access outright: used under the standing yes on blocks with strict limits
    (150 lookups a day, 3 requests each, 4 s apart). No price or size parameters are sent (robots
@@ -52,7 +56,19 @@ cloud (`hah cloud`, a small builder). The research this follows: `at.md` beside 
 
 ## Numbers
 
-(filled in from the build: see below)
+- Run `20261209-215556-2f4d` (on demand; two spot runs before it were reclaimed during roads):
+  `hah validate` 0 failed, 0 warnings (26 checks).
+- Zones: 2,115 (all scored areas joined). Addresses: 2,529,222 register rows, 2,509,832 kept
+  (17,553 plot-number addresses out), 17,938 held out; 2,232 postcodes.
+- Transit, Thursday 2026-12-10, 07:00–09:00: 86,552 connections: Wiener Linien 79,107 (bus 45,408,
+  tram 25,302, metro 8,397), ÖBB 7,381 (rail), FlixBus 64. No feed at zero; every stop served.
+  Transit 30 from Vienna 87.2 km² against 13.4 walking.
+- Search corpus: 560 cases, **97.9% first right** (addresses 97–99% by form, towns 98%, villages
+  96%, postcodes 100%).
+- **`hah plausible`: 1 FAIL, 1 WARN** (`transit-region`, `transit-beats-walk@Linz`): Linz has no
+  city transit in the keyless data (transit 30 5.3 km² against walk 30 11.0). A FAIL can't be
+  accepted, so **the data is not published**: it needs the Verbünde's timetables (decision 4).
+- willhaben probe (central Vienna): see `listings/README.md`.
 
 ## Gotchas
 
@@ -65,6 +81,10 @@ cloud (`hah cloud`, a small builder). The research this follows: `at.md` beside 
 
 ## Left undone
 
+- **Publishing.** Blocked by `hah plausible` (Linz). Once Andrew has the account: `hah cloud
+  secrets push MVO_EMAIL MVO_PASSWORD`, then `hah cloud build at --corpus --size small --on-demand`,
+  check the transit log and `hah plausible`, then `--publish --version <date>`. The app's `/at`
+  must not be deployed before the data is published.
 - The Verbünde's timetables (needs the account, above).
 - ÖBB's and Wiener Linien's 2027 files: rebuild transit after 13 December 2026 with
   `OEBB_YEAR = 2027` and a new `TRANSIT_DATE`.

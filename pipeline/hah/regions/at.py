@@ -214,8 +214,84 @@ OEBB = Source(
 FLIX_EU = flix("eu")
 
 
+# The Mobilitätsverbünde Österreich's data platform: every Verbund's GTFS, free under its licence,
+# but only with an account (its sign-up has a reCAPTCHA, so a person makes it once) and the licence
+# accepted in its web page. With ``MVO_EMAIL`` and ``MVO_PASSWORD`` in the environment (``hah cloud
+# secrets push MVO_EMAIL MVO_PASSWORD``), the build logs in (Keycloak's password grant) and reads
+# these instead of the keyless files: every bus, tram and train in the country.
+MVO_API = "https://data.mobilitaetsverbuende.at/api/public/v1"
+MVO_TOKEN = "https://user.mobilitaetsverbuende.at/auth/realms/dbp-public/protocol/openid-connect/token"
+MVO_CLIENT = "dbp-public-ui"
+MVO_TERMS = "https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use"
+#: the platform's timetable year read (from the second Sunday of December), and a Tuesday in it
+MVO_YEAR = 2027
+MVO_TRANSIT_DATE = "2027-01-12"
+#: data set id -> our feed id (the platform's list: /data-sets?tagFilterModeInclusive=true, 2026-12-09)
+MVO_DATASETS = {
+    "52": "vor",  # Verkehrsverbund Ost-Region: Vienna (Wiener Linien), Lower Austria, Burgenland
+    "53": "steiermark",  # Verbund Linie: Graz
+    "54": "salzburg",
+    "55": "kaernten",
+    "56": "ooevv",  # Upper Austria
+    "57": "vvt",  # Tirol: Innsbruck
+    "58": "vmobil",  # Vorarlberg
+    "69": "linzag",  # Linz AG's buses and trams
+    "66": "rail",  # every train in Austria, current
+}
+
+
+def mvo_account() -> tuple[str, str] | None:
+    email, password = os.environ.get("MVO_EMAIL", "").strip(), os.environ.get("MVO_PASSWORD", "")
+    return (email, password) if email and password else None
+
+
+def mvo_source(dataset: str, year: int = MVO_YEAR) -> Source:
+    return Source(key=f"transit/at/mvo-{dataset}-{year}.zip", url=f"{MVO_API}/data-sets/{dataset}/{year}/file",
+                  licence="Datenlizenz Mobilitätsverbünde Österreich (free use; credit the source)",
+                  attribution="Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at")
+
+
+def mvo_download(account: tuple[str, str], *, post=None, get=None, year: int = MVO_YEAR) -> list[Path]:
+    """Each Verbund's file for ``year`` into the cache (once), logged in with ``account``."""
+    import requests
+
+    from ..sources import USER_AGENT
+
+    post = post or (lambda url, data: requests.post(url, data=data, timeout=60, headers={"User-Agent": USER_AGENT}))
+    get = get or (lambda url, headers: requests.get(url, headers=headers, timeout=900, stream=True))
+    wanted = [(ds, cache_dir() / mvo_source(ds, year).key) for ds in MVO_DATASETS]
+    if all(p.exists() and p.stat().st_size > 0 for _, p in wanted):
+        return [p for _, p in wanted]
+    r = post(MVO_TOKEN, {"client_id": MVO_CLIENT, "grant_type": "password", "username": account[0], "password": account[1]})
+    if getattr(r, "status_code", 200) != 200:
+        raise RuntimeError(f"data.mobilitaetsverbuende.at refused the login (HTTP {r.status_code}): check MVO_EMAIL and MVO_PASSWORD")
+    headers = {"Authorization": f"Bearer {r.json()['access_token']}", "Accept": "application/zip", "User-Agent": USER_AGENT}
+    for ds, dest in wanted:
+        if dest.exists() and dest.stat().st_size > 0:
+            continue
+        resp = get(mvo_source(ds, year).url, headers)
+        if resp.status_code in (401, 403):
+            raise RuntimeError(f"data set {ds}: HTTP {resp.status_code}: accept the data licence once in the platform's web page "
+                               "(data.mobilitaetsverbuende.at, signed in)")
+        if resp.status_code != 200:
+            raise RuntimeError(f"data set {ds}: HTTP {resp.status_code}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(dest.name + ".partial")
+        with open(tmp, "wb") as f:
+            for chunk in resp.iter_content(1 << 20):
+                f.write(chunk)
+        if tmp.read_bytes()[:2] != b"PK":
+            tmp.unlink()
+            raise RuntimeError(f"data set {ds}: the answer is not a zip")
+        tmp.replace(dest)
+    return [p for _, p in wanted]
+
+
 def feeds() -> list[Feed]:
-    """Vienna's city network, every train in Austria (ÖBB's file), and FlixBus."""
+    """With an account on the Verbünde's platform, every Verbund's file and Austria's trains;
+    without, Vienna's city network and ÖBB's trains (keyless). FlixBus either way."""
+    if mvo_account():
+        return [*(Feed(f"mvo-{name}", mvo_source(ds)) for ds, name in MVO_DATASETS.items()), Feed("flix-eu", FLIX_EU, coach=True)]
     return [Feed("wienerlinien", WIENER_LINIEN), Feed("oebb", OEBB), Feed("flix-eu", FLIX_EU, coach=True)]
 
 
@@ -240,7 +316,8 @@ ATTRIBUTION = [
     PROTOMAPS_ATTRIBUTION,
     {"text": "Unemployment, education and commune boundaries: Statistik Austria (CC BY 4.0)", "url": zones_at.OGD_PAGE},
     {"text": "Addresses and postcodes: © Österreichisches Adressregister, record date 01.10.2026", "url": BEV_PAGE},
-    {"text": "Timetables: Wiener Linien (Stadt Wien), ÖBB; FlixBus", "url": "https://data.oebb.at"},
+    {"text": "Timetables: Mobilitätsverbünde Österreich OG (data.mobilitaetsverbuende.at); FlixBus", "url": MVO_TERMS}
+    if mvo_account() else {"text": "Timetables: Wiener Linien (Stadt Wien), ÖBB; FlixBus", "url": "https://data.oebb.at"},
     WALKABILITY_ATTRIBUTION,
 ]
 
@@ -286,6 +363,10 @@ def build_geocode(out_dir: Path) -> dict:
 
 
 def build_transit(out_dir: Path) -> dict:
-    """The country's transit step, on ``TRANSIT_DATE`` unless ``HAH_TRANSIT_DATE`` says otherwise."""
-    os.environ.setdefault("HAH_TRANSIT_DATE", TRANSIT_DATE)
+    """The country's transit step: the Verbünde's files on ``MVO_TRANSIT_DATE`` with an account,
+    else the keyless ones on ``TRANSIT_DATE``; ``HAH_TRANSIT_DATE`` overrides either."""
+    account = mvo_account()
+    if account:
+        mvo_download(account)
+    os.environ.setdefault("HAH_TRANSIT_DATE", MVO_TRANSIT_DATE if account else TRANSIT_DATE)
     return _build_transit(out_dir)

@@ -78,6 +78,49 @@ def test_transit_is_read_on_the_pinned_day_unless_told_otherwise(monkeypatch, tm
     assert dt.date.fromisoformat(at.TRANSIT_DATE).weekday() < 5  # a weekday
 
 
+def test_with_an_account_the_verbuende_files_are_read_on_a_day_of_their_year(cache, monkeypatch, tmp_path):
+    monkeypatch.delenv("MVO_EMAIL", raising=False)
+    assert at.mvo_account() is None and [f.id for f in at.feeds()][0] == "wienerlinien"
+    monkeypatch.setenv("MVO_EMAIL", "someone@example.com")
+    monkeypatch.setenv("MVO_PASSWORD", "pw")
+    feeds = at.feeds()
+    assert [f.id for f in feeds] == [f"mvo-{n}" for n in at.MVO_DATASETS.values()] + ["flix-eu"]
+    assert feeds[0].source.url == f"{at.MVO_API}/data-sets/52/{at.MVO_YEAR}/file"
+
+    class Resp:
+        def __init__(self, status, body=b"", data=None):
+            self.status_code, self.body, self.data = status, body, data
+
+        def json(self):
+            return self.data
+
+        def iter_content(self, _n):
+            yield self.body
+
+    logins, asked = [], []
+    post = lambda url, data: logins.append((url, data)) or Resp(200, data={"access_token": "tok"})  # noqa: E731
+    get = lambda url, headers: asked.append((url, headers["Authorization"])) or Resp(200, b"PK\x03\x04zip")  # noqa: E731
+    paths = at.mvo_download(("someone@example.com", "pw"), post=post, get=get)
+    assert len(paths) == len(at.MVO_DATASETS) and all(p.read_bytes().startswith(b"PK") for p in paths)
+    assert logins[0][1]["grant_type"] == "password" and logins[0][1]["client_id"] == "dbp-public-ui"
+    assert {a for _, a in asked} == {"Bearer tok"}
+    # cached: no second login
+    at.mvo_download(("someone@example.com", "pw"), post=lambda *_: pytest.fail("logged in again"), get=get)
+    # a licence not yet accepted says so
+    for p in paths:
+        p.unlink()
+    with pytest.raises(RuntimeError, match="accept the data licence"):
+        at.mvo_download(("a", "b"), post=post, get=lambda url, headers: Resp(403))
+    # the step reads them on a day of the platform's year
+    seen = []
+    monkeypatch.setattr(at, "mvo_download", lambda account: seen.append(account))
+    monkeypatch.setattr(at, "_build_transit", lambda out: seen.append(os.environ.get("HAH_TRANSIT_DATE")) or {})
+    monkeypatch.setenv("HAH_TRANSIT_DATE", "unset")
+    monkeypatch.delenv("HAH_TRANSIT_DATE")
+    at.build_transit(tmp_path)
+    assert seen == [("someone@example.com", "pw"), at.MVO_TRANSIT_DATE]
+
+
 def test_attribution_credits_every_source():
     text = " ".join(a["text"] for a in at.ATTRIBUTION)
     for word in ("OpenStreetMap", "Statistik Austria", "Österreichisches Adressregister", "Wiener Linien", "ÖBB", "FlixBus",
