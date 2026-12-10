@@ -42,4 +42,25 @@ Branch `feat/sess-20261210-add-cl` (worktree `home-area-helper-cl`). Built only 
 
 ## Build and numbers
 
-(See the end of this file.)
+- Runs: `20261210-222744-93bf` (spot, taken back during roads, nothing saved: `--detach` doesn't
+  retry); `20261210-225419-e024` (on demand, small: zones, roads, geocode, basemap; **walkability
+  ran out of memory on 32 GB**, exit 137); `20261210-232359-8f87` (large, `--from` it: walkability,
+  transit, manifest; validate failed only because `--cache` left out `basemap`, so the basemap's
+  links pointed nowhere); `20261210-233106-fa07` (`--from` both, with the basemap cache:
+  `hah validate` 22 checks, 0 failed; the corpus). Use `--size large` for Chile next time.
+- Zones 4,835; addresses 3,610,324 INE doors (39,915 held out) and 571,435 OSM; transit 1,026,322
+  connections from 21 feeds, none at 0 (DTPM 459,055; DTPR 567,136 across 19 cities; FlixBus 131).
+- `hah plausible cl`: 0 blocking, 0 warnings. 30 minutes from central Santiago: walk 14.0 km², any
+  public transport 146.7 (10.5×).
+- Search corpus: 450 cases, 90% first right (addresses 84–88%, towns 99%, villages 93%); the 12
+  named searches pass.
+
+## Left undone
+
+- **January:** rebuild transit (DTPM's file ends 2026-12-31; the DTPR files may be refreshed) and
+  drop the pinned date; re-read the DTPR files' URLs from its WordPress API.
+- Rancagua, Talca, La Serena–Coquimbo, Arica: no timetable (the Red Regional app's backend has
+  stops and hours, no times: Andrew's call). No regional train anywhere.
+- Within Santiago, an OSM street with no INE door is filed under the nearest city ("Santiago"), not
+  its commune: a held-out "Campoamor 3140, Ñuñoa" can land on a Campoamor elsewhere.
+- TravelTime references (ask first).
