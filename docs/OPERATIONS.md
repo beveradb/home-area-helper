@@ -273,7 +273,10 @@ listings/deploy.sh     # refuses if HEAD is behind origin/main or listings/ has 
 It rsyncs `listings/` to hf2, rebuilds the container, prints `/healthz`, then runs
 `app/scripts/listings-contract.ts`: every region's requests, as the live app builds them, must be
 taken by `POST /v1/check`, and `/healthz`'s `catalogue` must match this checkout's `filters.json`.
-The live checks run the same script nightly and after every deploy, and alert on a mismatch. Two sessions working on
+The live checks run the same script nightly and after every deploy, and alert when a request is
+refused. A different catalogue whose service takes every request main's app sends is only a
+warning: that is a branch deployed ahead of its merge, as the rule asks (since 2026-12-09, when the
+Estonia and Mexico sessions' windows each turned every live check red). Two sessions working on
 `listings/` at once must both merge `origin/main` before deploying: on 2026-12-05 a branch cut before
 the home filters overwrote them on hf2 and every "Show homes" failed until it was redeployed from
 main. The service must also be live before an app release that sends new request fields: it rejects
