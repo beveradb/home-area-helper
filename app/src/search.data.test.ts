@@ -364,7 +364,10 @@ const CASES: Record<string, Case[]> = {
     { q: "Roma Norte", expect: (r) => /Roma Norte/.test(r.label), near: [-99.162, 19.419], km: 2 },
     // as people write them: "Av.", "No." or "#", the colonia, "C.P.", the city and the country
     { q: "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad de México, CDMX", expect: { kind: "address" }, near: [-99.182, 19.3641], km: 0.3 },
-    { q: "Av. 5 de Mayo #32, Centro, Cuauhtémoc, CDMX", expect: { kind: "address" }, near: [-99.1385, 19.4343], km: 0.5 },
+    // several 5 de Mayo 32s in the city: the postcode picks the centre's
+    { q: "Av. 5 de Mayo #32, Centro, 06000 CDMX", expect: { kind: "address" }, near: [-99.1385, 19.4343], km: 0.5 },
+    // the state written short; three Morelos streets in Monterrey: the centre's among the five
+    { q: "Calle Morelos 100, Centro, Monterrey, N.L.", expect: (r) => /Morelos/.test(r.label), any: true, near: [-100.3134, 25.6677], km: 0.5 },
     { q: "Av. Chapultepec 480, Col. Americana, 44160 Guadalajara, Jal.", expect: { kind: "address" }, near: [-103.373, 20.672], km: 0.8 },
   ],
   hk: [

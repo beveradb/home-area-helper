@@ -222,13 +222,21 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])(?:cjón|cjon|callejón)\.?(?=\s)/giu, "Callejón"],
   [/(?<![\p{L}\d])rtno\.?(?=\s)/giu, "Retorno"],
   [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
-  [/(?<![\p{L}\d])col\.?\s+(?=\p{L})/giu, ""], // "Col. Roma Norte": the colonia's name alone
   [/(?<![\p{L}\d])(?:cdmx|c\.d\.m\.x\.?|d\.f\.|ciudad de méxico, cdmx)(?![\p{L}\d])/giu, "Ciudad de México"], // Mexico City, as written
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
 /** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5"). */
 const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)\.?\s*[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+/** Mexico's states as written at the end of an address ("Monterrey, N.L.", "León, Gto."), letters only, lower case. */
+const MEXICAN_STATES: Record<string, string> = {
+  ags: "Aguascalientes", bc: "Baja California", bcs: "Baja California Sur", camp: "Campeche", chis: "Chiapas", chih: "Chihuahua",
+  coah: "Coahuila", dgo: "Durango", gto: "Guanajuato", gro: "Guerrero", hgo: "Hidalgo", jal: "Jalisco", edomex: "Estado de México",
+  mex: "Estado de México", mich: "Michoacán", mor: "Morelos", nay: "Nayarit", nl: "Nuevo León",
+  oax: "Oaxaca", pue: "Puebla", qro: "Querétaro", qroo: "Quintana Roo", slp: "San Luis Potosí", sin: "Sinaloa", son: "Sonora",
+  tab: "Tabasco", tamps: "Tamaulipas", tlax: "Tlaxcala", ver: "Veracruz", yuc: "Yucatán", zac: "Zacatecas",
+};
+const COLONIA_PART = /^(?:(?:col|colonia|fracc|fraccionamiento|barrio|unidad habitacional|u\.\s?h)\.?\s+\S.*|(?:zona\s+)?centro(?:\s+hist[oó]rico)?)$/iu;
 const SPANISH_MONTHS = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
 const SPANISH_DATED_STREET = new RegExp(`^(\\s*(?:\\p{L}[^,\\d]*\\s)?\\d{1,2}(?:\\.?\\s?[ºo°])?\\s+(?:de\\s+)?(?:${SPANISH_MONTHS})(?:\\s+de\\s+\\d{4})?)\\s+(\\d{1,5}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
 const SPANISH_FLAT =
@@ -243,11 +251,25 @@ export function tidySpanish(text: string): string {
   let t = text.replace(/\s+/g, " ").trim();
   for (const [re, word] of SPANISH_ABBREVIATIONS) t = t.replace(re, word);
   t = t
+    // a numbered street with its door after "#" or "No." ("Calle 60 #500", Mérida): the door first, as the
+    // street's own number would otherwise be read as the door; and Mérida's cross streets ("x 55 y 57") left out
+    .replace(/(?<=\d[a-z]?)\s+(?:x|por)\s+\d{1,3}[a-z]?(?:\s+y\s+\d{1,3}[a-z]?)?(?=\s*(?:,|$))/giu, "")
+    .replace(/^(\s*(?:calle|avenida|av\.?|c\.)\s+\d{1,3}[a-z]?(?:\s+(?:norte|sur|oriente|poniente|bis|[ab]))?)\s*(?:#|n[oº°]\.?|núm\.?)\s*(\d{1,5}[a-z]?)(?![\p{L}\d])/iu, "$2 $1")
     .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|núm|num|número|numero|no)\.?\s*(?=\d)/giu, "") // "nº 5", "núm. 5"
     .replace(/(?<![\p{L}\d])#\s*(?=\d)/gu, "") // "#12" (Mexico)
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
   t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "");
+  // a Mexican address names its colonia between the street and the town ("…, Col. Roma Norte, 06700
+  // Ciudad de México"): not a town, and a part that is no town near the street sinks it, so a part
+  // marked as a colonia or a district, or the town's "Centro", is left out when a town follows it
+  const parts = t.split(",");
+  if (parts.length > 2)
+    t = [parts[0], ...parts.slice(1, -1).filter((p) => !COLONIA_PART.test(p.trim())), parts[parts.length - 1]].join(",");
+  // a state's short form as the last part ("N.L.", "Gto.", "Edo. Méx."): its name
+  const last = t.slice(t.lastIndexOf(",") + 1);
+  const state = t.includes(",") ? MEXICAN_STATES[last.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase()] : undefined;
+  if (state && /[.]|^\s*[A-Z]{2,5}\s*$/.test(last)) t = t.slice(0, t.lastIndexOf(",") + 1) + " " + state;
   // a street named after a date ("Calle 5 de Mayo 12", "16 de Septiembre 45"): its door number is the
   // last number, put first so that the date stays the street's ("12 Calle 5 de Mayo")
   t = t
