@@ -125,7 +125,10 @@ through the area's portal link.
   drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
   and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
   homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
-  area). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
+  area). **Estonia** (`/ee`: our own index of hardship, half from the 2021 census's employment
+  rate on a 1 km grid shared out by where homes are, half from each municipality's or Tallinn
+  district's unemployment and education, ranked in tenths of people; every address in the
+  national address system; homes on the site's map from City24, to rent and for sale). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
   income per commune, one value for a whole town; every address in swisstopo's official
   directory, read in German, French and Italian; homes on the site's map from Flatfox, mostly to
   rent, and Flatfox links for the box round the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)

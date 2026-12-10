@@ -32,6 +32,7 @@ import madrid from "./assets/example-es.jpg";
 import bern from "./assets/example-ch.jpg";
 import porto from "./assets/example-pt.jpg";
 import mexicoCity from "./assets/example-mx.jpg";
+import tartu from "./assets/example-ee.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -245,6 +246,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: hongKong,
     search: {
       targets: [newTarget({ id: "example", label: "Central", at: [114.1582, 22.2819], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  ee: {
+    caption: "Within a 20 minute cycle of Tartu's Town Hall Square, in the half with less hardship",
+    image: tartu,
+    search: {
+      targets: [newTarget({ id: "example", label: "Raekoja plats, Tartu", at: [26.7225, 58.3801], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

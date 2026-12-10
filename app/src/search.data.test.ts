@@ -333,6 +333,19 @@ const CASES: Record<string, Case[]> = {
     { q: "Rue du Rhône 8, 1204 Genève", expect: { kind: "address" }, near: [6.1466, 46.2037], km: 0.5 },
     { q: "Via Nassa 5, 6900 Lugano", expect: { kind: "address" }, near: [8.9511, 46.0036], km: 0.5 },
   ],
+  ee: [
+    { q: "Tallinn", expect: { label: "Tallinn", kind: "city" }, near: [24.745, 59.437], km: 5 },
+    { q: "Tartu", expect: { label: "Tartu", kind: "city" }, near: [26.729, 58.378], km: 5 },
+    { q: "Otepää", expect: { label: "Otepää" }, near: [26.497, 58.058], km: 3 },
+    { q: "Kuressaare", expect: { label: "Kuressaare" }, near: [22.485, 58.252], km: 3 },
+    { q: "Parnu", expect: { label: "Pärnu" }, near: [24.5, 58.385], km: 5 },
+    { q: "10111", expect: { label: "10111", kind: "postcode" }, near: [24.74, 59.437], km: 1.5 },
+    // addresses as Estonians write them: "tn" and "mnt", the number after, the postcode before the town
+    { q: "Vabaduse väljak 7, 15199 Tallinn", expect: { kind: "address" }, near: [24.7445, 59.4334], km: 0.5 },
+    { q: "Narva mnt 5, Tallinn", expect: { kind: "address" }, near: [24.7597, 59.4369], km: 0.5 },
+    { q: "Ülikooli tn 18, 50090 Tartu", expect: { kind: "address" }, near: [26.7199, 58.3812], km: 0.5 },
+    { q: "Raekoja plats 1, Tartu", expect: { kind: "address" }, near: [26.7225, 58.3803], km: 0.5 },
+  ],
   es: [
     { q: "Madrid", expect: { label: "Madrid", kind: "city" }, near: [-3.7038, 40.4168], km: 6 },
     { q: "Barcelona", expect: { label: "Barcelona", kind: "city" }, near: [2.1734, 41.3851], km: 6 },

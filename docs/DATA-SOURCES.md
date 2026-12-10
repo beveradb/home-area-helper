@@ -4163,13 +4163,96 @@ number; INEGI's spelled-out days are written in figures by the converter), and M
 - Photos: Inmuebles24's from `img10.naventcdn.com/avisos/`, Casas y Terrenos' from its S3 buckets and
   `cdn.casasyterrenos.com` (in the CSP); photos on agents' own hosts are dropped.
 
+### Estonia (`ee`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[21.55, 57.36,
+28.48, 59.83]`; `pipeline/hah/regions/ee.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/ee.md`; build report: `ee-impl.md` beside it.
+
+**The measure: homearea.info's own index of hardship, in two halves** (`pipeline/hah/zones/ee.py`).
+Estonia publishes no deprivation index (looked for again: nothing at settlement or asum level;
+Statistics Estonia's own 1 km grid is population by sex and age only; its old grid map
+application is closed). Two sources, each the finest of its kind:
+- *Eurostat's Census 2021 grid* (1 km, V3 of 2026, `Eurostat_Census-GRID_2021_V3.zip`, 566 MB;
+  the Estonian squares read once into a small cache file): `EMP / Y_1564`, people employed per
+  person aged 15 to 64. 13,332 Estonian squares with people of working age. Each square's counts
+  are shared among the areas it touches by the address register's homes in each (every flat
+  counted), so a square half town, half forest goes to the town. Areas with fewer than 100 people
+  of 15 to 64 pool with their municipality's other small areas. Licence (the zip's `read.me`):
+  "Copyright European Union 2026", re-use with the source named and changes stated.
+- *Statistics Estonia's census 2021 tables by place of residence* (keyless PxWeb API, POST,
+  JSON-stat; CC BY-SA 4.0, share-alike): `RL21132` activity status (unemployment rate, ages 15 to
+  64) and `RL21302` education (ages 25 to 64: basic or less, and higher). Its places are the 79
+  municipalities, Tallinn's 8 districts, Kohtla-Järve's 5, about 50 towns listed as settlement
+  units of their own, and 32 "rest of the municipality" rows: every area maps to one (none left
+  without). Its code is county, municipality, settlement unit and kind (`003707840176L6`
+  Haabersti), which is how areas are matched.
+
+`overall` is the two halves with equal weight (the area's employment rate; its census unit's
+three measures standardised and averaged), then ranked **into tenths of people aged 15 to 64,
+not of areas** (`people_deciles`): ranked by area, 4,000 villages fill the tenths and all 84 of
+Tallinn's asumid land in the top two. Indicators: `overall` (featured, "Hardship"), `employment`
+(the grid rate) and `education` (per census unit). Left out: the grid's age, sex, birthplace and
+moving columns; every census table about ethnic nationality, language, citizenship, religion,
+disability, household or family; `RL21142` (main source of subsistence: its benefits include
+students' allowances, which mark Tartu). No caution needed. Nothing published to validate
+against.
+
+**Areas:** Statistics Estonia's settlement units of 2021 (`SA_ASULAD_2021.zip`, 4,712, CC BY-SA
+4.0), with the 13 units that the Land and Spatial Development Board's unofficial areas
+(`mitteametlikud_piirkonnad.shp.zip`, refreshed daily; its open data licence) cover whole
+replaced by their asumid or unofficial districts: Tallinn's 8 districts by 84 asumid, Tartu by 33,
+Pärnu, Narva, Viljandi, Rakvere, Elva, Võru, Maardu, Kehra, Loksa. 4,872 areas, 4,627 with a
+figure.
+
+**Addresses: the national address system (ADS)**, Maa- ja Ruumiamet, extract 17 "valid addresses
+with postal code" (`vv17_20261120_004740.zip`, 29.7 MB, 1,375,834 rows). The extract list
+(`aks.geoportaal.ee/aks-open-api/public/valjav6te`) answered HTTP 500 on 2026-12-09, so the file is
+named in the module (rebuilt every 30 days under a new name; once in the cache it stays).
+`viitepunkt_x` is the northing, `viitepunkt_y` the easting (the description has them reversed).
+Made into one row per door (313,667: flats counted, not kept; "Uus tn 15" filed as "Uus 15", as
+OpenStreetMap writes it) and 435,745 other addresses (farm names, no number) for postcodes and
+homes; road and forest parcels ("… L9", "… metskond 146") dropped. Held out for the corpus:
+Viljandi linn and Saue vald. Licence (Land Board's address page): "ADS data is open data, so
+there is no license agreement"; name the Land Board as the provider.
+
+**Postcodes:** five digits before the town ("10117 Tallinn"), each at the middle of its addresses in
+the same extract.
+
+**Language:** `et` (the number after the street; "tn"/"tänav" dropped and "maantee", "puiestee"
+written short as the index has them).
+
+**Timetables:** the ministry's national GTFS (`eu-gtfs.remix.com/estonia_unified_gtfs.zip`,
+mdb-3235, rebuilt daily; "open data freely available to anyone", no licence named); peatus.ee's
+own URL is dead. FlixBus's European feed as coaches.
+
+**Roads:** Geofabrik's Estonia extract; profile `ee`: 50 in town, 90 outside, 100 on the dual
+carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned.
+
+**Homes: City24 on the map, through Firecrawl; no links.**
+- *On the map* (`listings/hah_listings/adapters/city24.py`): City24's own search API, read from its
+  website's code (2026-12-09): `GET api.city24.ee/et_EE/search/realties?address[cc]=1&tsType=rent|sale
+  &unitType[]=Apartment&unitType[]=House&order[datePublished]=desc&itemsPerPage=100
+  &boundingBox[nw]=lat,lon&boundingBox[se]=lat,lon`: every listing with its own point, price,
+  rooms and bedrooms, area, year built, date, photo. Cloudflare's managed challenge refuses it
+  direct and through an Estonian residential IP; **Firecrawl's enhanced proxy gets the JSON** (one
+  credit a lookup). A real probe (Tallinn's old town, rent): 100 homes, all with a photo and a
+  point. Limits: 60 lookups a day, one request each, 12 h cache. Terms: not found (the site is
+  behind the challenge). City24's public MCP endpoint (`mcp.city24.ee/_mcp`, keyless) searches by
+  place name only, without coordinates: not used.
+- *kv.ee* (the largest) and *kinnisvara24.ee*: their pages answer through an Estonian IP
+  (ProxyEmpire), but kv.ee's map API answers `missing_token` (a token its browser check sets) and
+  kinnisvara24.ee's search sits behind a Turnstile check. kinnisvara24.ee's robots file names
+  `polygons`/`hulknurk` and `bounds` parameters; kv.ee's map takes `lat`, `lng`, `distance` (a
+  circle) and a `poly` hash. Neither could be confirmed to show the area, so no links ship.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong and Switzerland (2026-12-09); Mexico (2026-12-09). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia and Mexico (2026-12-09). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4342,6 +4425,10 @@ TravelTime where ours is missing).
 
 #### Estonia (`ee`)
 
+*Shipped (see "Estonia (`ee`)" above); kept as the research record. Two findings changed: City24's
+own search API takes a box and answers through Firecrawl, and Statistics Estonia's census gives
+Tallinn's districts and about 20 towns apart, so the measure has two halves (grid and census).*
+
 **Medium.** **Measure:** no index and no socio-economic table below municipality or Tallinn's 8
 districts. The one finer figure is the employed count on Eurostat's 2021 census grid (1 km;
 16,530 populated cells, median 9 people, so it needs merging); the report suggests that alone,
@@ -4437,7 +4524,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 |---|---|---|---|---|
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
-| Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
@@ -4888,3 +4974,4 @@ What each region has today:
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
+| ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |

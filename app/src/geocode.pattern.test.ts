@@ -216,6 +216,27 @@ describe("other languages' addresses (geocode.language)", () => {
     expect(await first("Calz. de Tlalpan 3000, Coyoacán")).toMatchObject({ kind: "address", label: "Calzada de Tlalpan 3000" });
     expect((await mx.search("06700 Ciudad de México")).map((r) => r.kind)).toContain("postcode");
   });
+  test("Estonian: the number after the street; \"tn\" left off, \"maantee\" and \"puiestee\" short, as the index writes them", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/u.json": { uus: 1 },
+      "geocode/addr/uus.json": [["Uus", "Tallinn, 10111", [["15", 24.7489, 59.4381], ["7", 24.7481, 59.4373]], [], 0]],
+      "geocode/addr/keys/n.json": { nar: 1 },
+      "geocode/addr/nar.json": [["Narva mnt", "Tallinn, 10117", [["5", 24.7601, 59.4371]], [], 0]],
+      "geocode/addr/keys/e.json": { est: 1 },
+      "geocode/addr/est.json": [["Estonia pst", "Tallinn, 10145", [["9", 24.7486, 59.4346]], [], 0]],
+      "geocode/pc/10.json": { "10111": [24.74, 59.437] },
+      "geocode/addr/keys/l.json": { lag: 1 },
+      "geocode/addr/lag.json": [["Lagle aiandusühistu", "Kibuna, 76313", [["9", 24.2789, 59.2108]], [], 0]],
+    };
+    const ee = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: FR, language: "et", countryNames: ["Estonia", "Eesti", "EE"] });
+    expect((await ee.search("Uus tn 15, 10111 Tallinn"))[0]).toMatchObject({ kind: "address", label: "Uus 15", at: [24.7489, 59.4381] });
+    expect((await ee.search("Uus tänav 7, Tallinn, Eesti"))[0]).toMatchObject({ kind: "address", label: "Uus 7" });
+    expect((await ee.search("Narva maantee 5"))[0]).toMatchObject({ kind: "address", label: "Narva mnt 5" });
+    expect((await ee.search("Narva mnt 5, Tallinn"))[0]).toMatchObject({ kind: "address", label: "Narva mnt 5" });
+    expect((await ee.search("Estonia puiestee 9"))[0]).toMatchObject({ kind: "address", label: "Estonia pst 9" });
+    expect((await ee.search("10111 Tallinn")).map((r) => r.kind)).toContain("postcode");
+    expect((await ee.search("Lagle AÜ 9, Kibuna"))[0]).toMatchObject({ kind: "address", label: "Lagle aiandusühistu 9" });
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });

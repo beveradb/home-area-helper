@@ -34,6 +34,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   cz: { path: "/cz", blurb: "Bohemia, Moravia and Silesia" },
   de: { path: "/de", blurb: "All sixteen Länder" },
   dk: { path: "/dk", blurb: "Jutland, the islands and Bornholm" },
+  ee: { path: "/ee", blurb: "The mainland, Saaremaa and Hiiumaa" },
   es: { path: "/es", blurb: "The mainland and the Balearic Islands" },
   pt: { path: "/pt", blurb: "The mainland" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },

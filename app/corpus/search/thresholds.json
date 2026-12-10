@@ -254,6 +254,15 @@
     "village-bare": 0.95,
     "postcode": 0.98
   },
+  "ee": {
+    "all": 0.92,
+    "address-full": 0.9,
+    "address": 0.89,
+    "address-typed": 0.9,
+    "town-bare": 0.95,
+    "village-bare": 0.94,
+    "postcode": 0.98
+  },
   "ch": {
     "all": 0.93,
     "address-full": 0.93,

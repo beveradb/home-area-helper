@@ -93,7 +93,14 @@ build.
   commit, not the one it started on.
 
 ## Open threads
-- **`docs/handoff/2026-12-09-transit-gaps-handoff.md`:** find each missing agency's own GTFS, rebuild
+**Start the next session from `docs/handoff/2026-12-09-transit-gaps-handoff.md`** (Andrew,
+2026-12-09: "i'll start a new session to work from the handoff doc on everything remaining"). It
+has two parts.
+- **Part 2 first: the live checks are red.** It was red all afternoon, before this work too.
+  - Belgium's address corpus sits on its floor (`address 91% < 91%`) in every run.
+  - The listings contract had Utah 502s.
+  - Its filter catalogue was once out of step with main (a PR merged before the service deployed).
+- **Part 1:** find each missing agency's own GTFS, rebuild
   those states' transit, and rewrite the baseline. Until then, republishing those regions (the
   monthly timetable refresh included) stops at `hah plausible` on the FAILs.
 - Christchurch (1.1×), Zaragoza (1.2×) and Espoo (1.5×) are in the baseline as warnings, not yet
