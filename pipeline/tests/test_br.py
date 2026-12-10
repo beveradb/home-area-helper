@@ -289,6 +289,7 @@ def test_transit_is_read_on_the_pinned_day_unless_told_otherwise(monkeypatch, tm
         seen["date"] = os.environ.get("HAH_TRANSIT_DATE")
 
     monkeypatch.setattr(br, "_build_transit", fake)
+    monkeypatch.setenv("HAH_TRANSIT_DATE", "unset")  # restored to what it was afterwards: build_transit sets it
     monkeypatch.delenv("HAH_TRANSIT_DATE", raising=False)
     import datetime as dt
 
