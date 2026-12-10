@@ -130,6 +130,10 @@ DRIVE_DEFAULTS_KMH = {
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Poland: motorways 140, expressways (S roads, mostly trunk) 120 on two carriageways and 100 on one,
+    # open roads 90 (100 on two carriageways), built-up 50, living streets 20 (OSM wiki "Default speed
+    # limits", 2026-12-10). Trunk is S roads and the busiest national roads (90 to 100): 110 between.
+    "pl": _metric(140, 90, 50, 40) | {"trunk": 110},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -156,6 +160,8 @@ IMPLIED_KMH = {
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
+    "pl": {"pl:urban": 50, "pl:rural": 90, "pl:expressway": 120, "pl:motorway": 140, "pl:living_street": 20,
+           "pl:zone30": 30, "pl:zone:30": 30, "pl:zone20": 20, "pl:zone:20": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
     "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,

@@ -25,7 +25,7 @@ has two halves:
 
 ``overall`` is the two halves averaged with equal weights: the area's employment rate, and its
 unit's measures (each standardised and averaged, ``index.combine``). Areas are ranked into tenths
-of Poland's people aged 15 to 64 (``ee.people_deciles``), **10 the least hardship**.
+of Poland's people aged 15 to 64 (``people_deciles``), **10 the least hardship**.
 
 **Left out on purpose.** The grid's age, sex, country of birth and moving columns; BDL's figures
 by sex, age, nationality, religion, disability or household type; social assistance (it says as
@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import functools
 import json
+import os
 import time
 from collections import defaultdict
 from collections.abc import Iterable
@@ -140,14 +141,20 @@ def gmina_of(code: str) -> str:
 
 
 # ---- BDL ------------------------------------------------------------------------------------------
-def fetch_variable(var: int, year: int, *, get=None, pause: float = 9.5) -> Path:
-    """One variable for every level-6 unit and one year, from BDL's keyless API (pages of 100,
-    about 45 a variable), into one cache file. The anonymous limits are 5 a second, 100 in 15
-    minutes and 1,000 in 12 hours: ``pause`` keeps under the second, and a 429 waits as it says."""
+def fetch_variable(var: int, year: int, *, get=None, pause: float | None = None) -> Path:
+    """One variable for every level-6 unit and one year, from BDL's API (pages of 100, about 45 a
+    variable), into one cache file. With ``BDL_API_KEY`` (a free registered key, sent as
+    ``X-ClientId``: 500 requests in 15 minutes) it waits 2 s between pages; without, BDL's
+    anonymous limits (100 in 15 minutes, 1,000 in 12 hours, and on 2026-12-10 none at all for
+    some of its lists) need 9.5 s. A 429 waits as it says."""
     dest = cache_dir() / f"pl/bdl-{var}-{year}.json"
     if dest.exists() and dest.stat().st_size > 0:
         return dest
-    get = get or (lambda url: requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=120))
+    key = os.environ.get("BDL_API_KEY", "").strip()
+    if pause is None:
+        pause = 2.0 if key else 9.5
+    headers = {"User-Agent": USER_AGENT, **({"X-ClientId": key} if key else {})}
+    get = get or (lambda url: requests.get(url, headers=headers, timeout=120))
     rows: list[dict] = []
     page = 0
     while True:
@@ -250,9 +257,8 @@ def split_units(features: list[dict], homes: dict[tuple[int, int], dict[str, flo
     by homes), and each square's unit."""
     from pyproj import Transformer
     from shapely.geometry import mapping, shape
-    from shapely.ops import transform
 
-    to_grid = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True).transform
+    to_grid = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True)
     out, rate, people, unit_of = [], {}, {}, {}
     for f in features:
         code = f["properties"][CODE_KEY]
@@ -260,7 +266,9 @@ def split_units(features: list[dict], homes: dict[tuple[int, int], dict[str, flo
             out.append(f)
             continue
         geom = shape(f["geometry"])
-        minx, miny, maxx, maxy = transform(to_grid, geom).bounds
+        lon0, lat0, lon1, lat1 = geom.bounds
+        xs, ys = to_grid.transform([lon0, lon0, lon1, lon1], [lat0, lat1, lat0, lat1])
+        minx, miny, maxx, maxy = min(xs), min(ys), max(xs), max(ys)
         for ce in range(int(minx // 1000), int(maxx // 1000) + 1):
             for cn in range(int(miny // 1000), int(maxy // 1000) + 1):
                 piece = square((ce, cn)).intersection(geom)
@@ -281,6 +289,25 @@ def split_units(features: list[dict], homes: dict[tuple[int, int], dict[str, flo
 
 
 # ---- the index ------------------------------------------------------------------------------------
+def people_deciles(values: dict[str, float], people: dict[str, float]) -> dict[str, int]:
+    """Tenths of people, as ``ee.people_deciles``, but areas with equal values share one tenth
+    (the one where the middle of their people falls): Warsaw's eighteen districts have one income
+    figure between them, and must not be spread over three tenths by the order they were listed."""
+    groups: dict[float, list[str]] = defaultdict(list)
+    for c, v in values.items():
+        groups[v].append(c)
+    total = sum(max(0.0, people.get(c, 0.0)) for c in values) or 1.0
+    out: dict[str, int] = {}
+    before = 0.0
+    for v in sorted(groups):
+        w = sum(max(0.0, people.get(c, 0.0)) for c in groups[v])
+        d = min(10, int((before + w / 2) / total * 10) + 1)
+        for c in groups[v]:
+            out[c] = d
+        before += w
+    return out
+
+
 def unit_score(measures: dict[str, dict[str, float]]) -> dict[str, float]:
     """The units' half of the index: their measures standardised and averaged."""
     return combine([(measures[m], up) for m, (_, _, up, _) in VARIABLES.items() if m in measures],
@@ -293,15 +320,15 @@ def ranked(areas: dict[str, str], employment: dict[str, float], people: dict[str
     score = unit_score(measures)
     by_area = {a: score[u] for a, u in areas.items() if u in score}
     overall = combine([(employment, True), (by_area, True)], at_least=2)
-    out = {"overall": ee.people_deciles(overall, people),
-           "employment": ee.people_deciles(employment, people)}
+    out = {"overall": people_deciles(overall, people),
+           "employment": people_deciles(employment, people)}
     edu = [(measures[m], VARIABLES[m][2]) for m in ("higher_education", "primary_or_less") if m in measures]
     if edu:
         e = combine(edu, at_least=len(edu))
-        out["education"] = ee.people_deciles({a: e[u] for a, u in areas.items() if u in e}, people)
+        out["education"] = people_deciles({a: e[u] for a, u in areas.items() if u in e}, people)
     if "pit_per_head" in measures:
         inc = measures["pit_per_head"]
-        out["income"] = ee.people_deciles({a: inc[u] for a, u in areas.items() if u in inc}, people)
+        out["income"] = people_deciles({a: inc[u] for a, u in areas.items() if u in inc}, people)
     return out
 
 

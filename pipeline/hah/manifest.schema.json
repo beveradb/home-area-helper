@@ -124,7 +124,7 @@
         },
         "countryNames": {"type": "array", "items": {"type": "string"}},
         "namesSplit": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]{2}$"}},
-        "language": {"enum": ["nl", "de", "nb", "sv", "da", "fi", "fr", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at"]},
+        "language": {"enum": ["nl", "de", "nb", "sv", "da", "fi", "fr", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at", "pl"]},
         "find": {
           "type": "object",
           "required": ["find", "findKeys", "addr", "addrKeys"],

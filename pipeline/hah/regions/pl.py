@@ -98,7 +98,7 @@ ADDRESS_POINTS = AddressPoints(
     source=ADDRESSES, schema="csv", hold_out=HOLD_OUT,
     columns={"street": "STREET", "number": "NUMBER", "city": "CITY", "postcode": "POSTCODE", "lon": "LON", "lat": "LAT"})
 
-_NUMBER = re.compile(r"^\s*0*(\d{1,4})\s*([a-zA-Z])?(?![a-zA-Z])")
+_NUMBER = re.compile(r"^\s*0*(\d{1,4})(?!\d)\s*([a-zA-Z])?(?![a-zA-Z])")
 _POSTCODE = re.compile(r"^\d{2}-\d{3}$")
 
 
@@ -186,12 +186,79 @@ def build_zones_pl(out_dir: Path) -> dict:
 
 
 # ---- timetables ------------------------------------------------------------------------------------
+#: the day read: a Tuesday after the national rail timetable's change (Sunday 2026-12-13), inside
+#: every feed below but WKD's (which ends on 12-12: read on its last Tuesday). The rail and Warsaw
+#: files end in early January, so after that rebuild with a new date.
 TRANSIT_DATE = "2026-12-15"
+MKURAN = "https://mkuran.pl/gtfs/"
+MKURAN_PAGE = "https://mkuran.pl/gtfs/"
+CC0 = "CC0 1.0"
+#: id -> (url, licence as stated (where read), credit, refresh): checked 2026-12-10, each feed's
+#: service on 2026-12-15 counted (docs/research/2026-12-08-countries/pl-impl.md). A rolling file
+#: (a week or two ahead) is downloaded again when its copy is over a week old.
+FEEDS: dict[str, tuple[str, str, str, bool]] = {
+    # every train: PolRegio, PKP Intercity, Koleje Mazowieckie, SKM Trójmiasto and Warszawa, Koleje
+    # Śląskie, Dolnośląskie, Wielkopolskie, Małopolskie, ŁKA, Arriva, RegioJet, Leo Express (from PKP PLK)
+    "rail": (MKURAN + "polish_trains.zip", "PKP PLK and Koleje Mazowieckie public-sector data terms (mkuran.pl)",
+             "Trains: PKP PLK, Koleje Mazowieckie, via mkuran.pl", True),
+    "wkd": (MKURAN + "wkd.zip", "CC0 (mkuran.pl)", "WKD, via mkuran.pl", True),
+    # Warsaw's buses, trams, metro (as frequencies) and SKM
+    "warsaw": (MKURAN + "warsaw.zip", "ZTM Warszawa public-sector data terms; shapes ODbL (mkuran.pl)",
+               "Warsaw: ZTM Warszawa, via mkuran.pl", True),
+    # the Upper Silesian metropolis: Katowice, Chorzów, Bytom, Sosnowiec, Gliwice...
+    "gzm": (MKURAN + "gzm.zip", "CC BY 4.0, credit ZTM (GZM) and M. Kuranowski (mkuran.pl)", "GZM: ZTM, M. Kuranowski", True),
+    "krakow-bus": ("https://gtfs.ztp.krakow.pl/GTFS_KRK_A.zip", "CC BY 4.0 (ZTP w Krakowie, its page)", "Kraków: ZTP w Krakowie", True),
+    "krakow-tram": ("https://gtfs.ztp.krakow.pl/GTFS_KRK_T.zip", "CC BY 4.0 (ZTP w Krakowie, its page)", "Kraków: ZTP w Krakowie", True),
+    "krakow-mobilis": ("https://gtfs.ztp.krakow.pl/GTFS_KRK_M.zip", "CC BY 4.0 (ZTP w Krakowie, its page)", "Kraków: ZTP w Krakowie", True),
+    "lodz": ("https://otwarte.miasto.lodz.pl/wp-content/uploads/2025/06/GTFS.zip", "No licence named (ZDiT Łódź open data portal)",
+             "Łódź: ZDiT Łódź", True),
+    # Wrocław's own portal (open-data.cui.wroclaw.pl) gives each weekly file a new address: ODT's mirror of it
+    "wroclaw": ("https://data.odt.org.pl/gtfs/wroclaw-gtfs.zip", "CC0 1.0 (Wrocław CUI's metadata), mirrored by ODT",
+                "Wrocław: MPK Wrocław (CUI), via ODT", True),
+    "poznan": ("https://www.ztm.poznan.pl/pl/dla-deweloperow/getGTFSFile", "No licence named (ZTM Poznań, its developers' page)",
+               "Poznań: ZTM Poznań", True),
+    "gdansk": ("https://ckan.multimediagdansk.pl/dataset/c24aa637-3619-4dc2-a171-a23eec8f2172/resource/30e783e4-2bec-4a7d-bb22-ee3e3b26ca96/download/gtfsgoogle.zip",
+               "CC BY (Gdańsk open data, CKAN)", "Gdańsk: ZTM w Gdańsku", True),
+    "gdynia": ("http://api.zdiz.gdynia.pl/pt/gtfs.zip", "CC BY (otwartedane.gdynia.pl)", "Gdynia: ZKM w Gdyni", True),
+    "szczecin": ("https://www.zditm.szczecin.pl/storage/gtfs/gtfs.zip", "CC0 1.0 (ZDiTM Szczecin, its page)", "Szczecin: ZDiTM", True),
+    "bialystok": ("https://komunikacja.bialystok.pl/cms/File/download/gtfs/google_transit.zip", "No licence found (BKM Białystok)",
+                  "Białystok: BKM", True),
+    **{c: (MKURAN + f"{f}.zip", CC0 + " (mkuran.pl)", f"{n}, via mkuran.pl", True) for c, f, n in [
+        ("lublin", "lublin", "Lublin: ZTM Lublin"), ("bydgoszcz", "bydgoszcz", "Bydgoszcz: ZDMiKP"), ("radom", "radom", "Radom: MZDiK"),
+        ("torun", "torun", "Toruń: MZK"), ("elblag", "elblag", "Elbląg: ZKM"), ("elk", "elk", "Ełk: MZK"),
+        ("wejherowo", "wejherowo", "Wejherowo: MZK"), ("gorzow", "gorzow_wlkp", "Gorzów Wielkopolski: MZK")]},
+    "kielce": (MKURAN + "kielce.zip", "Kielce city's public-sector data terms (mkuran.pl)", "Kielce: ZTM Kielce, via mkuran.pl", True),
+    "rzeszow": (MKURAN + "rzeszow.zip", "Rzeszów city's terms, with its attribution (mkuran.pl)", "Rzeszów: ZTM w Rzeszowie, via mkuran.pl", True),
+    "czestochowa": ("https://data.odt.org.pl/gtfs/czestochowa-gtfs.zip", "No licence found (MPK Częstochowa), mirrored by ODT",
+                    "Częstochowa: MPK, via ODT", True),
+    "zielona-gora": ("https://data.odt.org.pl/gtfs/zielona-gora-gtfs.zip", "No licence found (MZK Zielona Góra), mirrored by ODT",
+                     "Zielona Góra: MZK, via ODT", True),
+    "rybnik": ("https://km.rybnik.pl/download/attachment/643/gtfs-kmr.zip", "No licence found (Komunikacja Miejska Rybnik)",
+               "Rybnik: KM Rybnik", True),
+    "walbrzych": ("https://gtfs.walbrzych.eu/GTFS/ST/GTFS.zip", "No licence found (Wałbrzych)", "Wałbrzych: Gmina Wałbrzych", True),
+    "kalisz": ("https://gtfs.kasznia.net/static/kalisz.zip", "CC BY 4.0 (kasznia.net, a cleaned copy of Kalisz's file)",
+               "Kalisz: KLA, via kasznia.net", True),
+    # zbiorkom.live's open copies of cities that publish none of their own (its terms need JavaScript to read: not found)
+    **{f"zb-{c}": (f"https://api.zbiorkom.live/api6-open/{c}/gtfs/default", "No licence found (zbiorkom.live, community)",
+                   f"{n}, via zbiorkom.live", True) for c, n in [
+        ("olsztyn", "Olsztyn"), ("opole", "Opole"), ("tarnow", "Tarnów"), ("plock", "Płock"), ("legnica", "Legnica"),
+        ("koszalin", "Koszalin")]},
+}
+#: read on the nearest same weekday inside their own dates (WKD's file ends on 12-12, before the new timetable)
+SAME_WEEKDAY = frozenset({"wkd"})
 FLIX_EU = flix("eu")
 
 
+def feed_source(fid: str) -> Source:
+    url, licence, credit, _ = FEEDS[fid]
+    return Source(key=f"transit/pl/{fid}.zip", url=url, licence=licence, attribution=credit)
+
+
 def feeds() -> list[Feed]:
-    return [Feed("flix-eu", FLIX_EU, coach=True)]
+    """Every train (one community file), the city networks that publish a timetable, and FlixBus."""
+    return [*(Feed(fid, feed_source(fid), same_weekday=fid in SAME_WEEKDAY, max_age_days=7 if FEEDS[fid][3] else None)
+              for fid in FEEDS),
+            Feed("flix-eu", FLIX_EU, coach=True)]
 
 
 # ---- homes ---------------------------------------------------------------------------------------
@@ -208,7 +275,9 @@ ATTRIBUTION = [
     {"text": "Neighbourhoods: homearea.info's own index from GUS's Local Data Bank and Eurostat's 2021 census grid "
              "(© European Union); boundaries: GUGiK (PRG)", "url": zones_pl.BDL_PAGE},
     {"text": "Addresses and postcodes: GUGiK, Państwowy Rejestr Granic (address points)", "url": PRG_PAGE},
-    {"text": "Timetables: FlixBus", "url": "https://mkuran.pl/gtfs/"},
+    {"text": "Timetables: PKP PLK and the cities' transport authorities (ZTM Warszawa, ZTM GZM, ZTP Kraków, ZDiT Łódź, "
+             "MPK Wrocław, ZTM Poznań, ZTM Gdańsk, ZKM Gdynia, ZDiTM Szczecin and more), many via mkuran.pl, ODT, "
+             "kasznia.net and zbiorkom.live; FlixBus", "url": MKURAN_PAGE},
     WALKABILITY_ATTRIBUTION,
 ]
 
