@@ -175,6 +175,9 @@ def test_education_shares_of_the_people_whose_education_is_known():
     m = zones_pl.measures_of({"edu_all": {"a": 1000.0, "b": 40.0}, "edu_unknown": {"a": 200.0}, "edu_higher": {"a": 200.0},
                               "edu_primary": {"a": 100.0}, "edu_none": {"a": 20.0}, "unemployed": {"a": 3.0}})
     assert m["higher_education"] == {"a": 0.25} and m["primary_or_less"] == {"a": 0.15} and m["unemployment"] == {"a": 3.0}
+    # a city with powiat rights: only the gmina's part of its PIT share
+    pit = zones_pl.measures_of({"pit": {"1465011": 1000.0, "1418043": 1000.0}})["pit_per_head"]
+    assert pit["1418043"] == 1000.0 and pit["1465011"] == pytest.approx(1000.0 * 38.34 / 48.59)
 
 
 def test_missing_values_left_out():

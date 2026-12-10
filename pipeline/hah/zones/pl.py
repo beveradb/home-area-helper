@@ -95,13 +95,18 @@ RAW: dict[str, tuple[int, int]] = {
     "edu_primary": (1671263, 2021),
     "edu_none": (1671264, 2021),
     "edu_unknown": (1671265, 2021),
-    # the gmina's share of its residents' personal income tax, zł per person, 2024 (subject P2627)
-    "pit": (149128, 2024),
+    # the gmina's share of its residents' personal income tax, zł per person (subject P2627), 2023:
+    # the last year of the old shares (38.34% to the gmina, 10.25% to the powiat). From 2024 a new law
+    # sets the shares and adds transfers, and small gminas jump (Perzów 2,315 to 4,384 zł).
+    "pit": (149128, 2023),
 }
+#: a city with powiat rights reports its budget whole, the powiat's share of PIT with the gmina's:
+#: its figure is cut to the gmina's part, 38.34 / (38.34 + 10.25), to compare with other gminas
+CITY_PIT_SHARE = 38.34 / (38.34 + 10.25)
 #: measure of the index -> whether higher is better
 MEASURES: dict[str, bool] = {"unemployment": False, "higher_education": True, "primary_or_less": False, "pit_per_head": True}
 SOURCES_READ = ("registered unemployment as a share of people of working age (2024); census 2021, education of people "
-                "aged 13 and over; gminas' share of personal income tax per person (2024)")
+                "aged 13 and over; gminas' share of personal income tax per person (2023)")
 
 UNDERSTAND = "Use it to understand an area, not to rule people out."
 INDICATORS = [
@@ -143,6 +148,11 @@ def bdl_teryt(unit_id: str) -> str | None:
     return u[2:4] + u[7:9] + u[9:11] + u[11]
 
 
+def is_city_county(code: str) -> bool:
+    """A city with powiat rights (miasto na prawach powiatu): its powiat code is 61 or more."""
+    return len(code) == 7 and code[2:4] >= "61" and code[6] == "1"
+
+
 def gmina_of(code: str) -> str:
     """The gmina a unit's figures fall back to: a mixed gmina's town or rural part (4, 5) ->
     the gmina (3); a Warsaw district (8) or delegatura (9) -> the city (``…011``)."""
@@ -173,9 +183,19 @@ def fetch_variable(var: int, year: int, *, get=None, pause: float | None = None)
     get = get or (lambda url: requests.get(url, headers=headers, timeout=120))
     rows: list[dict] = []
     page = 0
+    errors = 0
     while True:
         url = f"{BDL_API}/data/by-variable/{var}?format=json&unit-level=6&year={year}&page-size=100&page={page}"
-        r = get(url)
+        try:
+            r = get(url)
+        except requests.RequestException:
+            r = None
+        if (r is None or r.status_code >= 500) and errors < 5:  # BDL drops or 500s a page now and then
+            errors += 1
+            time.sleep(15 * errors)
+            continue
+        if r is None:
+            raise RuntimeError(f"BDL variable {var}: no answer for page {page}")
         if r.status_code == 429:
             wait = int("".join(c for c in str(r.headers.get("Retry-After", "60")) if c.isdigit()) or 60)
             if wait > 3600:
@@ -220,7 +240,8 @@ def measures_of(raw: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]
     """The index's measures per unit from the raw variables: education as shares of the people
     whose education is known."""
     out: dict[str, dict[str, float]] = {"unemployment": dict(raw.get("unemployed", {})),
-                                        "pit_per_head": dict(raw.get("pit", {})),
+                                        "pit_per_head": {c: v * (CITY_PIT_SHARE if is_city_county(c) else 1.0)
+                                                         for c, v in raw.get("pit", {}).items()},
                                         "higher_education": {}, "primary_or_less": {}}
     for code, total in raw.get("edu_all", {}).items():
         known = total - raw.get("edu_unknown", {}).get(code, 0.0)
