@@ -130,6 +130,10 @@ DRIVE_DEFAULTS_KMH = {
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Italy: autostrade 130, strade extraurbane principali (dual carriageways, mostly trunk) 110,
+    # other open roads 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-10). Many town
+    # centres are ZTL (limited-traffic zones, access tags) and 30 zones, tagged where they are.
+    "it": _metric(130, 90, 50, 40) | {"trunk": 105, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -153,6 +157,8 @@ IMPLIED_KMH = {
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
     "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
            "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
+    "it": {"it:urban": 50, "it:rural": 90, "it:trunk": 110, "it:motorway": 130, "it:zone30": 30, "it:zone:30": 30,
+           "it:living_street": 10},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},

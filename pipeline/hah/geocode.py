@@ -66,6 +66,7 @@ NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "
 LANGUAGE_NAME_STOP: dict[str, frozenset[str]] = {
     "es": frozenset({"el", "los", "las", "lo", "del", "al", "els", "les", "dels", "sa", "ses", "es", "na", "en", "da", "do", "das", "dos", "y", "i"}),
     "pt": frozenset({"o", "os", "as", "do", "da", "dos", "das", "e"}),
+    "it": frozenset({"il", "lo", "la", "i", "gli", "le", "l"}),
 }
 #: a names shard bigger than this (bytes of JSON) is split by the first three letters of its words
 #: ("ca" -> "cas", "cam", …; a two-letter word "ca" under "ca_"); the manifest lists the split keys

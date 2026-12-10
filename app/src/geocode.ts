@@ -362,6 +362,60 @@ export function tidyAustrian(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/** Italian kinds of street as people shorten them ("V.le Monza", "P.zza Duomo", "C.so Buenos Aires", "L.go Augusto"). */
+const ITALIAN_ABBREVIATIONS: [RegExp, string][] = [
+  [/(?<![\p{L}\d])v\.\s?le(?=[\s.])\.?/giu, "Viale"],
+  [/(?<![\p{L}\d])(?:p\.\s?zz?a|pzz?a|p\.\s?za)\.?(?=\s)/giu, "Piazza"],
+  [/(?<![\p{L}\d])p\.\s?le\.?(?=\s)/giu, "Piazzale"],
+  [/(?<![\p{L}\d])p\.\s?tta\.?(?=\s)/giu, "Piazzetta"],
+  [/(?<![\p{L}\d])l\.\s?go\.?(?=\s)/giu, "Largo"],
+  [/(?<![\p{L}\d])c\.\s?so\.?(?=\s)/giu, "Corso"],
+  [/(?<![\p{L}\d])c\.\s?da\.?(?=\s)/giu, "Contrada"],
+  [/(?<![\p{L}\d])circ\.\s?ne\.?(?=\s)/giu, "Circonvallazione"],
+  [/(?<![\p{L}\d])vic\.(?=\s)/giu, "Vicolo"],
+  [/(?<![\p{L}\d])trav\.(?=\s)/giu, "Traversa"],
+  [/(?<![\p{L}\d])loc\.(?=\s)/giu, "Località"],
+  [/(?<![\p{L}\d])fraz\.(?=\s)/giu, "Frazione"],
+  [/(?<![\p{L}\d])str\.(?=\s)/giu, "Strada"],
+  // "V. Roma" only where a part starts with it: "V." is also a first name's initial
+  [/(?:^|(?<=,\s*))v\.\s*(?=\p{L}{2})/giu, "Via "],
+];
+/** Italy's provinces as written after the town ("20121 Milano MI", "Rho (MI)"): their two letters, lower case. */
+const ITALIAN_PROVINCES = new Set(
+  ("ag al an ao ap aq ar at av ba bg bi bl bn bo br bs bt bz ca cb ce ch cl cn co cr cs ct cz en fc fe fg fi fm fr ge go gr im is kr lc le li lo lt lu mb mc me mi mn mo ms mt na no nu or pa pc pd pe pg pi pn po pr pt pu pv pz ra rc re rg ri rm rn ro sa si so sp sr ss su sv ta te tn to tp tr ts tv ud va vb vc ve vi vr vt vv").split(" "),
+);
+/** What follows the number in an Italian address and isn't the street's: stair, floor, flat ("scala B", "int. 4", "piano 2"). */
+const ITALIAN_FLAT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:scala|sc|int|interno|piano|p|pal|palazzina|edificio|ed|lotto|apt)\.?\s*[a-z\d]{1,4}(?![\p{L}\d])\s*)+(?=\s*(?:,|$))/giu;
+/**
+ * An Italian address as the index has it: short forms spelled out ("V.le", "P.zza", "C.so"), "n."
+ * and "civico" dropped, "snc" (no number) dropped, the number moved up when a comma divides it from
+ * its street ("Via Roma, 12"), a red number ("12 rosso", "12/r") as "12r", the stair and flat after
+ * it left out, and the province's letters after the town ("20121 Milano MI", "Rho (MI)") dropped.
+ */
+export function tidyItalian(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  for (const [re, word] of ITALIAN_ABBREVIATIONS) t = t.replace(re, word);
+  t = t
+    .replace(/(?<![\p{L}\d])(?:n\.?\s?°|n°|nr|num|numero|civico|civ|n)\.?\s*(?=\d)/giu, "") // "n. 12", "civico 12"
+    .replace(/(?<![\p{L}\d])s\.?\s?n\.?\s?c\.?(?![\p{L}\d])/giu, "") // "snc": senza numero civico
+    .replace(/(?<=\d)\s*(?:\/\s*r|r\.|\s+rosso)(?![\p{L}\d])/giu, "r") // "12/r", "12 rosso": a red number
+    .replace(/(?<=[\p{L}.'’])\s*,\s*(\d{1,4}(?:\s?[a-z](?![\p{L}]))?r?)(?=\s*(?:,|$|\s+(?:scala|int|interno|piano)\b))/iu, " $1"); // "Via Roma, 12"
+  t = t.replace(ITALIAN_FLAT, "");
+  // the province: "Milano MI", "Milano (MI)", "Milano - MI" at the end of a part with a town in it
+  t = t
+    .split(",")
+    .map((part) =>
+      part.replace(/(\p{L}{2,}[^,]*?)\s*(?:\(\s*([a-z]{2})\s*\)|-\s*([a-z]{2})|\s([A-Z]{2}))\s*$/u, (m, town: string, a?: string, b?: string, c?: string) =>
+        ITALIAN_PROVINCES.has((a ?? b ?? c ?? "").toLowerCase()) ? town : m,
+      ),
+    )
+    .join(",");
+  return t
+    .replace(/\s+,/g, ",")
+    .replace(/\s*,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -391,7 +445,18 @@ export const LANGUAGES: Record<string, Language> = {
     ordinal: DUTCH_ORDINAL,
   },
   es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados privada cerrada boulevard bulevar calzada circuito andador prolongacion retorno periferico eje viaducto diagonal libramiento") },
-  it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
+  // Italian: the number after the street ("Via Roma 12"), the kind of street first; Venice's calle, campo and
+  // fondamenta; a hamlet written as the street ("Località Pian di Sco 4"). (Keep streetStart in step with
+  // LANGUAGE_GENERIC["it"] in pipeline/hah/find.py.)
+  it: {
+    numberAfter: true,
+    tidy: (t) => tidyItalian(t),
+    placeStart: words("localita frazione"),
+    nameStop: words("il lo la i gli le l"),
+    streetStart: words(
+      "via viale piazza corso vicolo largo piazzale strada lungomare contrada salita vico piazzetta stradone discesa lungotevere lungarno lungadige calle campo fondamenta borgo rione traversa circonvallazione galleria passeggiata rampa vicoletto localita frazione",
+    ),
+  },
   // (keep streetStart in step with LANGUAGE_GENERIC["pt"] in pipeline/hah/find.py; "das", "dos" are articles, never the word to look up by)
   pt: {
     numberAfter: true,

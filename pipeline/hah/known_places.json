@@ -489,6 +489,17 @@
   {"index": "names", "name": "Technische Universität München", "kind": "university"},
   {"index": "addr", "name": "Kurfürstendamm", "town": "Berlin"}
  ],
+ "it": [
+  {"index": "names", "name": "Roma", "kind": "city"},
+  {"index": "names", "name": "Milano", "kind": "city"},
+  {"index": "names", "name": "Napoli"},
+  {"index": "names", "name": "Orvieto"},
+  {"index": "pc", "code": "00118"},
+  {"index": "pc", "code": "20121"},
+  {"index": "addr", "name": "Via del Corso", "town": "Roma"},
+  {"index": "addr", "name": "Via Zamboni", "town": "Bologna"},
+  {"index": "addr", "name": "Corso Buenos Aires", "town": "Milano"}
+ ],
  "at": [
   {"index": "names", "name": "Wien", "kind": "city"},
   {"index": "names", "name": "Graz"},

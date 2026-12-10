@@ -742,6 +742,8 @@ COUNTRIES = {
     "ch": lambda: country_cases("ch", "CH", bbox=[5.9, 45.8, 10.5, 47.85]),
     "at": lambda: country_cases("at", "AT", bbox=[9.5, 46.37, 17.17, 49.02]),
     "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
+    # the mainland, Sicily, Sardinia and the small islands; ANNCSU has no postcodes, so held-out addresses carry none
+    "it": lambda: country_cases("it", "IT", places=300, bbox=[6.6, 35.4, 18.6, 47.1]),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     # the islands too; the box stops at the borders (Valka and Ivangorod are in the ring, not the index's towns)
     "ee": lambda: country_cases("ee", "EE", bbox=[21.6, 57.5, 28.2, 59.75]),
