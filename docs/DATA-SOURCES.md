@@ -4045,6 +4045,124 @@ other half of the green minibuses, residents' buses, cross-boundary coaches.
   by its own district ids; Squarefoot, Spacious and House730 refused plain requests (research).
   No radius or box link either.
 
+### Mexico (`mx`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[-118.55, 14.38,
+-86.54, 32.88]`; `pipeline/hah/regions/mx.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/mx.md`; build report `mx-impl.md`. The ring, simplified
+outwards, takes in sea and a strip of Texas, Guatemala and Belize: the Mexican extract has no data
+there, and the map is cut to Mexico's land.
+
+**The measure: CONAPO's Índice de marginación urbana 2020, as published**, per urban AGEB (INEGI's
+census tract; median 1,512 people): 50,790 tracts in all 32 states, 98.9 million of 126 million
+people. File `conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Marginacion/IMU_2020.zip` (16 MB;
+`IMU_2020.xls`, read with `xlrd`), page `gob.mx/conapo/documentos/indices-de-marginacion-2020-284372`,
+gob.mx open data ("Libre Uso MX", attribution; the terms page itself not read). Eleven ingredients,
+all shares of people or homes (school attendance 6–14, basic education 15+, health cover, drainage,
+electricity, piped water, earth floors, fridge, internet, mobile phone, overcrowding): **no protected
+characteristic, so no caution**. A higher `IM_2020` is less marginalised (DP2 method); ranked into
+tenths, 10 the least marginalised. Beside it, two of our own sums of its published shares
+(standardised, equal weights): education (`P6A14NAE`, `SBASC`) and housing (`OVSDE`, `OVSEE`, `OVSAE`,
+`OVPT`, `OVHAC`); Spearman with the overall tenths 0.83 and 0.86. **Rural Mexico is unshaded**:
+CONAPO's locality index (`IML_2020`) is on another scale and isn't mixed in. Not used: CONEVAL's
+rezago social per AGEB (61,430 tracts but five grades, no score; the site may disappear with
+CONEVAL). Boundaries: INEGI's Marco Geoestadístico 2020 (`mg_2020_integrado.zip`, 258 MB), layer
+`00a`, `Ambito = 'Urbana'`, EPSG:6372 from the `.prj`; `CVEGEO` joins all 50,790 (INEGI "Términos de
+libre uso": commercial use allowed, credit "Fuente: INEGI"). Each tract is named after the nearest
+OpenStreetMap neighbourhood or suburb within 1.5 km (most colonias are mapped so) and its
+municipality ("Roma Norte, Cuauhtémoc"), else CONAPO's locality names.
+
+**Addresses: INEGI's geographic addresses via OpenAddresses, 12.9 million doors** (the research found
+no register: there is one). OpenAddresses' `mx/countrywide` (INEGI's data preserved by digital-guard,
+`preserv-MX` `_pk0002.01`; "INEGI TERMS OF FREE USE OF INFORMATION", attribution, no share-alike),
+job 793708 of 2026-03-20, served without a login at
+`v2.openaddresses.io/batch-prod/job/793708/source.geojson.gz` (849 MB): 31,236,822 rows with
+municipality, state, colonia and a five-digit postcode; 16.5 million are "SN" (no number).
+`scripts/make_mx_addresses_csv.py` (run on the builder) keeps rows with a door number ("230A";
+"999-A" is "999A"; lots like "5006L12" dropped), title-cases the capitals ("Calle 3 de Mayo"), drops
+streets INEGI couldn't name ("CALLE NINGUNO", "OTRO SIN REFERENCIA", "RASGO MONTE"), and one row per
+number per street per municipality: 12,864,270 (`mx/inegi-addresses.csv.gz`, 154 MB); 12,752,808
+in the ring after 111,462 held out. OpenStreetMap numbers 1.1 million doors, 7.7% of INEGI's (`scripts/mx_osm_address_coverage.py`), but
+Guanajuato's were imported: held out for the answer key, Irapuato (99.3% of 85,084 doors) and Lagos
+de Moreno, Jalisco (95.9% of 26,405). Mexico City's rows carry the city, not the alcaldía, as people
+and OpenStreetMap write it.
+
+**Postcodes:** five digits before the town ("06700 Ciudad de México"), each at the middle of its
+INEGI addresses; GeoNames' `MX.zip` (CC BY 4.0, 32,448 codes) for codes no address has.
+
+**Timetables: every schedule feed on Codeando México's transport data hub** (`hdtp.codeandomexico.org`,
+its list `…/api/feeds`, each publisher's file mirrored at `…/gtfs/<code>.zip`, refreshed 2026-12-04;
+licences as the hub gives them). No national feed; FlixBus has no Mexican feed (`gtfs_generic_mx.zip`
+403). Connections between 07:00 and 09:00, Tuesday 2026-12-15 (`HAH_TRANSIT_DATE`):
+| Feed (hub code) | Publisher, licence | Connections |
+|---|---|---|
+| `mex-cdmx-cdmx` | SEMOVI, Mexico City (Metro, Metrobús, RTP, Trolebús, Tren Ligero, Cablebús, Tren Suburbano, concession corridors, Pumabús); CC BY 4.0; frequency-based | 380,852 (bus 365,029, metro 13,889, light rail 1,002, Cablebús 872, rail 60) |
+| `mex-cdmx-cdmx-metrobus` | Metrobús's own; ODC-By 1.0 | 28,843 bus |
+| `mex-cdmx-elinsurgente` | Tren El Insurgente (Banobras; made by Codeando México); ODC-By 1.0 | 89 rail |
+| `mex-jal-jalisco-setran` | SETRAN Jalisco (Guadalajara's Mi Tren, Mi Macro, buses; Puerto Vallarta; Lagos de Moreno; Tepatitlán); not stated | 523,340 (bus 521,342, metro 1,998) |
+| `mex-yuc-yucatan-vayven` | Va y Ven (Mérida, Valladolid, Tizimín); not stated | 50,528 bus |
+| `mex-qro-queretaro-qrobus` | Qrobús; not stated (file ends 2026-10-17: read on 2026-10-13) | 57,172 bus |
+| `mex-oax-oaxaca-binnibus`, `-huatulco`, `-salinacruz` | SEMOVI Oaxaca; ODC-By 1.0 or not stated | 30,153; 841; 18,061 bus |
+| `mex-mich-zamora` | Dirección de Movilidad de Zamora; CC BY 4.0 | 28,381 bus |
+| `mex-ags-ags` | Aguascalientes; CC BY-SA 4.0 (file ended 2025-12-31: read on 2025-12-30) | 24,171 bus |
+| `mex-mex-jilotepec`, `mex-bcs-cabosanlucas` | Estado de México; IMPLAN Los Cabos | 6,186; 21,861 bus |
+
+Total 1,170,478 connections, 40,176 stops; **no feed at 0**. **Mexico City's SEMOVI feed** (file of
+2024-12-19, the latest; Mobility Database `mdb-1830`, "inactive") runs twelve of its thirteen
+services, Metro's and RTP's among them, to 2025-12-31: its span holds 2026-12-15 but only one small
+2026 service does, so Metro would have been at 0. It is read on the same weekday a year before,
+inside its 2025 services (`Feed.within`, new): frequencies hardly change. Metrobús is in both
+SEMOVI's feed and its own (duplicate connections do no harm). **Left out: Toluca**
+(`mex-mex-toluca`, made from OSM): every one of its 622 routes every 5 minutes from 05:00 to 23:00
+(a placeholder) with a stop every few metres (469 a trip): 7.7 million connections in two hours,
+twenty times Mexico City's. **And four timed at one made-up speed**: Oaxaca's concession routes,
+Puerto Escondido, Uruapan and Zitácuaro run every trip at 48.7 km/h as the crow flies (city buses in
+the other feeds average 13 to 18), every 5 to 8 minutes; from central Oaxaca they made 30 minutes by
+bus reach 176 km², twice Mexico City's. Most feeds are frequency-based estimates (`frequencies.txt`), and
+several carry placeholder dates (2000–2100); every hub feed is read on the same weekday inside its
+own dates. **Missing: Monterrey, Puebla, León, Tijuana, Juárez, Torreón** (no open feed found).
+Intercity coaches (ADO, ETN, Primera Plus): none open.
+
+**Roads:** Geofabrik's Mexico extract (650 MB), profile `mx` (session): autopistas 110, open roads
+80, built-up 50, local streets 30 (Mexico City's local limit; topes slow most others); `MX:urban`,
+`MX:rural`, `MX:motorway`, `MX:trunk` understood. Untuned.
+
+**Search:** language `es` with Mexico's forms (`tidySpanish`, `app/src/geocode.ts`): "#12" and
+"No. 12", "Int. 4", "Depto. 302", "Local 5" dropped, "C.P. 06700" read as the postcode, a colonia
+part ("Col. Roma Norte", "Fracc. …", the town's "Centro") left out when a town follows it, "CDMX"
+and "D.F." read as Ciudad de México, states' short forms at the end ("N.L.", "Gto.", "Edo. Méx.")
+written out, "Blvd.", "Calz.", "Priv.", "Cda.", "Prol.", "Cto.", "And.", "Rtno." spelled out, a
+street named after a date ("Calle 5 de Mayo 12") keeps its date (the door number is the last
+number; INEGI's spelled-out days are written in figures by the converter), and Mérida's "Calle 60
+#500 x 55 y 57" read as door 500 on Calle 60.
+
+**Homes: Inmuebles24 on the map, then Casas y Terrenos; Mercado Libre box links.**
+- *On the map* (`listings/hah_listings/adapters/inmuebles24.py`): Inmuebles24's own website search
+  (`POST /rplis-api/postings`, Navent's platform, Grupo QuintoAndar), the cell as a polygon in
+  `coordenates` ("lat lon" pairs), newest first, 30 a page, 2 pages (60 homes a lookup); 100 lookups
+  a day, 4 s apart, 12 h cache, **only through a Mexican residential IP** (ProxyEmpire): Cloudflare
+  answers 403 "Just a moment" to the Mac's curl and a Safari fingerprint. Boxes of about 4 × 5 km:
+  Monterrey 1,334 to rent and 1,346 for sale, central Guadalajara 889 to rent, central Mexico City
+  2,699 for sale and 2,702 to rent. Its terms forbid any "máquina, software, herramienta, agente u
+  otro mecanismo para navegar o buscar" but its own (item (e), read through Firecrawl); robots.txt
+  doesn't disallow `/rplis-api/`. Andrew's standing yes on blocks, with the limits above.
+- *Then* (`adapters/casasyterrenos.py`): Casas y Terrenos' map search (`POST /api/search`, the
+  cell's box, nearest the middle first, 240 a page, 2 pages; homes outside the area dropped; 150
+  lookups a day, direct, the proxy as fallback). Mexico City 869 for sale and 304 to rent,
+  Guadalajara 2,075 and 790, Monterrey 37 and 59 (thin). Its terms forbid scripts, robots and
+  crawlers; no robots.txt (404).
+- *Links*: no Mexican portal takes a drawn area in a link (Inmuebles24 keeps a drawn area in the
+  page; `?coordenates=` in a URL is ignored: it showed the national 31,521). **Mercado Libre's map
+  view by box** (`inmuebles.mercadolibre.com.mx/<renta|venta>/_DisplayType_M_item*location_lat:S*N,lon:W*E`):
+  checked through the Mexican proxy on 2026-12-09, Monterrey box 1,349 to rent and 1,435 for sale
+  (the page names the box as its location filter), central Mexico City 934 flats to rent. It lists
+  land and premises too.
+- Not built: Lamudi, Vivanuncios, Propiedades.com and Mercado Libre's own listings answered 200
+  through the Mexican proxy (they refused plain requests in the research). Mercado Libre's API needs
+  an OAuth token (403 keyless).
+- Photos: Inmuebles24's from `img10.naventcdn.com/avisos/`, Casas y Terrenos' from its S3 buckets and
+  `cdn.casasyterrenos.com` (in the CSP); photos on agents' own hosts are dropped.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
