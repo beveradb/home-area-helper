@@ -55,6 +55,10 @@ log = logging.getLogger(__name__)
 FEED_MAX_AGE_DAYS = 7
 
 
+# feeds downloaded again in this run because their copy had run out (build_timetable): once each
+_refetched: set[str] = set()
+
+
 def _path(feed: Feed) -> Path:
     """The feed's file: downloaded again when older than its ``max_age_days`` (when it has one)."""
     return fetch(feed.source) if feed.max_age_days is None else fetch(feed.source, max_age_days=feed.max_age_days)
@@ -487,26 +491,30 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         read_on = date
         try:
             path = _path(feed)
-            credit = _credit(feed, path) if feed.credit else {}
             if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
             f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
-            if not len(f["dep"]) and feed.max_age_days is not None:
-                # nothing on the day, from a copy younger than max_age_days: the agency may have
-                # replaced its file since (Tulsa's, 2026-12-10: the copy from two days before ended
-                # first, and validate failed Oklahoma). Downloaded once more, and read again.
+            if (not len(f["dep"]) and feed.max_age_days is not None and feed.source.key not in _refetched
+                    and (own := feed_dates(path, calendar_dates=True)) and own[1] < read_on):
+                # nothing on the day, from a copy younger than max_age_days whose own service ends
+                # before it: the agency has likely replaced its file since (Tulsa's, 2026-12-10: the
+                # copy from two days before had ended, and validate failed Oklahoma). Downloaded
+                # once more, once a run, and read again. (A feed that simply runs nothing that
+                # morning, a ferry or a weekend service, isn't asked again)
+                _refetched.add(feed.source.key)
                 try:
                     fresh = fetch(feed.source, refresh=True)
                 except Exception as e:  # noqa: BLE001 - the copy we have stands
-                    log.warning("transit feed %s: no service on %s, and downloading it again failed (%s)", feed.id, read_on, e)
+                    log.warning("transit feed %s: its copy ends %s, and downloading it again failed (%s)", feed.id, own[1], e)
                 else:
                     log.info("transit feed %s: no service on %s in the cached copy; downloaded it again", feed.id, read_on)
                     path = fresh
                     if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
                         read_on = same_weekday_inside(date, *r)
                     f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
+            credit = _credit(feed, path) if feed.credit else {}
         except Exception as e:  # noqa: BLE001 - one broken feed of a hundred mustn't stop a state
             log.warning("transit feed %s skipped: %s", feed.id, e)
             tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence,
