@@ -1,0 +1,88 @@
+"""sources.fetch with max_age_days: timetables are downloaded again when the cached copy is old."""
+
+import os
+import time
+
+import pytest
+import requests
+
+from hah import sources
+from hah.sources import Source, fetch
+
+SRC = Source(key="transit/x/feed.zip", url="https://example.test/feed.zip", licence="", attribution="")
+
+
+class _Response:
+    status_code = 200
+    headers: dict = {}
+
+    def __init__(self, body: bytes):
+        import io
+
+        self.raw = io.BytesIO(body)
+        self.raw.decode_content = False
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+@pytest.fixture
+def cached(tmp_path, monkeypatch):
+    def make(age_days: float):
+        monkeypatch.setenv("HAH_CACHE", str(tmp_path))
+        dest = tmp_path / SRC.key
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"PKold")
+        t = time.time() - age_days * 86400
+        os.utime(dest, (t, t))
+        return dest
+
+    return make
+
+
+def test_without_an_age_any_cached_copy_is_used(cached, monkeypatch):
+    dest = cached(400)
+    monkeypatch.setattr(sources.requests, "get", lambda *a, **k: pytest.fail("downloaded"))
+    assert fetch(SRC) == dest
+
+
+def test_a_recent_copy_is_used_as_it_is(cached, monkeypatch):
+    dest = cached(2)
+    monkeypatch.setattr(sources.requests, "get", lambda *a, **k: pytest.fail("downloaded"))
+    assert fetch(SRC, max_age_days=7) == dest
+
+
+def test_an_old_copy_is_downloaded_again(cached, monkeypatch):
+    dest = cached(30)
+    monkeypatch.setattr(sources.requests, "get", lambda *a, **k: _Response(b"PKnew"))
+    assert fetch(SRC, max_age_days=7) == dest
+    assert dest.read_bytes() == b"PKnew"
+
+
+def test_when_the_new_download_fails_the_old_copy_is_used(cached, monkeypatch):
+    dest = cached(30)
+
+    def down(*_a, **_k):
+        raise requests.ConnectionError("agency's server is down")
+
+    monkeypatch.setattr(sources.requests, "get", down)
+    assert fetch(SRC, max_age_days=7) == dest
+    assert dest.read_bytes() == b"PKold"
+
+
+def test_a_failed_download_is_tried_once_a_run(cached, monkeypatch):
+    dest = cached(30)
+    calls = []
+
+    def down(*_a, **_k):
+        calls.append(1)
+        raise requests.ConnectionError("down")
+
+    monkeypatch.setattr(sources, "_refresh_failed", set())
+    monkeypatch.setattr(sources.requests, "get", down)
+    assert fetch(SRC, max_age_days=7) == dest
+    assert fetch(SRC, max_age_days=7) == dest
+    assert len(calls) == 1
