@@ -79,10 +79,10 @@ def test_transit_is_read_on_the_pinned_day_unless_told_otherwise(monkeypatch, tm
 
 
 def test_with_an_account_the_verbuende_files_are_read_on_a_day_of_their_year(cache, monkeypatch, tmp_path):
-    monkeypatch.delenv("MVO_EMAIL", raising=False)
+    monkeypatch.delenv("MOBILITAETSVERBUENDE_EMAIL", raising=False)
     assert at.mvo_account() is None and [f.id for f in at.feeds()][0] == "wienerlinien"
-    monkeypatch.setenv("MVO_EMAIL", "someone@example.com")
-    monkeypatch.setenv("MVO_PASSWORD", "pw")
+    monkeypatch.setenv("MOBILITAETSVERBUENDE_EMAIL", "someone@example.com")
+    monkeypatch.setenv("MOBILITAETSVERBUENDE_PASSWORD", "pw")
     feeds = at.feeds()
     assert [f.id for f in feeds] == [f"mvo-{n}" for n in at.MVO_DATASETS.values()] + ["flix-eu"]
     assert feeds[0].source.url == f"{at.MVO_API}/data-sets/52/{at.MVO_YEAR}/file"

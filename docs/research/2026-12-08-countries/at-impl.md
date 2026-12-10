@@ -41,11 +41,11 @@ cloud (`hah cloud`, a small builder). The research this follows: `at.md` beside 
    Vienna and the trams of Graz, Linz, Innsbruck and Gmunden. The national data platform
    (data.mobilitaetsverbuende.at) has all of it for the 2027 year, but its sign-up has a
    reCAPTCHA: **Andrew could register (two minutes in a browser), accept its free licence, and
-   put `MVO_EMAIL`/`MVO_PASSWORD` in `.envrc`**; a build can then get a token by the password
+   put `MOBILITAETSVERBUENDE_EMAIL`/`MOBILITAETSVERBUENDE_PASSWORD` in `.envrc`**; a build can then get a token by the password
    grant (realm `dbp-public`, client `dbp-public-ui`) and read each Verbund's GTFS from
    `/api/public/v1/data-sets/{id}/{year}/file` (ids 52–58 for the Verbünde, 66 rail, 69 Linz AG).
    **Written** (`mvo_account`, `mvo_download`, `feeds()` in `regions/at.py`; stubbed tests): with
-   `MVO_EMAIL` and `MVO_PASSWORD` set (`hah cloud secrets push MVO_EMAIL MVO_PASSWORD`) the build
+   `MOBILITAETSVERBUENDE_EMAIL` and `MOBILITAETSVERBUENDE_PASSWORD` set (`hah cloud secrets push MOBILITAETSVERBUENDE_EMAIL MOBILITAETSVERBUENDE_PASSWORD`) the build
    reads the eight Verbünde's files and the rail file for 2027 on Tuesday 2027-01-12 instead of the
    keyless ones. Untested against the real service (no account); check on the first build that
    VOR's file holds Wiener Linien (Transitland treats it as replacing Wiener Linien's).
@@ -89,7 +89,7 @@ Linien only), Transitland (token-gated mirrors of the Verbünde's files). Detail
 ## Left undone
 
 - **Publishing.** Blocked by `hah plausible` (Linz). Once Andrew has the account: `hah cloud
-  secrets push MVO_EMAIL MVO_PASSWORD`, then `hah cloud build at --corpus --size small --on-demand`,
+  secrets push MOBILITAETSVERBUENDE_EMAIL MOBILITAETSVERBUENDE_PASSWORD`, then `hah cloud build at --corpus --size small --on-demand`,
   check the transit log and `hah plausible`, then `--publish --version <date>`. The app's `/at`
   must not be deployed before the data is published.
 - The Verbünde's timetables (needs the account, above).

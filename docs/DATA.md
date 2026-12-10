@@ -1945,7 +1945,7 @@ build report: `docs/research/2026-12-08-countries/at-impl.md`.
 - **Postcodes:** four digits before the town ("1070 Wien"), each at the middle of its addresses.
 - **Timetables:** keyless: Wiener Linien and Wiener Lokalbahnen, ÖBB's 2026 file, FlixBus; read on
   Thursday 2026-12-10 (both Austrian files end on 12 December). No buses or trams outside Vienna.
-  With an account on the Verbünde's platform (`MVO_EMAIL`, `MVO_PASSWORD`) the build reads every
+  With an account on the Verbünde's platform (`MOBILITAETSVERBUENDE_EMAIL`, `MOBILITAETSVERBUENDE_PASSWORD`) the build reads every
   Verbund's file for 2027 instead, on 2027-01-12 (`regions/at.py`, `mvo_download`).
 - **Basemap:** cut to Austria's outline.
 - **Homes:** willhaben on the site's map (rent and buy; listings `willhaben`) and willhaben links

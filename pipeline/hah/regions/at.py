@@ -216,8 +216,8 @@ FLIX_EU = flix("eu")
 
 # The Mobilitätsverbünde Österreich's data platform: every Verbund's GTFS, free under its licence,
 # but only with an account (its sign-up has a reCAPTCHA, so a person makes it once) and the licence
-# accepted in its web page. With ``MVO_EMAIL`` and ``MVO_PASSWORD`` in the environment (``hah cloud
-# secrets push MVO_EMAIL MVO_PASSWORD``), the build logs in (Keycloak's password grant) and reads
+# accepted in its web page. With ``MOBILITAETSVERBUENDE_EMAIL`` and ``MOBILITAETSVERBUENDE_PASSWORD`` in the environment (``hah cloud
+# secrets push MOBILITAETSVERBUENDE_EMAIL MOBILITAETSVERBUENDE_PASSWORD``), the build logs in (Keycloak's password grant) and reads
 # these instead of the keyless files: every bus, tram and train in the country.
 MVO_API = "https://data.mobilitaetsverbuende.at/api/public/v1"
 MVO_TOKEN = "https://user.mobilitaetsverbuende.at/auth/realms/dbp-public/protocol/openid-connect/token"
@@ -241,7 +241,7 @@ MVO_DATASETS = {
 
 
 def mvo_account() -> tuple[str, str] | None:
-    email, password = os.environ.get("MVO_EMAIL", "").strip(), os.environ.get("MVO_PASSWORD", "")
+    email, password = os.environ.get("MOBILITAETSVERBUENDE_EMAIL", "").strip(), os.environ.get("MOBILITAETSVERBUENDE_PASSWORD", "")
     return (email, password) if email and password else None
 
 
@@ -264,7 +264,7 @@ def mvo_download(account: tuple[str, str], *, post=None, get=None, year: int = M
         return [p for _, p in wanted]
     r = post(MVO_TOKEN, {"client_id": MVO_CLIENT, "grant_type": "password", "username": account[0], "password": account[1]})
     if getattr(r, "status_code", 200) != 200:
-        raise RuntimeError(f"data.mobilitaetsverbuende.at refused the login (HTTP {r.status_code}): check MVO_EMAIL and MVO_PASSWORD")
+        raise RuntimeError(f"data.mobilitaetsverbuende.at refused the login (HTTP {r.status_code}): check MOBILITAETSVERBUENDE_EMAIL and MOBILITAETSVERBUENDE_PASSWORD")
     headers = {"Authorization": f"Bearer {r.json()['access_token']}", "Accept": "application/zip", "User-Agent": USER_AGENT}
     for ds, dest in wanted:
         if dest.exists() and dest.stat().st_size > 0:
