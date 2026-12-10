@@ -96,3 +96,8 @@ Linien only), Transitland (token-gated mirrors of the Verbünde's files). Detail
 - ÖBB's and Wiener Linien's 2027 files: rebuild transit after 13 December 2026 with
   `OEBB_YEAR = 2027` and a new `TRANSIT_DATE`.
 - A second homes source (ImmoScout24.at, derStandard) and a link that carries the drawn area.
+
+## Afterwards (2026-12-10)
+Andrew registered and the licence was accepted; the build reads every Verbund's file (296,309
+connections), `hah plausible at` passes with no warnings, and Austria is published as
+`at/2026-12-10`. See `DATA-SOURCES.md`, Austria, "Used (since 2026-12-10)".

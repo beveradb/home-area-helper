@@ -1943,10 +1943,10 @@ build report: `docs/research/2026-12-08-countries/at-impl.md`.
   Gauss-Krüger zones on the builder (`at/at-addresses.csv`). Held out for the answer key:
   Dornbirn and Baden.
 - **Postcodes:** four digits before the town ("1070 Wien"), each at the middle of its addresses.
-- **Timetables:** keyless: Wiener Linien and Wiener Lokalbahnen, ÖBB's 2026 file, FlixBus; read on
-  Thursday 2026-12-10 (both Austrian files end on 12 December). No buses or trams outside Vienna.
-  With an account on the Verbünde's platform (`MOBILITAETSVERBUENDE_EMAIL`, `MOBILITAETSVERBUENDE_PASSWORD`) the build reads every
-  Verbund's file for 2027 instead, on 2027-01-12 (`regions/at.py`, `mvo_download`).
+- **Timetables:** every Verbund's file and Austria's trains from the Mobilitätsverbünde's platform
+  (an account: `MOBILITAETSVERBUENDE_EMAIL`, `MOBILITAETSVERBUENDE_PASSWORD`), read on Tuesday
+  2027-01-12 (`regions/at.py`, `mvo_download`); FlixBus. Without the account: Wiener Linien and ÖBB
+  only (keyless), read on 2026-12-10.
 - **Basemap:** cut to Austria's outline.
 - **Homes:** willhaben on the site's map (rent and buy; listings `willhaben`) and willhaben links
   nearest the drawn area's middle first.
@@ -1957,9 +1957,9 @@ build report: `docs/research/2026-12-08-countries/at-impl.md`.
   846 MB served (19,216 files).
 - Geocode: 54,596 place names; 1,126,580 find rows; 191,596 street rows filed; 2,491,894 register
   points read (17,938 held out); 2,232 postcodes.
-- Transit: 86,552 connections on Thursday 2026-12-10 (07:00–09:00): Wiener Linien 79,107 (bus
-  45,408, tram 25,302, metro 8,397), ÖBB 7,381 (rail), FlixBus 64; 5,823 stops, 6,595 trips; no
-  feed at zero, every stop served on the day.
+- Transit (run `20261210-185737-4442`): 296,309 connections on Tuesday 2027-01-12 (07:00–09:00):
+  bus 240,359, tram 36,549, rail 9,735, metro 8,412; 54,164 stops, 21,665 trips; no feed at zero,
+  every stop served on the day. (The keyless build of 2026-12-09: 86,552, Vienna and trains only.)
 - Step times on the builder: zones 35 s, roads 15 min, geocode 6 min, basemap 13 s, walkability
   3.5 min, transit 2.7 min.
 

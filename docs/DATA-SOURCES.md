@@ -3961,20 +3961,23 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   So the day is pinned to **Thursday 2026-12-10** (`TRANSIT_DATE`); change `OEBB_YEAR` and the
   date when 2027's appears.
 - FlixBus's European feed as coaches.
-- **Not used: the Mobilitätsverbünde Österreich's data platform** (`data.mobilitaetsverbuende.at`,
-  "Lizenz mit kostenloser Nutzung"): GTFS per Verbund for the 2027 timetable year (VOR 125 MB,
-  Steiermark 64 MB, Tirol 72 MB, Oberösterreich 51 MB, Salzburg 24 MB, Kärnten 22 MB, Vorarlberg
-  18 MB, Linz AG 4.6 MB, and rail 172 MB; dataset list read from its public API
-  `/api/public/v1/data-sets?tagFilterModeInclusive=true`, 2026-12-09). Downloads need a Keycloak
-  token (realm `dbp-public`, client `dbp-public-ui`; the password grant is enabled, so a build
-  could log in with an account's e-mail and password) and an accepted licence agreement. **A
-  sign-up was tried (2026-12-09) and stopped at its reCAPTCHA**; no account exists. With an
-  account, every city and regional bus would come in: Graz's, Linz's and Innsbruck's trams too.
-  The build is ready for it: with `MOBILITAETSVERBUENDE_EMAIL` and `MOBILITAETSVERBUENDE_PASSWORD` in its environment it logs in
-  (password grant), downloads data sets 52–58, 66 and 69 for 2027 and reads them on 2027-01-12
-  (`regions/at.py`). Transitland mirrors them (redistribution allowed) but only with its own API
-  token; the Mobility Database holds no copy. **Without them `hah plausible` fails the region**
-  (Linz: transit 30 reaches half of walk 30), so Austria is built but not published (2026-12-09).
+- **Used (since 2026-12-10): the Mobilitätsverbünde Österreich's data platform** (`data.mobilitaetsverbuende.at`,
+  "Datenlizenz Mobilitätsverbünde Österreich", an open licence, accepted once in its web page by
+  Andrew's account): GTFS per Verbund for the 2027 timetable year (VOR 125 MB, Steiermark 64 MB,
+  Tirol 72 MB, Oberösterreich 51 MB, Salzburg 24 MB, Kärnten 22 MB, Vorarlberg 18 MB, Linz AG
+  4.6 MB, and rail 172 MB; dataset list from its public API
+  `/api/public/v1/data-sets?tagFilterModeInclusive=true`). Downloads need a Keycloak token (realm
+  `dbp-public`, client `dbp-public-ui`, password grant) and the accepted licence (without it: HTTP
+  451). Andrew registered on 2026-12-10 (the sign-up has a reCAPTCHA); the account is
+  `MOBILITAETSVERBUENDE_EMAIL` / `MOBILITAETSVERBUENDE_PASSWORD` (`.envrc`, and the builder's
+  secrets). A token lasts five minutes, so the build logs in for each file (`mvo_download`). It
+  reads data sets 52–58, 66 and 69 on Tuesday 2027-01-12: **296,309 connections** (run
+  `20261210-185737-4442`): VOR 121,958 (Vienna's metro 8,397 and trams 25,934 among them),
+  Steiermark 43,106 (Graz's trams 4,712), Tirol 28,128, Salzburg 25,370, Oberösterreich 22,937,
+  Vorarlberg 21,983, Kärnten 14,350, Linz AG 10,343 (bus 6,691, tram 3,652), rail 8,074, FlixBus 60.
+  Without the account the build falls back to the keyless files (86,552 connections, no buses or
+  trams outside Vienna), which `hah plausible` fails (Linz). Transitland mirrors these files behind
+  its own API token; the Mobility Database holds no copy.
 - **The cities' own feeds (checked 2026-12-10, none keyless):** data.gv.at's catalogue holds GTFS
   only for Wiener Linien and ÖBB. Linz AG Linien publishes line shapes and stops (GML, yearly, on
   `data.linz.gv.at/katalog/linz_ag/linz_ag_linien/`) and a keyless trip-planner API (EFA XML,
@@ -3983,8 +3986,7 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   e-mailed agreement (`ogdtrias@verbundlinie.at`), with no redistribution of the access data.
   Salzburg and Innsbruck (IVB): nothing found. The Mobility Database: Wiener Linien only (Bean
   Shuttle deprecated, OVapi mis-tagged AT). Transitland: every Austrian feed is its mirror of the
-  Verbünde's files behind its own API token. So **the Verbünde's platform is the source**, and it
-  needs Andrew's sign-up (its reCAPTCHA). A timetable could be rebuilt for Linz alone from the EFA
+  Verbünde's files behind its own API token. So **the Verbünde's platform is the source** (above). A timetable could be rebuilt for Linz alone from the EFA
   API's departure boards (about 1,000 stops), a sizeable converter: not attempted.
 
 **Roads:** Geofabrik's Austria extract; profile `at`: 50 in town, 100 outside, motorways 130
