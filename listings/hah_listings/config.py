@@ -567,7 +567,7 @@ REGIONS: dict[str, RegionConfig] = {
     # the same box through a Brazilian residential IP (adapters/zapimoveis.py). Prices in reais, rents a month.
     "br": RegionConfig(
         id="br",
-        bbox=(-74.0, -33.8, -34.7, 5.3),
+        bbox=(-74.72, -34.48, -34.05, 6.01),
         adapters=["quintoandar", "zapimoveis"],
         redfin_market=None,
         currency="BRL",

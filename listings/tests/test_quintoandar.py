@@ -158,7 +158,7 @@ async def test_refusals_and_failures(reply, error):
 
 
 def test_region_settings_and_catalogue():
-    assert BR.adapters == ["quintoandar", "zapimoveis"] and BR.currency == "BRL" and BR.bbox == (-74.0, -33.8, -34.7, 5.3)
+    assert BR.adapters == ["quintoandar", "zapimoveis"] and BR.currency == "BRL" and BR.bbox == (-74.72, -34.48, -34.05, 6.01)
     assert BR.adapters_for("buy") == BR.adapters_for("rent") == ["quintoandar", "zapimoveis"]
     assert (S.budget("quintoandar"), S.pace("quintoandar"), S.quintoandar_page_size, S.quintoandar_max_pages,
             S.transports_quintoandar) == ((150, "day"), 4.0, 100, 2, ("direct", "proxyempire"))
