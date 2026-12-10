@@ -332,6 +332,23 @@ const CASES: Record<string, Case[]> = {
     { q: "Mariahilfer Str. 45, Wien", expect: { kind: "address" }, near: [16.3552, 48.2], km: 0.3 },
     { q: "Hauptplatz 1, 8010 Graz", expect: { kind: "address" }, near: [15.4382, 47.0705], km: 0.3 },
   ],
+  it: [
+    { q: "Roma", expect: { label: "Roma", kind: "city" }, near: [12.4964, 41.9028], km: 6 },
+    { q: "Rome", expect: { label: "Roma" }, near: [12.4964, 41.9028], km: 6 },
+    { q: "Milano", expect: { label: "Milano" }, near: [9.19, 45.4642], km: 5 },
+    { q: "Napoli", expect: { label: "Napoli" }, near: [14.2681, 40.8518], km: 5 },
+    { q: "Orvieto", expect: { label: "Orvieto" }, near: [12.11, 42.718], km: 3 },
+    // a name starting with an article
+    { q: "La Spezia", expect: (r) => /Spezia/.test(r.label), near: [9.824, 44.102], km: 4 },
+    { q: "00118", expect: { label: "00118", kind: "postcode" }, near: [12.51, 41.89], km: 4 },
+    { q: "20121 Milano", expect: (r) => r.kind === "postcode", any: true, near: [9.19, 45.472], km: 2 },
+    // addresses the Italian way: the number after the street, often after a comma, the province's letters at the end
+    { q: "Via del Corso 12, Roma", expect: { kind: "address" }, near: [12.4766, 41.9075], km: 0.4 },
+    { q: "Via Zamboni, 33, 40126 Bologna BO", expect: { kind: "address" }, near: [11.352, 44.497], km: 0.3 },
+    { q: "Corso Buenos Aires 33, Milano (MI)", expect: { kind: "address" }, near: [9.2108, 45.4808], km: 0.3 },
+    { q: "P.zza del Duomo 1, Milano", expect: (r) => /Duomo/.test(r.label), near: [9.1909, 45.4641], km: 0.4 },
+    { q: "Università di Bologna", expect: (r) => /Bologna/.test(r.label), any: true, near: [11.35, 44.496], km: 3 },
+  ],
   ch: [
     { q: "Zürich", expect: { label: "Zürich", kind: "city" }, near: [8.5417, 47.3769], km: 5 },
     { q: "Zurich", expect: { label: "Zürich" }, near: [8.5417, 47.3769], km: 5 },

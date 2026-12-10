@@ -248,7 +248,7 @@ describe("other languages' addresses (geocode.language)", () => {
       "geocode/addr/keys/m.json": { mon: 1 },
       "geocode/addr/mon.json": [["Viale Monza", "Milano, 20127", [["140", 9.226, 45.5]], [], 0]],
     };
-    const it = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{5}", shard: 2, position: "before-town", label: "CAP" }, language: "it", countryNames: ["Italy", "Italia", "IT"] });
+    const it = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{5}", shard: 2, position: "before-town", label: "Postcode" }, language: "it", countryNames: ["Italy", "Italia", "IT"] });
     expect((await it.search("Via Roma, 12, 20121 Milano MI"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
     expect((await it.search("via roma n. 12 milano"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
     expect((await it.search("V.le Monza 140, Milano (MI), Italia"))[0]).toMatchObject({ kind: "address", label: "Viale Monza 140" });

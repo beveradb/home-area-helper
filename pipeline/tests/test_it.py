@@ -36,7 +36,7 @@ def test_region_config():
     assert c.admin_levels == (2, 4, 6, 8) and c.show_level == 6 and c.home == "Italia"
     assert {"Italy", "Italia"} <= set(c.country_names)
     assert isinstance(c.postcode, PostcodeFormat)
-    assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "CAP"}
+    assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     assert c.osm[0].url == "https://download.geofabrik.de/europe/italy-latest.osm.pbf"
     assert c.basemap_outline[0] == "ITA"
 

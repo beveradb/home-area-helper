@@ -362,7 +362,7 @@ COUNTRY = Country(
     attribution=ATTRIBUTION,
     units="metric",
     locale="en-GB",
-    postcode=PostcodeFormat(pattern=r"\d{5}", shard=2, position="before-town", label="CAP"),
+    postcode=PostcodeFormat(pattern=r"\d{5}", shard=2, position="before-town"),
     postcodes=postcodes,
     language="it",
     country_names=("Italy", "Italia", "IT"),
