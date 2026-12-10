@@ -40,6 +40,26 @@ export interface TownMeasure {
   errors: Record<string, string>;
   /** biggest town only: share (0..1) of a circle round it that a neighbourhood filter keeps */
   filterShares?: { deprivation?: number; walkability?: number };
+  /** timetabled stops within NO_STOPS_RADIUS_M of the town: 0 means no feed covers it at all */
+  stopsNear?: number;
+}
+
+/**
+ * How far round a town to look for a stop before saying no timetable covers it. A town with no stop
+ * at all (Mexico's Tijuana and Puebla publish no timetable, 2026-12-09) is a gap in the sources, said
+ * as a warning to accept with a reason; a town with stops and no service (Canada's timetable day) is
+ * a broken build and still fails.
+ */
+export const NO_STOPS_RADIUS_M = 5000;
+
+/** How many of the stops are within ``radiusM`` of ``at``. */
+export function stopsNear(lon: ArrayLike<number>, lat: ArrayLike<number>, at: [number, number], radiusM = NO_STOPS_RADIUS_M): number {
+  const r = Math.PI / 180;
+  const kx = Math.cos(at[1] * r) * r * 6_371_000;
+  const ky = r * 6_371_000;
+  let n = 0;
+  for (let i = 0; i < lon.length; i++) if (Math.hypot((lon[i] - at[0]) * kx, (lat[i] - at[1]) * ky) <= radiusM) n++;
+  return n;
 }
 
 export interface RegionResult {
@@ -225,7 +245,9 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
   const tr = a.transit30 ?? null;
   if (tr != null && w30 != null && w30 > 0) {
     const ratio = tr / w30;
-    if (m.town.pop >= CITY_POP && ratio < 1.5)
+    if (m.town.pop >= CITY_POP && ratio < 1.5 && m.stopsNear === 0)
+      add("no-timetable", "WARN", `no timetabled stop within ${NO_STOPS_RADIUS_M / 1000} km of ${m.town.name} (a town of ${m.town.pop.toLocaleString("en")}): no feed covers it, so public transport here is walking only`);
+    else if (m.town.pop >= CITY_POP && ratio < 1.5)
       add("transit-beats-walk", m.town.pop >= BIG_CITY_POP ? "FAIL" : "WARN", `public transport 30 min reaches ${fmt(tr)}, walking 30 min ${fmt(w30)} (${ratio.toFixed(1)}×) in a town of ${m.town.pop.toLocaleString("en")}: a city's transit should reach at least 1.5× as far`);
     // a smaller town's agency may publish no timetable: said once for the region (transit-towns)
     else add("transit-beats-walk", "PASS", `transit 30 ${fmt(tr)} = ${ratio.toFixed(1)}× walk 30`);
@@ -257,9 +279,11 @@ export function regionFindings(towns: TownMeasure[], transitModes: string[]): Fi
     return out;
   }
   if (transitModes.includes("transit")) {
-    const cities = towns.filter((t) => t.town.pop >= CITY_POP && t.areas.transit30 != null && t.areas.walk30);
+    // (a town no feed reaches is a gap in the sources, warned of per town: "no-timetable")
+    const covered = towns.filter((t) => t.stopsNear !== 0);
+    const cities = covered.filter((t) => t.town.pop >= CITY_POP && t.areas.transit30 != null && t.areas.walk30);
     // a region of small towns only: many publish no timetable, so a gap is a warning
-    const pool = cities.length ? cities : towns.filter((t) => t.areas.transit30 != null && t.areas.walk30);
+    const pool = cities.length ? cities : covered.filter((t) => t.areas.transit30 != null && t.areas.walk30);
     const bar = cities.length ? 1.5 : 1;
     const good = pool.filter((t) => (t.areas.transit30 as number) >= bar * (t.areas.walk30 as number));
     const list = pool.map((t) => `${t.town.name} ${((t.areas.transit30 as number) / (t.areas.walk30 as number)).toFixed(1)}×`).join(", ");

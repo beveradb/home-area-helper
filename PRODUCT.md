@@ -134,7 +134,11 @@ through the area's portal link.
   rent, and Flatfox links for the box round the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
-  map from Centaline, no portal link). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per
+  census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
+  City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
+  networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
+  the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

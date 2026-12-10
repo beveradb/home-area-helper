@@ -237,12 +237,12 @@ async def test_build_adapters_builds_what_exists_and_is_enabled_in_the_regions_o
         assert REGIONS["us-sc"].adapters == ["redfin", "realtor", "rentcast"]
         # RentCast declines without its key: it is not built, so /healthz does not list it.
         assert list(build_adapters(client, Settings())) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24", "inmuebles24", "casasyterrenos"]
         with_key = build_adapters(client, replace(Settings(), rentcast_key="rc-key"))
         assert list(with_key) == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24", "inmuebles24", "casasyterrenos"]
         assert [a.name for a in with_key.values()] == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24", "inmuebles24", "casasyterrenos"]
         # A module that does not exist is skipped; a name listed twice is built once.
         regions = {"x": RegionConfig("x", (0, 0, 1, 1), ["nosuch", "rentcast", "redfin", "redfin"], None, "USD")}
         assert list(build_adapters(client, Settings(), regions)) == ["redfin"]
@@ -257,13 +257,13 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     assert app_module.app is app
     deps = app.state.deps
     assert list(deps.adapters) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality", "daft", "propertypal",
-                                  "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24"] and deps.settings.db.endswith("listings.sqlite")
+                                  "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline", "flatfox", "city24", "inmuebles24", "casasyterrenos"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
         assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
-                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok"}}
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok", "inmuebles24": "ok", "casasyterrenos": "ok"}}
         # Funda's transports share the service's breakers: one resting isn't listed as usable
         assert client.get("/healthz").json()["transports"] == {
-            "funda": ["direct"], "daft": ["direct"], "propertypal": ["direct"], "boligsiden": ["direct"], "boligportal": ["direct"], "fotocasa": ["direct"], "immoscout": ["direct"], "centaline": ["direct"], "casasapo": ["direct"], "flatfox": ["direct"], "city24": ["direct"]}
+            "funda": ["direct"], "daft": ["direct"], "propertypal": ["direct"], "boligsiden": ["direct"], "boligportal": ["direct"], "fotocasa": ["direct"], "immoscout": ["direct"], "centaline": ["direct"], "casasapo": ["direct"], "flatfox": ["direct"], "city24": ["direct"], "inmuebles24": [], "casasyterrenos": ["direct"]}
         assert deps.adapters["funda"].chain.limits is deps.limits
         deps.limits.record_block("funda@direct")
         assert client.get("/healthz").json()["transports"]["funda"] == []
@@ -298,7 +298,7 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     rentcast = respx.get("https://api.rentcast.io/v1/listings/sale").respond(429, text="slow down")
     client = TestClient(create_app(), headers=IP)
     assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
-                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok"}}
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok", "inmuebles24": "ok", "casasyterrenos": "ok"}}
     r = client.post("/v1/listings", json=BODY, headers=auth(client))
     # Each source in the region's order, once, and no further.
     assert r.status_code == 503 and (redfin.call_count, realtor.call_count, rentcast.call_count) == (1, 1, 1)
@@ -310,7 +310,7 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     # every US source is paused; Funda (the Netherlands) is still there, so the service is still of use
     assert health(client.get("/healthz")) == {
         "ok": True, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok",
-                   "daft": "ok", "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok"},
+                   "daft": "ok", "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok", "inmuebles24": "ok", "casasyterrenos": "ok"},
     }
 
 
@@ -331,7 +331,7 @@ def test_real_wiring_falls_through_to_the_next_source(tmp_path, monkeypatch):
     assert len(body["listings"]) == 5 and all(h["id"].startswith("realtor:") for h in body["listings"])
     assert "photo" in body["fields"] and "remarks" in body["fields"]
     assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "open", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
-                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok"}}
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok", "flatfox": "ok", "city24": "ok", "inmuebles24": "ok", "casasyterrenos": "ok"}}
 
 
 # Rate limits and load

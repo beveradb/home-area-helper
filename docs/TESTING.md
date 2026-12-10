@@ -72,6 +72,7 @@ comparisons a person makes at a glance, for every region, from data:
 | drive 20 ≥ cycle 20 | WARN (at 9 am a city centre's car can be slower: central London) |
 | "any public transport" 30 ≥ each single mode's 30 | FAIL |
 | transit 30 ≥ 1.5 × walk 30 in a city of 200,000+ | WARN; FAIL at 1,000,000+, or when a third of the region's cities fall short |
+| a city of 200,000+ with no timetabled stop within 5 km (no feed covers it: Tijuana and Puebla publish none) | WARN `no-timetable`, in place of the rule above, and left out of the region's third (since 2026-12-09, Mexico); a city with stops and no service still fails |
 | in a region of smaller towns only, transit 30 ≥ walk 30 in most of them | WARN (many small agencies publish no timetable) |
 | the top half of the measure keeps 2–98% of 5 km round the biggest town | WARN (a flat measure) |
 | "very walkable" keeps at least 2% of 5 km round the biggest town | WARN |

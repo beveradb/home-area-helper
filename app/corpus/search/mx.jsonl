@@ -1,0 +1,660 @@
+{"q": "calle 3 165 irapuato", "cat": "address-typed", "at": [-101.33684, 20.66177], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Esteban Almanza 1065B, Irapuato", "cat": "address", "at": [-101.35716, 20.6694], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle segovia 1264 irapuato", "cat": "address-typed", "at": [-101.36775, 20.70107], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Carlos 196, Irapuato", "cat": "address", "at": [-101.36861, 20.66659], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Torre Latinoamericana 80, 47490 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.91942, 21.35215], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle villahermosa 69 irapuato", "cat": "address-typed", "at": [-101.34965, 20.66121], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Fernando 22, 36515 Irapuato, Mexico", "cat": "address-full", "at": [-101.33015, 20.676], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Luis Rey 445, Irapuato", "cat": "address", "at": [-101.38277, 20.66011], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Unión 780, 36558 Irapuato, Mexico", "cat": "address-full", "at": [-101.38321, 20.65615], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Luis Rey 586, Irapuato", "cat": "address", "at": [-101.3841, 20.66027], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle pintores 1073 irapuato", "cat": "address-typed", "at": [-101.36907, 20.66505], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Calleja del Arte Somado 1409, Irapuato", "cat": "address", "at": [-101.36938, 20.70851], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Mora 310, 36590 Irapuato, Mexico", "cat": "address-full", "at": [-101.34577, 20.66041], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle villa imperial 764 irapuato", "cat": "address-typed", "at": [-101.37973, 20.67784], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Volcán 118, 36660 Irapuato, Mexico", "cat": "address-full", "at": [-101.35781, 20.69111], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle camino de las diligencias 6 irapuato", "cat": "address-typed", "at": [-101.36035, 20.70175], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Libertad 305, Lagos de Moreno", "cat": "address", "at": [-101.92849, 21.36259], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Fuente Florentina 140, Irapuato", "cat": "address", "at": [-101.32779, 20.66971], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Lombardo Toledano 2277, 36555 Irapuato, Mexico", "cat": "address-full", "at": [-101.36649, 20.66293], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle 5 de Mayo 469, Irapuato", "cat": "address", "at": [-101.34763, 20.6773], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Villa Real 705, 36643 Irapuato, Mexico", "cat": "address-full", "at": [-101.38288, 20.67816], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle revolución 1168 irapuato", "cat": "address-typed", "at": [-101.338, 20.67907], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Doctor J. Salvador Camarena 825, 47400 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.9405, 21.35267], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle camino de las calandrias 310 irapuato", "cat": "address-typed", "at": [-101.36045, 20.7027], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle sevilla 3802 irapuato", "cat": "address-typed", "at": [-101.36817, 20.70138], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Doctor Mariano Azuela 583, 47400 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.93374, 21.35295], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle atalo montoya 2 lagos de moreno", "cat": "address-typed", "at": [-101.93438, 21.36327], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle santa margarita 848 irapuato", "cat": "address-typed", "at": [-101.37121, 20.69241], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Adolfo Huerta 264, 36540 Irapuato, Mexico", "cat": "address-full", "at": [-101.323, 20.68652], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Siembra 159, Irapuato", "cat": "address", "at": [-101.36328, 20.65875], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Nuez de Gola 411, 36680 Irapuato, Mexico", "cat": "address-full", "at": [-101.33804, 20.69072], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Pampas 155, 36524 Irapuato, Mexico", "cat": "address-full", "at": [-101.35733, 20.70701], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Pedro Moreno 418, Lagos de Moreno", "cat": "address", "at": [-101.93269, 21.36384], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Andador San Teodoro 109, Irapuato", "cat": "address", "at": [-101.37468, 20.6615], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada las Rosas 132, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.37787, 20.68877], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "boulevard mariano j. garcía 819b irapuato", "cat": "address-typed", "at": [-101.36028, 20.65376], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle bucareli 191 irapuato", "cat": "address-typed", "at": [-101.36679, 20.66727], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Marsella 212, 36698 Irapuato, Mexico", "cat": "address-full", "at": [-101.36884, 20.6798], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Tajín 274, 36558 Irapuato, Mexico", "cat": "address-full", "at": [-101.38431, 20.65467], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle pedro moreno 129 lagos de moreno", "cat": "address-typed", "at": [-101.93101, 21.35908], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Paseo de la Fundación 381, Irapuato", "cat": "address", "at": [-101.39978, 20.68524], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hacienda de San Fermín 152, 36680 Irapuato, Mexico", "cat": "address-full", "at": [-101.33838, 20.69325], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle matamoros 30 lagos de moreno", "cat": "address-typed", "at": [-101.89944, 21.3822], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Amado Nervo 9, 36588 Irapuato, Mexico", "cat": "address-full", "at": [-101.34617, 20.66964], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Doctor Roberto Rodríguez 1552, Irapuato", "cat": "address", "at": [-101.37186, 20.68859], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle S.s.a. 529, Irapuato", "cat": "address", "at": [-101.34185, 20.65806], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Valle de las Margaritas 264, 36585 Irapuato, Mexico", "cat": "address-full", "at": [-101.33684, 20.6582], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Bugambilias 717, 36610 Irapuato, Mexico", "cat": "address-full", "at": [-101.36768, 20.69698], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel Mendívil 22, 36612 Irapuato, Mexico", "cat": "address-full", "at": [-101.37061, 20.69378], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle vicente guerrero 52 irapuato", "cat": "address-typed", "at": [-101.30543, 20.6783], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle 16 de Septiembre 87, Lagos de Moreno", "cat": "address", "at": [-101.93546, 21.35831], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle de la parra 235 irapuato", "cat": "address-typed", "at": [-101.34493, 20.66422], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle S.r.h. 1053, 36590 Irapuato, Mexico", "cat": "address-full", "at": [-101.34364, 20.65898], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Álvaro Gaxiola 118, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.36885, 20.69287], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle zapotla 882 irapuato", "cat": "address-typed", "at": [-101.36118, 20.65273], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle lagunilla 445 irapuato", "cat": "address-typed", "at": [-101.35532, 20.65713], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle ferrocarril 1576 irapuato", "cat": "address-typed", "at": [-101.34468, 20.68771], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "prolongación guillermo prieto 1056 irapuato", "cat": "address-typed", "at": [-101.35757, 20.67227], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Cerrada General Anaya 4, Irapuato", "cat": "address", "at": [-101.35459, 20.67227], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle antonio gomezanda 16 lagos de moreno", "cat": "address-typed", "at": [-101.94299, 21.34397], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Avenida José María Morelos y Pavón 678, 36545 Irapuato, Mexico", "cat": "address-full", "at": [-101.31629, 20.68827], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Coleadero 1515A, Irapuato", "cat": "address", "at": [-101.34125, 20.64926], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Ángel 1977, 36576 Irapuato, Mexico", "cat": "address-full", "at": [-101.3589, 20.6542], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle las Rosas 832, 36610 Irapuato, Mexico", "cat": "address-full", "at": [-101.36707, 20.69907], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Jacarandas Poniente 346, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.37062, 20.68364], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Dalia 211, Irapuato", "cat": "address", "at": [-101.37189, 20.65857], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Andador San Bernardino 74, Lagos de Moreno", "cat": "address", "at": [-101.92307, 21.37787], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Austral 225, 36590 Irapuato, Mexico", "cat": "address-full", "at": [-101.35088, 20.65311], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle andrés quintana roo 396 irapuato", "cat": "address-typed", "at": [-101.31088, 20.68641], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Durazno 101, 47440 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.9135, 21.35579], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle coleadero 1133 irapuato", "cat": "address-typed", "at": [-101.34489, 20.64891], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Matamoros 411, Irapuato", "cat": "address", "at": [-101.34138, 20.66795], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle benito juárez 1251 irapuato", "cat": "address-typed", "at": [-101.32275, 20.67948], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Pétalo 134, 36595 Irapuato, Mexico", "cat": "address-full", "at": [-101.33746, 20.64452], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle limón 778 irapuato", "cat": "address-typed", "at": [-101.3449, 20.6638], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Francisco I. Madero 291, Lagos de Moreno", "cat": "address", "at": [-101.93065, 21.35704], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle vergel 1663 irapuato", "cat": "address-typed", "at": [-101.36934, 20.65617], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel Vega 160, 36560 Irapuato, Mexico", "cat": "address-full", "at": [-101.35152, 20.66987], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Río Conchos 1669, 36630 Irapuato, Mexico", "cat": "address-full", "at": [-101.34813, 20.70168], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle higuera 959 irapuato", "cat": "address-typed", "at": [-101.34584, 20.66238], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Segovia 1431, 36610 Irapuato, Mexico", "cat": "address-full", "at": [-101.36931, 20.70124], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle zarzales 216 irapuato", "cat": "address-typed", "at": [-101.38264, 20.64812], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle josé maría morelos 55 lagos de moreno", "cat": "address-typed", "at": [-101.94144, 21.35036], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Doctor Roberto Rodríguez 1548, Irapuato", "cat": "address", "at": [-101.37186, 20.68853], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Bugambilia 971, 36595 Irapuato, Mexico", "cat": "address-full", "at": [-101.33418, 20.6456], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hacienda la Sauceda 766A, Lagos de Moreno", "cat": "address", "at": [-101.94399, 21.35735], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Avenida Editores 41, Lagos de Moreno", "cat": "address", "at": [-101.93369, 21.37084], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Torre Eiffel 37, 47490 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.91984, 21.35309], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Privada Saltillo 12, 36550 Irapuato, Mexico", "cat": "address-full", "at": [-101.36688, 20.66816], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "avenida mariano abasolo 1958 irapuato", "cat": "address-typed", "at": [-101.36584, 20.66558], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle san josé iturbide 1072 irapuato", "cat": "address-typed", "at": [-101.33697, 20.67598], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Teotihuacán 201, Irapuato", "cat": "address", "at": [-101.38574, 20.65497], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle san ángel 1332 irapuato", "cat": "address-typed", "at": [-101.35695, 20.65992], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Avenida de los Insurgentes 2180, 36555 Irapuato, Mexico", "cat": "address-full", "at": [-101.36359, 20.66232], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Circuito Laurel 769, Irapuato", "cat": "address", "at": [-101.33341, 20.64581], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle los Laureles 536B, Irapuato", "cat": "address", "at": [-101.35522, 20.71034], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle del country 267 irapuato", "cat": "address-typed", "at": [-101.36511, 20.67979], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Don Pedro de Marfil 13, Lagos de Moreno", "cat": "address", "at": [-101.94364, 21.34759], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Valencianita 338, 36822 Irapuato, Mexico", "cat": "address-full", "at": [-101.30414, 20.71485], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle durazno 419 irapuato", "cat": "address-typed", "at": [-101.3415, 20.66542], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle hacienda de san joaquín 152 irapuato", "cat": "address-typed", "at": [-101.33846, 20.6925], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle 27 de Octubre 593, 47430 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.91848, 21.36659], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "cerrada san vicente 297 irapuato", "cat": "address-typed", "at": [-101.38107, 20.6647], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle pedro vargas covarrubias 203 irapuato", "cat": "address-typed", "at": [-101.37841, 20.67202], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Francisco I. Madero 583A, 47400 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.93486, 21.35547], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Lola Beltrán 378, 36570 Irapuato, Mexico", "cat": "address-full", "at": [-101.3502, 20.66772], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Ermita 1209, Irapuato", "cat": "address", "at": [-101.35489, 20.66076], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Allende 135, Irapuato", "cat": "address", "at": [-101.34934, 20.67546], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle 27 de octubre 432 lagos de moreno", "cat": "address-typed", "at": [-101.91887, 21.36424], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Hidalgo 291, 36588 Irapuato, Mexico", "cat": "address-full", "at": [-101.34602, 20.66921], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Sándalo 1065, Irapuato", "cat": "address", "at": [-101.36921, 20.65207], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Independencia 52, Irapuato", "cat": "address", "at": [-101.33403, 20.59703], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Zaragoza 532, Irapuato", "cat": "address", "at": [-101.34038, 20.66969], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle la Pinta 248, Irapuato", "cat": "address", "at": [-101.33099, 20.66039], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle san próspero 1961 irapuato", "cat": "address-typed", "at": [-101.37481, 20.6626], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle río guanajuato 1629 irapuato", "cat": "address-typed", "at": [-101.34843, 20.70245], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle topacio 209 irapuato", "cat": "address-typed", "at": [-101.36491, 20.67491], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Fernando 393, 36566 Irapuato, Mexico", "cat": "address-full", "at": [-101.3573, 20.66551], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Celaya 725, 36510 Irapuato, Mexico", "cat": "address-full", "at": [-101.33978, 20.68149], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle José López Lira 1023, Irapuato", "cat": "address", "at": [-101.3706, 20.68587], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hermanos Licea 1464, Irapuato", "cat": "address", "at": [-101.36367, 20.66098], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Agustín Rivera 4, Lagos de Moreno", "cat": "address", "at": [-102.02469, 21.75557], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Boulevard Mariano J. García 1119, Irapuato", "cat": "address", "at": [-101.3627, 20.65492], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Rita Pérez de Moreno 35, Lagos de Moreno", "cat": "address", "at": [-101.93104, 21.36091], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Ortíz Tirado 638, Irapuato", "cat": "address", "at": [-101.35431, 20.66455], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Genaro Vázquez 51, Irapuato", "cat": "address", "at": [-101.33268, 20.68194], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Antonio Torres 168B, Irapuato", "cat": "address", "at": [-101.36567, 20.6713], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle hacienda de la gavia 578 irapuato", "cat": "address-typed", "at": [-101.33814, 20.69578], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle hacienda de temascatío 683 irapuato", "cat": "address-typed", "at": [-101.33413, 20.65247], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Barbiquejo 2744B, 36595 Irapuato, Mexico", "cat": "address-full", "at": [-101.34686, 20.64706], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel Ávila Camacho 1085, Irapuato", "cat": "address", "at": [-101.32482, 20.67862], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel Mendívil 647B, 36612 Irapuato, Mexico", "cat": "address-full", "at": [-101.37593, 20.69369], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle tulipán 172 lagos de moreno", "cat": "address-typed", "at": [-101.95138, 21.34686], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle del Country 291, 36690 Irapuato, Mexico", "cat": "address-full", "at": [-101.36509, 20.68014], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Granaditas 1653A, Irapuato", "cat": "address", "at": [-101.36467, 20.65518], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "avenida lázaro cárdenas 2042 irapuato", "cat": "address-typed", "at": [-101.34999, 20.68747], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Américo Vespucio 687, 36597 Irapuato, Mexico", "cat": "address-full", "at": [-101.34094, 20.6527], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Caracas 45, 36524 Irapuato, Mexico", "cat": "address-full", "at": [-101.363, 20.70602], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle josé maría morelos 36b irapuato", "cat": "address-typed", "at": [-101.30171, 20.65732], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Río Coatzacoalcos 308B, 36687 Irapuato, Mexico", "cat": "address-full", "at": [-101.3241, 20.69365], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Zacatecas 2215, 36526 Irapuato, Mexico", "cat": "address-full", "at": [-101.3699, 20.67064], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle pedro vargas covarrubias 469 irapuato", "cat": "address-typed", "at": [-101.37925, 20.67439], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle secretaría de gobernación 1024 irapuato", "cat": "address-typed", "at": [-101.34138, 20.65925], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Avenida Avenida División del Norte 242, Lagos de Moreno", "cat": "address", "at": [-101.93772, 21.36317], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Toronja 279, 36578 Irapuato, Mexico", "cat": "address-full", "at": [-101.35114, 20.66374], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Agustín de Iturbide 1516, 36568 Irapuato, Mexico", "cat": "address-full", "at": [-101.36283, 20.65923], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle del Pétalo 181, 36585 Irapuato, Mexico", "cat": "address-full", "at": [-101.33636, 20.66278], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Avellano 1655, Irapuato", "cat": "address", "at": [-101.36876, 20.65341], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Paso de la Muerte 2597B, Irapuato", "cat": "address", "at": [-101.34065, 20.64843], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Marquezas 203, Irapuato", "cat": "address", "at": [-101.35646, 20.66639], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calzada insurgentes poniente 430 irapuato", "cat": "address-typed", "at": [-101.35068, 20.66835], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Yácatas 322, Irapuato", "cat": "address", "at": [-101.32629, 20.68454], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Río Acaponeta 1675, 36630 Irapuato, Mexico", "cat": "address-full", "at": [-101.3479, 20.70093], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Vicente Vargas 46, 36557 Irapuato, Mexico", "cat": "address-full", "at": [-101.37174, 20.66418], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle camino al carrizal 1500 irapuato", "cat": "address-typed", "at": [-101.33164, 20.70064], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle las Rosas 82, Lagos de Moreno", "cat": "address", "at": [-101.92535, 21.37671], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle escaramuza 1324 irapuato", "cat": "address-typed", "at": [-101.34246, 20.64769], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle mariano jiménez 1138 irapuato", "cat": "address-typed", "at": [-101.36127, 20.66231], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Josefa Ortíz de Domínguez 93, 36821 Irapuato, Mexico", "cat": "address-full", "at": [-101.34464, 20.76465], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Torre la Dorada 99, 47490 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.91971, 21.35067], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Potrero 432, Irapuato", "cat": "address", "at": [-101.36301, 20.70014], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Alberto Albarrán 665, 36660 Irapuato, Mexico", "cat": "address-full", "at": [-101.34851, 20.68928], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "circuito hacienda de cortez 149 irapuato", "cat": "address-typed", "at": [-101.33726, 20.70422], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle arrecife 542 irapuato", "cat": "address-typed", "at": [-101.36724, 20.721], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Emiliano Zapata 20, Lagos de Moreno", "cat": "address", "at": [-101.82716, 21.46472], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle espuelas 2795 irapuato", "cat": "address-typed", "at": [-101.34188, 20.64634], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle río fuerte 251a irapuato", "cat": "address-typed", "at": [-101.32516, 20.69208], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Santa Carolina 353, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.37375, 20.68965], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle José María Galeana 76, 36821 Irapuato, Mexico", "cat": "address-full", "at": [-101.34474, 20.76419], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle emilio carranza 1163 irapuato", "cat": "address-typed", "at": [-101.35682, 20.68286], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle lola beltrán 369 irapuato", "cat": "address-typed", "at": [-101.35017, 20.66765], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Paseo de la Cumbre 4679, Irapuato", "cat": "address", "at": [-101.41205, 20.68647], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "privada santa mariana 1023 lagos de moreno", "cat": "address-typed", "at": [-101.94488, 21.34542], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle malinalco 2342 irapuato", "cat": "address-typed", "at": [-101.3635, 20.65005], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle 20 de Noviembre 229, Irapuato", "cat": "address", "at": [-101.34365, 20.67482], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle nicolás bravo 1367a lagos de moreno", "cat": "address-typed", "at": [-101.942, 21.34333], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle el pípila 524 irapuato", "cat": "address-typed", "at": [-101.34978, 20.66689], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle martín díaz 4078 irapuato", "cat": "address-typed", "at": [-101.37006, 20.69547], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "cerrada del indio 519a lagos de moreno", "cat": "address-typed", "at": [-101.93754, 21.35031], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Arquitecto Salvador de Alba 243, 47440 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.91467, 21.36529], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Patio de los Balcones 168, Irapuato", "cat": "address", "at": [-101.35695, 20.70332], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Concá 6, 36567 Irapuato, Mexico", "cat": "address-full", "at": [-101.36021, 20.6638], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Villa del Roble 129, 36643 Irapuato, Mexico", "cat": "address-full", "at": [-101.38059, 20.67775], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Balbuena 535, Irapuato", "cat": "address", "at": [-101.35592, 20.65647], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Fernando Amilpa 2227, 36644 Irapuato, Mexico", "cat": "address-full", "at": [-101.37694, 20.67411], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle paseo del ocaso 1511 irapuato", "cat": "address-typed", "at": [-101.41766, 20.6811], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Tepeyac 1003, 36580 Irapuato, Mexico", "cat": "address-full", "at": [-101.33592, 20.66617], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle José A. Sanabria 45, Irapuato", "cat": "address", "at": [-101.37125, 20.66276], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Lima 8, 47460 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.94776, 21.35342], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Francisco Villa 98, 36544 Irapuato, Mexico", "cat": "address-full", "at": [-101.30226, 20.66172], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Laguna 778, 36660 Irapuato, Mexico", "cat": "address-full", "at": [-101.35235, 20.69491], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Francisco I. Madero 755, Lagos de Moreno", "cat": "address", "at": [-101.93859, 21.35408], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Centro América 2446, 36650 Irapuato, Mexico", "cat": "address-full", "at": [-101.36421, 20.69067], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Campeche 472, 36520 Irapuato, Mexico", "cat": "address-full", "at": [-101.36969, 20.67301], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle humberto mariles 141 irapuato", "cat": "address-typed", "at": [-101.37438, 20.69424], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle la Pinta 259, 36585 Irapuato, Mexico", "cat": "address-full", "at": [-101.3309, 20.66048], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle palmira 1253 irapuato", "cat": "address-typed", "at": [-101.3663, 20.72196], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Tulipán 1228, 36568 Irapuato, Mexico", "cat": "address-full", "at": [-101.36388, 20.65516], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Villa los Arrayanes 229, Irapuato", "cat": "address", "at": [-101.37905, 20.67684], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle francisco ortíz 12 lagos de moreno", "cat": "address-typed", "at": [-102.02298, 21.75757], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Privada Mezquite 1358A, Irapuato", "cat": "address", "at": [-101.36723, 20.6538], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Ramón 141, 47410 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.92431, 21.37307], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle galeana 183 irapuato", "cat": "address-typed", "at": [-101.3481, 20.67049], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel M. Ponce 160, 36545 Irapuato, Mexico", "cat": "address-full", "at": [-101.31484, 20.69289], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle sauce 126 irapuato", "cat": "address-typed", "at": [-101.33735, 20.64828], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Casimiro Chowell I. 2377, Irapuato", "cat": "address", "at": [-101.36463, 20.66176], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle josé maría olvera 991 irapuato", "cat": "address-typed", "at": [-101.33809, 20.66423], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle de los Insurgentes 328, 36570 Irapuato, Mexico", "cat": "address-full", "at": [-101.35238, 20.66851], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Edison 83, 36630 Irapuato, Mexico", "cat": "address-full", "at": [-101.34518, 20.70137], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Castellón 1727, 36610 Irapuato, Mexico", "cat": "address-full", "at": [-101.37194, 20.70241], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle granjeros 477 irapuato", "cat": "address-typed", "at": [-101.37464, 20.65323], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manuel Acuña 430, Irapuato", "cat": "address", "at": [-101.35254, 20.67578], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Primo Verdad 446, Irapuato", "cat": "address", "at": [-101.3511, 20.67496], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Jalpam 137, Irapuato", "cat": "address", "at": [-101.35925, 20.66426], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle alhóndiga de granaditas 648 irapuato", "cat": "address-typed", "at": [-101.34661, 20.68453], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Río Guanajuato 1568, Irapuato", "cat": "address", "at": [-101.34906, 20.70252], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle brisa del bosque 1023 irapuato", "cat": "address-typed", "at": [-101.33602, 20.69123], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle la merced 27 lagos de moreno", "cat": "address-typed", "at": [-101.96189, 21.3332], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Avenida Independencia 1637, 36550 Irapuato, Mexico", "cat": "address-full", "at": [-101.3634, 20.66953], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle nicaragua 50 irapuato", "cat": "address-typed", "at": [-101.3666, 20.69087], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hawái 13523, Irapuato", "cat": "address", "at": [-101.34536, 20.65793], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Paseo de las Plazas 969, Irapuato", "cat": "address", "at": [-101.35972, 20.69968], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Andador de los Misterios 45, Lagos de Moreno", "cat": "address", "at": [-101.92405, 21.37755], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Cóndor 100A, 36558 Irapuato, Mexico", "cat": "address-full", "at": [-101.37695, 20.66686], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle bucareli 190 irapuato", "cat": "address-typed", "at": [-101.36689, 20.66726], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Circuito Abrevadero 328, Irapuato", "cat": "address", "at": [-101.36406, 20.70245], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Cerrada San Vicente 188, Irapuato", "cat": "address", "at": [-101.38148, 20.66461], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hacienda la Daga 235, 47460 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.9452, 21.35752], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle palmira 2042 irapuato", "cat": "address-typed", "at": [-101.36511, 20.72202], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle américo vespucio 533 irapuato", "cat": "address-typed", "at": [-101.34079, 20.65412], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle monterrey 1465 irapuato", "cat": "address-typed", "at": [-101.35287, 20.65867], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Plazuela Ferrocarrilero 596, Irapuato", "cat": "address", "at": [-101.36938, 20.66337], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Sandía 18, Lagos de Moreno", "cat": "address", "at": [-102.01691, 21.76091], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle emiliano zapata 39 lagos de moreno", "cat": "address-typed", "at": [-101.93235, 21.3198], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Zarzales 375, Irapuato", "cat": "address", "at": [-101.38391, 20.64914], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle saturno 2407 irapuato", "cat": "address-typed", "at": [-101.35295, 20.69421], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Juan de Retana 1525, Irapuato", "cat": "address", "at": [-101.36398, 20.65615], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Allende 361, 36821 Irapuato, Mexico", "cat": "address-full", "at": [-101.33977, 20.76919], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle s.e.p. 990 irapuato", "cat": "address-typed", "at": [-101.34201, 20.65916], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle vasco de quiroga 247 irapuato", "cat": "address-typed", "at": [-101.33239, 20.64994], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle mextitla 1592 irapuato", "cat": "address-typed", "at": [-101.3601, 20.65817], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Calleja del Aldabón 272, Irapuato", "cat": "address", "at": [-101.36826, 20.7088], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle 27 de Octubre 417, Lagos de Moreno", "cat": "address", "at": [-101.919, 21.36386], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Camino de las Calandrias 44, Irapuato", "cat": "address", "at": [-101.36007, 20.70197], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Manzanillo 254, 36515 Irapuato, Mexico", "cat": "address-full", "at": [-101.33075, 20.67414], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "cerrada puerto boca del río 153 irapuato", "cat": "address-typed", "at": [-101.32051, 20.68501], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Senegal 104, Lagos de Moreno", "cat": "address", "at": [-101.89492, 21.36069], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle San Crispín 170, 36558 Irapuato, Mexico", "cat": "address-full", "at": [-101.38185, 20.65841], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Hermion Larios 718, 47470 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.93432, 21.35046], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle cascada 1334 irapuato", "cat": "address-typed", "at": [-101.35231, 20.68957], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Sor Juana Inés de la Cruz 160A, Lagos de Moreno", "cat": "address", "at": [-101.89475, 21.36243], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle principe carlos 2517 irapuato", "cat": "address-typed", "at": [-101.36945, 20.69159], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "cerrada josé vasconcelos 169 irapuato", "cat": "address-typed", "at": [-101.38331, 20.64104], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Vicente 1135, Irapuato", "cat": "address", "at": [-101.37822, 20.66217], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Benito Juárez 327, 36544 Irapuato, Mexico", "cat": "address-full", "at": [-101.30213, 20.66146], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle división del norte 133 lagos de moreno", "cat": "address-typed", "at": [-101.9325, 21.3642], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "circuito océano 5351 irapuato", "cat": "address-typed", "at": [-101.36626, 20.72305], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle espuelas 2859 irapuato", "cat": "address-typed", "at": [-101.34197, 20.64576], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Gerardo Murillo 149A, Irapuato", "cat": "address", "at": [-101.38782, 20.64335], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle la Villita 30, Lagos de Moreno", "cat": "address", "at": [-101.92268, 21.37788], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Privada Perales 212, Irapuato", "cat": "address", "at": [-101.38452, 20.65739], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Felipe Mauna 8, 36821 Irapuato, Mexico", "cat": "address-full", "at": [-101.33542, 20.76275], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "privada isla norte 21 lagos de moreno", "cat": "address-typed", "at": [-101.9235, 21.39574], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Chicoasén 1226, Irapuato", "cat": "address", "at": [-101.34467, 20.69306], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle río grijalva 1648 lagos de moreno", "cat": "address-typed", "at": [-101.90573, 21.36778], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Emiliano Zapata 387, Irapuato", "cat": "address", "at": [-101.37377, 20.68359], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Francisco I. Madero 463, Lagos de Moreno", "cat": "address", "at": [-101.71261, 21.32592], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Paseo de la Colina 27, Lagos de Moreno", "cat": "address", "at": [-101.95226, 21.35849], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Privada Nuez de Castillo 143, Irapuato", "cat": "address", "at": [-101.33798, 20.6899], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Monterrey 1576, Irapuato", "cat": "address", "at": [-101.35324, 20.6578], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle División del Norte 2281B, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.36379, 20.68858], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "boulevard san roque 670 irapuato", "cat": "address-typed", "at": [-101.34039, 20.66489], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Antonio Torres 83, 36550 Irapuato, Mexico", "cat": "address-full", "at": [-101.36571, 20.67023], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Brisa de la Colina 685, Irapuato", "cat": "address", "at": [-101.33435, 20.69111], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Nuez de Castilla 166, Irapuato", "cat": "address", "at": [-101.33819, 20.69161], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Río San Fernando 1513, 36630 Irapuato, Mexico", "cat": "address-full", "at": [-101.34731, 20.69653], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Circuito Nardo 149, 36595 Irapuato, Mexico", "cat": "address-full", "at": [-101.33848, 20.64271], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Estanque 274, Irapuato", "cat": "address", "at": [-101.36927, 20.71148], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Mesa de los Caballos 152, Lagos de Moreno", "cat": "address", "at": [-101.9437, 21.3562], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle cuauhtémoc 426 irapuato", "cat": "address-typed", "at": [-101.35084, 20.67204], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Circuito Alcatraz 544, 36595 Irapuato, Mexico", "cat": "address-full", "at": [-101.33929, 20.64399], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Picacho 19, 47474 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.94437, 21.34948], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Río Hondo 351B, Irapuato", "cat": "address", "at": [-101.32381, 20.6926], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Acerina 321, 47463 Lagos de Moreno, Mexico", "cat": "address-full", "at": [-101.9468, 21.36062], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle agustín rivera 272 lagos de moreno", "cat": "address-typed", "at": [-101.93263, 21.35611], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Nicolás Bravo 750, Lagos de Moreno", "cat": "address", "at": [-101.93626, 21.35224], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Principe Alberto 1524, 36640 Irapuato, Mexico", "cat": "address-full", "at": [-101.36939, 20.69062], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Saltillo 2223, 36557 Irapuato, Mexico", "cat": "address-full", "at": [-101.37042, 20.6674], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Greenwich 177, 36615 Irapuato, Mexico", "cat": "address-full", "at": [-101.36152, 20.69715], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Rey Felipe II 872, 36570 Irapuato, Mexico", "cat": "address-full", "at": [-101.35752, 20.66405], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle 24 de febrero 107 lagos de moreno", "cat": "address-typed", "at": [-101.82826, 21.46719], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "Calle Chiapas 2156, 36520 Irapuato, Mexico", "cat": "address-full", "at": [-101.36982, 20.67425], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle santa rosa de lima 247 irapuato", "cat": "address-typed", "at": [-101.37345, 20.69232], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle San Pablo 401, 36815 Irapuato, Mexico", "cat": "address-full", "at": [-101.31171, 20.81208], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Villa Arboleda 171, 36643 Irapuato, Mexico", "cat": "address-full", "at": [-101.38078, 20.67804], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Centauro 1665, 36590 Irapuato, Mexico", "cat": "address-full", "at": [-101.35051, 20.65556], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Calle Jardín 305, Irapuato", "cat": "address", "at": [-101.38512, 20.64314], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "Privada Bosque Pinos 198, Lagos de Moreno", "cat": "address", "at": [-101.95793, 21.33232], "km": 0.3, "src": "register-held-out", "county": "Lagos de Moreno"}
+{"q": "calle vesubio 20 irapuato", "cat": "address-typed", "at": [-101.35754, 20.69505], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "calle islandia 687 irapuato", "cat": "address-typed", "at": [-101.34458, 20.6566], "km": 0.3, "src": "register-held-out", "county": "Irapuato"}
+{"q": "San Salvador Tizatlalli", "cat": "town-bare", "at": [-99.59083, 19.26028], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chiapa de Corzo", "cat": "town-bare", "at": [-93.01216, 16.7075], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Guadalupe", "cat": "town-bare", "at": [-100.25907, 25.67663], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Delicias", "cat": "town-bare", "at": [-105.47012, 28.19013], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Emiliano Zapata", "cat": "town-bare", "at": [-99.18373, 18.84103], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tlaquepaque", "cat": "town-bare", "at": [-103.29342, 20.64121], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Heroica Caborca", "cat": "town-bare", "at": [-112.15837, 30.71833], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Francisco Coacalco", "cat": "town-bare", "at": [-99.10448, 19.62962], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cholula", "cat": "town-bare", "at": [-98.30352, 19.06406], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Soledad de Graciano Sánchez", "cat": "town-bare", "at": [-100.93792, 22.18912], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tizimín", "cat": "town-bare", "at": [-88.15188, 21.14304], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cárdenas", "cat": "town-bare", "at": [-93.37559, 18.00135], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tlapacoyan", "cat": "town-bare", "at": [-97.21141, 19.96268], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Comalcalco", "cat": "town-bare", "at": [-93.22432, 18.26496], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Parras de la Fuente", "cat": "town-bare", "at": [-102.17808, 25.44185], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Iztapalapa", "cat": "town-bare", "at": [-99.06224, 19.35529], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "San Andrés Tuxtla", "cat": "town-bare", "at": [-95.21327, 18.4487], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Uriangato", "cat": "town-bare", "at": [-101.17875, 20.14162], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Valle Hermoso", "cat": "town-bare", "at": [-97.81272, 25.67317], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rioverde", "cat": "town-bare", "at": [-99.99488, 21.93115], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San José del Cabo", "cat": "town-bare", "at": [-109.70367, 23.05406], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Nuevo Laredo", "cat": "town-bare", "at": [-99.51639, 27.47629], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Martín Azcatepec", "cat": "town-bare", "at": [-98.97278, 19.68667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Heroica Ciudad de Juchitán de Zaragoza", "cat": "town-bare", "at": [-95.02181, 16.43375], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Hidalgo", "cat": "town-bare", "at": [-100.55502, 19.68957], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mexicali", "cat": "town-bare", "at": [-115.45446, 32.62781], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Zacatecas", "cat": "town-bare", "at": [-102.58141, 22.76843], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Lázaro Cárdenas", "cat": "town-bare", "at": [-102.19887, 17.96256], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Kanasín", "cat": "town-bare", "at": [-89.55822, 20.93485], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Los Reyes Acaquilpan", "cat": "town-bare", "at": [-98.97671, 19.35822], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Temixco", "cat": "town-bare", "at": [-99.22367, 18.84578], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chetumal", "cat": "town-bare", "at": [-88.30397, 18.51957], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pénjamo", "cat": "town-bare", "at": [-101.72403, 20.43134], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Montemorelos", "cat": "town-bare", "at": [-99.82933, 25.18897], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Nueva Rosita", "cat": "town-bare", "at": [-101.21746, 27.93712], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San José del Castillo", "cat": "town-bare", "at": [-103.23689, 20.51167], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ocotlán", "cat": "town-bare", "at": [-102.76832, 20.35116], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Zapopan", "cat": "town-bare", "at": [-103.38742, 20.72111], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Pijijiapan", "cat": "town-bare", "at": [-93.20938, 15.68618], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tlalpan", "cat": "town-bare", "at": [-99.16206, 19.29513], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Mérida", "cat": "town-bare", "at": [-89.62318, 20.967], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Agua Prieta", "cat": "town-bare", "at": [-109.54251, 31.3224], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tala", "cat": "town-bare", "at": [-103.70148, 20.65267], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gómez Palacio", "cat": "town-bare", "at": [-103.4996, 25.56871], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tepic", "cat": "town-bare", "at": [-104.89332, 21.50733], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Xochimilco", "cat": "town-bare", "at": [-99.10356, 19.25465], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Oaxaca", "cat": "town-bare", "at": [-96.72544, 17.06025], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Irapuato", "cat": "town-bare", "at": [-101.35577, 20.671], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Córdoba", "cat": "town-bare", "at": [-96.92559, 18.8842], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Morelia", "cat": "town-bare", "at": [-101.18443, 19.70078], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Uruapan", "cat": "town-bare", "at": [-102.05842, 19.41677], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Río Blanco", "cat": "town-bare", "at": [-97.156, 18.83036], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tecate", "cat": "town-bare", "at": [-116.63187, 32.566], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Xicotepec de Juárez", "cat": "town-bare", "at": [-97.96111, 20.27605], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Santa Rosalía de Camargo", "cat": "town-bare", "at": [-105.17158, 27.67891], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tlaxcala", "cat": "town-bare", "at": [-98.23846, 19.31777], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Isidro", "cat": "town-bare", "at": [-98.95056, 19.33972], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chihuahua", "cat": "town-bare", "at": [-106.08889, 28.63528], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "La Barca", "cat": "town-bare", "at": [-102.54198, 20.28988], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Coatepec", "cat": "town-bare", "at": [-96.96148, 19.45229], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Las Choapas", "cat": "town-bare", "at": [-94.09646, 17.91177], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Jerez de García Salinas", "cat": "town-bare", "at": [-102.98979, 22.6497], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Jesús María", "cat": "town-bare", "at": [-102.34333, 21.96111], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Manzanillo", "cat": "town-bare", "at": [-104.34214, 19.11695], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Xalisco", "cat": "town-bare", "at": [-104.8998, 21.44465], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Jerónimo Cuatro Vientos", "cat": "town-bare", "at": [-98.84167, 19.29306], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lerdo", "cat": "town-bare", "at": [-103.52485, 25.53611], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Teoloyucan", "cat": "town-bare", "at": [-99.18298, 19.74539], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Villaflores", "cat": "town-bare", "at": [-93.27006, 16.23377], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fuentes del Valle", "cat": "town-bare", "at": [-99.13861, 19.6325], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Hermosillo", "cat": "town-bare", "at": [-110.96677, 29.08874], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Ciudad de Villa de Álvarez", "cat": "town-bare", "at": [-103.73778, 19.26722], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cadereyta", "cat": "town-bare", "at": [-99.98333, 25.58333], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Heroica Guaymas", "cat": "town-bare", "at": [-110.89888, 27.91989], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad de Huajuapan de León", "cat": "town-bare", "at": [-97.77956, 17.80787], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ecatepec de Morelos", "cat": "town-bare", "at": [-99.04855, 19.60006], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "San Juan de los Lagos", "cat": "town-bare", "at": [-102.33036, 21.24893], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Azcapotzalco", "cat": "town-bare", "at": [-99.18594, 19.48698], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tepeji del Río de Ocampo", "cat": "town-bare", "at": [-99.34229, 19.90546], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tepotzotlán", "cat": "town-bare", "at": [-99.22333, 19.7137], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ixmiquilpan", "cat": "town-bare", "at": [-99.21848, 20.484], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Nezahualcoyotl", "cat": "town-bare", "at": [-99.01483, 19.40061], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Colonia del Sol", "cat": "town-bare", "at": [-109.92655, 22.91273], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nuevo Casas Grandes", "cat": "town-bare", "at": [-107.91166, 30.41552], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Jiutepec", "cat": "town-bare", "at": [-99.17778, 18.88139], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Navojoa", "cat": "town-bare", "at": [-109.44345, 27.07057], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Miguel Hidalgo", "cat": "town-bare", "at": [-99.20024, 19.43411], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Villahermosa", "cat": "town-bare", "at": [-92.93928, 17.98625], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Mante", "cat": "town-bare", "at": [-98.97172, 22.74277], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Moroleón", "cat": "town-bare", "at": [-101.1908, 20.13027], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tlapa de Comonfort", "cat": "town-bare", "at": [-98.58239, 17.54626], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Huejutla de Reyes", "cat": "town-bare", "at": [-98.41944, 21.14], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Taxco de Alarcón", "cat": "town-bare", "at": [-99.60512, 18.55708], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Los Mochis", "cat": "town-bare", "at": [-108.99825, 25.79097], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tepatitlán de Morelos", "cat": "town-bare", "at": [-102.76347, 20.81692], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mazatlán", "cat": "town-bare", "at": [-106.41885, 23.22163], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Zumpango", "cat": "town-bare", "at": [-99.09946, 19.7967], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lagos de Moreno", "cat": "town-bare", "at": [-101.93311, 21.35875], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Naucalpan de Juárez", "cat": "town-bare", "at": [-99.23963, 19.47851], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Tierra Blanca", "cat": "town-bare", "at": [-96.35912, 18.44771], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cadereyta Jiménez", "cat": "town-bare", "at": [-100.00095, 25.59051], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Huixquilucan", "cat": "town-bare", "at": [-99.35016, 19.35985], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Túxpam de Rodríguez Cano", "cat": "town-bare", "at": [-97.40805, 20.95777], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Heróica Zitácuaro", "cat": "town-bare", "at": [-100.35639, 19.43657], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chicoloapan de Juárez", "cat": "town-bare", "at": [-98.90183, 19.41671], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Umán", "cat": "town-bare", "at": [-89.74798, 20.88149], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Miguel Zinacantepec", "cat": "town-bare", "at": [-99.7351, 19.28452], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tecomán", "cat": "town-bare", "at": [-103.87713, 18.91614], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad del Carmen", "cat": "town-bare", "at": [-91.82991, 18.64592], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mexico City", "cat": "town-bare", "at": [-99.12766, 19.42847], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Empalme", "cat": "town-bare", "at": [-110.81411, 27.96166], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cozumel", "cat": "town-bare", "at": [-86.94272, 20.50038], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Luis Potosí", "cat": "town-bare", "at": [-100.97135, 22.15234], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Tuxtepec", "cat": "town-bare", "at": [-96.12535, 18.0883], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ojo de Agua", "cat": "town-bare", "at": [-99.01, 19.68028], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Coatzacoalcos", "cat": "town-bare", "at": [-94.4447, 18.14905], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Magdalena Contreras", "cat": "town-bare", "at": [-99.21118, 19.33212], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Jardines de la Silla", "cat": "town-bare", "at": [-100.18778, 25.62944], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Huamantla", "cat": "town-bare", "at": [-97.9252, 19.31451], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Celaya", "cat": "town-bare", "at": [-100.81399, 20.52181], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ocosingo", "cat": "town-bare", "at": [-92.09349, 16.90634], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fresnillo", "cat": "town-bare", "at": [-102.86785, 23.1749], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Acapulco de Juárez", "cat": "town-bare", "at": [-99.90891, 16.84942], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Matamoros", "cat": "town-bare", "at": [-103.2285, 25.52699], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Guzmán", "cat": "town-bare", "at": [-103.46383, 19.70413], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Puerto Vallarta", "cat": "town-bare", "at": [-105.23018, 20.617], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Rosarito", "cat": "town-bare", "at": [-117.04645, 32.36044], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "La Piedad de Cabadas", "cat": "town-bare", "at": [-102.02251, 20.34107], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tepexpan", "cat": "town-bare", "at": [-98.93654, 19.61372], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Apizaco", "cat": "town-bare", "at": [-98.14358, 19.41333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ixtapaluca", "cat": "town-bare", "at": [-98.88421, 19.31334], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Melchor Ocampo", "cat": "town-bare", "at": [-99.14253, 19.71013], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fraccionamiento Real Palmas", "cat": "town-bare", "at": [-100.15972, 25.90417], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ciudad General Escobedo", "cat": "town-bare", "at": [-100.31767, 25.79663], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Pedro", "cat": "town-bare", "at": [-103.21667, 25.43333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ramos Arizpe", "cat": "town-bare", "at": [-100.94742, 25.53928], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Yautepec", "cat": "town-bare", "at": [-99.06715, 18.88188], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Playa del Carmen", "cat": "town-bare", "at": [-87.07987, 20.6274], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Santa Catarina", "cat": "town-bare", "at": [-100.45813, 25.67325], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Apodaca", "cat": "town-bare", "at": [-100.18911, 25.78143], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tijuana", "cat": "town-bare", "at": [-117.00371, 32.5027], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Guanajuato", "cat": "town-bare", "at": [-101.2591, 21.01858], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Esperanza", "cat": "town-bare", "at": [-109.93119, 27.58046], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paraiso", "cat": "town-bare", "at": [-93.21406, 18.40116], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Juventino Rosas", "cat": "town-bare", "at": [-100.9952, 20.6435], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Atlixco", "cat": "town-bare", "at": [-98.43613, 18.90815], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Amozoc de Mota", "cat": "town-bare", "at": [-98.045, 19.04611], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Luis Río Colorado", "cat": "town-bare", "at": [-114.77037, 32.4555], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ixtapa-Zihuatanejo", "cat": "town-bare", "at": [-101.55212, 17.64344], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Reynosa", "cat": "town-bare", "at": [-98.28456, 26.08005], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "El Gigante", "cat": "village-bare", "at": [-100.45, 19.97139], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kimbila", "cat": "village-bare", "at": [-89.1247, 20.93403], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cuitzitán", "cat": "village-bare", "at": [-101.64942, 19.36157], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saín Bajo", "cat": "village-bare", "at": [-103.17447, 23.61627], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Martín Chamizal", "cat": "village-bare", "at": [-91.60735, 17.26525], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Juan Tizahuapan", "cat": "village-bare", "at": [-98.66627, 20.05061], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Santa María Tecuanulco", "cat": "village-bare", "at": [-98.76323, 19.50269], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tlachichuca", "cat": "town-bare", "at": [-97.41915, 19.11485], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tanhuato de Guerrero", "cat": "town-bare", "at": [-102.32813, 20.28492], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tezuapan (San Isidro)", "cat": "village-bare", "at": [-97.405, 18.76361], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Miguelito", "cat": "village-bare", "at": [-100.58615, 21.05986], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bustamante", "cat": "village-bare", "at": [-99.75776, 23.43581], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Argentina Dos", "cat": "village-bare", "at": [-107.42944, 24.71722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Santo Domingo del Río", "cat": "village-bare", "at": [-96.54752, 18.03673], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Victoria (La Peñita)", "cat": "village-bare", "at": [-97.3725, 20.93694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Las Lomas", "cat": "village-bare", "at": [-98.69662, 21.6348], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paso de Núñez (Buenavista)", "cat": "village-bare", "at": [-100.94667, 18.89472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guadalupe Victoria", "cat": "village-bare", "at": [-97.56259, 20.37851], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Colipa", "cat": "village-bare", "at": [-96.72713, 19.92323], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Ambrosio Texantla", "cat": "village-bare", "at": [-98.25688, 19.35565], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tekat", "cat": "village-bare", "at": [-89.4737, 21.09677], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ixtlahuaca de Rayón", "cat": "town-bare", "at": [-99.76694, 19.56889], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cerro del Aire", "cat": "village-bare", "at": [-97.20438, 16.11012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Mateo Ayecac", "cat": "village-bare", "at": [-98.39466, 19.27898], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Miguel Contla", "cat": "town-bare", "at": [-98.1325, 19.36111], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cuesta Amarilla", "cat": "village-bare", "at": [-95.23389, 18.34667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Palos Altos", "cat": "village-bare", "at": [-100.27397, 18.37097], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Manchoc", "cat": "village-bare", "at": [-98.69278, 21.34389], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Huimanguillo", "cat": "town-bare", "at": [-93.38902, 17.83498], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hidalgo", "cat": "village-bare", "at": [-103.14015, 25.49028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cuatode", "cat": "village-bare", "at": [-96.51898, 15.7327], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Estación Corralejo", "cat": "village-bare", "at": [-101.61639, 20.47], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gómez Farías", "cat": "village-bare", "at": [-99.15538, 23.04726], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Ciénega", "cat": "village-bare", "at": [-100.32751, 21.0414], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cerro Misopa", "cat": "village-bare", "at": [-92.51972, 17.55444], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Puctla", "cat": "village-bare", "at": [-98.47558, 18.55993], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Las Piedras", "cat": "village-bare", "at": [-103.58024, 25.50242], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Recodo de San José Axalco", "cat": "village-bare", "at": [-98.90278, 19.20278], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nuevo México", "cat": "village-bare", "at": [-93.58028, 17.20778], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Coatepec", "cat": "village-bare", "at": [-98.55987, 18.66754], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dulces Nombres", "cat": "village-bare", "at": [-100.08555, 25.72791], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Felipe Tepemaxalco", "cat": "village-bare", "at": [-98.63056, 18.73694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Santa Rosa", "cat": "village-bare", "at": [-100.92442, 20.56616], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San José de Tapia", "cat": "village-bare", "at": [-96.95389, 18.84722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arroyo del Potrero", "cat": "village-bare", "at": [-97.06554, 20.14547], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Puente Madera", "cat": "village-bare", "at": [-95.18156, 16.37303], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rancho Nuevo", "cat": "village-bare", "at": [-99.36806, 18.55083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Temaxcalapa", "cat": "village-bare", "at": [-99.68771, 18.42803], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nicolás Bravo", "cat": "village-bare", "at": [-97.25722, 19.88806], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Playa Chica", "cat": "village-bare", "at": [-96.51833, 18.06139], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San José del Arenal", "cat": "village-bare", "at": [-99.70839, 18.86632], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Juan Jaripeo", "cat": "village-bare", "at": [-100.76112, 20.00528], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Betania", "cat": "village-bare", "at": [-92.52194, 16.60639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oriente Medio Día", "cat": "village-bare", "at": [-97.48361, 20.27528], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Colonia Libertad", "cat": "village-bare", "at": [-97.05639, 15.86889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Progreso", "cat": "village-bare", "at": [-97.36472, 20.01917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Isidro de la Estacada", "cat": "village-bare", "at": [-100.68473, 21.14746], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Rafael Tecario", "cat": "village-bare", "at": [-101.50619, 19.21163], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Hiedra", "cat": "village-bare", "at": [-99.33209, 19.48153], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Ramón", "cat": "village-bare", "at": [-102.42828, 23.15077], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tepich", "cat": "village-bare", "at": [-88.25694, 20.24212], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Álvaro Obregón", "cat": "town-bare", "at": [-92.37775, 14.92299], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cuilonia Nuevo", "cat": "village-bare", "at": [-94.91447, 18.1548], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fraccionamiento Real de San Pablo", "cat": "village-bare", "at": [-99.64861, 19.38944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San José", "cat": "village-bare", "at": [-99.11417, 17.27639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Rinconada", "cat": "village-bare", "at": [-102.28807, 20.04296], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Recodo", "cat": "village-bare", "at": [-105.3428, 22.52216], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guadalupe Victoria", "cat": "village-bare", "at": [-98.18167, 16.75611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Alfredo V. Bonfil", "cat": "village-bare", "at": [-98.2401, 25.56182], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sanctórum", "cat": "village-bare", "at": [-98.47156, 19.49333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arroyo del Soldado (Arroyo del Obispo)", "cat": "village-bare", "at": [-95.77861, 18.31583], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San José Tlacuitlapan", "cat": "village-bare", "at": [-97.62538, 18.70763], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Isidro Buenavista", "cat": "village-bare", "at": [-100.4491, 20.78819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cofradía de San José", "cat": "village-bare", "at": [-100.45361, 19.585], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ocuituco", "cat": "village-bare", "at": [-98.77494, 18.87807], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Ceiba", "cat": "village-bare", "at": [-97.27537, 20.77076], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Miguel Hidalgo (Zacalapa)", "cat": "village-bare", "at": [-93.21083, 17.13194], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Olextla de Juárez", "cat": "village-bare", "at": [-98.19028, 19.21333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paso de Pirules", "cat": "village-bare", "at": [-101.29972, 20.95028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cañada de Negros", "cat": "village-bare", "at": [-101.92056, 20.92688], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cruz Verde II", "cat": "village-bare", "at": [-98.29444, 16.69806], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vicente Guerrero", "cat": "village-bare", "at": [-98.49034, 19.42206], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Playas del Rosario", "cat": "town-bare", "at": [-92.93243, 17.85289], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Banderas", "cat": "village-bare", "at": [-97.39361, 20.99083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guadalupe Piletas", "cat": "village-bare", "at": [-97.41554, 18.81832], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Reforma", "cat": "village-bare", "at": [-103.37483, 25.71991], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guadalupe Victoria", "cat": "village-bare", "at": [-92.87903, 15.50575], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Remojadas", "cat": "village-bare", "at": [-96.38888, 19.08012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cantioc", "cat": "village-bare", "at": [-92.40694, 17.26222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Nueva Victoria", "cat": "village-bare", "at": [-95.25806, 18.65639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Macutzio", "cat": "village-bare", "at": [-100.355, 19.49917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Porvenir", "cat": "village-bare", "at": [-96.21625, 18.15473], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zimatlán", "cat": "village-bare", "at": [-97.83186, 16.93835], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Palmar", "cat": "village-bare", "at": [-97.05306, 19.13972], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Babilonia", "cat": "village-bare", "at": [-91.99134, 17.48079], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Francisco Logueche", "cat": "village-bare", "at": [-96.37753, 16.3537], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Miguel Copala", "cat": "village-bare", "at": [-97.92919, 17.06138], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los Reyes Acatlixhuayan", "cat": "village-bare", "at": [-98.88262, 19.20928], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los Charcos", "cat": "village-bare", "at": [-102.40766, 20.26559], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los Corazones", "cat": "village-bare", "at": [-94.07391, 16.21026], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Metapa de Domínguez", "cat": "village-bare", "at": [-92.1914, 14.83638], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fraccionamiento los Ángeles", "cat": "town-bare", "at": [-106.33, 23.18833], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chietla", "cat": "town-bare", "at": [-98.57889, 18.52028], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Quemada", "cat": "village-bare", "at": [-102.814, 23.51145], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los López", "cat": "village-bare", "at": [-100.78694, 20.93333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Frontera", "cat": "town-bare", "at": [-92.6453, 18.54326], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "El Puente", "cat": "village-bare", "at": [-99.4036, 17.15468], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Pinta", "cat": "village-bare", "at": [-103.2645, 25.9026], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Las Tortugas (Emiliano Zapata)", "cat": "village-bare", "at": [-101.41361, 20.14028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Providencia", "cat": "village-bare", "at": [-102.62933, 20.30269], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Nicolás de la Condesa", "cat": "village-bare", "at": [-100.78177, 20.23364], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Xiquila", "cat": "village-bare", "at": [-97.19389, 18.71], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Yaxcopoil", "cat": "village-bare", "at": [-89.72231, 20.74545], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Tejocote (El Domingo)", "cat": "village-bare", "at": [-100.915, 21.67611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Francisco I. Madero", "cat": "village-bare", "at": [-93.20463, 18.33402], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Tejar", "cat": "town-bare", "at": [-96.16089, 19.07497], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cosoleacaque", "cat": "town-bare", "at": [-94.6359, 17.99913], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ignacio Zaragoza", "cat": "village-bare", "at": [-97.60306, 17.03611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ticimul", "cat": "village-bare", "at": [-89.68362, 20.88092], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cerrito de la Cruz", "cat": "village-bare", "at": [-102.27217, 22.65692], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nuevo San Joaquín", "cat": "village-bare", "at": [-91.75806, 17.27833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tepeica", "cat": "village-bare", "at": [-97.09194, 18.52722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Purísima", "cat": "village-bare", "at": [-100.50222, 19.9925], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Salón de Actos (Ampliación Cuarenta y Siete)", "cat": "village-bare", "at": [-105.54861, 28.4975], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Heroica Villa de San Blas Atempa", "cat": "town-bare", "at": [-95.22711, 16.32608], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aldama", "cat": "town-bare", "at": [-98.07523, 22.92096], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Coahuayutla de Guerrero", "cat": "village-bare", "at": [-101.7355, 18.31515], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Molino", "cat": "village-bare", "at": [-97.75227, 17.77536], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Purísima (Buenavista)", "cat": "village-bare", "at": [-99.81167, 20.24222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Antonio de Morales", "cat": "village-bare", "at": [-100.91, 20.58085], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Río Laja", "cat": "village-bare", "at": [-100.92303, 21.20323], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Llano del Compromiso", "cat": "village-bare", "at": [-99.47917, 19.25472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zacatepec", "cat": "village-bare", "at": [-97.99028, 16.76369], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cerro Verde", "cat": "village-bare", "at": [-97.75189, 20.3402], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cruz del Milagro", "cat": "village-bare", "at": [-95.01083, 17.90833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Antonio", "cat": "village-bare", "at": [-99.51139, 19.415], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Teupan (Piedras Negras)", "cat": "village-bare", "at": [-99.69722, 19.93917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Benito Juárez", "cat": "village-bare", "at": [-98.02685, 22.49048], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Zacatal", "cat": "village-bare", "at": [-96.28646, 18.9498], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Curimeo", "cat": "village-bare", "at": [-101.69542, 20.0206], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aconchi", "cat": "village-bare", "at": [-110.22479, 29.8262], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Picacho", "cat": "village-bare", "at": [-100.63642, 20.71126], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ostuacán", "cat": "village-bare", "at": [-93.33629, 17.40691], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Santa Cruz Huitzizilapan", "cat": "village-bare", "at": [-99.44806, 19.39694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arroyos", "cat": "village-bare", "at": [-100.9052, 22.05455], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Octaviano López", "cat": "village-bare", "at": [-105.03306, 27.0025], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belisario Domínguez", "cat": "village-bare", "at": [-92.66053, 16.89186], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "El Copetillo", "cat": "village-bare", "at": [-102.00139, 22.14333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cruztón", "cat": "village-bare", "at": [-92.5275, 17.05556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ciendabajo (Hacienda de Abajo)", "cat": "village-bare", "at": [-99.78222, 19.275], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "99129", "cat": "postcode", "at": [-103.72612, 23.53191], "km": 0.5, "src": "built-postcodes"}
+{"q": "50455", "cat": "postcode", "at": [-99.88261, 19.79891], "km": 0.5, "src": "built-postcodes"}
+{"q": "48155", "cat": "postcode", "at": [-104.5, 20.15], "km": 0.5, "src": "built-postcodes"}
+{"q": "98429", "cat": "postcode", "at": [-103.0293, 23.83676], "km": 0.5, "src": "built-postcodes"}
+{"q": "15460", "cat": "postcode", "at": [-99.10384, 19.43905], "km": 0.5, "src": "built-postcodes"}
+{"q": "20126", "cat": "postcode", "at": [-102.26759, 21.93057], "km": 0.5, "src": "built-postcodes"}
+{"q": "41204", "cat": "postcode", "at": [-98.5662, 17.73951], "km": 0.5, "src": "built-postcodes"}
+{"q": "57000", "cat": "postcode", "at": [-99.00386, 19.40638], "km": 0.5, "src": "built-postcodes"}
+{"q": "96315", "cat": "postcode", "at": [-94.68435, 17.84132], "km": 0.5, "src": "built-postcodes"}
+{"q": "12100", "cat": "postcode", "at": [-98.99472, 19.21809], "km": 0.5, "src": "built-postcodes"}
+{"q": "11479", "cat": "postcode", "at": [-99.1893, 19.4488], "km": 0.5, "src": "built-postcodes"}
+{"q": "74358", "cat": "postcode", "at": [-98.38323, 18.95778], "km": 0.5, "src": "built-postcodes"}
+{"q": "23252", "cat": "postcode", "at": [-110.2626, 23.7062], "km": 0.5, "src": "built-postcodes"}
+{"q": "49470", "cat": "postcode", "at": [-103.1463, 20.0573], "km": 0.5, "src": "built-postcodes"}
+{"q": "05030", "cat": "postcode", "at": [-99.29689, 19.35944], "km": 0.5, "src": "built-postcodes"}
+{"q": "33390", "cat": "postcode", "at": [-108.29093, 27.44233], "km": 0.5, "src": "built-postcodes"}
+{"q": "39126", "cat": "postcode", "at": [-99.5561, 17.3298], "km": 0.5, "src": "built-postcodes"}
+{"q": "69409", "cat": "postcode", "at": [-98.1431, 17.5397], "km": 0.5, "src": "built-postcodes"}
+{"q": "68333", "cat": "postcode", "at": [-96.14661, 18.05842], "km": 0.5, "src": "built-postcodes"}
+{"q": "90308", "cat": "postcode", "at": [-98.1364, 19.4378], "km": 0.5, "src": "built-postcodes"}
+{"q": "56330", "cat": "postcode", "at": [-98.94299, 19.41596], "km": 0.5, "src": "built-postcodes"}
+{"q": "94277", "cat": "postcode", "at": [-96.13611, 19.03447], "km": 0.5, "src": "built-postcodes"}
+{"q": "44290", "cat": "postcode", "at": [-103.33097, 20.70245], "km": 0.5, "src": "built-postcodes"}
+{"q": "07170", "cat": "postcode", "at": [-99.1328, 19.55183], "km": 0.5, "src": "built-postcodes"}
+{"q": "63413", "cat": "postcode", "at": [-105.37806, 22.53377], "km": 0.5, "src": "built-postcodes"}
+{"q": "73466", "cat": "postcode", "at": [-97.63996, 19.93708], "km": 0.5, "src": "built-postcodes"}
+{"q": "25336", "cat": "postcode", "at": [-101.12263, 24.88093], "km": 0.5, "src": "built-postcodes"}
+{"q": "91113", "cat": "postcode", "at": [-96.91387, 19.56463], "km": 0.5, "src": "built-postcodes"}
+{"q": "70207", "cat": "postcode", "at": [-96.0778, 16.9326], "km": 0.5, "src": "built-postcodes"}
+{"q": "80088", "cat": "postcode", "at": [-107.35546, 24.80506], "km": 0.5, "src": "built-postcodes"}
+{"q": "97367", "cat": "postcode", "at": [-90.39641, 20.86084], "km": 0.5, "src": "built-postcodes"}
+{"q": "04410", "cat": "postcode", "at": [-99.13297, 19.33865], "km": 0.5, "src": "built-postcodes"}
+{"q": "85095", "cat": "postcode", "at": [-109.92801, 27.43905], "km": 0.5, "src": "built-postcodes"}
+{"q": "08010", "cat": "postcode", "at": [-99.08872, 19.39315], "km": 0.5, "src": "built-postcodes"}
+{"q": "86200", "cat": "postcode", "at": [-93.06317, 18.17603], "km": 0.5, "src": "built-postcodes"}
+{"q": "76434", "cat": "postcode", "at": [-99.56602, 21.36575], "km": 0.5, "src": "built-postcodes"}
+{"q": "78434", "cat": "postcode", "at": [-100.94028, 22.17358], "km": 0.5, "src": "built-postcodes"}
+{"q": "27412", "cat": "postcode", "at": [-103.35736, 25.594], "km": 0.5, "src": "built-postcodes"}
+{"q": "83370", "cat": "postcode", "at": [-110.72035, 29.45126], "km": 0.5, "src": "built-postcodes"}
+{"q": "26435", "cat": "postcode", "at": [-100.7777, 28.9847], "km": 0.5, "src": "built-postcodes"}
+{"q": "52143", "cat": "postcode", "at": [-99.58855, 19.2287], "km": 0.5, "src": "built-postcodes"}
+{"q": "67119", "cat": "postcode", "at": [-100.2184, 25.69601], "km": 0.5, "src": "built-postcodes"}
+{"q": "77302", "cat": "postcode", "at": [-87.48551, 21.10765], "km": 0.5, "src": "built-postcodes"}
+{"q": "75125", "cat": "postcode", "at": [-97.76597, 19.15325], "km": 0.5, "src": "built-postcodes"}
+{"q": "53124", "cat": "postcode", "at": [-99.26976, 19.51219], "km": 0.5, "src": "built-postcodes"}
+{"q": "88303", "cat": "postcode", "at": [-99.05953, 26.29073], "km": 0.5, "src": "built-postcodes"}
+{"q": "92005", "cat": "postcode", "at": [-98.3014, 22.1454], "km": 0.5, "src": "built-postcodes"}
+{"q": "32450", "cat": "postcode", "at": [-106.41568, 31.72333], "km": 0.5, "src": "built-postcodes"}
+{"q": "13093", "cat": "postcode", "at": [-99.00815, 19.25693], "km": 0.5, "src": "built-postcodes"}
+{"q": "65076", "cat": "postcode", "at": [-100.4104, 27.1714], "km": 0.5, "src": "built-postcodes"}
+{"q": "71202", "cat": "postcode", "at": [-97.1588, 16.7077], "km": 0.5, "src": "built-postcodes"}
+{"q": "03100", "cat": "postcode", "at": [-99.16795, 19.38386], "km": 0.5, "src": "built-postcodes"}
+{"q": "47129", "cat": "postcode", "at": [-102.46467, 21.17746], "km": 0.5, "src": "built-postcodes"}
+{"q": "21340", "cat": "postcode", "at": [-115.4739, 32.6182], "km": 0.5, "src": "built-postcodes"}
+{"q": "79256", "cat": "postcode", "at": [-99.09815, 21.88768], "km": 0.5, "src": "built-postcodes"}
+{"q": "40500", "cat": "postcode", "at": [-100.28207, 18.31761], "km": 0.5, "src": "built-postcodes"}
+{"q": "54075", "cat": "postcode", "at": [-99.19171, 19.51981], "km": 0.5, "src": "built-postcodes"}
+{"q": "51013", "cat": "postcode", "at": [-100.11792, 19.41743], "km": 0.5, "src": "built-postcodes"}
+{"q": "89130", "cat": "postcode", "at": [-97.86185, 22.24652], "km": 0.5, "src": "built-postcodes"}
+{"q": "45490", "cat": "postcode", "at": [-103.0447, 21.0086], "km": 0.5, "src": "built-postcodes"}
