@@ -197,6 +197,15 @@ class Settings:
     willhaben_max_pages: int = 2
     pace_willhaben_s: float = 4.0
     transports_willhaben: tuple[str, ...] = ("direct", "proxyempire")
+    # Otodom (Poland): its website's own GraphQL search (POST www.otodom.pl/api/query, unifiedSearchAds) with the
+    # cell as a GeoJSON polygon, newest first; each advert carries its point. Up to otodom_max_pages pages of
+    # otodom_page_size flats (72 is the most it returns), then one page of houses. robots.txt disallows /api/query,
+    # so the same strict limits as every scraped portal
+    budget_otodom: int = 150
+    otodom_page_size: int = 72
+    otodom_max_pages: int = 2
+    pace_otodom_s: float = 4.0
+    transports_otodom: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -546,6 +555,15 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["willhaben"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Poland (about the country's bounds plus a margin: pipeline/hah/regions/pl.py has the ring). Otodom, to rent and
+    # for sale: the newest homes in the cell, each at its own point (adapters/otodom.py).
+    "pl": RegionConfig(
+        id="pl",
+        bbox=(14.0, 48.9, 24.25, 55.0),
+        adapters=["otodom"],
+        redfin_market=None,
+        currency="PLN",
     ),
 }
 

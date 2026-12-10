@@ -712,7 +712,7 @@ def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[di
         with open(ap_mod.cache_dir() / ap.source.key, encoding="utf-8", newline="") as f:
             rows = ({k.upper(): v for k, v in r.items()} for r in csv.DictReader(f))
             points, _ = ap_mod.parse_rows((r for r in rows if held(r)), "openaddresses", country.bbox)
-    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at"}
+    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at", "pl"}
     before_town = getattr(country.postcode, "position", "end") == "before-town"
     out = []
     for street, number, city, code, lon, lat in rng.sample(points, min(n, len(points))):
@@ -741,6 +741,8 @@ COUNTRIES = {
     "cz": lambda: country_cases("cz", "CZ", show=_spaced(3)),
     "ch": lambda: country_cases("ch", "CH", bbox=[5.9, 45.8, 10.5, 47.85]),
     "at": lambda: country_cases("at", "AT", bbox=[9.5, 46.37, 17.17, 49.02]),
+    # codes written "00-001"
+    "pl": lambda: country_cases("pl", "PL", places=300, bbox=[14.1, 49.0, 24.15, 54.84], show=lambda k: f"{k[:2]}-{k[2:]}" if len(k) == 5 else k),
     "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     # the islands too; the box stops at the borders (Valka and Ivangorod are in the ring, not the index's towns)

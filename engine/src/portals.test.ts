@@ -267,3 +267,26 @@ describe("Imovirtual (Portugal)", () => {
     expect(link.url.split("geometry=")[1].length).toBeLessThanOrEqual(1500);
   });
 });
+
+describe("Otodom (Poland)", () => {
+  // the box of central Warsaw fetched on 2026-12-10
+  const box: Position[] = [[20.99, 52.225], [21.03, 52.225], [21.03, 52.245], [20.99, 52.245], [20.99, 52.225]];
+  test("the area as a polyline, latitude first and closed, on the whole country's results; rent and buy", () => {
+    const [rent] = areaLinks([box], { channel: "rent", propertyType: "any" }, ["otodom"]);
+    const url = new URL(rent.url);
+    expect(url.origin + url.pathname).toBe("https://www.otodom.pl/pl/wyniki/wynajem/mieszkanie/cala-polska");
+    expect(polyline.decode(url.searchParams.get("geometry")!)).toEqual(box.map(([lon, lat]) => [lat, lon]));
+    const [buy] = areaLinks([box], { channel: "buy", propertyType: "houses" }, ["otodom"]);
+    expect(new URL(buy.url).pathname).toBe("/pl/wyniki/sprzedaz/dom/cala-polska");
+  });
+
+  test("a big area is simplified to fit the budget", () => {
+    const ring: Position[] = Array.from({ length: 2000 }, (_, i) => {
+      const a = (i / 2000) * 2 * Math.PI;
+      const r = 0.05 * (1 + 0.2 * Math.sin(17 * a));
+      return [21.0 + r * Math.cos(a), 52.23 + 0.62 * r * Math.sin(a)];
+    });
+    const [link] = areaLinks([[...ring, ring[0]]], { channel: "rent", propertyType: "any" }, ["otodom"]);
+    expect(link.url.split("geometry=")[1].length).toBeLessThanOrEqual(1500);
+  });
+});
