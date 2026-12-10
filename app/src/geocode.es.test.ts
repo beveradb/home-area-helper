@@ -31,13 +31,15 @@ describe("tidySpanish", () => {
   });
   test("Mexico's forms: #, Int., Depto., C.P., Col., and its short kinds of street", () => {
     expect(tidySpanish("Insurgentes Sur #1602 Int. 4")).toBe("Insurgentes Sur 1602");
-    expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Col. Roma Norte, C.P. 06700, CDMX")).toBe("Avenida Álvaro Obregón 123, Roma Norte, 06700, CDMX");
+    expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Col. Roma Norte, C.P. 06700, CDMX")).toBe("Avenida Álvaro Obregón 123, Roma Norte, 06700, Ciudad de México");
     expect(tidySpanish("Blvd. Agua Caliente 4558")).toBe("Boulevard Agua Caliente 4558");
     expect(tidySpanish("Calz. de Tlalpan 3000")).toBe("Calzada de Tlalpan 3000");
     expect(tidySpanish("Priv. Pino 3")).toBe("Privada Pino 3");
     expect(tidySpanish("Cda. Pino 3")).toBe("Cerrada Pino 3");
     expect(tidySpanish("Prol. Reforma 1000")).toBe("Prolongación Reforma 1000");
     expect(tidySpanish("Calle Colón 5")).toBe("Calle Colón 5");
+    expect(tidySpanish("Regina 32, CDMX")).toBe("Regina 32, Ciudad de México");
+    expect(tidySpanish("Regina 32, 06090 Ciudad de México, CDMX")).toBe("Regina 32, 06090 Ciudad de México");
   });
   test("nº and s/n", () => {
     expect(tidySpanish("Calle Mayor nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");

@@ -231,8 +231,9 @@ def test_the_converter_keeps_one_row_per_door():
     stats = Counter()
     converter.convert(lines, csv.writer(out), stats)
     rows = list(csv.reader(io.StringIO(out.getvalue())))
-    assert rows == [["Avenida Álvaro Obregón", "123", "Cuauhtémoc", "06700", "-99.160000", "19.420000", "Roma Norte", "Ciudad de México/Cuauhtémoc"],
-                    ["Calle Orizaba", "45", "Cuauhtémoc", "06700", "-99.160000", "19.420000", "", "Ciudad de México/Cuauhtémoc"]]
+    # Mexico City's are the city's (OpenStreetMap's town for them), held out by alcaldía
+    assert rows == [["Avenida Álvaro Obregón", "123", "Ciudad de México", "06700", "-99.160000", "19.420000", "Roma Norte", "Ciudad de México/Cuauhtémoc"],
+                    ["Calle Orizaba", "45", "Ciudad de México", "06700", "-99.160000", "19.420000", "", "Ciudad de México/Cuauhtémoc"]]
     assert (stats["more at a door"], stats["no number"], stats["no street"], stats["outside Mexico"]) == (1, 1, 1, 1)
 
 

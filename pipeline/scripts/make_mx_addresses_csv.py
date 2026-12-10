@@ -17,7 +17,7 @@ municipality. Run from pipeline/ (on the builder: the file is large):
 
     uv run python scripts/make_mx_addresses_csv.py      # -> cache/mx/inegi-addresses.csv.gz
 
-Columns: ``street``, ``number``, ``city`` (the municipality: in Mexico City the alcaldía),
+Columns: ``street``, ``number``, ``city`` (the municipality; in Mexico City the city, not the alcaldía),
 ``postcode`` ("06700"), ``lon``, ``lat``, ``colonia``, ``mun`` ("Ciudad de México/Cuauhtémoc": what the
 region holds out by).
 """
@@ -43,6 +43,7 @@ OA_MX = Source(
     attribution="INEGI, geographic addresses (via digital-guard and OpenAddresses)",
 )
 ADDRESSES = "mx/inegi-addresses.csv.gz"
+CDMX = "Ciudad de México"
 COLUMNS = ["street", "number", "city", "postcode", "lon", "lat", "colonia", "mun"]
 
 #: words written small inside a name
@@ -135,8 +136,11 @@ def convert(lines, out, stats: Counter) -> None:
         if not (-118.6 <= lon <= -86.5 and 14.3 <= lat <= 32.8):
             stats["outside Mexico"] += 1
             continue
-        city, state = (p.get("city") or "").strip(), (p.get("region") or "").strip()
-        key = (name, number, f"{state}/{city}")
+        mun, state = (p.get("city") or "").strip(), (p.get("region") or "").strip()
+        # Mexico City's addresses are written with the city ("…, 06700 Ciudad de México, CDMX"), and
+        # OpenStreetMap files its streets under it: not under the alcaldía (INEGI's municipality)
+        city = CDMX if state == CDMX else mun
+        key = (name, number, f"{state}/{mun}")
         if key in seen:
             stats["more at a door"] += 1
             continue
@@ -145,7 +149,7 @@ def convert(lines, out, stats: Counter) -> None:
         code = (p.get("postcode") or "").strip()
         stats["written"] += 1
         out.writerow([name, number, city, code if re.fullmatch(r"\d{5}", code) else "", f"{lon:.6f}", f"{lat:.6f}",
-                      colonia_name(p.get("district") or ""), f"{state}/{city}"])
+                      colonia_name(p.get("district") or ""), f"{state}/{mun}"])
 
 
 def main() -> None:

@@ -223,6 +223,7 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])rtno\.?(?=\s)/giu, "Retorno"],
   [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
   [/(?<![\p{L}\d])col\.?\s+(?=\p{L})/giu, ""], // "Col. Roma Norte": the colonia's name alone
+  [/(?<![\p{L}\d])(?:cdmx|c\.d\.m\.x\.?|d\.f\.|ciudad de méxico, cdmx)(?![\p{L}\d])/giu, "Ciudad de México"], // Mexico City, as written
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
