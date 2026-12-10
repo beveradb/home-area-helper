@@ -103,8 +103,10 @@ ADDRESSES = Source(
     manual="Made by the build from ANNCSU's file (hah.regions.it.make_addresses): run `hah build it --only geocode`",
 )
 COLUMNS = ["NUMBER", "STREET", "CITY", "LON", "LAT", "COMMUNE"]
-#: held out of the index for the search corpus, by ISTAT commune code (six digits)
-HOLD_OUT = {"COMMUNE": frozenset({"022205", "016024"})}  # Trento, Bergamo
+#: held out of the index for the search corpus, by ISTAT commune code (six digits): Verona and Bergamo,
+#: two of the best-numbered cities in OpenStreetMap (2026-12-10, scripts/it_osm_address_coverage.py:
+#: 97% and 93% of ANNCSU's numbers found within 60 m in OSM; Rome 13%, Naples 4%, Milan 62%)
+HOLD_OUT = {"COMMUNE": frozenset({"023091", "016024"})}
 ADDRESS_POINTS = AddressPoints(
     source=ADDRESSES, schema="csv", hold_out=HOLD_OUT,
     columns={"street": "STREET", "number": "NUMBER", "city": "CITY", "lon": "LON", "lat": "LAT"})

@@ -170,7 +170,7 @@ ANNCSU_ROWS = [
     "H501;058091;1;;VIA DEL CORSO;;;;1;;12;;;;;12,4801;41,9009;;1",
     "H501;058091;1;;VIA DEL CORSO;;;;2;;14;A;;;;12,4802;41,9010;;1",
     "H501;058091;2;;VIA SENZA COORDINATE;;;;3;;5;;;;;;;;",
-    "L378;022205;3;;VIA BELENZANI;;;;4;;3;;;;;11,1214;46,0697;;1",
+    "L781;023091;3;;VIA MAZZINI;;;;4;;3;;;;;10,9952;45,4410;;1",
     "D969;010025;4;;VIA GARIBALDI;;;;5;;8;;ROSSO;;;8,9311;44,4100;;2",
     "H501;058091;5;;STRADA SNC;;;;6;;;;;;1;12,5;41,9;;1",
 ]
@@ -184,7 +184,7 @@ def _stub_anncsu(cache):
     header = ("Codice Regione;\"Codice dell'Unità territoriale sovracomunale \n(valida a fini statistici)\";"
               "Codice Provincia (Storico)(1);Progressivo del Comune (2);Codice Comune formato alfanumerico;"
               "Denominazione (Italiana e straniera);Denominazione in italiano;Sigla automobilistica")
-    rows = ["12;258;058;091;058091;Roma;Roma;RM", "04;022;022;205;022205;Trento;Trento;TN",
+    rows = ["12;258;058;091;058091;Roma;Roma;RM", "05;023;023;091;023091;Verona;Verona;VR",
             "07;210;010;025;010025;Genova;Genova;GE"]
     (cache / it.COMUNI.key).write_bytes(("\r\n".join([header, *rows]) + "\r\n").encode("latin-1"))
 
@@ -195,7 +195,7 @@ def test_make_addresses_keeps_numbered_rows_with_coordinates(cache):
         rows = list(csv.DictReader(f))
     assert [(r["STREET"], r["NUMBER"], r["CITY"], r["COMMUNE"]) for r in rows] == [
         ("Via del Corso", "12", "Roma", "058091"), ("Via del Corso", "14a", "Roma", "058091"),
-        ("Via Belenzani", "3", "Trento", "022205"), ("Via Garibaldi", "8r", "Genova", "010025")]
+        ("Via Mazzini", "3", "Verona", "023091"), ("Via Garibaldi", "8r", "Genova", "010025")]
     assert (float(rows[0]["LON"]), float(rows[0]["LAT"])) == (12.4801, 41.9009)
 
 
