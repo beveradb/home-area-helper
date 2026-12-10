@@ -1146,7 +1146,7 @@ export class Geocoder {
     return (!!end && street.some((w) => w.length >= 5 && end.test(w))) || (street.length > 1 && !!this.lang?.streetStart?.has(street[0]));
   }
 
-  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
+  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false, code?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     // (`noNumber`: a number at the start is part of the street's name, "2e Weteringdwarsstraat")
@@ -1227,6 +1227,7 @@ export class Geocoder {
         const adminWords = (area?.words ?? []).filter((w) => !home.includes(w));
         let town = parts.length ? 0 : 3;
         let fromTown = 0;
+        let adminNear = 0;
         const commas = !!parsed?.rest.length;
         const wrongStreet = commas && leftOfStreet.some((t) => !ctxWords.includes(t));
         const towns_ = wrongStreet ? [] : parts.filter((p) => !(commas && p === leftOfStreet));
@@ -1246,6 +1247,7 @@ export class Geocoder {
             // better answer, as Spain's provinces are named like their capitals: "…, Valladolid"
             // is the city before Laguna de Duero in its province)
             town += 1 + (near.length ? 1 : 0);
+            if (near.length) adminNear += 1;
             // (Keighley is in Bradford's district and near it; a street in Bradford itself first)
             fromTown = Math.max(fromTown, near.length ? Math.min(...near.map((p) => p.d)) : Infinity);
             continue;
@@ -1260,16 +1262,42 @@ export class Geocoder {
         }
         // the ZIP code typed is the street's own: it's in the place meant, whatever the town says
         if (zip && !wrongStreet && r[1].split(/[\s,]+/).some((w) => w.slice(0, 5) === zip)) town += 2;
+        // a postcode typed (any country's) that isn't the street's own: said to be somewhere else
+        const flat = (t: string) => t.replace(/\s+/g, "").toUpperCase();
+        const zipOff = !!code && /\d/.test(r[1]) && !flat(r[1]).split(",").some((p) => p.includes(flat(code)));
         const number = parsed ? this.numberOn(r, parsed.number) : null;
         // a direction typed but missing from the name counts against it
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
         // with commas, words in the street's part that its name lacks count against it
         const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !stop(t) && !DIRECTIONS.has(t)).length : 0;
-        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away };
+        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
       }),
     );
-    const streets = scored
-      .filter((s): s is NonNullable<typeof s> => !!s)
+    const found = scored.filter((s): s is NonNullable<typeof s> => !!s);
+    // a district named like its town counts 2 beside the town, not 3 (above). But when no street
+    // as high has the number asked for, an address mapped with it beside the town is the one
+    // meant: "Tervuursesteenweg 448, Mechelen" is in Hofstade, in Mechelen's arrondissement; the
+    // city's Tervuursesteenweg has no 448. It then counts as the town's own (3 again)
+    // (not one whose postcode isn't the one typed: "Plaza San Miguel 6, 47003 Valladolid" isn't Corcos's, 47280)
+    // Only as good a name ("Rue des Prés" is not Prés Mais), and when the town has a street of that
+    // name, the same street running on past its edge: within 3 km of it (Rathausstraße 5 in
+    // Glücksburg, 9 km out, is not "Rathausstraße 5 Flensburg"; the city's map lacks the number)
+    const can = (s: (typeof found)[number]) => s.town > 0 && s.adminNear > 0 && !s.zipOff && !!s.number && !s.number.approx;
+    const raised = Math.max(0, ...found.filter(can).map((s) => s.town + s.adminNear));
+    const above = found.filter((s) => s.town >= raised);
+    if (raised && !above.some((s) => s.number)) {
+      const bestFit = Math.max(-Infinity, ...found.filter((s) => s.town > 0).map((s) => s.fit));
+      // (the same street whatever its articles: Coimbra's "Rua do Norte" is "rua norte 4 coimbra")
+      const bare = (name: string) => streetWords(name).filter((w) => !stop(w)).join(" ");
+      const points = (s: (typeof found)[number]): LngLat[] => [s.at, ...s.r[2].map((n) => [n[1], n[2]] as LngLat)];
+      for (const s of found) {
+        if (!can(s) || s.fit < bestFit) continue;
+        const same = above.filter((t) => bare(t.r[0]) === bare(s.r[0]));
+        if (same.length && !same.some((t) => points(t).some((p) => km(p, s.number!.at) <= 3))) continue;
+        s.town += s.adminNear;
+      }
+    }
+    const streets = found
       .sort(
         (a, b) =>
           Number(b.town > 0) - Number(a.town > 0) ||
@@ -1594,7 +1622,7 @@ export class Geocoder {
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;
     if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet), this.scoredText(nameQuery, around)]);
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet, typedZip ?? (this.format ? postcodeInText(raw, this.format)?.code : null)), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
     // (a street there without the number comes first only when no address there has it; and a

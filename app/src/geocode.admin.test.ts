@@ -409,3 +409,69 @@ describe("California: a county named like a city in it", () => {
     expect((await ca().search("Orange, Orange County"))[0]).toMatchObject({ label: "Orange" }); // the place, then where it is
   });
 });
+
+describe("a district named like its town: the address with the number asked for", () => {
+  // Belgium's arrondissements and Spain's provinces are named like their biggest town. A street in
+  // the town itself counts most, but when its street hasn't the number asked for, the address
+  // that has it, beside the town in that district, is the one meant (live corpus, 2026-12-09:
+  // "Tervuursesteenweg 448, Mechelen" is in Hofstade; Mechelen's own Tervuursesteenweg has no 448)
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": { areas: [{ names: ["Mechelen"], show: "Mechelen" }, { names: ["Valladolid"], show: "Valladolid" }] },
+    "geocode/names/me.json": [["Mechelen", "city", 4.48, 51.03, 86000, "", "", 0]],
+    "geocode/names/va.json": [["Valladolid", "city", -4.72, 41.65, 300000, "", "", 1]],
+    "geocode/addr/keys/t.json": { ter: 1 },
+    "geocode/addr/ter.json": [
+      ["Tervuursesteenweg", "Mechelen, 2800", [["10", 4.485, 51.009]], [], 0],
+      ["Tervuursesteenweg", "Hofstade, 1981", [["448", 4.488, 50.999]], [], 0],
+    ],
+    "geocode/addr/keys/d.json": { doc: 1 },
+    "geocode/addr/doc.json": [
+      ["Calle Doce de Octubre", "Valladolid, 47005", [["18", -4.71, 41.655]], [], 1],
+      ["Calle Doce Octubre", "Arroyo de la Encomienda, 47195", [["18", -4.79, 41.62]], [], 1],
+    ],
+    "geocode/addr/keys/r.json": { rat: 1 },
+    "geocode/addr/rat.json": [
+      ["Rathausstraße", "Mechelen, 2800", [["1", 4.48, 51.03]], [], 0],
+      // the same name in a village 9 km out: not the city's street running on
+      ["Rathausstraße", "Bonheiden, 2820", [["5", 4.6, 51.09]], [], 0],
+    ],
+    "geocode/addr/keys/o.json": { oak: 1 },
+    "geocode/addr/oak.json": [
+      ["Oak Avenue", "Mechelen, 2800", [["2", 4.481, 51.031]], [], 0],
+      ["Old Oak Avenue", "Hofstade, 1981", [["20", 4.49, 51.0]], [], 0],
+    ],
+    "geocode/addr/keys/m.json": { mig: 1 },
+    "geocode/addr/mig.json": [
+      ["Plaza de San Miguel", "Valladolid, 47003", [["2", -4.727, 41.655]], [], 1],
+      ["Plaza San Miguel", "Corcos, 47280", [["6", -4.694, 41.81]], [], 1],
+    ],
+  };
+  const ES = { pattern: String.raw`\d{5}`, shard: 2, position: "before-town" as const, label: "Postcode" };
+  const g = () => geocoder(files, { find, admin: "geocode/admin.json", postcode: "pattern", postcodeFormat: ES, language: "es" });
+
+  test("the town's street hasn't the number: the address beside the town that has it", async () => {
+    const r = await g().search("Tervuursesteenweg 448, Mechelen");
+    expect(r[0], JSON.stringify(r)).toMatchObject({ label: "Tervuursesteenweg 448", kind: "address", at: [4.488, 50.999] });
+    // a number the town's street has: the town's own, still
+    expect((await g().search("Tervuursesteenweg 10, Mechelen"))[0]).toMatchObject({ at: [4.485, 51.009] });
+  });
+
+  test("not the same name far out, nor a worse name", async () => {
+    // (the town's own street, which hasn't the number, before one 9 km away that has)
+    expect((await g().search("Rathausstraße 5, Mechelen"))[0]).toMatchObject({ detail: expect.stringContaining("Mechelen") });
+    // "Oak Ave" is not Old Oak Avenue, number or no
+    expect((await g().search("Oak Avenue 20, Mechelen"))[0]).toMatchObject({ label: "Oak Avenue" });
+  });
+
+  test("both have the number: the town's own street first (a province named like its capital)", async () => {
+    const r = await g().search("Calle Doce de Octubre 18, Valladolid");
+    expect(r[0], JSON.stringify(r)).toMatchObject({ detail: "Address, Valladolid, 47005" });
+  });
+
+  test("not an address whose postcode isn't the one typed", async () => {
+    const r = await g().search("Plaza San Miguel 6, 47003 Valladolid");
+    expect(r[0].detail, JSON.stringify(r)).not.toContain("Corcos");
+    // nor without one: Corcos has the number, but 17 km from the city's own square of that name
+    expect((await g().search("Plaza San Miguel 6, Valladolid"))[0]).toMatchObject({ label: "Plaza de San Miguel" });
+  });
+});

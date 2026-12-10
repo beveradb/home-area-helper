@@ -82,6 +82,15 @@ for (const entry of index.regions) {
       r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
       text = await r.text();
     }
+    // a gateway error (Cloudflare's HTML 502 page) is the service restarting, as during a deploy:
+    // three Utah lookups in a row on 2026-12-09, none since. Asked once more, after the restart.
+    // (/v1/check asks no source, so this costs nobody anything; any other error fails at once)
+    if (r.status >= 502 && r.status <= 504) {
+      console.log(`retry ${name}: HTTP ${r.status}, asking again in 20 s`);
+      await sleep(20_000);
+      r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
+      text = await r.text();
+    }
     checked++;
     if (r.status === 200) console.log(`ok    ${name}`);
     else {
