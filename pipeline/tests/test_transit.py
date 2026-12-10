@@ -364,3 +364,15 @@ def test_an_untimed_stop_uses_distance_only_when_its_timed_neighbours_both_have_
     f = transit.read_feed(feed, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
     at_s4 = [d for s, d in zip(f["dep_stop"], f["dep"].tolist(), strict=True) if s == "S4"]
     assert at_s4 == [8 * 3600 + 150]
+
+
+def test_a_legacy_zone_name_is_read_whatever_the_system_holds(monkeypatch):
+    real = transit.ZoneInfo
+
+    def no_legacy(name):
+        if name.startswith("US/"):
+            raise KeyError(f"No time zone found with key {name}")
+        return real(name)
+
+    monkeypatch.setattr(transit, "ZoneInfo", no_legacy)
+    assert str(transit._zone("US/Central")) == "America/Chicago"

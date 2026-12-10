@@ -200,6 +200,28 @@ def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ran
     return best
 
 
+# Legacy zone names some agencies still write (agency.txt). Debian moved them to tzdata-legacy, which
+# the builder's image lacks: on 2026-12-09 three Wisconsin feeds were skipped for "US/Central".
+_LEGACY_ZONES = {
+    "US/Eastern": "America/New_York", "US/Central": "America/Chicago", "US/Mountain": "America/Denver",
+    "US/Pacific": "America/Los_Angeles", "US/Alaska": "America/Anchorage", "US/Hawaii": "Pacific/Honolulu",
+    "US/Arizona": "America/Phoenix", "US/East-Indiana": "America/Indiana/Indianapolis", "US/Michigan": "America/Detroit",
+    "US/Aleutian": "America/Adak", "US/Samoa": "Pacific/Pago_Pago", "Canada/Eastern": "America/Toronto",
+    "Canada/Central": "America/Winnipeg", "Canada/Mountain": "America/Edmonton", "Canada/Pacific": "America/Vancouver",
+    "Canada/Atlantic": "America/Halifax", "Canada/Newfoundland": "America/St_Johns", "Canada/Saskatchewan": "America/Regina",
+}
+
+
+def _zone(name: str) -> ZoneInfo:
+    """A time zone by name, legacy names ("US/Central") included whatever the system holds."""
+    try:
+        return ZoneInfo(name)
+    except Exception:  # noqa: BLE001 - ZoneInfoNotFoundError, or a malformed name
+        if name in _LEGACY_ZONES:
+            return ZoneInfo(_LEGACY_ZONES[name])
+        raise
+
+
 def _credit(feed: Feed, path: Path) -> dict:
     """What a feed's terms ask the app to show beside its name: the statement, the day its file was
     last updated (its newest member, as the publisher wrote it) and the last day its service runs."""
@@ -322,7 +344,7 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         # clock, so "arrive by 09:00" is 09:00 where the journey is)
         if tz and region_tz and tz != region_tz:
             noon = dt.datetime.combine(date, dt.time(12))
-            shift = int((noon.replace(tzinfo=ZoneInfo(region_tz)).utcoffset() - noon.replace(tzinfo=ZoneInfo(tz)).utcoffset()).total_seconds())
+            shift = int((noon.replace(tzinfo=_zone(region_tz)).utcoffset() - noon.replace(tzinfo=_zone(tz)).utcoffset()).total_seconds())
 
         ymd = date.strftime("%Y%m%d")
         parts = []
