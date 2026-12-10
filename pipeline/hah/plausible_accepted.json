@@ -25,5 +25,14 @@
   "peer-transitRatio@Puebla": "the same gap: Puebla has no open timetable (see no-timetable@Puebla)",
   "no-timetable@Ecatepec de Morelos": "no open timetable is published for Ecatepec de Morelos (Codeando México's hub and the Mobility Database have none, 2026-12-09): no stop within 5 km, so public transport there is walking only. Checked 2026-12-09",
   "peer-transitRatio@Ecatepec de Morelos": "the same gap: Ecatepec de Morelos has no open timetable (see no-timetable@Ecatepec de Morelos)"
+ },
+ "us-in": {
+  "transit-beats-walk@Fort Wayne": "Citilink's feed (mdb-2266) is current and read; it runs little: 61 departures 07:00-09:00 within 1.5 km of the centre. A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "us-ga": {
+  "transit-beats-walk@Columbus": "METRA's feed (ntd-40024) is current and read: 407 departures 07:00-09:00 within 1.5 km of the centre, on routes that run every 30-60 minutes. A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "us-fl": {
+  "transit-beats-walk@Tampa": "HART's feed (mdb-325) is current and read: 308 departures 07:00-09:00 within 1.5 km of downtown; Tampa's buses reach 1.48x walking, at the line. A thin network, not a missing one. Checked 2026-12-10"
  }
 }
