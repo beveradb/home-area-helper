@@ -34,5 +34,8 @@
  },
  "us-fl": {
   "transit-beats-walk@Tampa": "HART's feed (mdb-325) is current and read: 308 departures 07:00-09:00 within 1.5 km of downtown; Tampa's buses reach 1.48x walking, at the line. A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "us-al": {
+  "transit-beats-walk@Huntsville": "Orbit's feed (mdb-2081) is current (to 2027-12-31) and read, its untimed stops timed since #125: 33 trips citywide 07:00-09:00, routes about hourly (202 departures within 1.5 km of downtown). A thin network, not a missing one. Checked 2026-12-10"
  }
 }
