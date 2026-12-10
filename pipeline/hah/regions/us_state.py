@@ -97,10 +97,11 @@ PUBLISHER_FEEDS: list[PublisherFeed] = [
                   "Worcester Regional Transit Authority", same_weekday=True, replaces=("mdb-432",)),
     PublisherFeed("gta", "https://trackmygta.com/gtfs", (-79.95, 35.95, -79.65, 36.2), "Greensboro Transit Agency",
                   replaces=("mdb-615",)),
-    # (its server timed out from the Mac on 2026-12-09: a build that can't read it skips it and
-    # says so in transit-meta.json)
-    PublisherFeed("fax", "https://gis4u.fresno.gov/downloads/zip/fax_gtfs.zip", (-119.95, 36.65, -119.6, 36.95),
-                  "Fresno Area Express", replaces=("mdb-90",)),
+    # FAX's own host (gis4u.fresno.gov/downloads/zip/fax_gtfs.zip, Transitland's current URL) answers
+    # neither the Mac nor the AWS builders (2026-12-09 and 12-10): the Mobility Database's last copy,
+    # to 2026-11-01, read on a Tuesday inside it, rather than no buses in Fresno
+    PublisherFeed("fax", "https://files.mobilitydatabase.org/mdb-90/latest.zip", (-119.95, 36.65, -119.6, 36.95),
+                  "Fresno Area Express", same_weekday=True, replaces=("mdb-90",)),
     # Stale at the publisher too, on 2026-12-09: read on the nearest Tuesday inside their dates
     PublisherFeed("marta", "https://itsmarta.com/google_transit_feed/google_transit.zip", (-84.67, 33.43, -84.08, 34.11),
                   "MARTA", same_weekday=True, replaces=("mdb-368",)),  # 2026-08-22 to 2026-12-11

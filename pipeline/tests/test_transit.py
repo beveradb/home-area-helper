@@ -377,3 +377,24 @@ def test_a_legacy_zone_name_is_read_whatever_the_system_holds(monkeypatch):
     monkeypatch.setattr(transit, "ZoneInfo", no_legacy)
     assert str(transit._zone("US/Central")) == "America/Chicago"
 
+
+
+def test_a_refreshable_feed_with_nothing_on_the_day_is_downloaded_again(tmp_path, monkeypatch):
+    old = make_feed(tmp_path / "old.zip", extra={"calendar.txt": (
+        "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+        "WK,1,1,1,1,1,0,0,20260101,20260131\n")})
+    new = make_feed(tmp_path / "new.zip")
+    asked = []
+
+    def fake_fetch(src, *, refresh=False, max_age_days=None):
+        asked.append(refresh)
+        return new if refresh else old
+
+    monkeypatch.setattr(transit, "fetch", fake_fetch)
+    src = Source(key="x", url="https://x", licence="", attribution="T")
+    tt = transit.build_timetable([transit.Feed("t", src, max_age_days=7)], TUESDAY, region_tz="Europe/Amsterdam")
+    assert asked == [False, True] and len(tt.cat) == 4
+    # a feed read as cached is left as it is
+    asked.clear()
+    tt = transit.build_timetable([transit.Feed("t", src)], TUESDAY, region_tz="Europe/Amsterdam")
+    assert asked == [False] and len(tt.cat) == 0

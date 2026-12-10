@@ -493,6 +493,20 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
             f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
+            if not len(f["dep"]) and feed.max_age_days is not None:
+                # nothing on the day, from a copy younger than max_age_days: the agency may have
+                # replaced its file since (Tulsa's, 2026-12-10: the copy from two days before ended
+                # first, and validate failed Oklahoma). Downloaded once more, and read again.
+                try:
+                    fresh = fetch(feed.source, refresh=True)
+                except Exception as e:  # noqa: BLE001 - the copy we have stands
+                    log.warning("transit feed %s: no service on %s, and downloading it again failed (%s)", feed.id, read_on, e)
+                else:
+                    log.info("transit feed %s: no service on %s in the cached copy; downloaded it again", feed.id, read_on)
+                    path = fresh
+                    if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
+                        read_on = same_weekday_inside(date, *r)
+                    f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
         except Exception as e:  # noqa: BLE001 - one broken feed of a hundred mustn't stop a state
             log.warning("transit feed %s skipped: %s", feed.id, e)
             tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence,
