@@ -64,7 +64,9 @@ GENERIC_STREET = {
 LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa".split()),
     "be": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg".split()),
-    "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados".split()),
+    "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados"
+                     # Mexico's (2026-12-09)
+                     " privada cerrada boulevard bulevar calzada circuito andador prolongacion retorno periferico eje viaducto diagonal libramiento".split()),
     # German streets are mostly one word ("Hauptstrasse", filed under itself); these are the kinds
     # written apart ("Berliner Strasse", "Am Markt", "Platz der Republik"), never looked up by
     "de": frozenset("strasse str weg gasse allee platz ring damm ufer chaussee steig stieg pfad promenade".split()),
@@ -76,6 +78,9 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
                     "veia voa plazza streda".split()),
     # Austria: as German, with Vienna's kinds of street ("Linke Wienzeile", "Rossauer Lände")
     "at": frozenset("strasse str weg gasse allee platz ring zeile steig stiege kai lande gurtel promenade damm ufer pfad".split()),
+    # Estonian: the kind after the name ("Kadaka tee", "Narva mnt", "Sõpruse pst"), as folded; never the
+    # word a street is filed under. (OpenStreetMap leaves "tänav" off: "Pikk", not "Pikk tänav".)
+    "et": frozenset("tee mnt maantee pst puiestee tn tanav poik plats valjak allee aiandusuhistu".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "

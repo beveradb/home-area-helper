@@ -128,7 +128,21 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Busingen": "de",
   "Europe/Zurich": "ch",
   "Europe/Vienna": "at",
+  "Europe/Tallinn": "ee",
   "Asia/Hong_Kong": "hk",
+  // Mexico's clocks (a zone named here wins over "the Americas mean the USA": Tijuana's is Mexico's)
+  "America/Mexico_City": "mx",
+  "America/Monterrey": "mx",
+  "America/Merida": "mx",
+  "America/Cancun": "mx",
+  "America/Matamoros": "mx",
+  "America/Chihuahua": "mx",
+  "America/Ciudad_Juarez": "mx",
+  "America/Ojinaga": "mx",
+  "America/Mazatlan": "mx",
+  "America/Bahia_Banderas": "mx",
+  "America/Hermosillo": "mx",
+  "America/Tijuana": "mx",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

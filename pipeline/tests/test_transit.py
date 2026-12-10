@@ -55,7 +55,9 @@ def test_read_feed_window_calendar_untimed_and_frequencies(tmp_path):
     f = transit.read_feed(make_feed(tmp_path / "f.zip"), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
     got = sorted(zip(f["trip"], f["dep_stop"], f["arr_stop"], f["dep"].tolist(), f["arr"].tolist(), strict=True))
     assert got == [
-        ("B1", "S1", "S2", 8 * 3600 + 600, 8 * 3600 + 1200),  # the untimed S4 is skipped
+        # the untimed S4, halfway along: timed halfway between S1 (08:10) and S2 (08:20)
+        ("B1", "S1", "S4", 8 * 3600 + 600, 8 * 3600 + 900),
+        ("B1", "S4", "S2", 8 * 3600 + 900, 8 * 3600 + 1200),
         ("F1#30600#0", "S2", "S4", 8 * 3600 + 1800, 8 * 3600 + 2100),
         ("F1#30600#1", "S2", "S4", 8 * 3600 + 2400, 8 * 3600 + 2700),
     ]  # end_time (08:50) is exclusive, as GTFS says
@@ -90,7 +92,7 @@ def test_write_transit_round_trip(tmp_path, monkeypatch):
     feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
     monkeypatch.setattr(transit, "MIN_MODE_CONNECTIONS", 1)
     meta = transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
-    assert meta["connections"] == 3
+    assert meta["connections"] == 4  # B1 by its untimed S4 (two), F1 twice
     assert meta["windowStartS"] == 7 * 3600
     assert set(meta["modes"]) == {"bus", "transit"}
     root = tmp_path / "out" / "transit"
@@ -109,7 +111,7 @@ def test_write_transit_round_trip(tmp_path, monkeypatch):
         assert (np.diff(arr.astype(int)) <= 0).all()  # latest arrival first
         assert (dep <= arr).all()
         total += m
-    assert total == 3
+    assert total == 4
     assert not (root / "fast").exists()  # no rail inside the window
 
 
@@ -134,7 +136,8 @@ def test_coach_feed_and_untidy_times(tmp_path, monkeypatch):
     monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
     feed = transit.Feed("flix", Source(key="x", url="https://x", licence="ODbL", attribution="Flix"), coach=True)
     tt = transit.build_timetable([feed], TUESDAY, region_tz="Europe/Amsterdam")
-    assert len(tt.cat) == 1 and tt.cat[0] == transit.COACH  # a '*' time is untimed, not an error
+    # a '*' time is untimed, not an error: timed between its neighbours (S1, S4, S2: two hops)
+    assert len(tt.cat) == 2 and (tt.cat == transit.COACH).all()
 
 
 def test_read_back_and_clip(tmp_path, monkeypatch):
@@ -143,10 +146,11 @@ def test_read_back_and_clip(tmp_path, monkeypatch):
     feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
     transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
     tt = transit.read_transit(tmp_path / "out")
-    assert len(tt.cat) == 3 and tt.arrive_by_s == 9 * 3600
+    assert len(tt.cat) == 4 and tt.arrive_by_s == 9 * 3600
     assert sorted(tt.dep.tolist())[0] == 8 * 3600 + 600
-    small = transit.clip_timetable(tt, (4.99, 51.99, 5.015, 52.015))  # S1 and S2 only
-    assert len(small.cat) == 1 and len(small.stop_lon) == 2 and small.n_trips == 1
+    small = transit.clip_timetable(tt, (5.005, 52.005, 5.025, 52.025))  # S2 and S4 only
+    # B1's S4 to S2, and F1's two runs from S2 to S4
+    assert len(small.cat) == 3 and len(small.stop_lon) == 2 and small.n_trips == 3
 
 
 def test_validate_checks_the_timetables(tmp_path, monkeypatch):
@@ -268,7 +272,7 @@ def test_a_stale_feed_is_read_on_the_same_weekday_inside_its_dates(tmp_path, mon
     src = Source(key="x", url="https://x", licence="x", attribution="Metro")
     assert len(transit.build_timetable([transit.Feed("m", src)], late, region_tz="Europe/Amsterdam").cat) == 0
     tt = transit.build_timetable([transit.Feed("m", src, same_weekday=True)], late, region_tz="Europe/Amsterdam")
-    assert len(tt.cat) == 3 and tt.feeds[0]["readOn"] == "2027-12-28"
+    assert len(tt.cat) == 4 and tt.feeds[0]["readOn"] == "2027-12-28"
     assert transit.same_weekday_inside(dt.date(2026, 12, 15), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 8)
     assert transit.same_weekday_inside(dt.date(2026, 12, 1), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 8)
     assert transit.same_weekday_inside(dt.date(2026, 12, 10), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 10)
@@ -286,7 +290,7 @@ def test_a_feed_not_in_utf8_is_read(tmp_path):
         for n, b in files.items():
             z.writestr(n, b)
     f = transit.read_feed(path, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
-    assert "S1" in list(f["stop_id"]) and len(f["dep"]) == 3
+    assert "S1" in list(f["stop_id"]) and len(f["dep"]) == 4
 
 
 def test_quotes_left_undoubled_inside_a_name(tmp_path):
@@ -294,7 +298,7 @@ def test_quotes_left_undoubled_inside_a_name(tmp_path):
     stops = ('stop_id,stop_name,stop_lat,stop_lon\nS1,"Oasis " Viveros "",52.00,5.00\nS2,"Polígono "La Rosa"",52.01,5.01\n'
              "S3,Three,52.30,4.90\nS4,Four,52.02,5.02\n")
     f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"stops.txt": stops}), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
-    assert {"S1", "S2"} <= set(f["stop_id"]) and len(f["dep"]) == 3
+    assert {"S1", "S2"} <= set(f["stop_id"]) and len(f["dep"]) == 4
 
 def test_service_date_built_before_christmas_uses_a_recent_tuesday_the_feeds_still_cover():
     """Canada, built 2026-12-09: every Tuesday a week or more ahead was festive or past the end of
@@ -336,3 +340,39 @@ def test_the_transit_step_records_how_many_feeds_dates_hold_the_day(tmp_path, mo
     # a day given (HAH_TRANSIT_DATE) chose nothing: no coverage said
     meta = transit.build_transit(tmp_path / "out2", feeds, country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
     assert "dateCoverage" not in meta
+
+
+def test_untimed_stops_are_timed_by_distance_and_the_ends_dropped(tmp_path):
+    # S4 is 1 km along a 4 km run from S1 (08:00) to S2 (08:20): 08:05, not halfway. S3, untimed
+    # after the trip's last time, has nothing to be timed between, and is dropped.
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence,shape_dist_traveled\n"
+             "B1,08:00:00,08:00:00,S1,1,0\nB1,,,S4,2,1000\nB1,08:20:00,08:20:00,S2,3,4000\nB1,,,S3,4,6000\n")
+    feed = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "trips.txt": "route_id,service_id,trip_id\nRB,WK,B1\n",
+                                                 "frequencies.txt": ""})
+    f = transit.read_feed(feed, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    got = sorted(zip(f["dep_stop"], f["arr_stop"], f["dep"].tolist(), f["arr"].tolist(), strict=True))
+    assert got == [("S1", "S4", 8 * 3600, 8 * 3600 + 300), ("S4", "S2", 8 * 3600 + 300, 8 * 3600 + 1200)]
+
+
+def test_an_untimed_stop_uses_distance_only_when_its_timed_neighbours_both_have_one(tmp_path):
+    # B, the timed stop before C, has no distance: C is timed by its place (halfway, 08:01:40...),
+    # not by A's distance two stops back
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence,shape_dist_traveled\n"
+             "B1,08:00:00,08:00:00,S1,1,0\nB1,08:01:40,08:01:40,S2,2,\nB1,,,S4,3,150\nB1,08:03:20,08:03:20,S3,4,200\n")
+    feed = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "trips.txt": "route_id,service_id,trip_id\nRB,WK,B1\n",
+                                                 "frequencies.txt": ""})
+    f = transit.read_feed(feed, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    at_s4 = [d for s, d in zip(f["dep_stop"], f["dep"].tolist(), strict=True) if s == "S4"]
+    assert at_s4 == [8 * 3600 + 150]
+
+
+def test_a_legacy_zone_name_is_read_whatever_the_system_holds(monkeypatch):
+    real = transit.ZoneInfo
+
+    def no_legacy(name):
+        if name.startswith("US/"):
+            raise KeyError(f"No time zone found with key {name}")
+        return real(name)
+
+    monkeypatch.setattr(transit, "ZoneInfo", no_legacy)
+    assert str(transit._zone("US/Central")) == "America/Chicago"

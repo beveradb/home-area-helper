@@ -211,9 +211,35 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])(?:cmno|cno)\.?(?=\s)/giu, "Camino"],
   [/(?<![\p{L}\d])(?:pje|psje)\.?(?=\s)/giu, "Pasaje"],
   [/(?<![\p{L}\d])(?:ronda|rda)\.?(?=\s)/giu, "Ronda"],
+  // Mexico's ("Blvd. Agua Caliente", "Calz. de Tlalpan", "Priv. Valle Dorado", "Cda. Pino", "Prol. Reforma")
+  [/(?<![\p{L}\d])(?:blvd|blvr|bvd|blv)\.?(?=\s)/giu, "Boulevard"],
+  [/(?<![\p{L}\d])calz\.?(?=\s)/giu, "Calzada"],
+  [/(?<![\p{L}\d])priv\.?(?=\s)/giu, "Privada"],
+  [/(?<![\p{L}\d])cda\.?(?=\s)/giu, "Cerrada"],
+  [/(?<![\p{L}\d])prol\.?(?=\s)/giu, "Prolongación"],
+  [/(?<![\p{L}\d])cto\.?(?=\s)/giu, "Circuito"],
+  [/(?<![\p{L}\d])and\.(?=\s)/giu, "Andador"],
+  [/(?<![\p{L}\d])(?:cjón|cjon|callejón)\.?(?=\s)/giu, "Callejón"],
+  [/(?<![\p{L}\d])rtno\.?(?=\s)/giu, "Retorno"],
+  [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
+  [/(?<![\p{L}\d])(?:cdmx|c\.d\.m\.x\.?|d\.f\.|ciudad de méxico, cdmx)(?![\p{L}\d])/giu, "Ciudad de México"], // Mexico City, as written
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
+/** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5").
+ * The word ends at a full stop or a space: "Calle Mayor 12, Torrevieja" keeps its town. */
+const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+/** Mexico's states as written at the end of an address ("Monterrey, N.L.", "León, Gto."), letters only, lower case. */
+const MEXICAN_STATES: Record<string, string> = {
+  ags: "Aguascalientes", bc: "Baja California", bcs: "Baja California Sur", camp: "Campeche", chis: "Chiapas", chih: "Chihuahua",
+  coah: "Coahuila", dgo: "Durango", gto: "Guanajuato", gro: "Guerrero", hgo: "Hidalgo", jal: "Jalisco", edomex: "Estado de México",
+  mex: "Estado de México", mich: "Michoacán", mor: "Morelos", nay: "Nayarit", nl: "Nuevo León",
+  oax: "Oaxaca", pue: "Puebla", qro: "Querétaro", qroo: "Quintana Roo", slp: "San Luis Potosí", sin: "Sinaloa", son: "Sonora",
+  tab: "Tabasco", tamps: "Tamaulipas", tlax: "Tlaxcala", ver: "Veracruz", yuc: "Yucatán", zac: "Zacatecas",
+};
+const COLONIA_PART = /^(?:(?:col|colonia|fracc|fraccionamiento|barrio|unidad habitacional|u\.\s?h)\.?\s+\S.*|(?:zona\s+)?centro(?:\s+hist[oó]rico)?)$/iu;
+const SPANISH_MONTHS = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
+const SPANISH_DATED_STREET = new RegExp(`^(\\s*(?:\\p{L}[^,\\d]*\\s)?\\d{1,2}(?:\\.?\\s?[ºo°])?\\s+(?:de\\s+)?(?:${SPANISH_MONTHS})(?:\\s+de\\s+\\d{4})?)\\s+(\\d{1,5}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
 const SPANISH_FLAT =
   /(?<=\d[a-z]?)(?:(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?[ºª°]|\d{1,2}(?:er|r|n|t|o|a)\b|piso\s+\d+|planta\s+\d+|bajo|bj|entresuelo|entlo|ático|atico|principal|pral)\.?(?:\s*(?:[a-z]\b|\d{1,2}\s?[ºª°]?|izq(?:uierda|da)?|dcha|dch|der(?:echa)?|centro|ctro|int(?:erior)?|ext(?:erior)?)\.?)*|(?:esc(?:alera)?|bl(?:oque|q)?|pta|puerta|portal|local|apto|apartamento)\.?\s*[a-z\d]{1,3}))+(?=\s*(?:,|$))/giu;
 
@@ -226,10 +252,31 @@ export function tidySpanish(text: string): string {
   let t = text.replace(/\s+/g, " ").trim();
   for (const [re, word] of SPANISH_ABBREVIATIONS) t = t.replace(re, word);
   t = t
+    // a numbered street with its door after "#" or "No." ("Calle 60 #500", Mérida): the door first, as the
+    // street's own number would otherwise be read as the door; and Mérida's cross streets ("x 55 y 57") left out
+    .replace(/(?<=\d[a-z]?)\s+(?:x|por)\s+\d{1,3}[a-z]?(?:\s+y\s+\d{1,3}[a-z]?)?(?=\s*(?:,|$))/giu, "")
+    .replace(/^(\s*(?:calle|avenida|av\.?|c\.)\s+\d{1,3}[a-z]?(?:\s+(?:norte|sur|oriente|poniente|bis|[ab]))?)\s*(?:#|n[oº°]\.?|núm\.?)\s*(\d{1,5}[a-z]?)(?![\p{L}\d])/iu, "$2 $1")
     .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|núm|num|número|numero|no)\.?\s*(?=\d)/giu, "") // "nº 5", "núm. 5"
+    .replace(/(?<![\p{L}\d])#\s*(?=\d)/gu, "") // "#12" (Mexico)
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
-  t = t.replace(SPANISH_FLAT, "");
+  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "");
+  // a Mexican address names its colonia between the street and the town ("…, Col. Roma Norte, 06700
+  // Ciudad de México"): not a town, and a part that is no town near the street sinks it, so a part
+  // marked as a colonia or a district, or the town's "Centro", is left out when a town follows it
+  const parts = t.split(",");
+  if (parts.length > 2)
+    t = [parts[0], ...parts.slice(1, -1).filter((p) => !COLONIA_PART.test(p.trim())), parts[parts.length - 1]].join(",");
+  // a state's short form as the last part ("N.L.", "Gto.", "Edo. Méx."): its name
+  const last = t.slice(t.lastIndexOf(",") + 1);
+  const state = t.includes(",") ? MEXICAN_STATES[last.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase()] : undefined;
+  if (state && /[.]|^\s*[A-Z]{2,5}\s*$/.test(last)) t = t.slice(0, t.lastIndexOf(",") + 1) + " " + state;
+  // a street named after a date ("Calle 5 de Mayo 12", "16 de Septiembre 45"): its door number is the
+  // last number, put first so that the date stays the street's ("12 Calle 5 de Mayo")
+  t = t
+    .split(",")
+    .map((part) => part.replace(SPANISH_DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",");
   return t
     .replace(/\s*,\s*(?:,\s*)*/g, ", ")
     .replace(/^[,\s]+|[,\s]+$/g, "")
@@ -343,7 +390,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
+  es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados privada cerrada boulevard bulevar calzada circuito andador prolongacion retorno periferico eje viaducto diagonal libramiento") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   // (keep streetStart in step with LANGUAGE_GENERIC["pt"] in pipeline/hah/find.py; "das", "dos" are articles, never the word to look up by)
   pt: {
@@ -357,6 +404,22 @@ export const LANGUAGES: Record<string, Language> = {
       "de da do das dos e d dom dona doutor doutora dr dra drive professor professora prof engenheiro eng general gen coronel capitao tenente comandante almirante conselheiro visconde marques duque padre frei infante senhor presidente brigadeiro major",
     ),
     streetStart: words("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"),
+  },
+  // Estonian: the kind of street after its name and the number after the street ("Narva mnt 5", "Uus tn 15",
+  // "Kadaka tee 4-12"). The index writes streets as OpenStreetMap does: "tänav" (tn) left off ("Uus 15"),
+  // "maantee" and "puiestee" short (mnt, pst), so typed forms are put that way. (LANGUAGE_GENERIC["et"] in
+  // pipeline/hah/find.py: the kinds of street never looked up by.)
+  et: {
+    numberAfter: true,
+    shortForms: [
+      [/(?<![\p{L}\p{N}])(?:tn|tänav|tanav)\.?(?=[\s,\d]|$)/giu, ""], // "Uus tn 15", "Uus tänav 15"
+      [/(?<![\p{L}\p{N}])maantee(?=[\s,\d]|$)/giu, "mnt"], // "Narva maantee 5"
+      [/(?<![\p{L}\p{N}])mnt\.(?=[\s,\d]|$)/giu, "mnt"],
+      [/(?<![\p{L}\p{N}])puiestee(?=[\s,\d]|$)/giu, "pst"], // "Estonia puiestee 9"
+      [/(?<![\p{L}\p{N}])pst\.(?=[\s,\d]|$)/giu, "pst"],
+      // an allotment society's lanes: the register writes "Lagle AÜ 9", OpenStreetMap "Lagle aiandusühistu"
+      [/(?<![\p{L}\p{N}])aü\.?(?=[\s,\d]|$)/giu, "aiandusühistu"],
+    ],
   },
   // Switzerland: German, French, Italian and Romansh street names in one country, the number after
   // the street in all of them ("Bahnhofstrasse 12", "Rue du Rhône 8", "Via Nassa 5"); Swiss German
@@ -1158,7 +1221,7 @@ export class Geocoder {
     return (!!end && street.some((w) => w.length >= 5 && end.test(w))) || (street.length > 1 && !!this.lang?.streetStart?.has(street[0]));
   }
 
-  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
+  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false, code?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     // (`noNumber`: a number at the start is part of the street's name, "2e Weteringdwarsstraat")
@@ -1239,6 +1302,7 @@ export class Geocoder {
         const adminWords = (area?.words ?? []).filter((w) => !home.includes(w));
         let town = parts.length ? 0 : 3;
         let fromTown = 0;
+        let adminNear = 0;
         const commas = !!parsed?.rest.length;
         const wrongStreet = commas && leftOfStreet.some((t) => !ctxWords.includes(t));
         const towns_ = wrongStreet ? [] : parts.filter((p) => !(commas && p === leftOfStreet));
@@ -1258,6 +1322,7 @@ export class Geocoder {
             // better answer, as Spain's provinces are named like their capitals: "…, Valladolid"
             // is the city before Laguna de Duero in its province)
             town += 1 + (near.length ? 1 : 0);
+            if (near.length) adminNear += 1;
             // (Keighley is in Bradford's district and near it; a street in Bradford itself first)
             fromTown = Math.max(fromTown, near.length ? Math.min(...near.map((p) => p.d)) : Infinity);
             continue;
@@ -1272,16 +1337,43 @@ export class Geocoder {
         }
         // the ZIP code typed is the street's own: it's in the place meant, whatever the town says
         if (zip && !wrongStreet && r[1].split(/[\s,]+/).some((w) => w.slice(0, 5) === zip)) town += 2;
+        // a postcode typed (any country's) that isn't the street's own: said to be somewhere else
+        // (letters and digits only, as the data files a code: "3025617" is "3025-617")
+        const zipOff = !!code && /\d/.test(r[1]) && !r[1].split(",").some((p) => patternKey(p).includes(patternKey(code)));
         const number = parsed ? this.numberOn(r, parsed.number) : null;
         // a direction typed but missing from the name counts against it
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
         // with commas, words in the street's part that its name lacks count against it
         const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !stop(t) && !DIRECTIONS.has(t)).length : 0;
-        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away };
+        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
       }),
     );
-    const streets = scored
-      .filter((s): s is NonNullable<typeof s> => !!s)
+    const found = scored.filter((s): s is NonNullable<typeof s> => !!s);
+    // a district named like its town counts 2 beside the town, not 3 (above). But when no street
+    // as high has the number asked for, an address mapped with it beside the town is the one
+    // meant: "Tervuursesteenweg 448, Mechelen" is in Hofstade, in Mechelen's arrondissement; the
+    // city's Tervuursesteenweg has no 448. It then counts as the town's own (3 again)
+    // (not one whose postcode isn't the one typed: "Plaza San Miguel 6, 47003 Valladolid" isn't Corcos's, 47280)
+    // Only as good a name ("Rue des Prés" is not Prés Mais), and when the town has a street of that
+    // name, the same street running on past its edge: within 3 km of it (Rathausstraße 5 in
+    // Glücksburg, 9 km out, is not "Rathausstraße 5 Flensburg"; the city's map lacks the number)
+    // (fit is ranked before town, so a raise only ever settles streets that fit as well: any street
+    // in a place named that fits better is kept ahead by refusing the raise outright)
+    const can = (s: (typeof found)[number]) => s.town > 0 && s.adminNear > 0 && !s.zipOff && !!s.number && !s.number.approx;
+    const bestFit = Math.max(-Infinity, ...found.filter((s) => s.town > 0).map((s) => s.fit));
+    // (the same street whatever its articles: Coimbra's "Rua do Norte" is "rua norte 4 coimbra")
+    const bare = (name: string) => streetWords(name).filter((w) => !stop(w)).join(" ");
+    const points = (s: (typeof found)[number]): LngLat[] => [s.at, ...s.r[2].map((n) => [n[1], n[2]] as LngLat)];
+    const raise = found.filter((s) => {
+      if (!can(s) || s.fit < bestFit) return false;
+      const to = s.town + s.adminNear;
+      const above = found.filter((t) => t !== s && t.town >= to);
+      if (above.some((t) => t.number)) return false;
+      const same = above.filter((t) => bare(t.r[0]) === bare(s.r[0]));
+      return !same.length || same.some((t) => points(t).some((p) => km(p, s.number!.at) <= 3));
+    });
+    for (const s of raise) s.town += s.adminNear;
+    const streets = found
       .sort(
         (a, b) =>
           Number(b.town > 0) - Number(a.town > 0) ||
@@ -1520,6 +1612,8 @@ export class Geocoder {
     let nameQuery = q;
     // a Dutch postcode in an address: second, after the address it belongs to
     let postcodeAfter: PlaceResult | null = null;
+    // a postcode typed that the data holds (any country's): an address elsewhere is not the one meant
+    let typedCode: string | null = null;
     if (this.zip) {
       // "29201", "SC 29201", "zip 29201", "ZIP code 29201"
       // (read from what was typed: the state and a ZIP at the end are what cleanQuery drops)
@@ -1550,12 +1644,14 @@ export class Geocoder {
         if (/^\d+\s?[a-z]?(?:\s?[-/]\s?[a-z\d]{1,4})?$/i.test(nameQuery)) return postcodeAfter ? [postcodeAfter] : [];
       }
     } else if (this.format) {
+      typedCode = null;
       // the whole text a code or one of its areas; or a code where an address has it, which is
       // dropped from the address and says roughly where. A number that isn't a code is left alone
       // (read from what was typed: cleaning a query drops five digits at its end as a US ZIP code)
       const found = postcodeInText(raw, this.format);
       const hit = found ? await this.patternPostcode(found.code) : null;
       if (found && hit) {
+        typedCode = found.code;
         const at = hit.at;
         // (a full code the data doesn't hold is shown as its area: "D02", not a point it isn't at)
         const here: PlaceResult = { label: hit.area ?? found.code.toUpperCase().replace(/\s+/g, " "), detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
@@ -1606,7 +1702,7 @@ export class Geocoder {
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;
     if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet), this.scoredText(nameQuery, around)]);
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet, typedZip ?? typedCode), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
     // (a street there without the number comes first only when no address there has it; and a

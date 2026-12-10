@@ -3,6 +3,7 @@ import {
   applyAccepted,
   blocking,
   busiestSpot,
+  stopsNear,
   markKnown,
   type Finding,
   peerFindings,
@@ -130,6 +131,18 @@ describe("rules for a region", () => {
     const fs = regionFindings(towns, ["transit"]);
     expect(ids(fs, "FAIL")).toEqual([]);
     expect(ids(fs, "WARN")).toContain("transit-towns");
+  });
+  test("a city no feed reaches (no stop within 5 km) warns, to accept with a reason; one with stops and no service still fails", () => {
+    const mx = ["Mexico City", "Tijuana", "Puebla", "Ecatepec", "Querétaro"].map((n, i) =>
+      town(n, 2_000_000 - i * 100_000, i === 0 || i === 4 ? good : broken, { stopsNear: i === 0 || i === 4 ? 900 : 0 }));
+    const fs = regionFindings(mx, TRANSIT);
+    expect(ids(fs, "FAIL")).toEqual([]);
+    expect(ids(fs, "WARN")).toEqual(expect.arrayContaining(["no-timetable@Tijuana", "no-timetable@Puebla", "no-timetable@Ecatepec"]));
+    const stopsButNoService = mx.map((t) => ({ ...t, stopsNear: 900 }));
+    expect(ids(regionFindings(stopsButNoService, TRANSIT), "FAIL")).toContain("transit-region");
+  });
+  test("stops near a town are counted within 5 km", () => {
+    expect(stopsNear([-99.13, -99.2, -100], [19.43, 19.43, 19.43], [-99.133, 19.433])).toBe(1);
   });
   test("Canada fixed passes", () => {
     expect(ids(regionFindings(five(good), TRANSIT), "FAIL")).toEqual([]);

@@ -7,30 +7,37 @@
   ],
   "nz": [
    "transit-region",
-   "transit-beats-walk@Christchurch"
+   "transit-beats-walk@Christchurch",
+   "no-timetable@Christchurch"
   ],
   "isl": [
    "transit-towns"
   ],
   "fi": [
    "transit-region",
-   "transit-beats-walk@Espoo"
+   "transit-beats-walk@Espoo",
+   "no-timetable@Espoo"
   ],
   "us-ga": [
    "transit-region",
    "transit-beats-walk@Atlanta",
    "transit-beats-walk@Columbus",
-   "peer-transitRatio@Atlanta"
+   "peer-transitRatio@Atlanta",
+   "no-timetable@Atlanta",
+   "no-timetable@Columbus"
   ],
   "us-wi": [
    "transit-region",
    "transit-beats-walk@Milwaukee",
-   "peer-transitRatio@Milwaukee"
+   "peer-transitRatio@Milwaukee",
+   "no-timetable@Milwaukee"
   ],
   "us-va": [
    "transit-region",
    "transit-beats-walk@Virginia Beach",
-   "transit-beats-walk@Norfolk"
+   "transit-beats-walk@Norfolk",
+   "no-timetable@Virginia Beach",
+   "no-timetable@Norfolk"
   ],
   "us-nd": [
    "transit-towns"
@@ -45,11 +52,14 @@
    "transit-region",
    "transit-beats-walk@Indianapolis",
    "transit-beats-walk@Fort Wayne",
-   "peer-transitRatio@Indianapolis"
+   "peer-transitRatio@Indianapolis",
+   "no-timetable@Indianapolis",
+   "no-timetable@Fort Wayne"
   ],
   "us-ne": [
    "transit-region",
-   "transit-beats-walk@Omaha"
+   "transit-beats-walk@Omaha",
+   "no-timetable@Omaha"
   ],
   "us-sd": [
    "transit-towns"
@@ -66,54 +76,65 @@
   ],
   "us-id": [
    "transit-region",
-   "transit-beats-walk@Boise"
+   "transit-beats-walk@Boise",
+   "no-timetable@Boise"
   ],
   "us-ar": [
    "transit-region",
-   "transit-beats-walk@Little Rock"
+   "transit-beats-walk@Little Rock",
+   "no-timetable@Little Rock"
   ],
   "us-ma": [
    "transit-region",
-   "transit-beats-walk@Worcester"
+   "transit-beats-walk@Worcester",
+   "no-timetable@Worcester"
   ],
   "us-mt": [
    "transit-towns"
   ],
   "us-ok": [
    "transit-region",
-   "transit-beats-walk@Tulsa"
+   "transit-beats-walk@Tulsa",
+   "no-timetable@Tulsa"
   ],
   "us-la": [
    "transit-region",
-   "transit-beats-walk@Baton Rouge"
+   "transit-beats-walk@Baton Rouge",
+   "no-timetable@Baton Rouge"
   ],
   "us-az": [
    "transit-region",
    "transit-beats-walk@Tucson",
-   "peer-transitRatio@Tucson"
+   "peer-transitRatio@Tucson",
+   "no-timetable@Tucson"
   ],
   "us-ky": [
    "transit-region",
-   "transit-beats-walk@Lexington"
+   "transit-beats-walk@Lexington",
+   "no-timetable@Lexington"
   ],
   "us-co": [
    "transit-region",
-   "transit-beats-walk@Colorado Springs"
+   "transit-beats-walk@Colorado Springs",
+   "no-timetable@Colorado Springs"
   ],
   "us-al": [
    "transit-region",
-   "transit-beats-walk@Huntsville"
+   "transit-beats-walk@Huntsville",
+   "no-timetable@Huntsville"
   ],
   "us-me": [
    "transit-towns"
   ],
   "us-wa": [
    "transit-region",
-   "transit-beats-walk@Tri-Cities"
+   "transit-beats-walk@Tri-Cities",
+   "no-timetable@Tri-Cities"
   ],
   "us-ak": [
    "transit-region",
-   "transit-beats-walk@Anchorage"
+   "transit-beats-walk@Anchorage",
+   "no-timetable@Anchorage"
   ]
  }
 }

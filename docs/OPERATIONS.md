@@ -128,8 +128,11 @@ Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project
 
 ## Refreshing data (monthly is plenty)
 
-In the cloud (`hah cloud`, below). A fresh OSM extract is a delete in the builder's copy of the
-cache, then a build:
+In the cloud (`hah cloud`, below). Feeds from the Mobility Database catalogue (every US state's,
+and Canada's) and the US agencies' own refresh themselves: a cached copy older than 7 days is
+downloaded again by the build. Other regions' timetables are read as cached: delete them in the
+builder's copy to refresh, as for OSM. Everything else is read as cached. A fresh
+OSM extract is a delete in the builder's copy of the cache, then a build:
 
 ```bash
 cd pipeline   # direnv exec ~/Projects/beveradb uv run hah cloud …
@@ -273,7 +276,10 @@ listings/deploy.sh     # refuses if HEAD is behind origin/main or listings/ has 
 It rsyncs `listings/` to hf2, rebuilds the container, prints `/healthz`, then runs
 `app/scripts/listings-contract.ts`: every region's requests, as the live app builds them, must be
 taken by `POST /v1/check`, and `/healthz`'s `catalogue` must match this checkout's `filters.json`.
-The live checks run the same script nightly and after every deploy, and alert on a mismatch. Two sessions working on
+The live checks run the same script nightly and after every deploy, and alert when a request is
+refused. A different catalogue whose service takes every request main's app sends is only a
+warning: that is a branch deployed ahead of its merge, as the rule asks (since 2026-12-09, when the
+Estonia and Mexico sessions' windows each turned every live check red). Two sessions working on
 `listings/` at once must both merge `origin/main` before deploying: on 2026-12-05 a branch cut before
 the home filters overwrote them on hf2 and every "Show homes" failed until it was redeployed from
 main. The service must also be live before an app release that sends new request fields: it rejects

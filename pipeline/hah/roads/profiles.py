@@ -117,12 +117,19 @@ DRIVE_DEFAULTS_KMH = {
     # Portugal: motorways 120, roads reserved for motor vehicles (vias reservadas) 100, open roads
     # 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-09)
     "pt": _metric(120, 90, 50, 40) | {"trunk": 100},
+    # Mexico (2026-12-09, session): autopistas 110, two-lane highways 80 to 90, built-up 50, local
+    # streets 30 (Mexico City's rule since 2015; topes slow most others). States set their own limits.
+    "mx": _metric(110, 80, 50, 30) | {"trunk": 90},
     # Hong Kong: 50 wherever unsigned (urban and rural alike); expressways are signed 70 to 110
     # (80 the commonest, so the default); trunk roads 70 or 50 (OSM wiki "Maxspeed", Hong Kong).
     "hk": _metric(80, 50, 50, 40) | {"trunk": 70, "primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 40},
     # Austria: motorways 130, motorroads (Autostraßen, mostly trunk) 100, open roads 100, built-up
     # 50 (30 in the many signed zones, tagged; OSM wiki "Default speed limits", 2026-12-09)
     "at": _metric(130, 100, 50, 30) | {"trunk": 95, "primary": 85, "secondary": 75, "tertiary": 65, "unclassified": 55},
+    # Estonia: no motorways in law; open roads 90, built-up 50, living streets 20 (OSM wiki "Default
+    # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
+    # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
+    "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -147,6 +154,7 @@ IMPLIED_KMH = {
     "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
            "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
+    "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
@@ -154,6 +162,7 @@ IMPLIED_KMH = {
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
     "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
+    "ee": {"ee:urban": 50, "ee:rural": 90, "ee:living_street": 20},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

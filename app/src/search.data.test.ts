@@ -350,6 +350,19 @@ const CASES: Record<string, Case[]> = {
     { q: "Rue du Rhône 8, 1204 Genève", expect: { kind: "address" }, near: [6.1466, 46.2037], km: 0.5 },
     { q: "Via Nassa 5, 6900 Lugano", expect: { kind: "address" }, near: [8.9511, 46.0036], km: 0.5 },
   ],
+  ee: [
+    { q: "Tallinn", expect: { label: "Tallinn", kind: "city" }, near: [24.745, 59.437], km: 5 },
+    { q: "Tartu", expect: { label: "Tartu", kind: "city" }, near: [26.729, 58.378], km: 5 },
+    { q: "Otepää", expect: { label: "Otepää" }, near: [26.497, 58.058], km: 3 },
+    { q: "Kuressaare", expect: { label: "Kuressaare" }, near: [22.485, 58.252], km: 3 },
+    { q: "Parnu", expect: { label: "Pärnu" }, near: [24.5, 58.385], km: 5 },
+    { q: "10111", expect: { label: "10111", kind: "postcode" }, near: [24.74, 59.437], km: 1.5 },
+    // addresses as Estonians write them: "tn" and "mnt", the number after, the postcode before the town
+    { q: "Vabaduse väljak 7, 15199 Tallinn", expect: { kind: "address" }, near: [24.7445, 59.4334], km: 0.5 },
+    { q: "Narva mnt 5, Tallinn", expect: { kind: "address" }, near: [24.7597, 59.4369], km: 0.5 },
+    { q: "Ülikooli tn 18, 50090 Tartu", expect: { kind: "address" }, near: [26.7199, 58.3812], km: 0.5 },
+    { q: "Raekoja plats 1, Tartu", expect: { kind: "address" }, near: [26.7225, 58.3803], km: 0.5 },
+  ],
   es: [
     { q: "Madrid", expect: { label: "Madrid", kind: "city" }, near: [-3.7038, 40.4168], km: 6 },
     { q: "Barcelona", expect: { label: "Barcelona", kind: "city" }, near: [2.1734, 41.3851], km: 6 },
@@ -370,6 +383,22 @@ const CASES: Record<string, Case[]> = {
     // as people write them: short forms, a comma before the number, floor and side, the postcode and the country
     { q: "Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal", expect: { kind: "address" }, near: [-9.1446, 38.7184], km: 0.3 },
     { q: "Rua de Santa Catarina 120, Porto", expect: { kind: "address" }, near: [-8.6066, 41.1473], km: 0.3 },
+  ],
+  mx: [
+    { q: "Ciudad de México", expect: { label: "Ciudad de México" }, near: [-99.133, 19.433], km: 8 },
+    { q: "CDMX", expect: (r) => /Ciudad de México/.test(r.label), near: [-99.133, 19.433], km: 10 },
+    { q: "Guadalajara", expect: { label: "Guadalajara", kind: "city" }, near: [-103.347, 20.677], km: 5 },
+    { q: "Monterrey", expect: { label: "Monterrey", kind: "city" }, near: [-100.316, 25.687], km: 5 },
+    { q: "San Miguel de Allende", expect: (r) => /^San Miguel de Allende/.test(r.label), near: [-100.744, 20.914], km: 4 },
+    { q: "06700", expect: { label: "06700", kind: "postcode" }, near: [-99.163, 19.418], km: 2 },
+    { q: "Roma Norte", expect: (r) => /Roma Norte/.test(r.label), near: [-99.162, 19.419], km: 2 },
+    // as people write them: "Av.", "No." or "#", the colonia, "C.P.", the city and the country
+    { q: "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad de México, CDMX", expect: { kind: "address" }, near: [-99.182, 19.3641], km: 0.3 },
+    // several 5 de Mayo 32s in the city: the postcode picks the centre's
+    { q: "Av. 5 de Mayo #32, Centro, 06000 CDMX", expect: { kind: "address" }, near: [-99.1385, 19.4343], km: 0.5 },
+    // the state written short; three Morelos streets in Monterrey: the centre's among the five
+    { q: "Calle Morelos 100, Centro, Monterrey, N.L.", expect: (r) => /Morelos/.test(r.label), any: true, near: [-100.3134, 25.6677], km: 0.5 },
+    { q: "Av. Chapultepec 480, Col. Americana, 44160 Guadalajara, Jal.", expect: { kind: "address" }, near: [-103.373, 20.672], km: 0.8 },
   ],
   hk: [
     { q: "Hong Kong", expect: { label: "Hong Kong", kind: "city" }, near: [114.158, 22.282], km: 3 },

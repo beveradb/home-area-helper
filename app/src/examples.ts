@@ -32,6 +32,8 @@ import madrid from "./assets/example-es.jpg";
 import bern from "./assets/example-ch.jpg";
 import porto from "./assets/example-pt.jpg";
 import vienna from "./assets/example-at.jpg";
+import mexicoCity from "./assets/example-mx.jpg";
+import tartu from "./assets/example-ee.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -262,6 +264,17 @@ export const EXAMPLES: Record<string, Example> = {
       prefs: { ...DEFAULT_PREFS },
     },
   },
+  ee: {
+    caption: "Within a 20 minute cycle of Tartu's Town Hall Square, in the half with less hardship",
+    image: tartu,
+    search: {
+      targets: [newTarget({ id: "example", label: "Raekoja plats, Tartu", at: [26.7225, 58.3801], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
   dk: {
     caption: "Within a 20 minute cycle of Copenhagen Central Station, in the upper half for work and education",
     image: copenhagen,
@@ -300,6 +313,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: porto,
     search: {
       targets: [newTarget({ id: "example", label: "Porto - São Bento", at: [-8.6107, 41.1456], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  mx: {
+    caption: "Within 30 minutes of Bellas Artes in Mexico City by public transport, in the less marginalised half",
+    image: mexicoCity,
+    search: {
+      targets: [newTarget({ id: "example", label: "Bellas Artes, Mexico City", at: [-99.1413, 19.4352], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

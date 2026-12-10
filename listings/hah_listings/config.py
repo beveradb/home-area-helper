@@ -167,6 +167,28 @@ class Settings:
     flatfox_max_batches: int = 2
     pace_flatfox_s: float = 4.0
     transports_flatfox: tuple[str, ...] = ("direct", "proxyempire")
+    # City24 (Estonia): its own search API, the cell's box (one GET of city24_page_size homes, newest first).
+    # Behind Cloudflare's managed challenge: direct is refused (and rested), Firecrawl gets through, one credit
+    # a lookup. Firecrawl's daily credits are shared (budget_firecrawl), so a low budget of lookups
+    budget_city24: int = 60
+    city24_page_size: int = 100
+    pace_city24_s: float = 4.0
+    transports_city24: tuple[str, ...] = ("direct", "firecrawl")
+    # Inmuebles24 (Mexico, 2026-12-09): its website's search, the cell drawn as a polygon (POST), 30 homes a
+    # page, newest first; a busier cell is asked for a second page. Cloudflare refuses every route but a Mexican
+    # residential IP, and a page is ~280 kB through it, so a low day budget: 100 lookups, two pages at most
+    budget_inmuebles24: int = 100
+    inmuebles24_max_pages: int = 2
+    pace_inmuebles24_s: float = 4.0
+    transports_inmuebles24: tuple[str, ...] = ("proxyempire",)
+    # Casas y Terrenos (Mexico, 2026-12-09): its website's map search (POST /api/search), the cell's box, up to
+    # casasyterrenos_page_size homes a page, the nearest the box's middle first; a busier cell is asked for a
+    # second page. It answers plain requests; the same strict limits as the sources above
+    budget_casasyterrenos: int = 150
+    casasyterrenos_page_size: int = 240
+    casasyterrenos_max_pages: int = 2
+    pace_casasyterrenos_s: float = 4.0
+    transports_casasyterrenos: tuple[str, ...] = ("direct", "proxyempire")
     # willhaben (Austria): its search pages, nearest first from the cell's middle (sort=2&lat&lon), up to
     # willhaben_max_pages pages of willhaben_rows flats, then one page of houses (GET). robots.txt forbids
     # automated access in its preamble, so the same strict limits as every scraped portal
@@ -494,6 +516,27 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["flatfox"],
         redfin_market=None,
         currency="CHF",
+    ),
+    # Estonia (the bounds of the ring its data is clipped to: pipeline/hah/regions/ee.py). City24, to rent and
+    # for sale: the cell's box, cut to the ring by each home's own point; rents a month, in euro
+    # (adapters/city24.py).
+    "ee": RegionConfig(
+        id="ee",
+        bbox=(21.55, 57.36, 28.48, 59.83),
+        adapters=["city24"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Mexico (the bounds of pipeline/hah/regions/mx.py). Inmuebles24, to rent and for sale: the cell drawn as a
+    # polygon, each home at its advertiser's point, through a Mexican residential IP (adapters/inmuebles24.py);
+    # then Casas y Terrenos, the cell's box clipped to the ring (adapters/casasyterrenos.py). Prices in pesos,
+    # rents a month.
+    "mx": RegionConfig(
+        id="mx",
+        bbox=(-118.55, 14.38, -86.54, 32.88),
+        adapters=["inmuebles24", "casasyterrenos"],
+        redfin_market=None,
+        currency="MXN",
     ),
     # Austria (the bounds of the ring its data is clipped to: pipeline/hah/regions/at.py). willhaben, to rent and
     # for sale: the homes nearest the cell's middle, cut to the ring by each home's own point (adapters/willhaben.py).

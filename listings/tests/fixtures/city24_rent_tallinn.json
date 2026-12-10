@@ -1,0 +1,949 @@
+[
+ {
+  "id": "2494190",
+  "friendly_id": "9253619",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/1912/2v688731912.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Värskelt renoveeritud luksuslik korter Valli tn."
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-11T18:12:26+02:00",
+  "from_owner": null,
+  "latitude": 59.436104,
+  "longitude": 24.749679,
+  "price": "3100.00",
+  "room_count": 2,
+  "year_built": 1922,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 92.4,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "4",
+   "export_house_number": true,
+   "street_name": "Valli tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Vanalinn",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 6,
+   "FLOOR": 4,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2499978",
+  "friendly_id": "7080982",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/0940/2v2295790940.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Korter vanalinna südames – parim asukoht"
+   },
+   "ru_RU": {
+    "slogan": "Квартира в самом сердце Старого города — идеальное расположение"
+   },
+   "en_GB": {
+    "slogan": "Apartment in the Heart of the Old Town – Prime Location"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-03T11:08:09+02:00",
+  "from_owner": null,
+  "latitude": 59.437228,
+  "longitude": 24.750973,
+  "price": "680.00",
+  "room_count": 1,
+  "year_built": 1905,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 25.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "3",
+   "export_house_number": true,
+   "street_name": "Harju tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Vanalinn",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 3,
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 5
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2267677",
+  "friendly_id": "5362091",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/1015/1381041015.jpg"
+  },
+  "slogans": {
+   "en_GB": {
+    "slogan": "In the heart of Tallinn, in the Teatri building – NEW BUILDING!"
+   },
+   "ru_RU": {
+    "slogan": "В самом центре Таллина, в доме Teatri — НОВЫЙ ДОМ!"
+   },
+   "et_EE": {
+    "slogan": "Tallinna südalinnas Teatri majas – UUS MAJA!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-01T12:07:20+02:00",
+  "from_owner": null,
+  "latitude": 59.434059,
+  "longitude": 24.752524,
+  "price": "690.00",
+  "room_count": 2,
+  "year_built": 2023,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 37.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "Teatri väljak",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "NUMBER_OF_BEDROOMS": 1,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 3
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "1969429",
+  "friendly_id": "4623483",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/0770/4161830770.jpg"
+  },
+  "slogans": {
+   "ru_RU": {
+    "slogan": "Квартира в самом сердце Старого города — идеальное расположение"
+   },
+   "et_EE": {
+    "slogan": "Korter vanalinna südames – parim asukoht"
+   },
+   "en_GB": {
+    "slogan": " Apartment in the Heart of the Old Town – Prime Location"
+   }
+  },
+  "new": false,
+  "date_published": "2026-05-20T10:04:25+03:00",
+  "from_owner": null,
+  "latitude": 59.435649,
+  "longitude": 24.744559,
+  "price": "680.00",
+  "room_count": 1,
+  "year_built": 1905,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 24.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "2",
+   "export_house_number": true,
+   "street_name": "Vana-Posti tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 4
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2490927",
+  "friendly_id": "3391714",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/1155/2v644231155.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Sisustatud parkimisega korter pealinna südames!"
+   },
+   "en_GB": {
+    "slogan": "Furnished apartment w parking in Tallinn Centre!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-01T20:05:13+02:00",
+  "from_owner": null,
+  "latitude": 59.434059,
+  "longitude": 24.752524,
+  "price": "1450.00",
+  "room_count": 3,
+  "year_built": 2023,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 77.6,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "Teatri väljak",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 3,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2491916",
+  "friendly_id": "7804043",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/6555/2v700976555.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "AVAR. LÄBI MAJA PLANEERING.KÕRGED LAED. PANIPAIK"
+   },
+   "en_GB": {
+    "slogan": "SPACIOUS APARTMENT IN A GREAT LOCATION"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-04T18:07:56+02:00",
+  "from_owner": null,
+  "latitude": 59.430541,
+  "longitude": 24.750808,
+  "price": "600.00",
+  "room_count": 3,
+  "year_built": null,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 83.1,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "3",
+   "export_house_number": true,
+   "street_name": "Lätte tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 4,
+   "FLOOR": 2,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2499609",
+  "friendly_id": "7198982",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/3074/2v2648023074.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "DISAINKORTER VABADUSE VÄLJAKU KÕRVAL"
+   },
+   "en_GB": {
+    "slogan": "DESIGN APARTMENT NEXT TO FREEDOM SQUARE"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-02T11:38:40+02:00",
+  "from_owner": null,
+  "latitude": 59.431646,
+  "longitude": 24.745899,
+  "price": "1150.00",
+  "room_count": 3,
+  "year_built": 1930,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 68.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "21/1",
+   "export_house_number": true,
+   "street_name": "Pärnu mnt",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 5,
+   "FURNITURE": true,
+   "NUMBER_OF_BEDROOMS": 2,
+   "TOTAL_FLOORS": 6
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "1752184",
+  "friendly_id": "4925861",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/6772/2v2862716772.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-12-08T09:45:24+02:00",
+  "from_owner": true,
+  "latitude": 59.442110345517,
+  "longitude": 24.736518492331,
+  "price": "590.00",
+  "room_count": 1,
+  "year_built": 2005,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 29.5,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "13",
+   "export_house_number": true,
+   "street_name": "Kotzebue tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Põhja-Tallinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 2,
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 4
+  },
+  "unit_type": "Apartment",
+  "booked": {
+   "booked_until": "2022-08-10T00:00:00+03:00",
+   "booking_comment": null,
+   "date_modified": "1659906063",
+   "date_created": "1659869575"
+  }
+ },
+ {
+  "id": "228742",
+  "friendly_id": "pc92yb",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5139/3768215139.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Hea energia ja mõnus hubane kodu! 2 suurt voodit!"
+   },
+   "en_GB": {
+    "slogan": "Good energy, cosy and spacious. Beside of Old Town!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-30T21:33:22+02:00",
+  "from_owner": true,
+  "latitude": 59.4348524886968,
+  "longitude": 24.731236475549817,
+  "price": "850.00",
+  "room_count": 3,
+  "year_built": 1911,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 75.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "3",
+   "export_house_number": true,
+   "street_name": "Paldiski mnt",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 2,
+   "NUMBER_OF_BEDROOMS": 2,
+   "TOTAL_FLOORS": 4,
+   "FURNITURE": true
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2498395",
+  "friendly_id": "3205404",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2063/2v745512063.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Otse omanikult avar stuudiokorter südalinnas!"
+   },
+   "en_GB": {
+    "slogan": "Spacious studio apartment in the city centre!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-29T12:40:00+02:00",
+  "from_owner": true,
+  "latitude": 59.430391331461,
+  "longitude": 24.752654324482,
+  "price": "640.00",
+  "room_count": 1,
+  "year_built": 1940,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 50.9,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "11b",
+   "export_house_number": true,
+   "street_name": "Kentmanni tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "NUMBER_OF_BEDROOMS": 1,
+   "FLOOR": null,
+   "TOTAL_FLOORS": null
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2465113",
+  "friendly_id": "4285682",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/4645/2v2542594645.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Üürida 2-toaline korter südalinnas – Lauteri1/Rävala7 "
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-25T05:21:08+02:00",
+  "from_owner": true,
+  "latitude": 59.433066,
+  "longitude": 24.75504,
+  "price": "580.00",
+  "room_count": 2,
+  "year_built": 1958,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 52.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "Ants Lauteri tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 2,
+   "TOTAL_FLOORS": 5,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2496994",
+  "friendly_id": "2313336",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/1857/2v762311857.jpg"
+  },
+  "slogans": {
+   "en_GB": {
+    "slogan": "Freshly renovated Toompea home with private sauna"
+   },
+   "et_EE": {
+    "slogan": "Värskelt renoveeritud saunaga kodu Toompeal"
+   },
+   "ru_RU": {
+    "slogan": "Свежий ремонт и своя сауна на Тоомпеа"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-23T16:29:28+02:00",
+  "from_owner": true,
+  "latitude": 59.436259,
+  "longitude": 24.738245,
+  "price": "1149.00",
+  "room_count": 2,
+  "year_built": null,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 68.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "7",
+   "export_house_number": true,
+   "street_name": "Toom-Kooli tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "NUMBER_OF_BEDROOMS": 1,
+   "FURNITURE": true,
+   "FLOOR": null,
+   "TOTAL_FLOORS": null
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2480693",
+  "friendly_id": "2240683",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2256/2v1567612256.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Üürile anda hubane ja valgusküllane korter"
+   }
+  },
+  "new": false,
+  "date_published": "2026-11-16T11:57:25+02:00",
+  "from_owner": false,
+  "latitude": 59.442002,
+  "longitude": 24.754444,
+  "price": "880.00",
+  "room_count": 2,
+  "year_built": 2016,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 60.1,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "3",
+   "export_house_number": true,
+   "street_name": "Poordi tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 3,
+   "TOTAL_FLOORS": 6,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "1862053",
+  "friendly_id": "9295551",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2014/2v490362014.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-11-06T13:16:42+02:00",
+  "from_owner": true,
+  "latitude": 59.4303698718224,
+  "longitude": 24.7446197292287,
+  "price": "850.00",
+  "room_count": 3,
+  "year_built": null,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 44.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "32",
+   "export_house_number": true,
+   "street_name": "Pärnu mnt",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 5,
+   "FURNITURE": true,
+   "NUMBER_OF_BEDROOMS": 2,
+   "FLOOR": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2488602",
+  "friendly_id": "2832006",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5816/2v717025816.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Hubane kolmetoaline korter otse kesklinnas"
+   },
+   "en_GB": {
+    "slogan": "Cozy 3-room apartment with a terrace in the City Center "
+   },
+   "ru_RU": {
+    "slogan": "Уютная трехкомнатная квартира в самом центре города "
+   }
+  },
+  "new": false,
+  "date_published": "2026-10-25T03:33:04+02:00",
+  "from_owner": true,
+  "latitude": 59.437519,
+  "longitude": 24.759667,
+  "price": "1499.00",
+  "room_count": 3,
+  "year_built": 2008,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 107.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "7",
+   "export_house_number": true,
+   "street_name": "Narva mnt",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FLOOR": 7,
+   "NUMBER_OF_BEDROOMS": 2,
+   "FURNITURE": true,
+   "TOTAL_FLOORS": null
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500839",
+  "friendly_id": "4264362",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/4465/2v2353584465.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-12-07T22:05:34+02:00",
+  "from_owner": null,
+  "latitude": 59.4307596,
+  "longitude": 24.7322363,
+  "price": "487.00",
+  "room_count": 1,
+  "year_built": null,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 25.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "26a",
+   "export_house_number": true,
+   "street_name": "Luise tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500809",
+  "friendly_id": "7245113",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/1399/2v1400871399.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "3 magamistoaga korter südalinnas."
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T18:22:52+02:00",
+  "from_owner": null,
+  "latitude": 59.430805,
+  "longitude": 24.7457138,
+  "price": "1000.00",
+  "room_count": 4,
+  "year_built": null,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 103.8,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "27",
+   "export_house_number": true,
+   "street_name": "Pärnu mnt",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 7,
+   "FLOOR": 2,
+   "NUMBER_OF_BEDROOMS": 3
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2323667",
+  "friendly_id": "6745062",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5594/2v2292015594.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "VIDEO. Üürida luksuslik 2-toaline kodu Maakri tn."
+   },
+   "ru_RU": {
+    "slogan": "VIDEO. A luxurious 2-room apartment is for rent!"
+   },
+   "en_GB": {
+    "slogan": "VIDEO. A luxurious 2 room apartment is for rent!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T16:08:50+02:00",
+  "from_owner": null,
+  "latitude": 59.4316598,
+  "longitude": 24.758471,
+  "price": "750.00",
+  "room_count": 2,
+  "year_built": 1957,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 59.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "44",
+   "export_house_number": true,
+   "street_name": "Maakri tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 4,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500724",
+  "friendly_id": "6393746",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2194/2v451592194.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Sisustatud 3-toaline Rotermannis!"
+   },
+   "ru_RU": {
+    "slogan": "Furnished 3-room apartment in Rotermanni"
+   },
+   "en_GB": {
+    "slogan": "Furnished 3-room apartment in Rotermanni"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T14:13:23+02:00",
+  "from_owner": null,
+  "latitude": 59.4392467,
+  "longitude": 24.7573781,
+  "price": "1250.00",
+  "room_count": 3,
+  "year_built": 2017,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 67.6,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "14",
+   "export_house_number": true,
+   "street_name": "Rotermanni tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 7,
+   "FLOOR": 5,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500376",
+  "friendly_id": "5818874",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2888/2v4184202888.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Uuendatud sisustusega 2-toaline korter Rotermannis"
+   },
+   "en_GB": {
+    "slogan": "Newly furnished 2 room apartment in Rotermann city"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-04T20:06:16+02:00",
+  "from_owner": null,
+  "latitude": 59.43914,
+  "longitude": 24.75738,
+  "price": "920.00",
+  "room_count": 2,
+  "year_built": 2016,
+  "transaction_type": "/transaction_types/2",
+  "property_size": 51.1,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "14",
+   "export_house_number": true,
+   "street_name": "Rotermanni tn",
+   "county_name": "Harju maakond",
+   "parish_name": "Tallinn",
+   "city_name": "Kesklinna linnaosa",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 7,
+   "FLOOR": 3,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ }
+]

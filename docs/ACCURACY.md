@@ -322,6 +322,31 @@ on foot). Coimbra has train only (its city buses' feed is inactive), and 30 minu
 Coimbra-B by train reached no further than walking in this check (16 CP hops arrive there between
 07:00 and 09:00; why none counts was not investigated: look before measuring).
 
+## Estonia (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured.** There are no reference
+isochrones (TravelTime is not called without Andrew).
+
+- Estonia (`ee`) uses the `ee` road profile (`pipeline/hah/roads/profiles.py`): open roads 90,
+  built-up 50, living streets 20, motorways and trunk roads 100 and 90 where untagged (the dual
+  carriageways are signed 110 in summer, 90 or 100 in winter); implied limits `ee:urban`,
+  `ee:rural`, `ee:living_street`. No tuning file.
+- The timetable (the ministry's national feed) is read for Tuesday 2026-12-15: 60,115 connections
+  in the 07:00 to 09:00 window (bus 57,433, tram 2,191, rail 485, ferry 6). `hah plausible` on the
+  build (engine, from the town's middle, no filters; km²):
+
+  | From | Walk 30 | Cycle 20 | Drive 20 | Bus 30 | Train 30 | Any transit 30 |
+  |---|---|---|---|---|---|---|
+  | Tallinn | 13.6 | 44.1 | 409.6 | 65.0 | 20.1 | 65.9 |
+  | Tartu | 14.2 | 55.7 | 660.7 | 38.2 | 3.7 | 38.2 |
+  | Narva | 10.0 | 25.1 | 98.0 | 10.7 | 3.0 | 10.7 |
+  | Pärnu | 13.8 | 36.8 | 304.7 | 34.2 | 3.6 | 34.2 |
+  | Kohtla-Järve | 10.6 | 34.9 | 265.3 | 17.9 | 3.1 | 17.9 |
+
+  Transit 30 reaches 4.8 times walk 30 in Tallinn; Narva's town buses add little in the morning
+  window. "Train" is Elron's trains and Tallinn's trams.
+- Walking and cycling use the same speeds as GB.
+
 ## Hong Kong (unmeasured)
 
 Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references
@@ -332,6 +357,17 @@ counts and one comparison: from Central station, 30 minutes of public transport 
 walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in the community
 feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
 last are timed by distance.
+
+## Mexico (unmeasured)
+
+Built 2026-12-09/10. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `mx` road profile (`pipeline/hah/roads/profiles.py`):
+autopistas 110, trunk 90, open roads 80, built-up 50, local streets 30; implied limits `MX:urban`,
+`MX:rural`, `MX:motorway`, `MX:trunk`. No tuning file; Mexico City's traffic is surely slower than
+these. The timetables are checked only by counts and reach (30 minutes from Bellas Artes: walking
+13.7 km², any public transport 93.7; `DATA.md`, "Mexico"). Most of them are frequency-based
+estimates; five feeds timed at one made-up speed were left out. Tijuana, Puebla and Ecatepec have no
+timetable at all.
 
 ## Place search
 

@@ -1325,7 +1325,13 @@ state has nothing, as possible" (agency figures, city point feeds, records reque
 
 In use since 2026-12-06 (`pipeline/hah/transit.py`; how: `ADDING-A-REGION.md` §6). Every feed is
 read for one Tuesday morning (connections arriving by 09:00, leaving after 07:00); feeds are
-cached under `transit/<region>/` in the data cache. Andrew's decision (2026-12-06): the address
+cached under `transit/<region>/` in the data cache. The Mobility Database catalogue and every
+feed taken from it (with the US agencies' own feeds and Flix's) is downloaded again when the
+cached copy is older than 7 days, falling back to the cached copy if that fails (`Feed.max_age_days`,
+since 2026-12-09: before then a feed was read as first downloaded, forever, and Tulsa's build had
+no buses although its feed was current). Other regions' feeds are still read as cached: some are
+made from another file and cached under its URL (Victoria, EMT Madrid, Hong Kong's trams), and
+Luxembourg's URL is an API page; each needs its own way to refresh. Andrew's decision (2026-12-06): the address
 rule applies to timetables (any publicly reachable feed, terms recorded, credited; no logins or
 getting round blocks).
 
@@ -1336,8 +1342,11 @@ getting round blocks).
 | gb | **planarnetwork/gb-transit** `gtfs-national-rail-only.zip` (26 MB, nightly from GitHub releases) | built from the Rail Delivery Group's DTD timetable ("Rail Settlement Plan data licence"); the site says only "Timetable data is supplied under licence". Andrew accepted it (2026-12-06). The "national rail only" variant leaves out the Tube and buses BODS has | 31,349 connections (rail, with the Overground and Elizabeth line). Calendar 2026-12-06 to 2027-03-06 |
 | gb (later) | Rail Data Marketplace **NWR Schedule** (Network Rail CIF) via UK2GTFS | OGL v3 ("may be made freely available or otherwise distributed"). Needs a free account: Andrew registered 2026-12-06 (approval up to 3 working days) | to replace planar's feed. RDG's "Timetable – Full Refresh" (research only) and Darwin Timetable Files (internal use) are not publishable |
 | us-* | **Mobility Database** catalogue `https://files.mobilitydatabase.org/feeds_v2.csv`; each feed from its mirror `files.mobilitydatabase.org/mdb-N/latest.zip` (no key, even for feeds whose own URL needs one) | per feed; most agencies state none. BART: "non-exclusive, limited and revocable rights to use, reproduce, and redistribute BART Data". 511 SF Bay feeds: the 511 terms. Amtrak (`mdb-11`): no licence; released after a FOIA request | `us_feeds` takes every active feed whose box touches the state's: SC 21 feeds, 26k connections; NC 59, 78k; TX 43, 201k; NY 169, 684k (subway 54k, rail 5k incl. Metro-North, LIRR, NJ Transit); CA 159, 314k. A feed with no stops or a broken file is skipped and logged (3 of ~450) |
+| us-* | **Agencies' own feeds** where the catalogue's copy is stale (`PUBLISHER_FEEDS` in `regions/us_state.py`, since 2026-12-09): MCTS Milwaukee `kamino.mcts.org/gtfs/google_transit.zip`, IndyGo `realtime.indygo.net/InfoPoint/gtfs-zip.ashx`, Sun Tran Tucson `GTFS-RT.suntran.com/TMGTFSRealTimeWebService/Static/SunTranGTFS.zip`, PSTA St. Petersburg `psta.net/latest/google_transit.zip`, Rock Region METRO Little Rock `gtfs.rrmetro.cadavl.com/RRMETRO/GTFS/GTFS_RRMETRO.zip`, WRTA Worcester `gtfs.wrta.cadavl.com/WRTA/GTFS/GTFS_WRTA.zip`, GTA Greensboro `trackmygta.com/gtfs`, FAX Fresno `gis4u.fresno.gov/downloads/zip/fax_gtfs.zip` (not reachable from the Mac on 2026-12-09); and, stale at the publisher too, read on the nearest Tuesday inside their dates: MARTA `itsmarta.com/google_transit_feed/google_transit.zip` (to 2026-12-11), Mountain Metro Colorado Springs `coloradosprings.gov/document/googletransit.zip` (to 2026-10-24), Omaha Metro `ometro.com/wp-content/uploads/GTFSRT/google_transit.zip` (to 2026-12-12; replaces `mdb-2261`) | **MCTS** (https://www.ridemcts.com/policies/developer-terms, read 2026-12-09): a "non-exclusive, limited and revocable license to reproduce, display, perform, redistribute and otherwise use" the data, on conditions: every representation says the product "is not sponsored or operated by MTS or MCTS", gives the date the data was last updated and the date it is valid through; no MCTS marks or logos. Met by `Feed.credit`: the app's credits line names MCTS with both dates and the statement. The others: none stated on the publishers' pages found (Sun Tran's developer page was a 404) | Found by `hah plausible` (2026-12-09: Milwaukee, Indianapolis, Tucson, St. Petersburg, Little Rock, Worcester, Greensboro, Fresno, Atlanta, Colorado Springs and Omaha with no service). Each catalogue entry is `inactive` (Omaha's is active but ends 2026-12-12), its mirror copy stale; Transitland's atlas (`transitland-atlas`, `static_current`) had each agency's current URL. Departures 07:00-09:00 within 1.5 km of the city's busiest stops, on each feed's day: MCTS 1,832, WRTA 1,054, IndyGo 1,014, Sun Tran 843, GTA 759, PSTA 473, Rock Region 440 |
 | us-* | **Flix** `https://gtfs.gis.flix.tech/gtfs_generic_us.zip` (FlixBus and Greyhound, 45 MB, daily) | ODbL 1.0 as Transitland and others catalogue it; Flix states none. Its agency time zone is UTC (the step converts); routes are filed as buses (marked coaches) | only 5–55 connections a state in the morning window, so "Intercity bus" isn't offered on its own; they count in "any public transit" |
 | gb (alternative) | FlixBus GB `gtfs.gis.flix.tech/gtfs_generic_gb.zip` | ODbL as catalogued | not used: BODS has coaches (2,935 connections) |
+
+Checked and left as they are (2026-12-09), from the plausibility check's list: the feeds serving Columbus GA, Boise, Fort Wayne, Lexington, Norfolk and Virginia Beach, the Tri-Cities and Tampa are current and run little service near the centre (60-430 departures 07:00-09:00). Orlando's LYNX and Huntsville's Orbit time only their timepoints (90% and 92% of stops untimed): `read_feed` times the others between them since 2026-12-09 (as GTFS says), where it used to drop them. Tulsa's feed is current: the build had read an old cached copy. Zaragoza's buses (`mdb-2773`) end 2026-10-05 and Spain's national portal (NAP 1176) needs a key; not yet fixed.
 
 Where else to look: Transitland and the Mobility Database for any country's feeds; Cal-ITP's
 California aggregate is "for analysis purposes only" (not used); 511NY and 511 SF Bay need keys
@@ -4160,13 +4169,214 @@ other half of the green minibuses, residents' buses, cross-boundary coaches.
   by its own district ids; Squarefoot, Spacious and House730 refused plain requests (research).
   No radius or box link either.
 
+### Mexico (`mx`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[-118.55, 14.38,
+-86.54, 32.88]`; `pipeline/hah/regions/mx.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/mx.md`; build report `mx-impl.md`. The ring, simplified
+outwards, takes in sea and a strip of Texas, Guatemala and Belize: the Mexican extract has no data
+there, and the map is cut to Mexico's land.
+
+**The measure: CONAPO's Índice de marginación urbana 2020, as published**, per urban AGEB (INEGI's
+census tract; median 1,512 people): 50,790 tracts in all 32 states, 98.9 million of 126 million
+people. File `conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Marginacion/IMU_2020.zip` (16 MB;
+`IMU_2020.xls`, read with `xlrd`), page `gob.mx/conapo/documentos/indices-de-marginacion-2020-284372`,
+gob.mx open data ("Libre Uso MX", attribution; the terms page itself not read). Eleven ingredients,
+all shares of people or homes (school attendance 6–14, basic education 15+, health cover, drainage,
+electricity, piped water, earth floors, fridge, internet, mobile phone, overcrowding): **no protected
+characteristic, so no caution**. A higher `IM_2020` is less marginalised (DP2 method); ranked into
+tenths, 10 the least marginalised. Beside it, two of our own sums of its published shares
+(standardised, equal weights): education (`P6A14NAE`, `SBASC`) and housing (`OVSDE`, `OVSEE`, `OVSAE`,
+`OVPT`, `OVHAC`); Spearman with the overall tenths 0.83 and 0.86. **Rural Mexico is unshaded**:
+CONAPO's locality index (`IML_2020`) is on another scale and isn't mixed in. Not used: CONEVAL's
+rezago social per AGEB (61,430 tracts but five grades, no score; the site may disappear with
+CONEVAL). Boundaries: INEGI's Marco Geoestadístico 2020 (`mg_2020_integrado.zip`, 258 MB), layer
+`00a`, `Ambito = 'Urbana'`, EPSG:6372 from the `.prj`; `CVEGEO` joins all 50,790 (INEGI "Términos de
+libre uso": commercial use allowed, credit "Fuente: INEGI"). Each tract is named after the nearest
+OpenStreetMap neighbourhood or suburb within 1.5 km (most colonias are mapped so) and its
+municipality ("Roma Norte, Cuauhtémoc"), else CONAPO's locality names.
+
+**Addresses: INEGI's geographic addresses via OpenAddresses, 12.9 million doors** (the research found
+no register: there is one). OpenAddresses' `mx/countrywide` (INEGI's data preserved by digital-guard,
+`preserv-MX` `_pk0002.01`; "INEGI TERMS OF FREE USE OF INFORMATION", attribution, no share-alike),
+job 793708 of 2026-03-20, served without a login at
+`v2.openaddresses.io/batch-prod/job/793708/source.geojson.gz` (849 MB): 31,236,822 rows with
+municipality, state, colonia and a five-digit postcode; 16.5 million are "SN" (no number).
+`scripts/make_mx_addresses_csv.py` (run on the builder) keeps rows with a door number ("230A";
+"999-A" is "999A"; lots like "5006L12" dropped), title-cases the capitals ("Calle 3 de Mayo"), drops
+streets INEGI couldn't name ("CALLE NINGUNO", "OTRO SIN REFERENCIA", "RASGO MONTE"), and one row per
+number per street per municipality: 12,864,270 (`mx/inegi-addresses.csv.gz`, 154 MB); 12,752,808
+in the ring after 111,462 held out. OpenStreetMap numbers 1.1 million doors, 7.7% of INEGI's (`scripts/mx_osm_address_coverage.py`), but
+Guanajuato's were imported: held out for the answer key, Irapuato (99.3% of 85,084 doors) and Lagos
+de Moreno, Jalisco (95.9% of 26,405). Mexico City's rows carry the city, not the alcaldía, as people
+and OpenStreetMap write it.
+
+**Postcodes:** five digits before the town ("06700 Ciudad de México"), each at the middle of its
+INEGI addresses; GeoNames' `MX.zip` (CC BY 4.0, 32,448 codes) for codes no address has.
+
+**Timetables: every schedule feed on Codeando México's transport data hub** (`hdtp.codeandomexico.org`,
+its list `…/api/feeds`, each publisher's file mirrored at `…/gtfs/<code>.zip`, refreshed 2026-12-04;
+licences as the hub gives them). No national feed; FlixBus has no Mexican feed (`gtfs_generic_mx.zip`
+403). Connections between 07:00 and 09:00, Tuesday 2026-12-15 (`HAH_TRANSIT_DATE`):
+| Feed (hub code) | Publisher, licence | Connections |
+|---|---|---|
+| `mex-cdmx-cdmx` | SEMOVI, Mexico City (Metro, Metrobús, RTP, Trolebús, Tren Ligero, Cablebús, Tren Suburbano, concession corridors, Pumabús); CC BY 4.0; frequency-based | 380,852 (bus 365,029, metro 13,889, light rail 1,002, Cablebús 872, rail 60) |
+| `mex-cdmx-cdmx-metrobus` | Metrobús's own; ODC-By 1.0 | 28,843 bus |
+| `mex-cdmx-elinsurgente` | Tren El Insurgente (Banobras; made by Codeando México); ODC-By 1.0 | 89 rail |
+| `mex-jal-jalisco-setran` | SETRAN Jalisco (Guadalajara's Mi Tren, Mi Macro, buses; Puerto Vallarta; Lagos de Moreno; Tepatitlán); not stated | 523,340 (bus 521,342, metro 1,998) |
+| `mex-yuc-yucatan-vayven` | Va y Ven (Mérida, Valladolid, Tizimín); not stated | 50,528 bus |
+| `mex-qro-queretaro-qrobus` | Qrobús; not stated (file ends 2026-10-17: read on 2026-10-13) | 57,172 bus |
+| `mex-oax-oaxaca-binnibus`, `-huatulco`, `-salinacruz` | SEMOVI Oaxaca; ODC-By 1.0 or not stated | 30,153; 841; 18,061 bus |
+| `mex-mich-zamora` | Dirección de Movilidad de Zamora; CC BY 4.0 | 28,381 bus |
+| `mex-ags-ags` | Aguascalientes; CC BY-SA 4.0 (file ended 2025-12-31: read on 2025-12-30) | 24,171 bus |
+| `mex-mex-jilotepec`, `mex-bcs-cabosanlucas` | Estado de México; IMPLAN Los Cabos | 6,186; 21,861 bus |
+
+Total 1,170,478 connections, 40,176 stops; **no feed at 0**. **Mexico City's SEMOVI feed** (file of
+2024-12-19, the latest; Mobility Database `mdb-1830`, "inactive") runs twelve of its thirteen
+services, Metro's and RTP's among them, to 2025-12-31: its span holds 2026-12-15 but only one small
+2026 service does, so Metro would have been at 0. It is read on the same weekday a year before,
+inside its 2025 services (`Feed.within`, new): frequencies hardly change. Metrobús is in both
+SEMOVI's feed and its own (duplicate connections do no harm). **Left out: Toluca**
+(`mex-mex-toluca`, made from OSM): every one of its 622 routes every 5 minutes from 05:00 to 23:00
+(a placeholder) with a stop every few metres (469 a trip): 7.7 million connections in two hours,
+twenty times Mexico City's. **And four timed at one made-up speed**: Oaxaca's concession routes,
+Puerto Escondido, Uruapan and Zitácuaro run every trip at 48.7 km/h as the crow flies (city buses in
+the other feeds average 13 to 18), every 5 to 8 minutes; from central Oaxaca they made 30 minutes by
+bus reach 176 km², twice Mexico City's. Most feeds are frequency-based estimates (`frequencies.txt`), and
+several carry placeholder dates (2000–2100); every hub feed is read on the same weekday inside its
+own dates. **Missing: Monterrey, Puebla, León, Tijuana, Juárez, Torreón** (no open feed found).
+Intercity coaches (ADO, ETN, Primera Plus): none open.
+
+**Roads:** Geofabrik's Mexico extract (650 MB), profile `mx` (session): autopistas 110, open roads
+80, built-up 50, local streets 30 (Mexico City's local limit; topes slow most others); `MX:urban`,
+`MX:rural`, `MX:motorway`, `MX:trunk` understood. Untuned.
+
+**Search:** language `es` with Mexico's forms (`tidySpanish`, `app/src/geocode.ts`): "#12" and
+"No. 12", "Int. 4", "Depto. 302", "Local 5" dropped, "C.P. 06700" read as the postcode, a colonia
+part ("Col. Roma Norte", "Fracc. …", the town's "Centro") left out when a town follows it, "CDMX"
+and "D.F." read as Ciudad de México, states' short forms at the end ("N.L.", "Gto.", "Edo. Méx.")
+written out, "Blvd.", "Calz.", "Priv.", "Cda.", "Prol.", "Cto.", "And.", "Rtno." spelled out, a
+street named after a date ("Calle 5 de Mayo 12") keeps its date (the door number is the last
+number; INEGI's spelled-out days are written in figures by the converter), and Mérida's "Calle 60
+#500 x 55 y 57" read as door 500 on Calle 60.
+
+**Homes: Inmuebles24 on the map, then Casas y Terrenos; Mercado Libre box links.**
+- *On the map* (`listings/hah_listings/adapters/inmuebles24.py`): Inmuebles24's own website search
+  (`POST /rplis-api/postings`, Navent's platform, Grupo QuintoAndar), the cell as a polygon in
+  `coordenates` ("lat lon" pairs), newest first, 30 a page, 2 pages (60 homes a lookup); 100 lookups
+  a day, 4 s apart, 12 h cache, **only through a Mexican residential IP** (ProxyEmpire): Cloudflare
+  answers 403 "Just a moment" to the Mac's curl and a Safari fingerprint. Boxes of about 4 × 5 km:
+  Monterrey 1,334 to rent and 1,346 for sale, central Guadalajara 889 to rent, central Mexico City
+  2,699 for sale and 2,702 to rent. Its terms forbid any "máquina, software, herramienta, agente u
+  otro mecanismo para navegar o buscar" but its own (item (e), read through Firecrawl); robots.txt
+  doesn't disallow `/rplis-api/`. Andrew's standing yes on blocks, with the limits above.
+- *Then* (`adapters/casasyterrenos.py`): Casas y Terrenos' map search (`POST /api/search`, the
+  cell's box, nearest the middle first, 240 a page, 2 pages; homes outside the area dropped; 150
+  lookups a day, direct, the proxy as fallback). Mexico City 869 for sale and 304 to rent,
+  Guadalajara 2,075 and 790, Monterrey 37 and 59 (thin). Its terms forbid scripts, robots and
+  crawlers; no robots.txt (404).
+- *Links*: no Mexican portal takes a drawn area in a link (Inmuebles24 keeps a drawn area in the
+  page; `?coordenates=` in a URL is ignored: it showed the national 31,521). **Mercado Libre's map
+  view by box** (`inmuebles.mercadolibre.com.mx/<renta|venta>/_DisplayType_M_item*location_lat:S*N,lon:W*E`):
+  checked through the Mexican proxy on 2026-12-09, Monterrey box 1,349 to rent and 1,435 for sale
+  (the page names the box as its location filter), central Mexico City 934 flats to rent. It lists
+  land and premises too.
+- Not built: Lamudi, Vivanuncios, Propiedades.com and Mercado Libre's own listings answered 200
+  through the Mexican proxy (they refused plain requests in the research). Mercado Libre's API needs
+  an OAuth token (403 keyless).
+- Photos: Inmuebles24's from `img10.naventcdn.com/avisos/`, Casas y Terrenos' from its S3 buckets and
+  `cdn.casasyterrenos.com` (in the CSP); photos on agents' own hosts are dropped.
+
+### Estonia (`ee`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[21.55, 57.36,
+28.48, 59.83]`; `pipeline/hah/regions/ee.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/ee.md`; build report: `ee-impl.md` beside it.
+
+**The measure: homearea.info's own index of hardship, in two halves** (`pipeline/hah/zones/ee.py`).
+Estonia publishes no deprivation index (looked for again: nothing at settlement or asum level;
+Statistics Estonia's own 1 km grid is population by sex and age only; its old grid map
+application is closed). Two sources, each the finest of its kind:
+- *Eurostat's Census 2021 grid* (1 km, V3 of 2026, `Eurostat_Census-GRID_2021_V3.zip`, 566 MB;
+  the Estonian squares read once into a small cache file): `EMP / Y_1564`, people employed per
+  person aged 15 to 64. 13,332 Estonian squares with people of working age. Each square's counts
+  are shared among the areas it touches by the address register's homes in each (every flat
+  counted), so a square half town, half forest goes to the town. Areas with fewer than 100 people
+  of 15 to 64 pool with their municipality's other small areas. Licence (the zip's `read.me`):
+  "Copyright European Union 2026", re-use with the source named and changes stated.
+- *Statistics Estonia's census 2021 tables by place of residence* (keyless PxWeb API, POST,
+  JSON-stat; CC BY-SA 4.0, share-alike): `RL21132` activity status (unemployment rate, ages 15 to
+  64) and `RL21302` education (ages 25 to 64: basic or less, and higher). Its places are the 79
+  municipalities, Tallinn's 8 districts, Kohtla-Järve's 5, about 50 towns listed as settlement
+  units of their own, and 32 "rest of the municipality" rows: every area maps to one (none left
+  without). Its code is county, municipality, settlement unit and kind (`003707840176L6`
+  Haabersti), which is how areas are matched.
+
+`overall` is the two halves with equal weight (the area's employment rate; its census unit's
+three measures standardised and averaged), then ranked **into tenths of people aged 15 to 64,
+not of areas** (`people_deciles`): ranked by area, 4,000 villages fill the tenths and all 84 of
+Tallinn's asumid land in the top two. Indicators: `overall` (featured, "Hardship"), `employment`
+(the grid rate) and `education` (per census unit). Left out: the grid's age, sex, birthplace and
+moving columns; every census table about ethnic nationality, language, citizenship, religion,
+disability, household or family; `RL21142` (main source of subsistence: its benefits include
+students' allowances, which mark Tartu). No caution needed. Nothing published to validate
+against.
+
+**Areas:** Statistics Estonia's settlement units of 2021 (`SA_ASULAD_2021.zip`, 4,712, CC BY-SA
+4.0), with the 13 units that the Land and Spatial Development Board's unofficial areas
+(`mitteametlikud_piirkonnad.shp.zip`, refreshed daily; its open data licence) cover whole
+replaced by their asumid or unofficial districts: Tallinn's 8 districts by 84 asumid, Tartu by 33,
+Pärnu, Narva, Viljandi, Rakvere, Elva, Võru, Maardu, Kehra, Loksa. 4,872 areas, 4,627 with a
+figure.
+
+**Addresses: the national address system (ADS)**, Maa- ja Ruumiamet, extract 17 "valid addresses
+with postal code" (`vv17_20261120_004740.zip`, 29.7 MB, 1,375,834 rows). The extract list
+(`aks.geoportaal.ee/aks-open-api/public/valjav6te`) answered HTTP 500 on 2026-12-09, so the file is
+named in the module (rebuilt every 30 days under a new name; once in the cache it stays).
+`viitepunkt_x` is the northing, `viitepunkt_y` the easting (the description has them reversed).
+Made into one row per door (313,667: flats counted, not kept; "Uus tn 15" filed as "Uus 15", as
+OpenStreetMap writes it) and 435,745 other addresses (farm names, no number) for postcodes and
+homes; road and forest parcels ("… L9", "… metskond 146") dropped. Held out for the corpus:
+Viljandi linn and Saue vald. Licence (Land Board's address page): "ADS data is open data, so
+there is no license agreement"; name the Land Board as the provider.
+
+**Postcodes:** five digits before the town ("10117 Tallinn"), each at the middle of its addresses in
+the same extract.
+
+**Language:** `et` (the number after the street; "tn"/"tänav" dropped and "maantee", "puiestee"
+written short as the index has them).
+
+**Timetables:** the ministry's national GTFS (`eu-gtfs.remix.com/estonia_unified_gtfs.zip`,
+mdb-3235, rebuilt daily; "open data freely available to anyone", no licence named); peatus.ee's
+own URL is dead. FlixBus's European feed as coaches.
+
+**Roads:** Geofabrik's Estonia extract; profile `ee`: 50 in town, 90 outside, 100 on the dual
+carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned.
+
+**Homes: City24 on the map, through Firecrawl; no links.**
+- *On the map* (`listings/hah_listings/adapters/city24.py`): City24's own search API, read from its
+  website's code (2026-12-09): `GET api.city24.ee/et_EE/search/realties?address[cc]=1&tsType=rent|sale
+  &unitType[]=Apartment&unitType[]=House&order[datePublished]=desc&itemsPerPage=100
+  &boundingBox[nw]=lat,lon&boundingBox[se]=lat,lon`: every listing with its own point, price,
+  rooms and bedrooms, area, year built, date, photo. Cloudflare's managed challenge refuses it
+  direct and through an Estonian residential IP; **Firecrawl's enhanced proxy gets the JSON** (one
+  credit a lookup). A real probe (Tallinn's old town, rent): 100 homes, all with a photo and a
+  point. Limits: 60 lookups a day, one request each, 12 h cache. Terms: not found (the site is
+  behind the challenge). City24's public MCP endpoint (`mcp.city24.ee/_mcp`, keyless) searches by
+  place name only, without coordinates: not used.
+- *kv.ee* (the largest) and *kinnisvara24.ee*: their pages answer through an Estonian IP
+  (ProxyEmpire), but kv.ee's map API answers `missing_token` (a token its browser check sets) and
+  kinnisvara24.ee's search sits behind a Turnstile check. kinnisvara24.ee's robots file names
+  `polygons`/`hulknurk` and `bounds` parameters; kv.ee's map takes `lat`, `lng`, `distance` (a
+  circle) and a `poly` hash. Neither could be confirmed to show the area, so no links ship.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong and Switzerland (2026-12-09); Austria (2026-12-09). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4339,6 +4549,10 @@ TravelTime where ours is missing).
 
 #### Estonia (`ee`)
 
+*Shipped (see "Estonia (`ee`)" above); kept as the research record. Two findings changed: City24's
+own search API takes a box and answers through Firecrawl, and Statistics Estonia's census gives
+Tallinn's districts and about 20 towns apart, so the measure has two halves (grid and census).*
+
 **Medium.** **Measure:** no index and no socio-economic table below municipality or Tallinn's 8
 districts. The one finer figure is the employed count on Eurostat's 2021 census grid (1 km;
 16,530 populated cells, median 9 people, so it needs merging); the report suggests that alone,
@@ -4382,6 +4596,9 @@ unverified. Next: a browser session on 99.co and PropertyGuru, and the owner's c
 transports.
 
 #### Mexico (`mx`)
+
+*Shipped (see above); kept as the research record. The register it says is missing exists
+(INEGI's addresses via OpenAddresses), and the refused portals answered through a Mexican proxy.*
 
 **Medium.** **Measure (the easy part):** CONAPO's urban marginalisation index 2020: 50,790
 urban areas (AGEBs; median 1,512 people; 98.9 million of 126 million people), eleven
@@ -4430,10 +4647,8 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
-| Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
-| Mexico | medium | CONAPO index, 50,790 AGEBs | Casas y Terrenos only | homes (every big portal refused) |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
 | Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
 
@@ -4882,3 +5097,5 @@ What each region has today:
 | at | none found | **willhaben's own search pages**, nearest first from the cell's middle (`sort=2&lat&lon`; listings `willhaben`, 2026-12-09): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; an Austrian proxy as fallback. Its robots.txt forbids automated access (Andrew's standing yes; flagged). ImmoScout24.at, derStandard and immowelt.at answered plain fetches in research (not built) | none: no Austrian portal link carries a drawn area or a box | the fallback if the service fails, with **willhaben** links nearest the area's middle first (flats to rent, flats for sale, houses for sale) |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
+| mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
+| ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |

@@ -1,0 +1,916 @@
+[
+ {
+  "id": "2501343",
+  "friendly_id": "5915138",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/4877/2v1274174877.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-12-09T22:13:15+02:00",
+  "from_owner": null,
+  "latitude": 58.3667985,
+  "longitude": 26.7721709,
+  "price": "138000.00",
+  "room_count": 4,
+  "year_built": 1993,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 77.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "63",
+   "export_house_number": true,
+   "street_name": "Mõisavahe tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": false,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 5,
+   "NUMBER_OF_BEDROOMS": 0
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2501342",
+  "friendly_id": "4981870",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/3192/2v3260293192.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-12-09T22:12:52+02:00",
+  "from_owner": null,
+  "latitude": 58.3667985,
+  "longitude": 26.7721709,
+  "price": "138000.00",
+  "room_count": 4,
+  "year_built": 1993,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 77.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "63",
+   "export_house_number": true,
+   "street_name": "Mõisavahe tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": false,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 5,
+   "NUMBER_OF_BEDROOMS": 0
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2485128",
+  "friendly_id": "2102739",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/6524/2v419526524.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Kõrged laed ja avarus – hubane 2-toaline kodu kesklinna lähedal!"
+   },
+   "en_GB": {
+    "slogan": "High ceilings and an open layout—a cozy 2-bedroom home near downtown!"
+   },
+   "ru_RU": {
+    "slogan": "Высокие потолки и простор — уютная двухкомнатная квартира недалеко от центра города!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-09T16:21:36+02:00",
+  "from_owner": null,
+  "latitude": 58.385352,
+  "longitude": 26.731851,
+  "price": "155000.00",
+  "room_count": 2,
+  "year_built": 1977,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 59.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "39",
+   "export_house_number": true,
+   "street_name": "Roosi tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Ülejõe"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2444265",
+  "friendly_id": "9331444",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/8597/2v1795258597.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Kahekorruseline saunaga korter 100,7m2"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-09T16:20:10+02:00",
+  "from_owner": null,
+  "latitude": 58.381769416068,
+  "longitude": 26.730391800176,
+  "price": "250000.00",
+  "room_count": 3,
+  "year_built": 1998,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 100.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "Fortuuna tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Kesklinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "FLOOR": 9,
+   "NUMBER_OF_BEDROOMS": 2,
+   "TOTAL_FLOORS": 10
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2498405",
+  "friendly_id": "2298989",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/7965/2v1255677965.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Kliendipäev 14.12 kl 13:00 - 14:00!"
+   },
+   "fi_FI": {
+    "slogan": "Kliendipäev 14.12 kl 13:00 - 14:00!"
+   },
+   "ru_RU": {
+    "slogan": "Kliendipäev 14.12 kl 13:00 - 14:00!"
+   },
+   "en_GB": {
+    "slogan": "Kliendipäev 14.12 kl 13:00 - 14:00!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-09T16:13:31+02:00",
+  "from_owner": null,
+  "latitude": 58.39119057,
+  "longitude": 26.71021561,
+  "price": "339900.00",
+  "room_count": 3,
+  "year_built": 2020,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 72.2,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "43/2",
+   "export_house_number": true,
+   "street_name": "Oa tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": false,
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2501144",
+  "friendly_id": "8972240",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/8723/2v3265388723.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "KODU KESKLINNAS!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-09T10:04:36+02:00",
+  "from_owner": null,
+  "latitude": 58.3723796,
+  "longitude": 26.7363049,
+  "price": "485000.00",
+  "room_count": 4,
+  "year_built": null,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 142.9,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "8",
+   "export_house_number": true,
+   "street_name": "Lina tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Kesklinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2501119",
+  "friendly_id": "2232034",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5791/2v1419245791.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "JÕULUKS UUDE KOJU! VÕTMED KÄTTE KOHE PEALE VORMISTAMIST!"
+   },
+   "fi_FI": {
+    "slogan": "JÕULUKS UUDE KOJU! VÕTMED KÄTTE KOHE PEALE VORMISTAMIST!"
+   },
+   "ru_RU": {
+    "slogan": "JÕULUKS UUDE KOJU! VÕTMED KÄTTE KOHE PEALE VORMISTAMIST!"
+   },
+   "en_GB": {
+    "slogan": "JÕULUKS UUDE KOJU! VÕTMED KÄTTE KOHE PEALE VORMISTAMIST!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-09T00:09:35+02:00",
+  "from_owner": null,
+  "latitude": 58.347672115875,
+  "longitude": 26.792184404492,
+  "price": "369000.00",
+  "room_count": 5,
+  "year_built": 2020,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 142.0,
+  "size_unit_id": 1,
+  "lot_size": 1804.0,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1b",
+   "export_house_number": true,
+   "street_name": "Jaanilille tee",
+   "county_name": "Tartu maakond",
+   "parish_name": "Luunja vald",
+   "city_name": "Veibri küla",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 2,
+   "FLOOR": null
+  },
+  "unit_type": "House",
+  "booked": null
+ },
+ {
+  "id": "2496632",
+  "friendly_id": "3929865",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/3321/2v2686613321.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "2-toaline rõduga korter + 2000 € boonus"
+   },
+   "en_GB": {
+    "slogan": ""
+   },
+   "ru_RU": {
+    "slogan": ""
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T22:45:03+02:00",
+  "from_owner": true,
+  "latitude": 58.353011,
+  "longitude": 26.683651,
+  "price": "122000.00",
+  "room_count": 2,
+  "year_built": 1977,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 43.6,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "124",
+   "export_house_number": true,
+   "street_name": "Aardla tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Ränilinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "NUMBER_OF_BEDROOMS": 1,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 3
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2461338",
+  "friendly_id": "3689854",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/4421/2v3583974421.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "AASTA LÕPU ERIPAKKUMINE: HIND 20 000 € SOODSAM!"
+   },
+   "ru_RU": {
+    "slogan": "АКЦИЯ ДО 31.12: ЦЕНА НИЖЕ НА 20 000 €"
+   },
+   "en_GB": {
+    "slogan": "YEAR-END SPECIAL OFFER: PRICE REDUCED BY €20,000"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T20:04:41+02:00",
+  "from_owner": null,
+  "latitude": 58.371957,
+  "longitude": 26.719096,
+  "price": "379000.00",
+  "room_count": 3,
+  "year_built": 2022,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 71.3,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "20",
+   "export_house_number": true,
+   "street_name": "Riia tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Kesklinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 2,
+   "TOTAL_FLOORS": null
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2494230",
+  "friendly_id": "8069873",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/8576/2v3543278576.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Hea asukoht!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T20:02:56+02:00",
+  "from_owner": null,
+  "latitude": 58.383088,
+  "longitude": 26.731025,
+  "price": "195000.00",
+  "room_count": 3,
+  "year_built": 2005,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 61.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "25",
+   "export_house_number": true,
+   "street_name": "Kivi tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Ülejõe"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 3,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2501089",
+  "friendly_id": "6540780",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/6107/2v2969156107.jpg"
+  },
+  "slogans": [],
+  "new": false,
+  "date_published": "2026-12-08T20:02:51+02:00",
+  "from_owner": null,
+  "latitude": 58.368713,
+  "longitude": 26.712791,
+  "price": "295000.00",
+  "room_count": 5,
+  "year_built": 1928,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 110.4,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "Raudtee tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Tammelinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 3,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 4
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500949",
+  "friendly_id": "4193568",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/3701/2v2887763701.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "2 vannituba, eraldi sissepääs, jahutussüsteem"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T14:00:57+02:00",
+  "from_owner": null,
+  "latitude": 58.3979192,
+  "longitude": 26.753337,
+  "price": "310000.00",
+  "room_count": 4,
+  "year_built": 2023,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 103.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "20",
+   "export_house_number": true,
+   "street_name": "Erminurme tee",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu vald",
+   "city_name": "Raadi alev",
+   "village_name": null,
+   "district_name": null
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 3
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2380992",
+  "friendly_id": "9113698",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2373/2v361462373.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Avar, kõrgete lagedega 3-toaline korter"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T12:05:12+02:00",
+  "from_owner": null,
+  "latitude": 58.3821286,
+  "longitude": 26.7139305,
+  "price": "269000.00",
+  "room_count": 3,
+  "year_built": 1924,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 92.1,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "K. E. von Baeri tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Tähtvere"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 3,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2367785",
+  "friendly_id": "7849254",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5264/2v706575264.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Avar, kõrgete lagedega 3-toaline korter"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-08T12:05:10+02:00",
+  "from_owner": null,
+  "latitude": 58.3821286,
+  "longitude": 26.7139305,
+  "price": "269000.00",
+  "room_count": 3,
+  "year_built": 1924,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 92.1,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "1",
+   "export_house_number": true,
+   "street_name": "K. E. von Baeri tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Kesklinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 3,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2492367",
+  "friendly_id": "4525516",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/5191/2v218685191.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Valgusküllane suure rõdu ja jõevaatega korter!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T18:06:46+02:00",
+  "from_owner": null,
+  "latitude": 58.3675072,
+  "longitude": 26.7484889,
+  "price": "345000.00",
+  "room_count": 3,
+  "year_built": 2024,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 100.5,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "4",
+   "export_house_number": true,
+   "street_name": "Siili tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Karlova"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "FURNITURE": true,
+   "TOTAL_FLOORS": 8,
+   "FLOOR": 6,
+   "NUMBER_OF_BEDROOMS": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500779",
+  "friendly_id": "6649512",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2807/2v2566832807.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "1/4 kaasomandi osa Karlovas!"
+   },
+   "ru_RU": {
+    "slogan": "Raua tn 16a"
+   },
+   "en_GB": {
+    "slogan": "Raua tn 16a"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T16:20:49+02:00",
+  "from_owner": null,
+  "latitude": 58.364052,
+  "longitude": 26.736663,
+  "price": "54000.00",
+  "room_count": 2,
+  "year_built": 1930,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 39.3,
+  "size_unit_id": 1,
+  "lot_size": 728.0,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "16a",
+   "export_house_number": true,
+   "street_name": "Raua tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Karlova"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2395144",
+  "friendly_id": "9385272",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/3531/2v186773531.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Müüa esinduslik külaliskorter I 2 parkimiskohta"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T16:02:50+02:00",
+  "from_owner": null,
+  "latitude": 58.380865,
+  "longitude": 26.735386,
+  "price": "199000.00",
+  "room_count": 2,
+  "year_built": 2025,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 31.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "27",
+   "export_house_number": true,
+   "street_name": "Fortuuna tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Ülejõe"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 5,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500734",
+  "friendly_id": "2737784",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/8004/2v2222288004.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Avar kodu Tartu vanalinna muinsuskaitsealal!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T14:17:29+02:00",
+  "from_owner": null,
+  "latitude": 58.3852971,
+  "longitude": 26.7195155,
+  "price": "225000.00",
+  "room_count": 3,
+  "year_built": 1880,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 75.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "62",
+   "export_house_number": true,
+   "street_name": "Kroonuaia tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Supilinn"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 3,
+   "FLOOR": 2
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2500727",
+  "friendly_id": "3351799",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/2075/2v399082075.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "Kujunda enda kodu algusest alates päris ise!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T14:15:38+02:00",
+  "from_owner": null,
+  "latitude": 58.354648,
+  "longitude": 26.73224,
+  "price": "219000.00",
+  "room_count": 4,
+  "year_built": 1850,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 76.0,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "6",
+   "export_house_number": true,
+   "street_name": "Ropka tee",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Ropka tööstuse"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 2,
+   "FLOOR": 1,
+   "NUMBER_OF_BEDROOMS": 3
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ },
+ {
+  "id": "2498590",
+  "friendly_id": "4629328",
+  "main_image": {
+   "url": "https://static.img-city24.ee/object/{fmt:em}/9476/2v1521409476.jpg"
+  },
+  "slogans": {
+   "et_EE": {
+    "slogan": "JÕULUKUU ERIHIND 139 900.-!"
+   }
+  },
+  "new": false,
+  "date_published": "2026-12-07T14:09:48+02:00",
+  "from_owner": null,
+  "latitude": 58.365668,
+  "longitude": 26.733368,
+  "price": "139900.00",
+  "room_count": 2,
+  "year_built": 2008,
+  "transaction_type": "/transaction_types/1",
+  "property_size": 48.7,
+  "size_unit_id": 1,
+  "lot_size": null,
+  "lot_size_unit_id": 1,
+  "address": {
+   "house_number": "31",
+   "export_house_number": true,
+   "street_name": "Vaba tn",
+   "county_name": "Tartu maakond",
+   "parish_name": "Tartu linn",
+   "city_name": null,
+   "village_name": null,
+   "district_name": "Karlova"
+  },
+  "status_id": 2,
+  "project": null,
+  "attributes": {
+   "TOTAL_FLOORS": 3,
+   "FLOOR": 3,
+   "NUMBER_OF_BEDROOMS": 1
+  },
+  "unit_type": "Apartment",
+  "booked": null
+ }
+]

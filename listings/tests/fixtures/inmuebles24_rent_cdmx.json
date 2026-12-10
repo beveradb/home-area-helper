@@ -1,0 +1,1131 @@
+{
+ "title": "2,702 Casas o Casas en condominio o Departamentos más recientes en renta en México",
+ "paging": {
+  "total": 2702,
+  "offset": 0,
+  "limit": 30,
+  "totalPages": 91,
+  "currentPage": 1
+ },
+ "listPostings": [
+  {
+   "postingId": "151832418",
+   "title": "Totalmente Amueblado y Equipado",
+   "url": "/propiedades/clasificado/alclappa-totalmente-amueblado-y-equipado-151832418.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 12500,
+       "formattedAmount": "12,500",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": null,
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "101",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "101",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Calle José Rosas Moreno 85",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23835",
+     "name": "San Rafael",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.437462300000004,
+      "longitude": -99.161841
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/24/18/720x532/1647223802.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/24/18/360x266/1647223802.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/24/18/720x532/1647223806.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/24/18/360x266/1647223806.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:49:08-0500"
+  },
+  {
+   "postingId": "151145614",
+   "title": "Renta Departamento Amueblado y Equipado Polanco Miguel Hidalgo",
+   "url": "/propiedades/clasificado/alclapin-renta-departamento-amueblado-y-equipado-polanco-miguel-151145614.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 65000,
+       "formattedAmount": "65,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 5000,
+    "formattedAmount": "5,000",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "180",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "180",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "3",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT4": {
+     "featureId": "CFT4",
+     "label": "Medio baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "40",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Lamartine",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-E-111061",
+     "name": "Polanco IV Sección",
+     "label": "SUBZONA",
+     "depth": 4,
+     "parent": {
+      "locationId": "V1-D-275358",
+      "name": "Polanco",
+      "label": "ZONA",
+      "depth": 3,
+      "parent": {
+       "locationId": "V1-C-522",
+       "name": "Miguel Hidalgo",
+       "label": "CIUDAD",
+       "depth": 2,
+       "parent": {
+        "locationId": "V1-B-69",
+        "name": "Ciudad de México",
+        "label": "PROVINCIA",
+        "depth": 1,
+        "parent": {
+         "locationId": "V1-A-18",
+         "name": "Mexico",
+         "label": "PAIS",
+         "depth": 0,
+         "parent": null
+        }
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4321195,
+      "longitude": -99.1897365
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/14/56/14/720x532/1632636560.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/14/56/14/360x266/1632636560.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/14/56/14/720x532/1632636554.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/14/56/14/360x266/1632636554.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:45:22-0500"
+  },
+  {
+   "postingId": "151832346",
+   "title": "Departamento 2 Recamaras 2 Baños 34 C. Atlixco Condesa Ciudad de México",
+   "url": "/propiedades/clasificado/alclappa-departamento-2-recamaras-2-banos-34-c.-atlixco-condesa-151832346.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 13000,
+       "formattedAmount": "13,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": null,
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "108",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "108",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamientos",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "C. Atlixco 34",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23815",
+     "name": "Condesa",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.414494899999998,
+      "longitude": -99.1732283
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/23/46/720x532/1647222394.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/23/46/360x266/1647222394.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/23/46/720x532/1647222387.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/23/46/360x266/1647222387.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:54:46-0500"
+  },
+  {
+   "postingId": "151832305",
+   "title": "Departamento Dúplex en Roma Norte",
+   "url": "/propiedades/clasificado/alclapin-departamento-duplex-en-roma-norte-151832305.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 57000,
+       "formattedAmount": "57,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": null,
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "123",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "123",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamientos",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT4": {
+     "featureId": "CFT4",
+     "label": "Medio baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "3",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Durango 262",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-50004153",
+     "name": "Roma Norte",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4189279,
+      "longitude": -99.1701257
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/23/05/720x532/1647221719.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/23/05/360x266/1647221719.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/23/05/720x532/1647221724.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/23/05/360x266/1647221724.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:55:18-0500"
+  },
+  {
+   "postingId": "147805854",
+   "title": "Departamento Tipo Loft Nuevo en Renta en Santa Maria La Ribera, 95577",
+   "url": "/propiedades/clasificado/alclapin-departamento-tipo-loft-nuevo-en-renta-en-santa-maria-147805854.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 15825,
+       "formattedAmount": "15,825",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 1500,
+    "formattedAmount": "1,500",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "60",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "60",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámara",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Calle José Antonio Alzate",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23832",
+     "name": "Santa María la Ribera",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4472634,
+      "longitude": -99.15993379999999
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/47/80/58/54/720x532/1564560156.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/47/80/58/54/360x266/1564560156.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/47/80/58/54/720x532/1564560158.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/47/80/58/54/360x266/1564560158.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T16:01:05-0500"
+  },
+  {
+   "postingId": "151832239",
+   "title": "Departamento Remodelado en Renta.",
+   "url": "/propiedades/clasificado/alclappa-departamento-remodelado-en-renta.-151832239.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 15000,
+       "formattedAmount": "15,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 0,
+    "formattedAmount": null,
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "60",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "60",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "15",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Laguna de Términos 41",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-24579",
+     "name": "Modelo Pensil",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-522",
+      "name": "Miguel Hidalgo",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.444533,
+      "longitude": -99.1897856
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/22/39/720x532/1647220690.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/22/39/360x266/1647220690.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/22/39/720x532/1647220689.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/22/39/360x266/1647220689.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:52:54-0500"
+  },
+  {
+   "postingId": "151832275",
+   "title": "Se Renta Amplio Departamento Vintage en Roma Norte 140 m&sup2;",
+   "url": "/propiedades/clasificado/alclapin-se-renta-amplio-departamento-vintage-en-roma-norte-140-151832275.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 35000,
+       "formattedAmount": "35,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 0,
+    "formattedAmount": null,
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "140",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "140",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "3",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "50",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Durango 275",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-50004153",
+     "name": "Roma Norte",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4193983,
+      "longitude": -99.1706414
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/22/75/720x532/1647220093.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/22/75/360x266/1647220093.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/22/75/720x532/1647220096.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/22/75/360x266/1647220096.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:47:45-0500"
+  },
+  {
+   "postingId": "151831998",
+   "title": "Renta Departamento Cerca Parques Polanco y Mariana Escobedo",
+   "url": "/propiedades/clasificado/alclapin-renta-departamento-cerca-parques-polanco-y-mariana-151831998.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Renta",
+      "operationTypeId": "2"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 18000,
+       "formattedAmount": "18,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 1600,
+    "formattedAmount": "1,600",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "65",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "65",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "17",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Calle Lago Como 128",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-24582",
+     "name": "Los Manzanos",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-522",
+      "name": "Miguel Hidalgo",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4467168,
+      "longitude": -99.1834399
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/19/98/720x532/1647214844.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/19/98/360x266/1647214844.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/19/98/720x532/1647214839.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/19/98/360x266/1647214839.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:28:09-0500"
+  }
+ ]
+}

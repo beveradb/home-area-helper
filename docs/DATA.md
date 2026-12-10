@@ -1971,6 +1971,113 @@ with the town 97%, typed 99%; towns 98%, villages 96%, postcodes 100%). Floors i
 Johann im Pongau", "Neubaugasse 12/3/14, 1070 Wien" and "Mariahilfer Str. 45, Wien". "1070 Wien"
 puts Vienna first and the postcode second.
 
+## Mexico (`mx`)
+
+The whole country, clipped to a ring of Mexico plus 15 km (`[-118.55, 14.38, -86.54, 32.88]`;
+`pipeline/hah/regions/mx.py`). Kilometres. Built on `hah cloud` (large on-demand builders, one or
+two steps a run), 2026-12-09/10. Sources and licences: `DATA-SOURCES.md`, "Mexico (`mx`)".
+
+- **Zones:** 50,790 urban census tracts (INEGI's AGEBs, Marco Geoestadístico 2020), three
+  indicators: `overall` ("Marginalisation", CONAPO's Índice de marginación urbana 2020 as published,
+  ranked into tenths, 10 the least marginalised; levels worded as for hardship; no caution),
+  `education` and `housing` (our own sums of CONAPO's published shares). The countryside is
+  unshaded. Each tract is named after the nearest OSM colonia (neighbourhood or suburb) and its
+  municipality.
+- **Roads, places, walkability:** Geofabrik `north-america/mexico` (650 MB), speed profile `mx`
+  (110 / 80 / 50, local streets 30; untuned). Admin levels 2 (México, home), 4 (states, shown after
+  a place name) and 6 (municipalities). Language `es` with Mexico's forms ("#", "No.", "Int.",
+  "C.P.", "Col.", "CDMX", "Blvd.", "Calz.", "Priv.", a date's day in figures).
+- **Addresses:** INEGI's geographic addresses via OpenAddresses (`scripts/make_mx_addresses_csv.py`,
+  `mx/inegi-addresses.csv.gz`):
+  12,752,808 doors in the ring after 111,462 held out (Irapuato and Lagos de Moreno, where OSM numbers
+  99% and 96% of them), and OpenStreetMap's 1,107,019 numbered addresses. Mexico City's are filed
+  under the city, as OSM's are.
+- **Postcodes:** 32,908 five-digit codes, before the town, each at the middle of its addresses
+  (GeoNames for the few no address has).
+- **Timetables:** 13 feeds from Codeando México's hub (Mexico City's SEMOVI feed, read inside its
+  2025 services; Metrobús; El Insurgente; Jalisco; Yucatán; Querétaro; Jilotepec; Aguascalientes;
+  Oaxaca; Zamora; Los Cabos): 1,170,478 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`HAH_TRANSIT_DATE`), 40,176 stops; bus 1,152,568, metro 15,887, light rail 1,002, Cablebús 872,
+  rail 149. Modes: bus, "Train, metro & light rail" and any public transport. Five feeds left out
+  for made-up times (Toluca, Oaxaca's concession routes, Puerto Escondido, Uruapan, Zitácuaro).
+  None for Monterrey, Puebla, León, Tijuana, Juárez or Torreón.
+- **Basemap:** cut to Mexico's outline, z0–7 context (12 MB) and z8–13 (298 MB).
+- **Homes:** Inmuebles24 on the site's map (rent and buy, listings `inmuebles24`, through a
+  Mexican proxy), Casas y Terrenos after it; Mercado Libre box links.
+
+### Outputs (`pipeline/out/mx`, built on `hah cloud`, validated in run `20261210-012319-e9d7`)
+
+- 1.7 GB in 59,835 files: roads 854 MB, geocode 835 MB (114,371 place names; 351,118 named things;
+  1,181,312 streets; 14,860 street shards, the largest 3.9 MB), zones 20 MB, transit 19 MB,
+  walkability 14 MB, basemap z0–7 12 MB and z8–13 298 MB.
+- Step times on a large builder: addresses (the converter) 5 min, zones 30 s, roads 4 min,
+  walkability 6 min, geocode 22 min, basemap 20 s, transit 10 s.
+- `hah validate`: 23 checks, 0 failed. `hah plausible`: 0 blocking; Tijuana, Puebla and Ecatepec
+  have no timetable (`no-timetable`, accepted).
+- 30 minutes from Bellas Artes (Mexico City): walk 13.7 km², cycle 132, bus 46.5, train 72.5, any
+  public transport 93.7; Guadalajara's cathedral 14.1 / 141 / 73.7 / 42.8 / 99.0; Mérida 13.9 /
+  41.0 by bus; Querétaro 13.6 / 35.9; Oaxaca 13.8 / 35.3 (`engine/bench/reach-check.ts`).
+
+### Search (2026-12-10)
+
+`app/corpus/search/mx.jsonl`, 660 cases: 86% first right (addresses in full 93%, with the town
+88%, typed 91%; towns 96%, villages 59%, postcodes 100%); floors a few points under. Villages are
+low because a bare name is shared by dozens of places in Mexico ("San José", "Guadalupe Victoria",
+"El Progreso"): the first answer is a namesake hundreds of km away. Most address misses are
+held-out numbers OpenStreetMap lacks (the answer is then the street). Named searches
+(`search.data.test.ts`) include "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad
+de México, CDMX" and "Calle Morelos 100, Centro, Monterrey, N.L.".
+
+## Estonia (`ee`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[21.55, 57.36, 28.48, 59.83]`;
+`pipeline/hah/regions/ee.py`). Kilometres. Built on `hah cloud` (small builders), 2026-12-09.
+Sources and licences: `DATA-SOURCES.md`, "Estonia (`ee`)"; the build report:
+`docs/research/2026-12-08-countries/ee-impl.md`.
+
+- **Zones:** 4,872 areas: Statistics Estonia's 4,712 settlement units of 2021, with 13 towns
+  replaced by their asumid or unofficial districts (Tallinn 84, Tartu 33, Pärnu, Narva, Viljandi,
+  Rakvere and others); 4,631 written with a figure. homearea.info's own index (`zones/ee.py`):
+  `overall` ("Hardship": half the area's employment rate on Eurostat's 2021 census grid, shared out
+  by the address register's homes, half its municipality's or Tallinn district's unemployment and
+  education from the 2021 census), `employment` and `education`; ranked in **tenths of people aged
+  15 to 64**, not of areas. No caution (no protected characteristic).
+- **Roads, places, walkability:** Geofabrik `europe/estonia`, speed profile `ee` (50 in town, 90
+  outside; untuned). Admin levels 2, 6, 7 and 9: the county is shown after a place. Language `et`.
+- **Addresses:** the national address system's extract 17 (ADS, 2026-11-20), one row per door
+  (`ee/ee-addresses-2.csv`, made on the builder; "tn" left off, "AÜ" written "aiandusühistu", as
+  OpenStreetMap writes them). Held out for the answer key: Viljandi linn and Saue vald.
+- **Postcodes:** five digits before the town ("10117 Tallinn"), each at the middle of its addresses
+  (doors and farms).
+- **Timetables:** the ministry's national GTFS (every bus, Elron, Tallinn's trams, the island
+  ferries) and FlixBus's European feed. **Read for Tuesday 2026-12-15** (`TRANSIT_DATE`): Elron's
+  and the trams' services end on 2026-12-31, and the step's own choice (2027-01-12) gave 0 rail
+  and 0 tram connections in the first build. Rebuild transit in January, when the 2027 timetables
+  are in the feed.
+- **Basemap:** cut to Estonia's outline.
+- **Homes:** City24 on the site's map (rent and buy; listings `city24`, through Firecrawl). No links.
+
+### Outputs (`pipeline/out/ee`, built 2026-12-09 on `hah cloud`; validated in run `20261209-214231-181c`)
+
+- Zones 6.9 MB (4,631 areas); walkability 1.5 MB; basemap 97 MB (z8–13 68 MB); 114 MB saved,
+  8,941 files.
+- Geocode: 9,337 place names; 29,172 named things; 31,950 streets; 298,297 register points (15,370
+  held out); 5,436 postcodes; 4,787 admin areas.
+- Transit: 60,115 connections on Tuesday 2026-12-15 (07:00–09:00): bus 57,433, tram 2,191, rail
+  485, ferry 6; 12,791 stops, 3,152 trips; modes bus, train ("Train & tram"), transit. FlixBus 0.
+- Step times on the builder: zones 65 s, roads 79 s, geocode 42 s, basemap 14 s, walkability
+  29 s, transit 3 s.
+
+### Search (2026-12-09)
+
+`app/corpus/search/ee.jsonl`, 451 cases: 95% first right on the build and on the published data
+(`ee/2026-12-09`, published from run `20261209-215039-a173`) (addresses in full 94%,
+with the town 92%, typed 93%; villages 98%, towns and postcodes 100%). The misses are numbers
+OpenStreetMap lacks in held-out Viljandi and Saue (the index has the register's for real users),
+and streets found a few hundred metres off. Floors in `thresholds.json` a few points under. Named
+searches: Tallinn, Tartu, Otepää, Kuressaare, "Parnu", 10111, and four addresses written as
+Estonians write them ("Narva mnt 5", "Ülikooli tn 18, 50090 Tartu").
+
 ## Hong Kong (`hk`)
 
 The whole territory, clipped to a ring of Hong Kong plus about 3 km (`[113.78, 22.12, 114.47,

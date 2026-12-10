@@ -125,7 +125,10 @@ through the area's portal link.
   drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
   and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
   homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
-  area). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
+  area). **Estonia** (`/ee`: our own index of hardship, half from the 2021 census's employment
+  rate on a 1 km grid shared out by where homes are, half from each municipality's or Tallinn
+  district's unemployment and education, ranked in tenths of people; every address in the
+  national address system; homes on the site's map from City24, to rent and for sale). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
   income per commune, one value for a whole town; every address in swisstopo's official
   directory, read in German, French and Italian; homes on the site's map from Flatfox, mostly to
   rent, and Flatfox links for the box round the drawn area). **Austria** (`/at`: the site's own
@@ -135,7 +138,11 @@ through the area's portal link.
   nearest the drawn area first). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
-  map from Centaline, no portal link). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per
+  census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
+  City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
+  networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
+  the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

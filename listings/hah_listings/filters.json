@@ -233,6 +233,9 @@
     "casasapo",
     "centaline",
     "flatfox",
+    "city24",
+    "inmuebles24",
+    "casasyterrenos",
     "willhaben"
    ],
    "tag": "types",
@@ -277,7 +280,9 @@
     "daft",
     "propertypal",
     "boligsiden",
-    "fotocasa"
+    "fotocasa",
+    "inmuebles24",
+    "casasyterrenos"
    ],
    "field": "baths",
    "complete": true,
@@ -475,6 +480,9 @@
     "immoscout",
     "casasapo",
     "flatfox",
+    "city24",
+    "inmuebles24",
+    "casasyterrenos",
     "willhaben"
    ],
    "field": "m2",
@@ -552,6 +560,9 @@
     "immoscout",
     "casasapo",
     "flatfox",
+    "city24",
+    "inmuebles24",
+    "casasyterrenos",
     "willhaben"
    ],
    "field": "m2",
@@ -1677,6 +1688,7 @@
     "boligsiden",
     "fotocasa",
     "flatfox",
+    "city24",
     "willhaben"
    ],
    "field": "daysOnMarket",

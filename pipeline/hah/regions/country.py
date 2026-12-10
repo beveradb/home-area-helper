@@ -85,11 +85,11 @@ def mobility_feeds(bbox: list[float], countries: tuple[str, ...], *, prefix: str
     ``countries`` whose box meets ``bbox``, read from the database's own mirror (no keys, one
     host). ``skip`` leaves out providers by a part of their name (a feed the region reads from its
     publisher instead), ``skip_ids`` single feeds."""
-    from ..transit import Feed
+    from ..transit import FEED_MAX_AGE_DAYS, Feed
 
     w, s, e, n = bbox
     feeds = []
-    with open(catalogue or fetch(MOBILITY_CATALOGUE), newline="", encoding="utf-8") as f:
+    with open(catalogue or fetch(MOBILITY_CATALOGUE, max_age_days=FEED_MAX_AGE_DAYS), newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["data_type"] != "gtfs" or r["location.country_code"] not in countries or r["redirect.id"]:
                 continue
@@ -109,7 +109,8 @@ def mobility_feeds(bbox: list[float], countries: tuple[str, ...], *, prefix: str
                 continue
             name = r["provider"].split(",")[0].strip() + (f" ({r['name']})" if r["name"] else "")
             feeds.append(Feed(r["id"], Source(key=f"transit/{prefix}/{r['id']}.zip", url=url,
-                                              licence=r["urls.license"] or "not stated", attribution=name)))
+                                              licence=r["urls.license"] or "not stated", attribution=name),
+                              max_age_days=FEED_MAX_AGE_DAYS))
     return feeds
 
 

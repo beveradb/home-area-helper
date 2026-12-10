@@ -50,6 +50,15 @@ from .sources import Source, fetch
 
 log = logging.getLogger(__name__)
 
+# how old a feed's cached copy may be before it is downloaded again, for a feed that says it can be
+# (``Feed.max_age_days``): agencies replace their file in place every few weeks
+FEED_MAX_AGE_DAYS = 7
+
+
+def _path(feed: Feed) -> Path:
+    """The feed's file: downloaded again when older than its ``max_age_days`` (when it has one)."""
+    return fetch(feed.source) if feed.max_age_days is None else fetch(feed.source, max_age_days=feed.max_age_days)
+
 # Connection categories (u8 in the tiles). The engine's modes are sets of these (MODE_CATEGORIES).
 BUS, COACH, RAIL, METRO, TRAM, FERRY, OTHER = 1, 2, 3, 4, 5, 6, 7
 # GTFS pickup_type / drop_off_type 1 ("no pickup" / "no drop off"), carried in the category byte
@@ -121,6 +130,19 @@ class Feed:
     # changes (Metro de Madrid's last file ended in May 2026; Vigo publishes one rolling week): read
     # on the nearest same weekday inside its dates. Said in the feed's entry in transit-meta.json.
     same_weekday: bool = False
+    # A statement the publisher's terms require wherever its data is shown (MCTS: "not sponsored or
+    # operated by MTS or MCTS"). Such a feed is always named in the app's credits, with the date its
+    # file was last updated and the date its service runs to (manifest._feed_credits).
+    credit: str | None = None
+    # Download the feed again when the cached copy is older than this many days (sources.fetch).
+    # None: read as cached. Only for a feed whose Source URL is the file itself: a feed made from
+    # another file (Victoria's inner zips, EMT Madrid without frequencies, Hong Kong's trams) is
+    # cached under its parent's URL, and downloading that would put the parent in its place.
+    max_age_days: float | None = None
+    # With ``same_weekday``: the dates to read it inside, where its own span misleads. Mexico City's
+    # feed (2026-12-09) has one small 2026 service and twelve, Metro's and RTP's among them, that end
+    # on 2025-12-31: its span holds the service date, but its network doesn't run on it.
+    within: tuple[dt.date, dt.date] | None = None
 
 
 @dataclass
@@ -180,6 +202,64 @@ def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ran
     log.warning("no ordinary Tuesday from a week ahead suits every feed's dates; %s (from the last few weeks or the "
                 "next two months) suits %d of %d", best, covered, len(ranges))
     return best
+
+
+# Legacy zone names some agencies still write (agency.txt). Debian moved them to tzdata-legacy, which
+# the builder's image lacks: on 2026-12-09 three Wisconsin feeds were skipped for "US/Central".
+_LEGACY_ZONES = {
+    "US/Eastern": "America/New_York", "US/Central": "America/Chicago", "US/Mountain": "America/Denver",
+    "US/Pacific": "America/Los_Angeles", "US/Alaska": "America/Anchorage", "US/Hawaii": "Pacific/Honolulu",
+    "US/Arizona": "America/Phoenix", "US/East-Indiana": "America/Indiana/Indianapolis", "US/Michigan": "America/Detroit",
+    "US/Aleutian": "America/Adak", "US/Samoa": "Pacific/Pago_Pago", "Canada/Eastern": "America/Toronto",
+    "Canada/Central": "America/Winnipeg", "Canada/Mountain": "America/Edmonton", "Canada/Pacific": "America/Vancouver",
+    "Canada/Atlantic": "America/Halifax", "Canada/Newfoundland": "America/St_Johns", "Canada/Saskatchewan": "America/Regina",
+}
+
+
+def _zone(name: str) -> ZoneInfo:
+    """A time zone by name, legacy names ("US/Central") included whatever the system holds."""
+    try:
+        return ZoneInfo(name)
+    except Exception:  # noqa: BLE001 - ZoneInfoNotFoundError, or a malformed name
+        if name in _LEGACY_ZONES:
+            return ZoneInfo(_LEGACY_ZONES[name])
+        raise
+
+
+def _last_modified(url: str) -> dt.date | None:
+    """The day the server says the file at ``url`` last changed (its Last-Modified), or None."""
+    import email.utils
+
+    import requests
+
+    from .sources import USER_AGENT
+
+    try:
+        r = requests.head(url, allow_redirects=True, timeout=30, headers={"User-Agent": USER_AGENT})
+        stamp = r.headers.get("Last-Modified") if r.ok else None
+        return email.utils.parsedate_to_datetime(stamp).date() if stamp else None
+    except Exception:  # noqa: BLE001 - no date is shown rather than a wrong one
+        return None
+
+
+def _credit(feed: Feed, path: Path) -> dict:
+    """What a feed's terms ask the app to show beside its name: the statement, the day its file was
+    last updated (its newest member, as the publisher wrote it) and the last day its service runs."""
+    out: dict = {"credit": feed.credit}
+    try:
+        with zipfile.ZipFile(path) as z:
+            # (a zip written without dates says 1980: no date, then)
+            stamps = [dt.date(*i.date_time[:3]) for i in z.infolist() if i.date_time[0] >= 2000]
+        if stamps:
+            out["updated"] = max(stamps).isoformat()
+        elif updated := _last_modified(feed.source.url):
+            # (MCTS's members are all dated 1980 and it has no feed_info.txt: its server's date)
+            out["updated"] = updated.isoformat()
+        if dates := feed_dates(path, calendar_dates=True):
+            out["validTo"] = dates[1].isoformat()
+    except Exception as e:  # noqa: BLE001 - the statement is still shown; the dates are only missing
+        log.warning("transit feed %s: no dates for its credit line (%s)", feed.id, e)
+    return out
 
 
 def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date, dt.date] | None:
@@ -287,7 +367,7 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         # clock, so "arrive by 09:00" is 09:00 where the journey is)
         if tz and region_tz and tz != region_tz:
             noon = dt.datetime.combine(date, dt.time(12))
-            shift = int((noon.replace(tzinfo=ZoneInfo(region_tz)).utcoffset() - noon.replace(tzinfo=ZoneInfo(tz)).utcoffset()).total_seconds())
+            shift = int((noon.replace(tzinfo=_zone(region_tz)).utcoffset() - noon.replace(tzinfo=_zone(tz)).utcoffset()).total_seconds())
 
         ymd = date.strftime("%Y%m%d")
         parts = []
@@ -311,13 +391,35 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         def flag(col: str) -> str:
             return f"coalesce(TRY_CAST(trim({col}) AS INT), 0) = 1" if col in st_cols else "false"
 
-        # stop times of the day's trips with a time (untimed stops are skipped: the vehicle runs
-        # straight from one timed stop to the next)
-        con.execute(f"""CREATE TEMP TABLE st AS SELECT trim(trip_id) trip_id, TRY_CAST(trim(stop_sequence) AS INT) seq, trim(stop_id) stop_id,
+        # stop times of the day's trips. A stop without a time (most of Orlando's LYNX and
+        # Huntsville's Orbit: only timepoints are timed) is timed between the timed stops either
+        # side, as GTFS says: by shape_dist_traveled where the feed gives it, else by its place
+        # along the trip. Untimed stops before a trip's first time or after its last are dropped.
+        # (Until 2026-12-09 every untimed stop was dropped, so you could board only at timepoints)
+        dist = "TRY_CAST(trim(shape_dist_traveled) AS DOUBLE)" if "shape_dist_traveled" in st_cols else "NULL::DOUBLE"
+        con.execute(f"""CREATE TEMP TABLE st0 AS SELECT trim(trip_id) trip_id, TRY_CAST(trim(stop_sequence) AS INT) seq, trim(stop_id) stop_id,
                 coalesce(secs(arrival_time), secs(departure_time)) a, coalesce(secs(departure_time), secs(arrival_time)) d,
-                {flag('pickup_type')} no_board, {flag('drop_off_type')} no_alight
-            FROM {table('stop_times.txt')} WHERE trim(trip_id) IN (SELECT trip_id FROM tr)
-                AND coalesce(secs(arrival_time), secs(departure_time)) IS NOT NULL""")
+                {dist} x, {flag('pickup_type')} no_board, {flag('drop_off_type')} no_alight
+            FROM {table('stop_times.txt')} WHERE trim(trip_id) IN (SELECT trip_id FROM tr)""")
+        con.execute("""CREATE TEMP TABLE st AS
+            WITH n AS (SELECT *, row_number() OVER (PARTITION BY trip_id ORDER BY seq) i FROM st0),
+            w AS (SELECT *,
+                last_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER before pi,
+                -- (the distance of that same timed stop: NaN when it has none, not an earlier one's)
+                last_value(CASE WHEN a IS NOT NULL THEN coalesce(x, 'NaN'::DOUBLE) END IGNORE NULLS) OVER before px,
+                last_value(d IGNORE NULLS) OVER before pd,
+                first_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER after ni,
+                first_value(CASE WHEN a IS NOT NULL THEN coalesce(x, 'NaN'::DOUBLE) END IGNORE NULLS) OVER after nx,
+                first_value(a IGNORE NULLS) OVER after na
+              FROM n WINDOW before AS (PARTITION BY trip_id ORDER BY i ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+                            after AS (PARTITION BY trip_id ORDER BY i ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)),
+            t AS (SELECT *, CASE WHEN a IS NOT NULL THEN NULL
+                     WHEN x IS NOT NULL AND NOT isnan(px) AND NOT isnan(nx) AND nx > px THEN least(greatest((x - px) / (nx - px), 0), 1)
+                     ELSE least(greatest((i - pi)::DOUBLE / (ni - pi), 0), 1) END f FROM w)
+            SELECT trip_id, seq, stop_id,
+                   coalesce(a, CAST(round(pd + (na - pd) * f) AS INTEGER)) a, coalesce(d, CAST(round(pd + (na - pd) * f) AS INTEGER)) d,
+                   no_board, no_alight
+            FROM t WHERE a IS NOT NULL OR (pd IS NOT NULL AND na IS NOT NULL AND na >= pd)""")
         con.execute("""CREATE TEMP TABLE conn AS SELECT * FROM (
                 SELECT trip_id, trip_id base, stop_id dep_stop, d dep, lead(stop_id) OVER w arr_stop, lead(a) OVER w arr, seq,
                        no_board, lead(no_alight) OVER w no_alight
@@ -384,8 +486,9 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
     for feed in feeds:
         read_on = date
         try:
-            path = fetch(feed.source)
-            if feed.same_weekday and (r := feed_dates(path, calendar_dates=True)):
+            path = _path(feed)
+            credit = _credit(feed, path) if feed.credit else {}
+            if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
@@ -437,7 +540,8 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         log.info("transit feed %s: %d connections %s (tz %s, shift %ds)", feed.id, n_conn, counts, f["timezone"], f["shift_s"])
         tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence, "url": feed.source.url,
                          "connections": n_conn, "stops": feed_stops, "categories": counts,
-                         **({"readOn": read_on.isoformat()} if read_on != date else {})})
+                         **({"readOn": read_on.isoformat()} if read_on != date else {}),
+                         **credit})
     tt.stop_lon = np.array(lons, dtype=np.float64)
     tt.stop_lat = np.array(lats, dtype=np.float64)
     tt.dep_stop = np.concatenate(cols["dep_stop"]) if cols["dep_stop"] else np.zeros(0, np.uint32)
@@ -538,7 +642,7 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
             if f.same_weekday:  # read on a day inside its own dates, whatever the date
                 continue
             try:
-                r = feed_dates(fetch(f.source))
+                r = feed_dates(_path(f))
             except Exception as e:  # noqa: BLE001 - reported again, and skipped, when the feed is read
                 log.warning("transit feed %s: no dates (%s)", f.id, e)
                 continue

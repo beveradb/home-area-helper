@@ -511,6 +511,26 @@
   {"index": "addr", "name": "Bahnhofstrasse", "town": "Zürich"},
   {"index": "addr", "name": "Rue du Rhône", "town": "Genève"}
  ],
+ "mx": [
+  {"index": "names", "name": "Ciudad de México", "kind": "city"},
+  {"index": "names", "name": "Guadalajara", "kind": "city"},
+  {"index": "names", "name": "Monterrey", "kind": "city"},
+  {"index": "names", "name": "Mérida"},
+  {"index": "pc", "code": "06700"},
+  {"index": "pc", "code": "44100"}
+ ],
+ "ee": [
+  {"index": "names", "name": "Tallinn", "kind": "city"},
+  {"index": "names", "name": "Tartu", "kind": "city"},
+  {"index": "names", "name": "Narva"},
+  {"index": "names", "name": "Otepää"},
+  {"index": "names", "name": "Kuressaare"},
+  {"index": "pc", "code": "10111"},
+  {"index": "pc", "code": "51003"},
+  {"index": "names", "name": "Tartu Ülikool", "kind": "university"},
+  {"index": "addr", "name": "Narva mnt", "town": "Tallinn"},
+  {"index": "addr", "name": "Riia", "town": "Tartu"}
+ ],
  "cz": [
   {"index": "names", "name": "Praha", "kind": "city"},
   {"index": "names", "name": "Brno", "kind": "city"},
