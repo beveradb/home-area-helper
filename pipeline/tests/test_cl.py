@@ -264,8 +264,16 @@ def test_dtpm_s_current_file_is_read_from_its_page():
 def test_feeds(monkeypatch):
     monkeypatch.setattr(cl, "dtpm_file", lambda page=None: "GTFS_20261114_v2.zip")
     feeds = cl.feeds()
-    assert feeds[0].id == "dtpm" and len({f.id for f in feeds}) == len(feeds)
+    by = {f.id: f for f in feeds}
+    assert feeds[0].id == "dtpm" and len(by) == len(feeds) == 21
     assert len({f.source.key for f in feeds}) == len(feeds)
+    assert not by["dtpm"].same_weekday  # current: read on the day
+    # the regions' files ended on 2025-12-31: each read on the same weekday inside its dates
+    dtpr = [f for f in feeds if f.id.startswith("dtpr-")]
+    assert len(dtpr) == 19 and all(f.same_weekday and not f.coach for f in dtpr)
+    assert by["dtpr-valparaiso"].source.url == "https://dtpr.gob.cl/wp-content/uploads/2025/12/GranValparaiso.zip"
+    assert by["dtpr-concepcion"].source.key == "transit/cl/dtpr-concepcion.zip"
+    assert by["flix-chile"].coach and by["flix-chile"].source.url.endswith("gtfs_generic_chile.zip")
 
 
 def test_transit_is_read_on_the_pinned_day(monkeypatch, tmp_path):
@@ -290,5 +298,5 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "none" and m["geocode"]["language"] == "es"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "employment", "housing"]
     texts = " ".join(a["text"] for a in m["attribution"])
-    for word in ("INE", "CC BY-SA", "OpenAddresses", "Metro de Santiago", "OpenStreetMap"):
+    for word in ("INE", "CC BY-SA", "OpenAddresses", "Metro de Santiago", "Transporte Público Regional", "FlixBus", "OpenStreetMap"):
         assert word in texts, word

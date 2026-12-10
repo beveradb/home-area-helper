@@ -28,8 +28,11 @@ session that added it, for the owner to check.
   only open list (GeoNames) has one per commune.
 - Timetables (session): Santiago's Red Metropolitana de Movilidad (DTPM: Red buses, Metro, EFE's
   Tren Nos and Rancagua trains, the airport bus), its current file read from DTPM's page. **The
-  file ends 2026-12-31: the day is pinned to 2026-12-15** (``TRANSIT_DATE``). Other cities publish
-  no open timetable we found (see ``FEEDS`` and ``docs/DATA-SOURCES.md``).
+  file ends 2026-12-31: the day is pinned to 2026-12-15** (``TRANSIT_DATE``). The regions' city
+  buses from the División de Transporte Público Regional (18 cities: Valparaíso, Concepción,
+  Temuco, Antofagasta, Iquique, Puerto Montt …), whose files ended on 2025-12-31: read on the same
+  weekday a year before (``DTPR_FEEDS``). FlixBus's coaches. Missing: Rancagua, Talca, La
+  Serena-Coquimbo, Arica, and every regional train (``docs/DATA-SOURCES.md``).
 - Homes: see ``LISTINGS`` and ``HOME_LINKS``.
 """
 
@@ -81,8 +84,10 @@ INE_ADDRESSES = Source(
 )
 #: communes (as the CSV's ``comuna``, in capitals) kept out of the street index for the search answer
 #: key: their addresses must then be found from OpenStreetMap alone, so they are chosen where OSM
-#: numbers the doors too (Overpass, 2026-12-10: Ñuñoa 12,498 OSM numbers against INE's 24,614 doors).
-HELD_OUT = frozenset({"ÑUÑOA", "PUERTO MONTT"})
+#: numbers the doors too. Counted 2026-12-10 (Overpass, addresses with a street and a number, against
+#: INE's numbered doors): Vitacura 8,354 of 15,301 (55%), Ñuñoa 12,498 of 24,614 (51%), Las Condes 45%,
+#: Santiago 35%, Puerto Montt 20%, Valdivia 11%, Concepción 8%. The best two are held out.
+HELD_OUT = frozenset({"ÑUÑOA", "VITACURA"})
 ADDRESS_POINTS = AddressPoints(
     source=INE_ADDRESSES,
     schema="csv",
@@ -139,9 +144,51 @@ def dtpm(name: str) -> Feed:
         attribution="Red Metropolitana de Movilidad, Metro de Santiago and EFE (DTPM, Santiago)"))
 
 
+#: the División de Transporte Público Regional's GTFS files (dtpr.gob.cl, keyless): the regions' city
+#: buses, one agency each, every trip timed. Its site was rebuilt on 2025-12-08 and the files not
+#: refreshed since: every calendar ends on 2025-12-31 (Tomé's, Linares' and Quintero's run 2021 to
+#: 2031 on files of 2022-23), so each is read on the same weekday inside its own dates. The URLs
+#: change with each upload: the current ones are the files attached to the site's "GTFS" pages
+#: (``https://dtpr.gob.cl/wp-json/wp/v2/pe?search=gtfs``, then ``/wp-json/wp/v2/media?parent=<id>``).
+#: (file, feed id, what it covers). No timetable was found for Rancagua, Talca, La Serena-Coquimbo,
+#: Arica, Copiapó or Ovalle, nor for any of EFE's regional trains (Metro Valparaíso, Biotrén).
+DTPR = "https://dtpr.gob.cl/wp-content/uploads"
+DTPR_FEEDS = [
+    ("2025/12/GranValparaiso.zip", "valparaiso", "Gran Valparaíso buses"),
+    ("2025/12/granconcepcion.zip", "concepcion", "Gran Concepción buses"),
+    ("2025/12/Temuco.zip", "temuco", "Temuco and Padre Las Casas buses"),
+    ("2025/12/antofagasta.zip", "antofagasta", "Antofagasta buses"),
+    ("2025/12/iquique.zip", "iquique", "Iquique and Alto Hospicio buses"),
+    ("2025/12/calama.zip", "calama", "Calama buses"),
+    ("2025/12/tocopilla.zip", "tocopilla", "Tocopilla buses"),
+    ("2025/12/Puerto_Montt.zip", "puerto-montt", "Puerto Montt buses"),
+    ("2025/12/osorno.zip", "osorno", "Osorno buses"),
+    ("2025/12/valdivia.zip", "valdivia", "Valdivia buses"),
+    ("2025/12/villarrica.zip", "villarrica", "Villarrica buses"),
+    ("2025/12/castro.zip", "castro", "Castro buses"),
+    ("2025/12/quellon.zip", "quellon", "Quellón buses"),
+    ("2025/12/PuntaArenas.zip", "punta-arenas", "Punta Arenas buses"),
+    ("2025/12/buin-Paine.zip", "buin-paine", "Buin and Paine buses (Región Metropolitana)"),
+    ("2025/12/tome.zip", "tome", "Tomé buses"),
+    ("2025/12/linares.zip", "linares", "Linares buses"),
+    ("2025/12/Quintero-Puchuncavi.zip", "quintero", "Quintero and Puchuncaví buses"),
+    ("2022/08/chillan.zip", "chillan", "Chillán buses"),
+]
+#: FlixBus's Chilean coaches (26 routes, Iquique to Puerto Montt; note the name: ``gtfs_generic_cl`` is refused)
+FLIX_CHILE = Source(key="transit/cl/flix-chile.zip", url="https://gtfs.gis.flix.tech/gtfs_generic_chile.zip",
+                    licence="not stated (Flix's European feed is ODbL)", attribution="FlixBus timetables (Flix)")
+
+
+def dtpr(path: str, feed_id: str, what: str) -> Feed:
+    return Feed(f"dtpr-{feed_id}", Source(key=f"transit/cl/dtpr-{feed_id}.zip", url=f"{DTPR}/{path}",
+                                          licence="not stated (Ministerio de Transportes, published for download)",
+                                          attribution=f"{what} (División de Transporte Público Regional)"),
+                same_weekday=True)
+
+
 def feeds() -> list[Feed]:
-    """Santiago's network (DTPM's current file)."""
-    return [dtpm(dtpm_file())]
+    """Santiago's network (DTPM's current file), the regions' city buses (DTPR) and FlixBus."""
+    return [dtpm(dtpm_file()), *(dtpr(*f) for f in DTPR_FEEDS), Feed("flix-chile", FLIX_CHILE, coach=True)]
 
 
 # ---- homes -----------------------------------------------------------------------------------------
@@ -155,7 +202,8 @@ ATTRIBUTION = [
     {"text": "Census zones, education and work: INE, Censo de Población y Vivienda 2024 (CC BY-SA 4.0); index by homearea.info",
      "url": zones_cl.TERMS},
     {"text": "Addresses: Instituto Nacional de Estadísticas (via OpenAddresses)", "url": "https://www.ine.gob.cl"},
-    {"text": "Timetables: Directorio de Transporte Público Metropolitano (Red, Metro de Santiago, EFE)", "url": DTPM_PAGE},
+    {"text": "Timetables: Directorio de Transporte Público Metropolitano (Red, Metro de Santiago, EFE); División de Transporte "
+             "Público Regional; FlixBus", "url": DTPM_PAGE},
     WALKABILITY_ATTRIBUTION,
 ]
 
