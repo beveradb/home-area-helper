@@ -37,7 +37,8 @@ session that added it, for the owner to check.
   Palermo's AMAT from the city's open data, and FlixBus as coaches. Duplicates are left out
   (``SKIP_IDS``). Palermo's file ends on 2026-12-31: the day is pinned to Tuesday 2026-12-15
   (``TRANSIT_DATE``).
-- Homes: see ``LISTINGS``, ``PORTALS`` and ``HOME_LINKS``.
+- Homes: Subito on the map (``listings/hah_listings/adapters/subito.py``), Idealista's search with
+  the drawn area in links, Subito's radius search in links.
 """
 
 from __future__ import annotations
@@ -331,9 +332,20 @@ def feeds() -> list[Feed]:
 
 
 # ---- homes ---------------------------------------------------------------------------------------
-HOME_LINKS: list[dict] = []
-PORTALS: list[str] = []
-LISTINGS: dict | None = None
+# Subito (classifieds, many private landlords) on our map (the listings service: its own search by
+# point and radius, cut to the area); Idealista's search in links, with the drawn area itself
+# (``shape=``, checked 2026-12-10); and Subito's radius search round the area's middle.
+SUBITO = "https://www.subito.it/annunci-locali/"
+HOME_LINKS = [
+    {"name": "Subito: flats to rent, near the area's middle",
+     "url": SUBITO + "affitto/appartamenti/?rad={km:1,2,3,5,10,20,50}000&lat={lat}&lon={lon}", "shape": "circle"},
+    {"name": "Subito: flats for sale, near the area's middle",
+     "url": SUBITO + "vendita/appartamenti/?rad={km:1,2,3,5,10,20,50}000&lat={lat}&lon={lon}", "shape": "circle"},
+    {"name": "Subito: houses for sale, near the area's middle",
+     "url": SUBITO + "vendita/ville-singole-e-a-schiera/?rad={km:1,2,3,5,10,20,50}000&lat={lat}&lon={lon}", "shape": "circle"},
+]
+PORTALS = ["idealista"]
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "subito"}
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,

@@ -297,3 +297,9 @@ def test_read_mef_mean_income(tmp_path):
     with zipfile.ZipFile(p, "w") as z:
         z.writestr("x.csv", (header + "\n2024;A001;028001;ABANO TERME;100;2500000\n2024;A002;001002;X;;\n").encode("latin-1"))
     assert zones_it.read_mef(p) == {"28001": 25000.0}
+
+
+def test_homes_subito_on_the_map_idealista_area_links():
+    assert it.LISTINGS == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "subito"}
+    assert it.PORTALS == ["idealista"]
+    assert all("{lat}" in h["url"] and "{lon}" in h["url"] and h["shape"] == "circle" for h in it.HOME_LINKS)

@@ -197,6 +197,12 @@ class Settings:
     willhaben_max_pages: int = 2
     pace_willhaben_s: float = 4.0
     transports_willhaben: tuple[str, ...] = ("direct", "proxyempire")
+    # Subito (Italy): its search pages by point and radius (the circle round the cell's middle reaching its
+    # corners), flats then houses, the first page of 30 each (robots.txt disallows paging; GET). robots.txt
+    # forbids automated access in its preamble, so the same strict limits as every scraped portal
+    budget_subito: int = 150
+    pace_subito_s: float = 4.0
+    transports_subito: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -544,6 +550,16 @@ REGIONS: dict[str, RegionConfig] = {
         id="at",
         bbox=(9.29, 46.18, 17.42, 49.21),
         adapters=["willhaben"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Italy (the bounds of the ring its data is clipped to: pipeline/hah/regions/it.py). Subito, to rent and for
+    # sale: the newest homes within a circle round the cell's middle, cut to the ring by each home's own point
+    # (adapters/subito.py).
+    "it": RegionConfig(
+        id="it",
+        bbox=(6.39, 35.33, 18.71, 47.25),
+        adapters=["subito"],
         redfin_market=None,
         currency="EUR",
     ),

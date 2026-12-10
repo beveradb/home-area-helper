@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { rightmoveOnly } from "./homeFilters";
 import type { Position } from "geojson";
 import polyline from "@mapbox/polyline";
-import { areaLinks, fotocasaCode, immoscoutUrl, type PropertyPrefs, rightmoveUrl } from "./portals";
+import { areaLinks, fotocasaCode, immoscoutUrl, type PropertyPrefs, rightmoveUrl, roughLink } from "./portals";
 
 
 describe("Rightmove links carry the home filters", () => {
@@ -265,5 +265,40 @@ describe("Imovirtual (Portugal)", () => {
     });
     const [link] = areaLinks([[...ring, ring[0]]], { channel: "rent", propertyType: "any" }, ["imovirtual"]);
     expect(link.url.split("geometry=")[1].length).toBeLessThanOrEqual(1500);
+  });
+});
+
+describe("Idealista (Italy)", () => {
+  // the box of central Milan fetched on 2026-12-10 ("607 case in affitto nella tua zona disegnata")
+  const box: Position[] = [[9.18, 45.47], [9.2, 45.47], [9.2, 45.46], [9.18, 45.46], [9.18, 45.47]];
+  test("the area as ((polyline)), latitude first and closed, on the drawn-area path; rent and buy", () => {
+    const [rent] = areaLinks([box], { channel: "rent", propertyType: "any" }, ["idealista"]);
+    expect(rent.url).toBe("https://www.idealista.it/aree/affitto-case/?shape=%28%28ozotG_~_w%40%3F_%7CBn%7D%40%3F%3F~%7BBo%7D%40%3F%29%29");
+    const shape = new URL(rent.url).searchParams.get("shape")!;
+    expect(shape.startsWith("((") && shape.endsWith("))")).toBe(true);
+    expect(polyline.decode(shape.slice(2, -2))).toEqual(box.map(([lon, lat]) => [lat, lon]));
+    const [buy] = areaLinks([box], { channel: "buy", propertyType: "houses" }, ["idealista"]);
+    expect(new URL(buy.url).pathname).toBe("/aree/vendita-case/");
+  });
+
+  test("a big area is simplified to under the 251-point ring checked on the site", () => {
+    const ring: Position[] = Array.from({ length: 2000 }, (_, i) => {
+      const a = (i / 2000) * 2 * Math.PI;
+      const r = 0.05 * (1 + 0.2 * Math.sin(17 * a));
+      return [9.19 + r * Math.cos(a), 45.46 + 0.7 * r * Math.sin(a)];
+    });
+    const [link] = areaLinks([[...ring, ring[0]]], { channel: "rent", propertyType: "any" }, ["idealista"]);
+    expect(link.url.split("shape=")[1].length).toBeLessThanOrEqual(1272);
+  });
+});
+
+describe("Subito (Italy) rough links", () => {
+  test("a point and a radius in metres, rounded up to a step", () => {
+    // 0.96 km from the middle to the corners: 1 km; a box twice as wide, 1.7 km: 2 km
+    const box: Position[] = [[9.18, 45.46], [9.2, 45.46], [9.2, 45.47], [9.18, 45.47], [9.18, 45.46]];
+    const url = roughLink("https://www.subito.it/annunci-locali/affitto/appartamenti/?rad={km:1,2,3,5,10,20,50,100}000&lat={lat}&lon={lon}", [box]);
+    expect(url).toBe("https://www.subito.it/annunci-locali/affitto/appartamenti/?rad=1000&lat=45.465&lon=9.19");
+    const wide: Position[] = [[9.17, 45.46], [9.21, 45.46], [9.21, 45.47], [9.17, 45.47], [9.17, 45.46]];
+    expect(roughLink("https://www.subito.it/x/?rad={km:1,2,3,5,10,20,50,100}000", [wide])).toBe("https://www.subito.it/x/?rad=2000");
   });
 });

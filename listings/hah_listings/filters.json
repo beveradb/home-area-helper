@@ -236,7 +236,8 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "subito"
    ],
    "tag": "types",
    "complete": true,
@@ -282,7 +283,8 @@
     "boligsiden",
     "fotocasa",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "subito"
    ],
    "field": "baths",
    "complete": true,
@@ -483,7 +485,8 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "subito"
    ],
    "field": "m2",
    "complete": true,
@@ -563,7 +566,8 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "subito"
    ],
    "field": "m2",
    "complete": true,
@@ -885,7 +889,8 @@
    "sources": [
     "redfin",
     "rightmove",
-    "boligportal"
+    "boligportal",
+    "subito"
    ],
    "tag": "parking",
    "complete": false,
@@ -914,7 +919,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "subito"
    ],
    "tag": "garage",
    "complete": false,
@@ -1027,7 +1033,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "subito"
    ],
    "tag": "ac",
    "complete": false,
@@ -1422,7 +1429,8 @@
     "bienici",
     "daft",
     "propertypal",
-    "fotocasa"
+    "fotocasa",
+    "subito"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1689,7 +1697,8 @@
     "fotocasa",
     "flatfox",
     "city24",
-    "willhaben"
+    "willhaben",
+    "subito"
    ],
    "field": "daysOnMarket",
    "complete": true,
