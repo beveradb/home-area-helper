@@ -361,7 +361,8 @@ export function applyAccepted(findings: Finding[], accepted: Record<string, stri
   const reasonFor = (id: string) => accepted[id] ?? accepted[id.split("@")[0]];
   return findings.map((f) => {
     if (f.level === "FAIL" && f.id === "transit-region" && f.short?.length) {
-      const reasons = f.short.map((town) => reasonFor(`transit-beats-walk@${town}`));
+      // (by town only: a rule-wide accept would wave through Canada's 2026-12-09 day, no TTC or STM)
+      const reasons = f.short.map((town) => accepted[`transit-beats-walk@${town}`]);
       return reasons.every(Boolean) ? { ...f, accepted: `each city short of it accepted: ${f.short.map((t, i) => `${t} (${reasons[i]})`).join("; ")}` } : f;
     }
     if (f.level !== "WARN") return f;

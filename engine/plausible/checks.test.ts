@@ -194,6 +194,8 @@ describe("accepting warnings", () => {
     expect(ok[0].accepted).toContain("Fort Wayne (Citilink's feed is current; little service)");
     // naming the FAIL itself isn't enough, nor accepting another city
     expect(blocking(applyAccepted(region, { "transit-region": "fine", "transit-beats-walk@Gary": "x" })).map((f) => f.id)).toContain("transit-region");
+    // nor the rule for every town: each city is looked at
+    expect(blocking(applyAccepted(region, { "transit-beats-walk": "all thin" })).map((f) => f.id)).toEqual(["transit-region"]);
   });
 
   test("an engine PR is blocked only by what's new: findings in the baseline are known", () => {

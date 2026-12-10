@@ -4,7 +4,8 @@ more time reaches more, a bike beats walking, a car beats a bike, public transpo
 a city, "any public transport" covers each kind, the neighbourhood filters keep some of a city but
 not all; and the region's cities against the same numbers in other regions.
 
-Runs after ``hah validate`` in ``hah publish`` and blocks it on a FAIL, or on a warning nobody
+Runs after ``hah validate`` in ``hah publish`` and blocks it on a FAIL (``transit-region`` aside, once
+each short city's own warning is accepted), or on a warning nobody
 accepted. Accept a warning with a reason, for this publish (``--accept "rule@Town=why"``) or for
 good (``plausible_accepted.json``, by region). Writes ``plausible.json`` (published with the build:
 other regions' publishes compare their cities with it) and ``plausible.md``, the sanity sheet.

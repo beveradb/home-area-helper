@@ -288,11 +288,6 @@ def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date
                 if not calendar_dates:
                     return r
                 found.append(r)
-    if not found and not calendar_dates:
-        # neither feed_info nor calendar.txt has dates: a feed of calendar_dates.txt only (WRTA's
-        # rolling file, from 2026-12-09). Its days are its dates: without them the service day was
-        # chosen blind to it, a day before it began, and Worcester had no buses (2026-12-10)
-        return feed_dates(zip_path, calendar_dates=True)
     return (min(a for a, _ in found), max(b for _, b in found)) if found else None
 
 

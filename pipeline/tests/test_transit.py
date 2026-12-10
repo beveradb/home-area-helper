@@ -377,10 +377,3 @@ def test_a_legacy_zone_name_is_read_whatever_the_system_holds(monkeypatch):
     monkeypatch.setattr(transit, "ZoneInfo", no_legacy)
     assert str(transit._zone("US/Central")) == "America/Chicago"
 
-
-def test_a_feed_of_calendar_dates_only_has_dates(tmp_path):
-    # WRTA's rolling file: an empty calendar.txt, no feed_info.txt, its days in calendar_dates.txt
-    feed = make_feed(tmp_path / "f.zip", extra={
-        "calendar.txt": "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n",
-        "calendar_dates.txt": "service_id,date,exception_type\nWK,20261209,1\nWK,20270309,1\n"})
-    assert transit.feed_dates(feed) == (dt.date(2026, 12, 9), dt.date(2027, 3, 9))
