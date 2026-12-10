@@ -440,13 +440,22 @@ describe("a district named like its town: the address with the number asked for"
       ["Oak Avenue", "Mechelen, 2800", [["2", 4.481, 51.031]], [], 0],
       ["Old Oak Avenue", "Hofstade, 1981", [["20", 4.49, 51.0]], [], 0],
     ],
+    // Mechelen's Leuvensesteenweg has only block ranges (2-20); Hofstade's, 1.7 km on, a mapped 10
+    // and ranges 200-400
+    "geocode/addr/keys/l.json": { leu: 1 },
+    "geocode/addr/leu.json": [
+      ["Leuvensesteenweg", "Mechelen, 2800", [], [[2, 20, 4.478, 51.02, 4.482, 51.03]], 0],
+      ["Leuvensesteenweg", "Hofstade, 1981", [["10", 4.485, 51.01]], [[200, 400, 4.485, 51.0, 4.487, 51.008]], 0],
+    ],
+    "geocode/pc/28.json": { "2800": [4.48, 51.03] },
+    "geocode/pc/47.json": { "47003": [-4.727, 41.655] },
     "geocode/addr/keys/m.json": { mig: 1 },
     "geocode/addr/mig.json": [
       ["Plaza de San Miguel", "Valladolid, 47003", [["2", -4.727, 41.655]], [], 1],
       ["Plaza San Miguel", "Corcos, 47280", [["6", -4.694, 41.81]], [], 1],
     ],
   };
-  const ES = { pattern: String.raw`\d{5}`, shard: 2, position: "before-town" as const, label: "Postcode" };
+  const ES = { pattern: String.raw`\d{4,5}`, shard: 2, position: "before-town" as const, label: "Postcode" };
   const g = () => geocoder(files, { find, admin: "geocode/admin.json", postcode: "pattern", postcodeFormat: ES, language: "es" });
 
   test("the town's street hasn't the number: the address beside the town that has it", async () => {
@@ -454,6 +463,22 @@ describe("a district named like its town: the address with the number asked for"
     expect(r[0], JSON.stringify(r)).toMatchObject({ label: "Tervuursesteenweg 448", kind: "address", at: [4.488, 50.999] });
     // a number the town's street has: the town's own, still
     expect((await g().search("Tervuursesteenweg 10, Mechelen"))[0]).toMatchObject({ at: [4.485, 51.009] });
+  });
+
+  test("not when the town's street has the number, even only along its block", async () => {
+    // (Mechelen's 10 is placed from its ranges; Hofstade's is mapped, 1.7 km on)
+    expect((await g().search("Leuvensesteenweg 10, Mechelen"))[0]).toMatchObject({ detail: expect.stringContaining("Mechelen") });
+  });
+
+  test("not an address whose own number is only placed along its block", async () => {
+    // (300 is only in Hofstade's ranges: the town's street, which hasn't it, still first)
+    expect((await g().search("Leuvensesteenweg 300, Mechelen"))[0]).toMatchObject({ kind: "street", detail: expect.stringContaining("Mechelen") });
+  });
+
+  test("not when the postcode typed is the town's", async () => {
+    // (Hofstade's 448 is 1.5 km from Mechelen's street, but 1981 is not 2800)
+    const r = await g().search("Tervuursesteenweg 448, 2800 Mechelen");
+    expect(r[0], JSON.stringify(r)).toMatchObject({ kind: "street", detail: expect.stringContaining("Mechelen") });
   });
 
   test("not the same name far out, nor a worse name", async () => {
