@@ -83,8 +83,10 @@ CNEFE_ADDRESSES = Source(
 )
 #: municipalities (IBGE's seven-digit code, the CSV's ``mun``) kept out of the street index for the
 #: search answer key: their addresses must then be found from OpenStreetMap alone, so they are
-#: chosen where OSM numbers the doors too (Spain's lesson; ``scripts/br_osm_address_coverage.py``).
-HELD_OUT: frozenset[str] = frozenset()
+#: chosen where OSM numbers the doors too (Spain's lesson; ``scripts/br_osm_address_coverage.py``, run on the
+#: builder 2026-12-10: OSM has 1.69 million numbered points in Brazil, 3% of CNEFE's doors): Cruz Alta, Rio
+#: Grande do Sul (98.2% of 21,370 doors) and Mucuri, Bahia (97.3% of 14,231), in two regions of the country.
+HELD_OUT = frozenset({"4306106", "2922003"})
 ADDRESS_POINTS = AddressPoints(
     source=CNEFE_ADDRESSES,
     schema="csv",

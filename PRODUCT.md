@@ -142,7 +142,13 @@ through the area's portal link.
   census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
   City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
   networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
-  the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  the box round the drawn area). **Brazil** (`/br`, the whole country as one region: the site's own
+  index of income, literacy and basic services per census sector from IBGE's 2022 census, small
+  sectors merged to about 1,000 people, favelas kept apart; IBGE's 52 million census addresses and
+  every CEP; São Paulo's buses, metro and trains, the state's metropolitan buses, Rio's buses and
+  BRT, Belo Horizonte, Curitiba, Recife, Fortaleza and Porto Alegre, nothing for Brasília or
+  Salvador; homes to rent and buy on the site's map from QuintoAndar, then ZAP Imóveis, and ZAP and
+  VivaReal links for the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

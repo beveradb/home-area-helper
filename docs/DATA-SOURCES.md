@@ -4372,13 +4372,126 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
   `polygons`/`hulknurk` and `bounds` parameters; kv.ee's map takes `lat`, `lng`, `distance` (a
   circle) and a `poly` hash. Neither could be confirmed to show the area, so no links ship.
 
+### Brazil (`br`)
+
+The whole country as one region (Andrew: whole countries, as Canada; not the research's five IBGE
+regions), clipped to a ring of the country plus 15 km (`[-74.72, -34.48, -34.05, 6.01]`;
+`pipeline/hah/regions/br.py`; Fernando de Noronha and Trindade left out), built in the cloud
+(2026-12-10). Research: `docs/research/2026-12-08-countries/br.md`; build report `br-impl.md`.
+
+**The measure: homearea.info's own index of economic hardship from IBGE's 2022 census, per census
+sector, small sectors merged.** No current small-area index is published (checked again
+2026-12-10): IPEA's IVS and Atlas Brasil's IDHM per UDH and CIDACS's Índice Brasileiro de Privação
+(IBP) are all from the 2010 census. So, from IBGE's "Agregados por Setores Censitários" (national
+CSVs on `ftp.ibge.gov.br/Censos/Censo_Demografico_2022/`, semicolon-separated, Latin-1; a count of
+one or two is suppressed as `X`, read as 1): the household heads' mean monthly income
+(`…Rendimento_do_Responsavel/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip`: `V06001`
+heads, `V06004` mean), literacy (`…alfabetizacao_BR.zip`: `V00900`/`V00901` people of 15 or over who
+can/can't read and write) and the homes (`…caracteristicas_domicilio2_BR_20250417.zip`, 80 MB: mains
+water `V00111`, the toilet's drain `V00309`…`V00316`, rubbish `V00397`…`V00402`, a bathroom of the
+home's own `V00494`/`V00495`). Three parts, standardised and averaged with equal weights
+(`index.combine`): the log of income, literacy, and basic services (the mean of four standardised
+shares: no mains water, no sewer or septic tank joined to it, no rubbish collection, no bathroom of
+its own). Indicators: overall (hardship words, as the US index), income, education (literacy),
+housing (basic services). **No protected characteristic is an ingredient** (colour or race,
+indigenous, quilombola, kinship and demography tables not read; nor any variable split by the
+head's colour, race or sex): no caution. **Sectors merged:** 468,099 sectors with a median of 414
+people; each one under 1,000 people joins its touching neighbour group with the fewest people,
+smallest first, within its municipality and never across a favela's edge (IBGE's `CD_FCU`) or
+between town and countryside (`zones/br.py`, `merge_groups`). Figures are summed from the
+sectors' counts. Boundaries: IBGE's sector mesh with attributes, one GeoPackage per state
+(`…/malha_com_atributos/setores/gpkg/UF/<UF>/<UF>_setores_CD2022.gpkg`, unzipped; SIRGAS 2000,
+read as WGS84). Each zone is named after its biggest sector's favela, bairro, subdistrict or
+district, with the municipality ("Consolação, São Paulo"). **Licence:** IBGE's data is free to
+use citing the source ("Fonte: IBGE"); its terms page was not read. IVS/IDHM were not used as a
+check (2010, and their download is a JavaScript app).
+
+**Addresses: IBGE's national address list (CNEFE, Censo 2022)**, 27 state files
+(`ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/<code>_<UF>.zip`,
+4.8 GB): 111,102,875 rows (one per dwelling or establishment), in capitals without accents, the
+street in three columns (kind, title, name) and no town name (the municipality's code).
+`scripts/make_br_addresses_csv.py` (run by the geocode step on the builder; 30 minutes) keeps a row
+per number per street per municipality with a point of level 1 to 4 (the door, a flat moved off it,
+estimated on the street, the block face): **51,769,747 doors**; 27,132,472 rows have no number
+("SN") and 32,175,750 are more flats at a door. Names are title-cased without accents ("Rua
+Doutor Joao de Barros"): `find.py` groups Portuguese street names without accents, articles and
+titles, so OpenStreetMap's spelling (with accents) is shown wherever OSM has the street. The town
+written is the municipality's own name from IBGE's sector table. **Brasília's addresses aren't
+streets and numbers** ("SQS 308 Bloco A"): CNEFE files them as names without a number, so the
+Federal District keeps only 17,663 doors (its CEPs still give a point each). Held out for the
+search corpus: Cruz Alta (Rio Grande do Sul, `4306106`; OSM numbers 98.2% of its 21,370 doors) and
+Mucuri (Bahia, `2922003`; 97.3% of 14,231), chosen with `scripts/br_osm_address_coverage.py` on the
+builder (OSM has 1.69 million numbered points in Brazil; Curitiba 64%, Fortaleza 40%, Recife 20%).
+
+**Postcodes (CEP):** eight digits written "01310-100", last in an address ("…, São Paulo - SP,
+01310-100"); each at the middle of its CNEFE addresses, the first five digits an area of their own
+("01310"). GeoNames is truncated for Brazil (one "-000" code per municipality) and the postal
+service's directory (DNE) is sold.
+
+**Language:** `language="pt"`, Portugal's, with Brazil's forms in the shared tidy-up
+(`tidyBrazilian` in `app/src/geocode.ts`): parts after a hyphen ("Rua Augusta, 123 - Consolação,
+São Paulo - SP"), the state's two letters ("- SP", "/RJ") left out, the bairro between the street
+and the town left out, "CEP" before the code left out and a code before the town put last, the flat
+after the number ("apto 42", "bloco B", "casa 2", "sala 501", "fundos") left out, and the short forms
+"Rod.", "Cel.", "Mal.", "Pres.", "Gov.", "N. Sra.", "Jd.", "Vl.", "Pq.". Titles CNEFE and OSM give
+or leave out (Marechal, Governador, Deputado, Vereador, Senador…) are not part of a street's key.
+
+**Timetables (keyless only; read for Tuesday 2026-12-15, `TRANSIT_DATE`, as Belo Horizonte's,
+Curitiba's and ARTESP's files end on 2026-12-31):**
+- São Paulo: **SPTrans** (`sptrans.com.br/umbraco/Surface/PerfilDesenvolvedor/BaixarGTFS?memberName=sptrans`,
+  keyless at this URL; frequency-based, to 2027-07-01), its buses with the Metrô's and CPTM's lines;
+  **ARTESP** (`dadosabertos.artesp.sp.gov.br`, CC BY; the file of 2026-12-03), São Paulo state's
+  intercity and EMTU's metropolitan lines (Grande São Paulo, Campinas, Baixada Santista, Sorocaba).
+  A new ARTESP file every month or two, under a new resource id: change the URL.
+- Rio de Janeiro: SMTR's city buses and BRT (the Mobility Database's mirror, `mdb-3721`; the
+  publisher's `dados.mobilidade.rio/gtfs/schedule`, CC BY 4.0, answers again).
+- Belo Horizonte: BHTRANS and its supplementary lines (`mdb-9`, `mdb-687`; to 2026-12-31).
+- Curitiba: URBS, a volunteer's weekly conversion (`github.com/benaytms/urbs-gtfs`).
+- Recife: Grande Recife's buses, metro and VLT (`mdb-3704`; the publisher's URL didn't answer).
+- Fortaleza: METROFOR (`info.metrofor.ce.gov.br/gtfs_file`); ETUFOR's buses from its December
+  2022 to March 2023 file (`mdb-1863`), the last with weekday trips: the current one (April to July
+  2026, `mdb-3692`) has trips only for Saturday's and Sunday's services.
+- Porto Alegre: EPTC (`mdb-7`, September to December 2025, the latest; read on the same weekday
+  inside it). Ceará's intercity buses (ARCE, `mdb-2935`, to 2025-12-31).
+- **Left out:** Natal's community feed (`github.com/gustavo186/gtfs_onibus_natal`, from Moovit's
+  data): a median 40.6 km/h as the crow flies, a tenth over 74: estimated, not timetabled.
+  Salvador's only files are an unofficial 2024 copy in a university's repository (LabIA-UFBA).
+- **Not found keyless (checked 2026-12-10):** Brasília (Semob-DF publishes none; an
+  access-to-information request was filed in October 2026), Salvador, Campinas' city buses (EMDEC),
+  Goiânia, Manaus, Belém, Vitória, Florianópolis, the Metrô's and CPTM's own feeds (SPTrans's
+  carries their lines), Rio's MetrôRio, SuperVia, VLT and ferries, Trensurb, CBTU. FlixBus has no
+  Brazilian feed (403). The jqueguiner/gtfs catalogue's Brazilian city feeds are synthesised.
+- TRANSIT_NUMBERS_TBD
+
+**Roads:** Geofabrik's Brazil extract (2.1 GB); profile `br` (Código de Trânsito Brasileiro art.
+61): rural dual carriageways 110, single 100; in town arterials 60, local streets 30; primary 70 and
+secondary 60 (town arterials as often as rural highways). `BR:urban`, `BR:rural` understood. Untuned.
+
+**Homes: QuintoAndar on the map, ZAP Imóveis after it; ZAP's and VivaReal's map views in links.**
+- *On the map* (`listings/hah_listings/adapters/quintoandar.py`): QuintoAndar's own box search
+  (`apigw.prod.quintoandar.com.br/house-listing-search/v2/search/list`, POST, keyless), rent and
+  sale, two pages of 100, newest first, cut to the polygon by each home's point. Probe
+  (2026-12-10): central São Paulo 3,578 to rent and 8,646 for sale in the box; central Campinas 556
+  and 2,573. Strongest in the big cities. robots.txt allows `/` and `/imovel/<id>`; terms not read
+  in full. Then **ZAP Imóveis** (`zapimoveis.py`): Grupo OLX's glue API with a viewport, through a
+  Brazilian residential IP (Cloudflare refuses others): central São Paulo 9,001 to rent and 37,026
+  for sale; 24 a page. It is asked only when QuintoAndar refuses or fails. Limits: 150 (QuintoAndar)
+  and 100 (ZAP) lookups a day, 4 s pace, 12 h cache, a pause after a refusal (standing yes).
+- *Links* (`home_links`, shape `box`): ZAP Imóveis to rent and for sale, VivaReal to rent
+  (`…/aluguel/?transacao=aluguel&viewport={east},{north}%7C{west},{south}`; checked through the
+  proxy: 30 of 30 inside the box). They show commercial listings too. No Brazilian portal link
+  carries a drawn shape.
+- Refused or not usable: Mercado Livre's map URL (reCAPTCHA through the proxy and Firecrawl), OLX
+  (answers through the proxy but ignores the area; no coordinates), VivaReal's API (the same adverts
+  as ZAP's), QuintoAndar's links (a place name only). Imovelweb not tried.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Brazil (2026-12-10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4617,6 +4730,8 @@ verified. Next: the owner reads the map URLs in a browser, and decides on Firecr
 
 #### Brazil (`br`)
 
+*Shipped (see above), as one region, not split; kept as the research record.*
+
 **Medium, and big:** split into the five official regions, Sudeste first. **Measure:** no current
 published index (the IVS is from the 2010 census, for about 20 metro regions); our own from the
 2022 census by sector: the household head's income, illiteracy, sanitation. Weakness: 468,099
@@ -4651,7 +4766,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
-| Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
 | Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
 
 ---
@@ -5100,4 +5214,5 @@ What each region has today:
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
+| br | none: Mercado Livre's API is closed to keyless use | **QuintoAndar's own box search** (`POST apigw.prod.quintoandar.com.br/house-listing-search/v2/search/list`, keyless, direct; rent and sale, two pages of 100; 150 lookups a day, 4 s apart; 2026-12-10), then **ZAP Imóveis' glue API** with a viewport, **only through a Brazilian residential IP** (Cloudflare refuses others; 100 a day; asked when QuintoAndar refuses). OLX ignores the area; VivaReal's API repeats ZAP's adverts | none: no Brazilian portal takes a drawn area in a link | the fallback if the service fails, with **ZAP Imóveis** (rent, sale) and **VivaReal** (rent) map views by box (`viewport`; 30 of 30 inside, 2026-12-10) |
 | ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |
