@@ -713,7 +713,7 @@ so that even someone spamming us hands on only a trickle. So each has:
 
 A spent budget or an open breaker is the usual 503 "can't fetch homes right now"; the app then
 shows its links. What was probed, the fields, the terms and the links that carry an area are in
-docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark, Germany, Portugal, Switzerland, Mexico, Austria).
+docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark, Germany, Portugal, Switzerland, Mexico, Austria, Chile).
 
 ```bash
 python -m hah_listings.cli probe daft --channel rent --save /tmp/daft           # central Dublin

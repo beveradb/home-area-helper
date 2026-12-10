@@ -142,7 +142,12 @@ through the area's portal link.
   census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
   City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
   networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
-  the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  the box round the drawn area). **Chile** (`/cl`: the mainland and Chiloé, opening on Santiago;
+  the site's own index of schooling, skilled work and unemployment per urban census zone from the
+  2024 census, towns and cities only; INE's 3.6 million addresses; Santiago's Metro, buses and
+  trains, the city buses of 18 other cities (2025's timetables) and FlixBus; homes to rent and buy
+  on the site's map from Goplaceit and Portal Inmobiliario, and Portal Inmobiliario links for the
+  box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

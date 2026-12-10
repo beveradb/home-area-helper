@@ -4389,6 +4389,34 @@ Admin levels 2 (Chile, home), 4 (regions, shown after a place), 6 (provinces), 8
 number ("Depto. 502", "Dpto 21", "Of. 301", "Block 3 Depto 21") left out, and a region as the last
 part ("…, Santiago, Región Metropolitana", "RM", "V Región", "Región del Biobío") left out.
 
+**Homes: Goplaceit on the map, then Portal Inmobiliario; Portal Inmobiliario box links.**
+- *On the map* (`listings/hah_listings/adapters/goplaceit.py`): Goplaceit's website map list (GET,
+  the cell's box), every home with its own point, flats and houses together, up to 500 a request,
+  2 pages; plain requests (a Chilean ProxyEmpire IP as fallback); 150 lookups a day, 4 s apart,
+  12 h cache. Probe (2026-12-10, 5 requests): a Providencia box, 117 to rent and 461 flats for sale,
+  all inside it. Prices come in US dollars at Goplaceit's fixed rate (947.8 pesos, inferred: 67 of
+  112 prices land on round pesos at it) and are turned back to pesos to the nearest thousand. No
+  address or title; small photos. Its robots.txt disallows the website's map and listing pages,
+  not the API host.
+- *Then* (`adapters/portalinmobiliario.py`): Portal Inmobiliario's map view of the box (Mercado
+  Libre's; a 1.4 MB page of 100 homes with titles, photos and points; UF prices turned into pesos at
+  the page's rate), one page of flats and one of houses, **only through a Chilean residential IP**
+  and often stopped by Mercado Libre's captcha wall anyway (the probe: one page through, the next
+  try from another Chilean IP walled; Firecrawl walled): 40 lookups a day. Mercado Libre's terms
+  forbid automated access; the wall is an active block (Andrew's standing yes, strict limits).
+- *Links*: no Chilean portal takes a drawn area in a link. **Portal Inmobiliario's map view by box**
+  (`portalinmobiliario.com/<arriendo|venta>/<departamento|casa>/_DisplayType_M_item*location_lat:S*N,lon:W*E`,
+  Mercado Libre's scheme): checked through the proxy, the Providencia box answered "100 de 417
+  inmuebles en esta área", every one inside it (only `arriendo/departamento` was fetched; a person's
+  own browser passes the wall). TocToc builds a `viewboard=W,S,E,N` link in its code, but the page
+  still showed the whole commune: not used.
+- Tried and not built: TocToc (its search API answers 403 `recaptcha_required`; its commune pages
+  carry points but take no box), iCasas (no coordinates in its lists; its map endpoint is disallowed
+  in robots.txt), inmuebles.mercadolibre.cl (a proof-of-work bot check). Yapo (Cloudflare 403),
+  Económicos (no coordinates) and Houm not retried. Mercado Libre's API needs a token (403 keyless).
+- Photos: Goplaceit's from `goplaceit.s3.amazonaws.com` and `gpi-resized-img.s3.amazonaws.com`,
+  Portal Inmobiliario's from `http2.mlstatic.com` (in the CSP).
+
 ### Estonia (`ee`)
 
 The whole country as one region, clipped to a ring of the country plus 15 km (`[21.55, 57.36,
@@ -4478,7 +4506,7 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile (2026-12-10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4732,6 +4760,10 @@ link. **The owner decides whether to try ZAP and VivaReal through Firecrawl for 
 
 #### Chile (`cl`)
 
+*Shipped (see above); kept as the research record. The register it says is missing exists (INE's
+census addresses via OpenAddresses), the regions publish city bus timetables (DTPR), and Goplaceit
+answers plain requests with points.*
+
 **Medium** (researched last and least). **Measure:** our own index per census zone from the
 2024 census (5,161 urban zones, median 2,936 people): schooling, occupation and housing. No
 income (the census doesn't ask). The licence is CC BY-SA 4.0: what we derive is share-alike
@@ -4752,7 +4784,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
-| Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
 
 ---
 
@@ -5200,4 +5231,5 @@ What each region has today:
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
+| cl | none open: Mercado Libre's API (Portal Inmobiliario's owner) needs a token (403 keyless) | **Goplaceit's map list** by the cell's box (direct, each home's own point; 150 lookups a day, 4 s apart; 2026-12-10), then **Portal Inmobiliario's map view** of the box through a Chilean residential IP (often walled by Mercado Libre's captcha; 40 a day; Andrew's standing yes on blocks). TocToc (reCAPTCHA), iCasas (no coordinates) not built | none: no Chilean portal takes a drawn area in a link (TocToc's `viewboard` didn't apply) | the fallback if the service fails, with **Portal Inmobiliario** map links by box (flats to rent, flats for sale, houses for sale; Providencia box: 417 flats to rent, 2026-12-10) |
 | ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |
