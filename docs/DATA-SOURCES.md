@@ -3966,6 +3966,17 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   (`regions/at.py`). Transitland mirrors them (redistribution allowed) but only with its own API
   token; the Mobility Database holds no copy. **Without them `hah plausible` fails the region**
   (Linz: transit 30 reaches half of walk 30), so Austria is built but not published (2026-12-09).
+- **The cities' own feeds (checked 2026-12-10, none keyless):** data.gv.at's catalogue holds GTFS
+  only for Wiener Linien and ÖBB. Linz AG Linien publishes line shapes and stops (GML, yearly, on
+  `data.linz.gv.at/katalog/linz_ag/linz_ag_linien/`) and a keyless trip-planner API (EFA XML,
+  "Elektronische Fahrplanauskunft … Sollzeit", CC BY 4.0), but no timetable file: its GTFS entry
+  points to the Verbünde's platform. Graz (Verbund Linie) offers a TRIAS service only after an
+  e-mailed agreement (`ogdtrias@verbundlinie.at`), with no redistribution of the access data.
+  Salzburg and Innsbruck (IVB): nothing found. The Mobility Database: Wiener Linien only (Bean
+  Shuttle deprecated, OVapi mis-tagged AT). Transitland: every Austrian feed is its mirror of the
+  Verbünde's files behind its own API token. So **the Verbünde's platform is the source**, and it
+  needs Andrew's sign-up (its reCAPTCHA). A timetable could be rebuilt for Linz alone from the EFA
+  API's departure boards (about 1,000 stops), a sizeable converter: not attempted.
 
 **Roads:** Geofabrik's Austria extract; profile `at`: 50 in town, 100 outside, motorways 130
 (Autostraßen, mostly `trunk`, 100); `AT:urban`, `AT:rural`, `AT:motorway`, `AT:trunk`,

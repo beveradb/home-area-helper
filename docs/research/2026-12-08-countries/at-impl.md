@@ -79,6 +79,13 @@ cloud (`hah cloud`, a small builder). The research this follows: `at.md` beside 
 - The data platform's dataset list is public (`?tagFilterModeInclusive=true` is required, or it
   answers 400), the files are not.
 
+## City feeds checked after the first build (2026-12-10)
+
+None keyless: Linz AG (GML lines and stops, and the EFA trip-planner API; no timetable file), Graz
+(TRIAS by e-mailed agreement), Salzburg and Innsbruck (nothing), the Mobility Database (Wiener
+Linien only), Transitland (token-gated mirrors of the Verbünde's files). Details in
+`DATA-SOURCES.md`, "Austria". The Verbünde's platform stays the one source that fixes Linz.
+
 ## Left undone
 
 - **Publishing.** Blocked by `hah plausible` (Linz). Once Andrew has the account: `hah cloud
