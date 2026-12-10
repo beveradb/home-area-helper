@@ -72,7 +72,8 @@ COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # coarser where a country's far coast is all islands: Canada's Arctic made its outline 309 kB at
 # the default; nobody looks for a home on Ellesmere Island at 300 m
-TOL_OUTLINE_BY_REGION = {"ca": (0.02, 0.05)}  # (tolerance, smallest island kept), degrees
+# and Chile's southern fjords and archipelagos (72 kB at the default)
+TOL_OUTLINE_BY_REGION = {"ca": (0.02, 0.05), "cl": (0.01, 0.02)}  # (tolerance, smallest island kept), degrees
 # what the map can ever show: the inhabited world (it showed North America and Europe only until
 # regions were added beyond them, 2026-12-08). The picker's view fits the regions published.
 FRAME = (-170.0, -56.0, 180.0, 78.0)
@@ -206,7 +207,8 @@ def main() -> None:
             if code in a3.split("+"):
                 shapes[rid] = unary_union([shapes[rid], home_land(geom, home)]) if rid in shapes else home_land(geom, home)
                 # Canada's Arctic coast at the regions' fine tolerance is 36 kB of a 120 kB file
-                fine = (TOL_LAND, 20.0) if rid == "ca" else (TOL_FINE, 0.5)
+                # (and Chile's southern archipelagos: 7 kB at it)
+                fine = (TOL_LAND, 20.0) if rid in ("ca", "cl") else (TOL_FINE, 0.5)
                 regions[rid] = path(projected(shapes[rid]), *fine)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
