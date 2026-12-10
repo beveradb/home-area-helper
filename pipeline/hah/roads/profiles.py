@@ -130,6 +130,10 @@ DRIVE_DEFAULTS_KMH = {
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Brazil (2026-12-10, session; Código de Trânsito Brasileiro art. 61): rural dual carriageways 110,
+    # single 100, unpaved 60; in town "trânsito rápido" 80, arterial 60, collector 40, local 30.
+    # OSM's primary and secondary roads are town arterials as often as rural highways: between the two.
+    "br": _metric(110, 100, 60, 30) | {"trunk": 100, "primary": 70, "secondary": 60, "tertiary": 50, "unclassified": 40, "road": 40},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -154,6 +158,7 @@ IMPLIED_KMH = {
     "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
            "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
+    "br": {"br:urban": 60, "br:rural": 100, "br:motorway": 110, "br:trunk": 100, "br:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
