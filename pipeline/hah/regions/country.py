@@ -89,7 +89,7 @@ def mobility_feeds(bbox: list[float], countries: tuple[str, ...], *, prefix: str
 
     w, s, e, n = bbox
     feeds = []
-    with open(catalogue or fetch(MOBILITY_CATALOGUE), newline="", encoding="utf-8") as f:
+    with open(catalogue or fetch(MOBILITY_CATALOGUE, max_age_days=7), newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["data_type"] != "gtfs" or r["location.country_code"] not in countries or r["redirect.id"]:
                 continue

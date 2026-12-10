@@ -8,6 +8,7 @@ downloads (gov.scot serves a bot challenge); for those, ``fetch`` raises
 
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import tempfile
@@ -16,6 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import requests
+
+log = logging.getLogger(__name__)
 
 USER_AGENT = "homearea.info data pipeline (+https://github.com/beveradb/home-area-helper)"
 
@@ -39,11 +42,26 @@ class ManualDownloadRequired(RuntimeError):
     pass
 
 
-def fetch(src: Source, *, refresh: bool = False, timeout: int = 600, _attempt: int = 0) -> Path:
-    """Return the local path of ``src``, downloading it into the cache if needed."""
+def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = None, timeout: int = 600,
+          _attempt: int = 0) -> Path:
+    """Return the local path of ``src``, downloading it into the cache if needed.
+
+    ``max_age_days``: a cached copy older than that is downloaded again, for sources the publisher
+    replaces in place, like timetables. When that download fails, the cached copy is used, with a
+    warning (an agency's server down for an hour mustn't stop a build). Until 2026-12-09
+    timetables were only ever read as first downloaded, as the cache (kept in S3) never expires:
+    Tulsa's build had no buses though its feed was current
+    (docs/handoff/2026-12-09-transit-gaps-handoff.md)."""
     dest = cache_dir() / src.key
     if dest.exists() and dest.stat().st_size > 0 and not refresh:
-        return dest
+        age_days = (time.time() - dest.stat().st_mtime) / 86400
+        if max_age_days is None or age_days <= max_age_days:
+            return dest
+        try:
+            return fetch(src, refresh=True, timeout=timeout)
+        except Exception as e:  # noqa: BLE001 - any failure: the copy we have is better than none
+            log.warning("%s: couldn't download it again (%s); using the copy from %.0f days ago", src.key, e, age_days)
+            return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
         # asked again after a page came in place of a zip: with a query the cache in front of the
@@ -75,3 +93,4 @@ def fetch(src: Source, *, refresh: bool = False, timeout: int = 600, _attempt: i
             ) from e
         raise
     return dest
+

@@ -38,12 +38,20 @@ def _feed_credits(feeds: list[dict]) -> list[dict]:
             seen.setdefault(f["name"], f)
     named = list(seen.values())
     if len(named) <= MAX_FEED_CREDITS:
-        return [{"text": f"Timetables: {f['name']}", "url": f["url"]} for f in named]
-    top = named[:MAX_FEED_CREDITS] + [f for f in named[MAX_FEED_CREDITS:] if "ODbL" in f.get("licence", "")]
+        return [{"text": _feed_text(f), "url": f["url"]} for f in named]
+    top = named[:MAX_FEED_CREDITS] + [f for f in named[MAX_FEED_CREDITS:] if "ODbL" in f.get("licence", "") or f.get("credit")]
     rest = len(named) - len(top)
-    return [*({"text": f"Timetables: {f['name']}", "url": f["url"]} for f in top),
+    return [*({"text": _feed_text(f), "url": f["url"]} for f in top),
             {"text": f"Timetables: {rest} more transit agencies' published GTFS, via the Mobility Database",
              "url": "https://mobilitydatabase.org"}]
+
+
+def _feed_text(f: dict) -> str:
+    """A feed's credit line; with what its terms ask to be shown, when they do (``Feed.credit``)."""
+    if not f.get("credit"):
+        return f"Timetables: {f['name']}"
+    dates = f"updated {f['updated']}" + (f", valid to {f['validTo']}" if f.get("validTo") else "")
+    return f"Timetables: {f['name']} ({dates}). {f['credit']}"
 
 
 def check(manifest: dict) -> None:

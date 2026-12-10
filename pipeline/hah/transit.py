@@ -46,9 +46,18 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from .roads.tiles import lonlat_to_tile
-from .sources import Source, fetch
+from .sources import Source
+from .sources import fetch as fetch_source
 
 log = logging.getLogger(__name__)
+
+# a feed's cached copy is downloaded again when older than this: agencies replace their file in
+# place every few weeks, and a build must read the current one (sources.fetch, max_age_days)
+FEED_MAX_AGE_DAYS = 7
+
+
+def fetch(src: Source) -> Path:
+    return fetch_source(src, max_age_days=FEED_MAX_AGE_DAYS)
 
 # Connection categories (u8 in the tiles). The engine's modes are sets of these (MODE_CATEGORIES).
 BUS, COACH, RAIL, METRO, TRAM, FERRY, OTHER = 1, 2, 3, 4, 5, 6, 7
@@ -121,6 +130,10 @@ class Feed:
     # changes (Metro de Madrid's last file ended in May 2026; Vigo publishes one rolling week): read
     # on the nearest same weekday inside its dates. Said in the feed's entry in transit-meta.json.
     same_weekday: bool = False
+    # A statement the publisher's terms require wherever its data is shown (MCTS: "not sponsored or
+    # operated by MTS or MCTS"). Such a feed is always named in the app's credits, with the date its
+    # file was last updated and the date its service runs to (manifest._feed_credits).
+    credit: str | None = None
 
 
 @dataclass
@@ -180,6 +193,15 @@ def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ran
     log.warning("no ordinary Tuesday from a week ahead suits every feed's dates; %s (from the last few weeks or the "
                 "next two months) suits %d of %d", best, covered, len(ranges))
     return best
+
+
+def _credit(feed: Feed, path: Path) -> dict:
+    """What a feed's terms ask the app to show beside its name: the statement, the day its file was
+    last updated (its newest member, as the publisher wrote it) and the last day its service runs."""
+    with zipfile.ZipFile(path) as z:
+        updated = max(dt.date(*i.date_time[:3]) for i in z.infolist())
+    dates = feed_dates(path, calendar_dates=True)
+    return {"credit": feed.credit, "updated": updated.isoformat(), **({"validTo": dates[1].isoformat()} if dates else {})}
 
 
 def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date, dt.date] | None:
@@ -311,13 +333,34 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         def flag(col: str) -> str:
             return f"coalesce(TRY_CAST(trim({col}) AS INT), 0) = 1" if col in st_cols else "false"
 
-        # stop times of the day's trips with a time (untimed stops are skipped: the vehicle runs
-        # straight from one timed stop to the next)
-        con.execute(f"""CREATE TEMP TABLE st AS SELECT trim(trip_id) trip_id, TRY_CAST(trim(stop_sequence) AS INT) seq, trim(stop_id) stop_id,
+        # stop times of the day's trips. A stop without a time (most of Orlando's LYNX and
+        # Huntsville's Orbit: only timepoints are timed) is timed between the timed stops either
+        # side, as GTFS says: by shape_dist_traveled where the feed gives it, else by its place
+        # along the trip. Untimed stops before a trip's first time or after its last are dropped.
+        # (Until 2026-12-09 every untimed stop was dropped, so you could board only at timepoints)
+        dist = "TRY_CAST(trim(shape_dist_traveled) AS DOUBLE)" if "shape_dist_traveled" in st_cols else "NULL::DOUBLE"
+        con.execute(f"""CREATE TEMP TABLE st0 AS SELECT trim(trip_id) trip_id, TRY_CAST(trim(stop_sequence) AS INT) seq, trim(stop_id) stop_id,
                 coalesce(secs(arrival_time), secs(departure_time)) a, coalesce(secs(departure_time), secs(arrival_time)) d,
-                {flag('pickup_type')} no_board, {flag('drop_off_type')} no_alight
-            FROM {table('stop_times.txt')} WHERE trim(trip_id) IN (SELECT trip_id FROM tr)
-                AND coalesce(secs(arrival_time), secs(departure_time)) IS NOT NULL""")
+                {dist} x, {flag('pickup_type')} no_board, {flag('drop_off_type')} no_alight
+            FROM {table('stop_times.txt')} WHERE trim(trip_id) IN (SELECT trip_id FROM tr)""")
+        con.execute("""CREATE TEMP TABLE st AS
+            WITH n AS (SELECT *, row_number() OVER (PARTITION BY trip_id ORDER BY seq) i FROM st0),
+            w AS (SELECT *,
+                last_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER before pi,
+                last_value(CASE WHEN a IS NOT NULL THEN x END IGNORE NULLS) OVER before px,
+                last_value(d IGNORE NULLS) OVER before pd,
+                first_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER after ni,
+                first_value(CASE WHEN a IS NOT NULL THEN x END IGNORE NULLS) OVER after nx,
+                first_value(a IGNORE NULLS) OVER after na
+              FROM n WINDOW before AS (PARTITION BY trip_id ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+                            after AS (PARTITION BY trip_id ORDER BY seq ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)),
+            t AS (SELECT *, CASE WHEN a IS NOT NULL THEN NULL
+                     WHEN x IS NOT NULL AND px IS NOT NULL AND nx IS NOT NULL AND nx > px THEN least(greatest((x - px) / (nx - px), 0), 1)
+                     ELSE (i - pi)::DOUBLE / (ni - pi) END f FROM w)
+            SELECT trip_id, seq, stop_id,
+                   coalesce(a, CAST(round(pd + (na - pd) * f) AS INTEGER)) a, coalesce(d, CAST(round(pd + (na - pd) * f) AS INTEGER)) d,
+                   no_board, no_alight
+            FROM t WHERE a IS NOT NULL OR (pd IS NOT NULL AND na IS NOT NULL AND na >= pd)""")
         con.execute("""CREATE TEMP TABLE conn AS SELECT * FROM (
                 SELECT trip_id, trip_id base, stop_id dep_stop, d dep, lead(stop_id) OVER w arr_stop, lead(a) OVER w arr, seq,
                        no_board, lead(no_alight) OVER w no_alight
@@ -437,7 +480,8 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         log.info("transit feed %s: %d connections %s (tz %s, shift %ds)", feed.id, n_conn, counts, f["timezone"], f["shift_s"])
         tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence, "url": feed.source.url,
                          "connections": n_conn, "stops": feed_stops, "categories": counts,
-                         **({"readOn": read_on.isoformat()} if read_on != date else {})})
+                         **({"readOn": read_on.isoformat()} if read_on != date else {}),
+                         **(_credit(feed, path) if feed.credit else {})})
     tt.stop_lon = np.array(lons, dtype=np.float64)
     tt.stop_lat = np.array(lats, dtype=np.float64)
     tt.dep_stop = np.concatenate(cols["dep_stop"]) if cols["dep_stop"] else np.zeros(0, np.uint32)
