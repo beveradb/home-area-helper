@@ -55,7 +55,7 @@ def idise() -> dict[str, dict[str, float]]:
 
 def main() -> None:
     rows = list(z.census_rows(fetch(z.CENSUS)))
-    rates = {m: z.band_rates(rows, fn, bands) for m, (fn, bands) in z.TARGETS.items()}
+    rates = {m: z.band_rates(rows, fn, bands, z.RATE_BOUNDS[m]) for m, (fn, bands) in z.TARGETS.items()}
     counts = z.section_counts(rows, rates)
     ref = idise()
     rhos = []

@@ -19,8 +19,9 @@ workbook per region, one row per populated census section (503,909), counts. Rea
 
 **Age.** Older Italians left school earlier, and students and the retired aren't in work, so the
 three raw shares would mostly measure how old an area is. Each is **indirectly standardised for
-age**: the national rate of each age band is estimated from all the sections at once
-(non-negative least squares of the count on the 16 age bands), each area's expected count is
+age**: the national rate of each of six broad age bands is estimated from all the sections at
+once (least squares of the count on the bands' people, each rate held within a plausible range:
+``RATE_BOUNDS``), each area's expected count is
 its own age bands times those rates, and the measure is observed over expected (an SMR), shrunk
 a little towards 1 for areas with small expected counts (``SHRINK``). Age is used only for that.
 
@@ -193,16 +194,36 @@ def band_people(r: dict, bands: dict[str, dict[str, float]]) -> list[float]:
     return [sum(_count(r.get(c)) * w for c, w in parts.items()) for parts in bands.values()]
 
 
-def band_rates(rows: list[dict], target, bands: dict[str, dict[str, float]]) -> dict[str, float]:
-    """National rates per age band for the count ``target(row)``: non-negative least squares of the
-    count on the bands' people, over every section."""
+#: each band's national rate is estimated from the data, but only within a plausible range: the age
+#: structures of 500,000 sections are too alike for free least squares to tell the bands apart (on
+#: 2026-12-10 it gave employment at 25-34 a rate of 0 and at 35-54 0.96). The ranges are wide
+#: (Italy's own figures for 2021 lie inside them: a fifth of 15-24s in work, about 27% of 30-34s
+#: with a degree); the data picks within them.
+RATE_BOUNDS: dict[str, dict[str, tuple[float, float]]] = {
+    "low_education": {"9-14": (0.95, 1.0), "15-24": (0.3, 0.7), "25-44": (0.2, 0.5), "45-64": (0.3, 0.6),
+                      "65-74": (0.45, 0.8), "75+": (0.6, 0.95)},
+    "degree": {"9-14": (0.0, 0.0), "15-24": (0.0, 0.1), "25-44": (0.15, 0.35), "45-64": (0.1, 0.25),
+               "65-74": (0.05, 0.2), "75+": (0.02, 0.12)},
+    "employment": {"15-24": (0.1, 0.35), "25-34": (0.5, 0.8), "35-54": (0.6, 0.85), "55-64": (0.4, 0.7)},
+}
+
+
+def band_people(r: dict, bands: dict[str, dict[str, float]]) -> list[float]:
+    return [sum(_count(r.get(c)) * w for c, w in parts.items()) for parts in bands.values()]
+
+
+def band_rates(rows: list[dict], target, bands: dict[str, dict[str, float]],
+               bounds: dict[str, tuple[float, float]] | None = None) -> dict[str, float]:
+    """National rates per age band for the count ``target(row)``: least squares of the count on the
+    bands' people over every section, each rate within ``bounds`` (else 0 to 1)."""
     import numpy as np
-    from scipy.optimize import nnls
+    from scipy.optimize import lsq_linear
 
     a = np.array([band_people(r, bands) for r in rows], dtype=float)
     y = np.array([target(r) for r in rows], dtype=float)
-    # the normal equations are small (bands x bands): the same answer as on the whole matrix, far faster
-    rates, _ = nnls(a.T @ a, a.T @ y, maxiter=1000)
+    lo = [(bounds or {}).get(b, (0.0, 1.0))[0] for b in bands]
+    hi = [max((bounds or {}).get(b, (0.0, 1.0))[1], lo_ + 1e-9) for b, lo_ in zip(bands, lo, strict=True)]
+    rates = lsq_linear(a, y, bounds=(lo, hi)).x
     return dict(zip(bands, rates.tolist(), strict=True))
 
 
@@ -424,7 +445,7 @@ def build_zones(out_dir: Path) -> dict:
     rows = list(census_rows(fetch(CENSUS)))
     log.info("census: %d sections", len(rows))
     names = {_code(r["PROCOM"]): str(r.get("COMUNE") or "").strip() for r in rows}
-    rates = {m: band_rates(rows, fn, bands) for m, (fn, bands) in TARGETS.items()}
+    rates = {m: band_rates(rows, fn, bands, RATE_BOUNDS[m]) for m, (fn, bands) in TARGETS.items()}
     log.info("rates per age band: %s", json.dumps({m: {b: round(v, 3) for b, v in r.items()} for m, r in rates.items()}))
     counts = section_counts(rows, rates)
     del rows
