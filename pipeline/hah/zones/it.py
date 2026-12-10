@@ -116,7 +116,7 @@ WORK_BANDS: dict[str, dict[str, float]] = {
 LOW_EDUCATION = ("P86", "P87", "P88")
 DEGREE = "P90"
 EMPLOYED = "P101"
-COLUMNS = ("PROCOM", "COMUNE", "SEZ21_ID", "COM_ASC1", "P1", *(f"P{i}" for i in range(14, 30)), *LOW_EDUCATION, DEGREE, EMPLOYED)
+COLUMNS = ("PROCOM", "COMUNE", "SEZ21_ID", "COM_ASC1", "COM_ASC2", "COM_ASC3", "P1", *(f"P{i}" for i in range(14, 30)), *LOW_EDUCATION, DEGREE, EMPLOYED)
 
 #: measure of the index -> whether higher is better
 MEASURES: dict[str, bool] = {"low_education": False, "degree": True, "employment": True}

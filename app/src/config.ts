@@ -42,6 +42,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   fr: { path: "/fr", blurb: "Mainland France and Corsica" },
   hk: { path: "/hk", blurb: "Hong Kong Island, Kowloon and the New Territories" },
   ie: { path: "/ie", blurb: "All 26 counties" },
+  it: { path: "/it", blurb: "The mainland, Sicily, Sardinia and the small islands" },
   isl: { path: "/is", blurb: "The whole island" },
   lu: { path: "/lu", blurb: "All 100 communes" },
   mx: { path: "/mx", blurb: "All 31 states and Mexico City" },

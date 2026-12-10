@@ -385,7 +385,7 @@ const ITALIAN_PROVINCES = new Set(
   ("ag al an ao ap aq ar at av ba bg bi bl bn bo br bs bt bz ca cb ce ch cl cn co cr cs ct cz en fc fe fg fi fm fr ge go gr im is kr lc le li lo lt lu mb mc me mi mn mo ms mt na no nu or pa pc pd pe pg pi pn po pr pt pu pv pz ra rc re rg ri rm rn ro sa si so sp sr ss su sv ta te tn to tp tr ts tv ud va vb vc ve vi vr vt vv").split(" "),
 );
 /** What follows the number in an Italian address and isn't the street's: stair, floor, flat ("scala B", "int. 4", "piano 2"). */
-const ITALIAN_FLAT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:scala|sc|int|interno|piano|p|pal|palazzina|edificio|ed|lotto|apt)\.?\s*[a-z\d]{1,4}(?![\p{L}\d])\s*)+(?=\s*(?:,|$))/giu;
+const ITALIAN_FLAT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:(?:scala|interno|piano|palazzina|edificio|lotto)\s*|(?:sc|int|p|pal|ed|apt)\.\s*)[a-z\d]{1,4}(?![\p{L}\d])\s*)+(?=\s*(?:,|$))/giu;
 /**
  * An Italian address as the index has it: short forms spelled out ("V.le", "P.zza", "C.so"), "n."
  * and "civico" dropped, "snc" (no number) dropped, the number moved up when a comma divides it from
@@ -405,7 +405,7 @@ export function tidyItalian(text: string): string {
   t = t
     .split(",")
     .map((part) =>
-      part.replace(/(\p{L}{2,}[^,]*?)\s*(?:\(\s*([a-z]{2})\s*\)|-\s*([a-z]{2})|\s([A-Z]{2}))\s*$/u, (m, town: string, a?: string, b?: string, c?: string) =>
+      part.replace(/(\p{L}{2,}[^,]*?)\s*(?:\(\s*([A-Za-z]{2})\s*\)|-\s*([A-Za-z]{2})|\s([A-Z]{2}))\s*$/u, (m, town: string, a?: string, b?: string, c?: string) =>
         ITALIAN_PROVINCES.has((a ?? b ?? c ?? "").toLowerCase()) ? town : m,
       ),
     )
