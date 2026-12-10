@@ -1,8 +1,9 @@
 /**
  * Does the live listings service take what the app sends? For every region with listings, the
  * requests the app builds (defaults, and every filter set) go to POST /v1/check, which validates
- * them as /v1/listings would without asking any source; and /healthz's catalogue hash must match
- * this checkout's listings/hah_listings/filters.json. Exits 1 on any mismatch.
+ * them as /v1/listings would without asking any source; and /healthz's catalogue hash is compared
+ * with this checkout's listings/hah_listings/filters.json. Exits 1 when a request is refused (then a
+ * different catalogue is named as the likely cause); a different catalogue alone is a warning.
  *
  *   npx tsx scripts/listings-contract.ts                      # live data and services
  *   npx tsx scripts/listings-contract.ts --listings http://localhost:8080 --data http://localhost:8788
@@ -99,6 +100,7 @@ async function check(url: string, body: unknown, name: string): Promise<{ r: { s
 
 const index: RegionsIndex = await (await fetch(`${data}/regions.json`, { cache: "no-store" })).json();
 const failures: string[] = [];
+const warnings: string[] = [];
 const services = new Set<string>();
 let checked = 0;
 
@@ -123,7 +125,15 @@ for (const entry of index.regions) {
 for (const url of services) {
   const h = (await (await fetch(`${url}/healthz`, { headers })).json()) as { ok?: boolean; version?: string; commit?: string; catalogue?: string };
   console.log(`${url}/healthz: ok=${h.ok} version=${h.version} commit=${h.commit} catalogue=${h.catalogue} (this checkout's: ${local})`);
-  if (h.catalogue !== local) failures.push(`${url} runs filters catalogue ${h.catalogue ?? "(none)"}, this checkout has ${local}: the service is out of step with the code`);
+  // A different catalogue fails only alongside a refused request. With every request taken, the
+  // "every filter" ones included (/v1/check refuses a filter it doesn't know), the service is a
+  // deploy ahead of its merge: the rule is that the service deploys first, and on 2026-12-09
+  // two country sessions' windows (Estonia's, Mexico's) each turned every live check red.
+  if (h.catalogue !== local) {
+    const msg = `${url} runs filters catalogue ${h.catalogue ?? "(none)"} (commit ${h.commit}), this checkout has ${local}`;
+    if (failures.length) failures.push(`${msg}: the service is out of step with the code`);
+    else warnings.push(`${msg}, and takes every request this checkout's app sends: a deploy ahead of its merge? Merge it, or deploy from main.`);
+  }
   if (!h.ok) failures.push(`${url}/healthz says ok=false`);
 }
 
@@ -132,4 +142,5 @@ if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`\nall ${checked} requests taken; catalogue ${local} matches`);
+for (const w of warnings) console.log(`\nWARNING ${w}`);
+console.log(`\nall ${checked} requests taken${warnings.length ? "" : `; catalogue ${local} matches`}`);
