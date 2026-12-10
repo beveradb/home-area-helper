@@ -367,6 +367,22 @@ const CASES: Record<string, Case[]> = {
     { q: "Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal", expect: { kind: "address" }, near: [-9.1446, 38.7184], km: 0.3 },
     { q: "Rua de Santa Catarina 120, Porto", expect: { kind: "address" }, near: [-8.6066, 41.1473], km: 0.3 },
   ],
+  mx: [
+    { q: "Ciudad de México", expect: { label: "Ciudad de México" }, near: [-99.133, 19.433], km: 8 },
+    { q: "CDMX", expect: (r) => /Ciudad de México/.test(r.label), near: [-99.133, 19.433], km: 10 },
+    { q: "Guadalajara", expect: { label: "Guadalajara", kind: "city" }, near: [-103.347, 20.677], km: 5 },
+    { q: "Monterrey", expect: { label: "Monterrey", kind: "city" }, near: [-100.316, 25.687], km: 5 },
+    { q: "San Miguel de Allende", expect: (r) => /^San Miguel de Allende/.test(r.label), near: [-100.744, 20.914], km: 4 },
+    { q: "06700", expect: { label: "06700", kind: "postcode" }, near: [-99.163, 19.418], km: 2 },
+    { q: "Roma Norte", expect: (r) => /Roma Norte/.test(r.label), near: [-99.162, 19.419], km: 2 },
+    // as people write them: "Av.", "No." or "#", the colonia, "C.P.", the city and the country
+    { q: "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad de México, CDMX", expect: { kind: "address" }, near: [-99.182, 19.3641], km: 0.3 },
+    // several 5 de Mayo 32s in the city: the postcode picks the centre's
+    { q: "Av. 5 de Mayo #32, Centro, 06000 CDMX", expect: { kind: "address" }, near: [-99.1385, 19.4343], km: 0.5 },
+    // the state written short; three Morelos streets in Monterrey: the centre's among the five
+    { q: "Calle Morelos 100, Centro, Monterrey, N.L.", expect: (r) => /Morelos/.test(r.label), any: true, near: [-100.3134, 25.6677], km: 0.5 },
+    { q: "Av. Chapultepec 480, Col. Americana, 44160 Guadalajara, Jal.", expect: { kind: "address" }, near: [-103.373, 20.672], km: 0.8 },
+  ],
   hk: [
     { q: "Hong Kong", expect: { label: "Hong Kong", kind: "city" }, near: [114.158, 22.282], km: 3 },
     { q: "Sha Tin", expect: { label: "Sha Tin", kind: "town" }, near: [114.19, 22.382], km: 3 },

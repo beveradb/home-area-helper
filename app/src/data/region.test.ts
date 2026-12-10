@@ -65,6 +65,11 @@ describe("which region to show (the rules, in order)", () => {
     expect(guessRegion([sc, gb, entry("fr", "France")], "Europe/Paris")).toBe("fr");
     expect(guessRegion([sc, gb, entry("ca", "Canada")], "America/Toronto")).toBe("ca");
     expect(guessRegion([sc, gb, entry("au", "Australia")], "Australia/Perth")).toBe("au");
+    // Mexico's clocks, Tijuana's and Cancún's too
+    expect(guessRegion([sc, gb, entry("mx", "Mexico")], "America/Mexico_City")).toBe("mx");
+    expect(guessRegion([sc, gb, entry("mx", "Mexico")], "America/Tijuana")).toBe("mx");
+    expect(guessRegion([sc, gb, entry("mx", "Mexico")], "America/Cancun")).toBe("mx");
+    expect(guessRegion([sc, gb], "America/Mexico_City")).toBe("us-sc"); // not published: the Americas mean the USA
     expect(guessRegion([sc, gb], "America/Toronto")).toBe("us-sc");
     // a country in parts: a Toronto clock means a Canadian province, not a US state
     expect(guessRegion([sc, gb, entry("ca-on", "Ontario")], "America/Toronto")).toBe("ca-on");

@@ -1,0 +1,1126 @@
+{
+ "title": "4,138 Casas o Casas en condominio o Departamentos más recientes en venta en México",
+ "paging": {
+  "total": 4138,
+  "offset": 0,
+  "limit": 30,
+  "totalPages": 138,
+  "currentPage": 1
+ },
+ "listPostings": [
+  {
+   "postingId": "151832449",
+   "title": "Departamento en Venta en Emerson Polanco V Seccion",
+   "url": "/propiedades/clasificado/veclapin-departamento-en-venta-en-emerson-polanco-v-seccion-151832449.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 12900000,
+       "formattedAmount": "12,900,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 3400,
+    "formattedAmount": "3,400",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "172",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "172",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "3",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "3",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "46",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Emerson al 100",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-E-111062",
+     "name": "Polanco V Sección",
+     "label": "SUBZONA",
+     "depth": 4,
+     "parent": {
+      "locationId": "V1-D-275358",
+      "name": "Polanco",
+      "label": "ZONA",
+      "depth": 3,
+      "parent": {
+       "locationId": "V1-C-522",
+       "name": "Miguel Hidalgo",
+       "label": "CIUDAD",
+       "depth": 2,
+       "parent": {
+        "locationId": "V1-B-69",
+        "name": "Ciudad de México",
+        "label": "PROVINCIA",
+        "depth": 1,
+        "parent": {
+         "locationId": "V1-A-18",
+         "name": "Mexico",
+         "label": "PAIS",
+         "depth": 0,
+         "parent": null
+        }
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4361172,
+      "longitude": -99.1889214
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/24/49/720x532/1647224265.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/24/49/360x266/1647224265.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/24/49/720x532/1647224213.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/24/49/360x266/1647224213.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T15:53:32-0500"
+  },
+  {
+   "postingId": "151831291",
+   "title": "Departamento en Venta o Renta en Roma Norte, Cuauhtémoc Cdmx",
+   "url": "/propiedades/clasificado/veclapin-departamento-en-venta-o-renta-en-roma-norte-151831291.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 10500000,
+       "formattedAmount": "10,500,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 0,
+    "formattedAmount": null,
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "176",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "176",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamientos",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT4": {
+     "featureId": "CFT4",
+     "label": "Medio baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "9",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Sinaloa 20 , Roma Norte",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23814",
+     "name": "Hipódromo",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4213173491,
+      "longitude": -99.1641820666
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/12/91/720x532/1647188144.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/12/91/360x266/1647188144.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/12/91/720x532/1647188138.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/12/91/360x266/1647188138.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T13:43:28-0500"
+  },
+  {
+   "postingId": "151830613",
+   "title": "Departamento en Venta en Hipódromo",
+   "url": "/propiedades/clasificado/veclapin-departamento-en-venta-en-hipodromo-151830613.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 3995000,
+       "formattedAmount": "3,995,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 0,
+    "formattedAmount": null,
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "44",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "44",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámara",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Tlaxcala 100",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23814",
+     "name": "Hipódromo",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4070838,
+      "longitude": -99.16883849999999
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/06/13/720x532/1647175706.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/06/13/360x266/1647175706.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/06/13/720x532/1647175704.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/06/13/360x266/1647175704.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T12:35:00-0500"
+  },
+  {
+   "postingId": "151826268",
+   "title": "Departamento en Venta en Roma Sur",
+   "url": "/propiedades/clasificado/veclapin-departamento-en-venta-en-roma-sur-151826268.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 4550000,
+       "formattedAmount": "4,550,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 2200,
+    "formattedAmount": "2,200",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "74",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "64",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Av. Baja California 0",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-50004154",
+     "name": "Roma Sur",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4062634,
+      "longitude": -99.157973
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/82/62/68/720x532/1647092094.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/82/62/68/360x266/1647092094.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/82/62/68/720x532/1647092068.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/82/62/68/360x266/1647092068.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T01:15:24-0500"
+  },
+  {
+   "postingId": "151829274",
+   "title": "¡Compra en La Roma por Menos de $4 Millones!",
+   "url": "/propiedades/clasificado/veclapin--compra-en-la-roma-por-menos-de-$4-millones!-151829274.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 3950000,
+       "formattedAmount": "3,950,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": null,
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "64",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "64",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "50",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Chihuahua 11",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-50004153",
+     "name": "Roma Norte",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.418632799999997,
+      "longitude": -99.15495960000001
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/82/92/74/720x532/1647157330.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/82/92/74/360x266/1647157330.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/82/92/74/720x532/1647157331.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/82/92/74/360x266/1647157331.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T11:59:26-0500"
+  },
+  {
+   "postingId": "151830620",
+   "title": "Departamento en Venta en Hipódromo",
+   "url": "/propiedades/clasificado/veclapin-departamento-en-venta-en-hipodromo-151830620.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 3995000,
+       "formattedAmount": "3,995,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 0,
+    "formattedAmount": null,
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "40",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "40",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámara",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baño",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Tlaxcala 100",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-D-23814",
+     "name": "Hipódromo",
+     "label": "ZONA",
+     "depth": 3,
+     "parent": {
+      "locationId": "V1-C-517",
+      "name": "Cuauhtémoc",
+      "label": "CIUDAD",
+      "depth": 2,
+      "parent": {
+       "locationId": "V1-B-69",
+       "name": "Ciudad de México",
+       "label": "PROVINCIA",
+       "depth": 1,
+       "parent": {
+        "locationId": "V1-A-18",
+        "name": "Mexico",
+        "label": "PAIS",
+        "depth": 0,
+        "parent": null
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4070838,
+      "longitude": -99.16883849999999
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/06/20/720x532/1647175763.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/06/20/360x266/1647175763.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/06/20/720x532/1647175760.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/06/20/360x266/1647175760.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T12:35:00-0500"
+  },
+  {
+   "postingId": "151831456",
+   "title": "Departamento de 92 m&sup2; con 2 Recámaras en Venta en Cuauhtémoc",
+   "url": "/propiedades/clasificado/veclapin-departamento-de-92-m-sup2--con-2-recamaras-en-venta-en-151831456.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 9768000,
+       "formattedAmount": "9,768,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": {
+    "currencyId": null,
+    "amount": 5500,
+    "formattedAmount": "5,500",
+    "currency": "MN"
+   },
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "92",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "92",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "2",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamiento",
+     "measure": null,
+     "value": "1",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Departamentos",
+    "realEstateTypeId": "2"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Calle Marsella 66",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-C-517",
+     "name": "Cuauhtémoc",
+     "label": "CIUDAD",
+     "depth": 2,
+     "parent": {
+      "locationId": "V1-B-69",
+      "name": "Ciudad de México",
+      "label": "PROVINCIA",
+      "depth": 1,
+      "parent": {
+       "locationId": "V1-A-18",
+       "name": "Mexico",
+       "label": "PAIS",
+       "depth": 0,
+       "parent": null
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4250511,
+      "longitude": -99.15970209999999
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/14/56/720x532/1647192297.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/14/56/360x266/1647192297.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/14/56/720x532/1647192295.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/14/56/360x266/1647192295.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T14:16:13-0500"
+  },
+  {
+   "postingId": "151830744",
+   "title": "Alejandro Dumas Polanco",
+   "url": "/propiedades/clasificado/veclcain-alejandro-dumas-polanco-151830744.html",
+   "priceOperationTypes": [
+    {
+     "lowPricePercentage": null,
+     "operationType": {
+      "name": "Venta",
+      "operationTypeId": "1"
+     },
+     "prices": [
+      {
+       "currencyId": "10",
+       "amount": 42000000,
+       "formattedAmount": "42,000,000",
+       "currency": "MN"
+      }
+     ]
+    }
+   ],
+   "expenses": null,
+   "mainFeatures": {
+    "CFT100": {
+     "featureId": "CFT100",
+     "label": "Terreno",
+     "measure": "m²",
+     "value": "290",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT101": {
+     "featureId": "CFT101",
+     "label": "Superficie construída",
+     "measure": "m²",
+     "value": "290",
+     "icon": null,
+     "featureCategoryId": "CFC2",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT2": {
+     "featureId": "CFT2",
+     "label": "Recámaras",
+     "measure": null,
+     "value": "4",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT3": {
+     "featureId": "CFT3",
+     "label": "Baños",
+     "measure": null,
+     "value": "4",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT7": {
+     "featureId": "CFT7",
+     "label": "Estacionamientos",
+     "measure": null,
+     "value": "4",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    },
+    "CFT5": {
+     "featureId": "CFT5",
+     "label": "Antigüedad",
+     "measure": null,
+     "value": "30",
+     "icon": null,
+     "featureCategoryId": "CFC1",
+     "minValue": null,
+     "maxValue": null
+    }
+   },
+   "realEstateType": {
+    "name": "Casas",
+    "realEstateTypeId": "1"
+   },
+   "postingType": "PROPERTY",
+   "postingLocation": {
+    "address": {
+     "name": "Alejandro Dumas 218",
+     "visibility": "EXACT"
+    },
+    "location": {
+     "locationId": "V1-E-111060",
+     "name": "Polanco III Sección",
+     "label": "SUBZONA",
+     "depth": 4,
+     "parent": {
+      "locationId": "V1-D-275358",
+      "name": "Polanco",
+      "label": "ZONA",
+      "depth": 3,
+      "parent": {
+       "locationId": "V1-C-522",
+       "name": "Miguel Hidalgo",
+       "label": "CIUDAD",
+       "depth": 2,
+       "parent": {
+        "locationId": "V1-B-69",
+        "name": "Ciudad de México",
+        "label": "PROVINCIA",
+        "depth": 1,
+        "parent": {
+         "locationId": "V1-A-18",
+         "name": "Mexico",
+         "label": "PAIS",
+         "depth": 0,
+         "parent": null
+        }
+       }
+      }
+     }
+    },
+    "postingGeolocation": {
+     "geolocation": {
+      "latitude": 19.4346447,
+      "longitude": -99.1958975
+     },
+     "visibility": null
+    }
+   },
+   "visiblePictures": {
+    "pictures": [
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/07/44/720x532/1647178412.jpg?isFirstImage=true",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/07/44/360x266/1647178412.jpg?isFirstImage=true"
+     },
+     {
+      "url730x532": "https://img10.naventcdn.com/avisos/18/01/51/83/07/44/720x532/1647178418.jpg",
+      "url360x266": "https://img10.naventcdn.com/avisos/18/01/51/83/07/44/360x266/1647178418.jpg"
+     }
+    ]
+   },
+   "modified_date": "2026-12-09T12:46:16-0500"
+  }
+ ]
+}

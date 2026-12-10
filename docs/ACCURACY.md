@@ -333,6 +333,17 @@ walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in
 feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
 last are timed by distance.
 
+## Mexico (unmeasured)
+
+Built 2026-12-09/10. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `mx` road profile (`pipeline/hah/roads/profiles.py`):
+autopistas 110, trunk 90, open roads 80, built-up 50, local streets 30; implied limits `MX:urban`,
+`MX:rural`, `MX:motorway`, `MX:trunk`. No tuning file; Mexico City's traffic is surely slower than
+these. The timetables are checked only by counts and reach (30 minutes from Bellas Artes: walking
+13.7 km², any public transport 93.7; `DATA.md`, "Mexico"). Most of them are frequency-based
+estimates; five feeds timed at one made-up speed were left out. Tijuana, Puebla and Ecatepec have no
+timetable at all.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

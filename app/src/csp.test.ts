@@ -42,6 +42,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://flatfox.ch/thumb/",
       // City24's (Estonia)
       "https://static.img-city24.ee/object/",
+      // Inmuebles24's (Mexico: Navent's image CDN, the listings' folder only) and Casas y Terrenos' (Mexico)
+      "https://img10.naventcdn.com/avisos/", "https://cyt-media.s3.amazonaws.com", "https://cyt-media.s3-us-west-2.amazonaws.com", "https://cdn.casasyterrenos.com",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

@@ -174,6 +174,21 @@ class Settings:
     city24_page_size: int = 100
     pace_city24_s: float = 4.0
     transports_city24: tuple[str, ...] = ("direct", "firecrawl")
+    # Inmuebles24 (Mexico, 2026-12-09): its website's search, the cell drawn as a polygon (POST), 30 homes a
+    # page, newest first; a busier cell is asked for a second page. Cloudflare refuses every route but a Mexican
+    # residential IP, and a page is ~280 kB through it, so a low day budget: 100 lookups, two pages at most
+    budget_inmuebles24: int = 100
+    inmuebles24_max_pages: int = 2
+    pace_inmuebles24_s: float = 4.0
+    transports_inmuebles24: tuple[str, ...] = ("proxyempire",)
+    # Casas y Terrenos (Mexico, 2026-12-09): its website's map search (POST /api/search), the cell's box, up to
+    # casasyterrenos_page_size homes a page, the nearest the box's middle first; a busier cell is asked for a
+    # second page. It answers plain requests; the same strict limits as the sources above
+    budget_casasyterrenos: int = 150
+    casasyterrenos_page_size: int = 240
+    casasyterrenos_max_pages: int = 2
+    pace_casasyterrenos_s: float = 4.0
+    transports_casasyterrenos: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -503,6 +518,17 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["city24"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Mexico (the bounds of pipeline/hah/regions/mx.py). Inmuebles24, to rent and for sale: the cell drawn as a
+    # polygon, each home at its advertiser's point, through a Mexican residential IP (adapters/inmuebles24.py);
+    # then Casas y Terrenos, the cell's box clipped to the ring (adapters/casasyterrenos.py). Prices in pesos,
+    # rents a month.
+    "mx": RegionConfig(
+        id="mx",
+        bbox=(-118.55, 14.38, -86.54, 32.88),
+        adapters=["inmuebles24", "casasyterrenos"],
+        redfin_market=None,
+        currency="MXN",
     ),
 }
 

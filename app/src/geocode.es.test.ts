@@ -23,7 +23,36 @@ describe("tidySpanish", () => {
     expect(tidySpanish("Plaza Clavel 2")).toBe("Plaza Clavel 2");
     expect(tidySpanish("Calle Ponzano 12a, Madrid")).toBe("Calle Ponzano 12a, Madrid");
     expect(tidySpanish("Calle Dos de Mayo 4")).toBe("Calle Dos de Mayo 4");
-    expect(tidySpanish("Avenida 1º de Mayo 5")).toBe("Avenida 1º de Mayo 5");
+    // a street named after a date keeps its date: the door number, the last number, is put first
+    expect(tidySpanish("Avenida 1º de Mayo 5")).toBe("5 Avenida 1º de Mayo");
+    expect(tidySpanish("Calle 5 de Mayo 12, Cuauhtémoc")).toBe("12 Calle 5 de Mayo, Cuauhtémoc");
+    expect(tidySpanish("16 de Septiembre 45")).toBe("45 16 de Septiembre");
+    expect(tidySpanish("Calle 5 de Mayo")).toBe("Calle 5 de Mayo");
+  });
+  test("Mexico's forms: #, Int., Depto., C.P., Col., and its short kinds of street", () => {
+    expect(tidySpanish("Insurgentes Sur #1602 Int. 4")).toBe("Insurgentes Sur 1602");
+    expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Col. Roma Norte, C.P. 06700, CDMX")).toBe("Avenida Álvaro Obregón 123, 06700, Ciudad de México");
+    expect(tidySpanish("Blvd. Agua Caliente 4558")).toBe("Boulevard Agua Caliente 4558");
+    expect(tidySpanish("Calz. de Tlalpan 3000")).toBe("Calzada de Tlalpan 3000");
+    expect(tidySpanish("Priv. Pino 3")).toBe("Privada Pino 3");
+    expect(tidySpanish("Cda. Pino 3")).toBe("Cerrada Pino 3");
+    expect(tidySpanish("Prol. Reforma 1000")).toBe("Prolongación Reforma 1000");
+    expect(tidySpanish("Calle Colón 5")).toBe("Calle Colón 5");
+    expect(tidySpanish("Regina 32, CDMX")).toBe("Regina 32, Ciudad de México");
+    // the colonia, marked or the town's centre, between the street and the town is left out; a last part stays
+    expect(tidySpanish("Av. 5 de Mayo #32, Centro, CDMX")).toBe("32 Avenida 5 de Mayo, Ciudad de México");
+    expect(tidySpanish("Durango 200, Col. Roma Norte, 06700 Ciudad de México")).toBe("Durango 200, 06700 Ciudad de México");
+    expect(tidySpanish("Calle Mayor 5, Centro")).toBe("Calle Mayor 5, Centro");
+    expect(tidySpanish("Calle Mayor 5, Barrio de Salamanca, Madrid")).toBe("Calle Mayor 5, Madrid");
+    // Mérida's numbered streets: the door after "#" goes first; the cross streets are left out
+    expect(tidySpanish("Calle 60 #500 x 55 y 57, Centro, Mérida, Yuc.")).toBe("500 Calle 60, Mérida, Yucatán");
+    expect(tidySpanish("Calle 60 No. 500, Mérida")).toBe("500 Calle 60, Mérida");
+    // a state's short form at the end
+    expect(tidySpanish("Calle Morelos 100, Centro, Monterrey, N.L.")).toBe("Calle Morelos 100, Monterrey, Nuevo León");
+    expect(tidySpanish("Hidalgo 5, León, Gto.")).toBe("Hidalgo 5, León, Guanajuato");
+    expect(tidySpanish("Calle Sol 3, Toluca, Edo. Méx.")).toBe("Calle Sol 3, Toluca, Estado de México");
+    expect(tidySpanish("Calle Mayor 5, Sin")).toBe("Calle Mayor 5, Sin"); // not a short form: no dot, not capitals
+    expect(tidySpanish("Regina 32, 06090 Ciudad de México, CDMX")).toBe("Regina 32, 06090 Ciudad de México");
   });
   test("nº and s/n", () => {
     expect(tidySpanish("Calle Mayor nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");

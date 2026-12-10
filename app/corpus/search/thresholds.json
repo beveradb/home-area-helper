@@ -794,5 +794,14 @@
     "address-typed": 0.84,
     "town-bare": 0.94,
     "village-bare": 0.9
+  },
+  "mx": {
+    "all": 0.83,
+    "address-full": 0.9,
+    "address": 0.84,
+    "address-typed": 0.88,
+    "town-bare": 0.93,
+    "village-bare": 0.55,
+    "postcode": 0.98
   }
 }

@@ -5,7 +5,7 @@
  * areas, Ireland's Eircode routing keys, France's five digits before the town.
  */
 import { describe, expect, test } from "vitest";
-import { Geocoder, dropCountry, postcodeInText, type PostcodeFormat } from "./geocode";
+import { tidySpanish, Geocoder, dropCountry, postcodeInText, type PostcodeFormat } from "./geocode";
 
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
@@ -188,6 +188,34 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await ch.search("Av. de la Gare 5, Lausanne"))[0]).toMatchObject({ kind: "address", label: "Avenue de la Gare 5" });
     expect((await ch.search("8001 Zürich")).map((r) => r.kind)).toContain("postcode");
   });
+  test("Mexico: Spanish streets, \"No.\" or \"#\" before the number, the colonia and the postcode before the town", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/i.json": { ins: 1 },
+      "geocode/addr/ins.json": [["Avenida Insurgentes Sur", "Benito Juárez, 03940", [["1602", -99.1789, 19.3715]], [], 0]],
+      "geocode/addr/keys/m.json": { may: 1 },
+      "geocode/addr/may.json": [["Calle 5 de Mayo", "Cuauhtémoc, 06000", [["12", -99.1366, 19.4344]], [], 0]],
+      "geocode/addr/keys/o.json": { obr: 1 },
+      "geocode/addr/obr.json": [["Avenida Álvaro Obregón", "Cuauhtémoc, 06700", [["123", -99.16, 19.42]], [], 0]],
+      "geocode/addr/keys/v.json": { val: 1 },
+      "geocode/addr/val.json": [["Privada Valle Dorado", "Zapopan, 45010", [["14", -103.41, 20.68]], [], 0]],
+      "geocode/addr/keys/t.json": { tla: 1 },
+      "geocode/addr/tla.json": [["Calzada de Tlalpan", "Coyoacán, 04420", [["3000", -99.1416, 19.3394]], [], 0]],
+      "geocode/pc/06.json": { "06700": [-99.1634, 19.4181] },
+    };
+    const mx = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{5}", shard: 2, position: "before-town", label: "Postcode" }, language: "es", countryNames: ["México", "Mexico", "Méx", "MX", "Estados Unidos Mexicanos"] });
+    const first = async (q: string) => (await mx.search(q))[0];
+    expect(await first("Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad de México, CDMX")).toMatchObject({ kind: "address", label: "Avenida Insurgentes Sur 1602" });
+    // a street named after a date: the door number is the last number
+    expect(await first("Calle 5 de Mayo No. 12, Centro, Cuauhtémoc")).toMatchObject({ kind: "address", label: "Calle 5 de Mayo 12" });
+    expect(await first("calle 5 de mayo 12 cuauhtemoc")).toMatchObject({ kind: "address", label: "Calle 5 de Mayo 12" });
+    expect(await first("Calle 5 de Mayo # 12 Int. 3, Col. Centro, C.P. 06000, Ciudad de México")).toMatchObject({ kind: "address", label: "Calle 5 de Mayo 12" });
+    expect(await first("Av. Álvaro Obregón No. 123 Depto. 302, Col. Roma Norte, C.P. 06700, CDMX")).toMatchObject({ kind: "address", label: "Avenida Álvaro Obregón 123" });
+    expect(await first("5 de Mayo #12, Cuauhtémoc")).toMatchObject({ kind: "address", label: "Calle 5 de Mayo 12" });
+    expect(await first("Álvaro Obregón 123 Int. 4, Roma Norte, 06700 CDMX, México")).toMatchObject({ kind: "address", label: "Avenida Álvaro Obregón 123" });
+    expect(await first("Priv. Valle Dorado 14, Zapopan, Jal.")).toMatchObject({ kind: "address", label: "Privada Valle Dorado 14" });
+    expect(await first("Calz. de Tlalpan 3000, Coyoacán")).toMatchObject({ kind: "address", label: "Calzada de Tlalpan 3000" });
+    expect((await mx.search("06700 Ciudad de México")).map((r) => r.kind)).toContain("postcode");
+  });
   test("Estonian: the number after the street; \"tn\" left off, \"maantee\" and \"puiestee\" short, as the index writes them", async () => {
     const files: Record<string, unknown> = {
       "geocode/addr/keys/u.json": { uus: 1 },
@@ -208,6 +236,14 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await ee.search("Estonia puiestee 9"))[0]).toMatchObject({ kind: "address", label: "Estonia pst 9" });
     expect((await ee.search("10111 Tallinn")).map((r) => r.kind)).toContain("postcode");
     expect((await ee.search("Lagle AÜ 9, Kibuna"))[0]).toMatchObject({ kind: "address", label: "Lagle aiandusühistu 9" });
+  });
+  test("a Mexican unit word must end before what follows: Spanish towns starting Torre, Local, Int… keep their name", () => {
+    expect(tidySpanish("Calle Mayor 12, Torrevieja")).toContain("Torrevieja");
+    expect(tidySpanish("Calle Mayor 12, Torrent")).toContain("Torrent");
+    expect(tidySpanish("Calle Mayor 5 Torres")).toContain("Torres");
+    expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Roma Norte")).not.toMatch(/302/);
+    expect(tidySpanish("Calle 5 de Mayo 12 Int. 3")).not.toMatch(/Int/i);
+    expect(tidySpanish("Calle 5 de Mayo 12 Torre B")).not.toMatch(/Torre/);
   });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });

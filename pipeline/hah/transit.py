@@ -139,6 +139,10 @@ class Feed:
     # another file (Victoria's inner zips, EMT Madrid without frequencies, Hong Kong's trams) is
     # cached under its parent's URL, and downloading that would put the parent in its place.
     max_age_days: float | None = None
+    # With ``same_weekday``: the dates to read it inside, where its own span misleads. Mexico City's
+    # feed (2026-12-09) has one small 2026 service and twelve, Metro's and RTP's among them, that end
+    # on 2025-12-31: its span holds the service date, but its network doesn't run on it.
+    within: tuple[dt.date, dt.date] | None = None
 
 
 @dataclass
@@ -484,7 +488,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         try:
             path = _path(feed)
             credit = _credit(feed, path) if feed.credit else {}
-            if feed.same_weekday and (r := feed_dates(path, calendar_dates=True)):
+            if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)

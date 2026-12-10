@@ -25,6 +25,7 @@ import {
   applyAccepted,
   blocking,
   busiestSpot,
+  stopsNear,
   markKnown,
   type Finding,
   peerFindings,
@@ -184,16 +185,22 @@ export async function measureRegion(region: string, data: string, nTowns: number
   const area = manifest.area ?? entry?.area;
   const transitModes = TRANSIT_MODES.filter((m) => engine.usable(m));
   let towns = pickTowns(TOWNS, region, manifest.bbox, area, nTowns);
+  const near = new Map<string, number>();
   if (transitModes.length && manifest.transit) {
     // searched from where the stops are, not where GeoNames put the name (busiestSpot)
     const bytes = await dataSource(data).getBytes(manifest.transit.stops);
     if (bytes) {
       const s = parseStops(bytes);
+      for (const t of towns) near.set(t.name, stopsNear(s.lon, s.lat, t.at));
       towns = towns.map((t) => ({ ...t, at: busiestSpot(s.lon, s.lat, t.at) }));
     }
   }
   const measured: TownMeasure[] = [];
-  for (const [i, t] of towns.entries()) measured.push(await measureTown(engine, t, transitModes, i === 0));
+  for (const [i, t] of towns.entries()) {
+    const m = await measureTown(engine, t, transitModes, i === 0);
+    if (near.has(t.name)) m.stopsNear = near.get(t.name);
+    measured.push(m);
+  }
   return {
     region,
     version: manifest.version,

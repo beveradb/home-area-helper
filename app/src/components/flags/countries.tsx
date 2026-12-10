@@ -155,6 +155,19 @@ const hongKong = () => (
   </>
 );
 
+/**
+ * Mexico: green, white and red, with the arms in the middle: at a flag's size the eagle on its cactus
+ * is a brown shape over a green wreath (without it, the flag is Italy's).
+ */
+const mexico = () => (
+  <>
+    {bands(["#006847", "#fff", "#CE1126"], true)}
+    <path d="M128 118 Q150 138 172 118" fill="none" stroke="#2E7D32" strokeWidth="6" strokeLinecap="round" />
+    <ellipse cx="150" cy="98" rx="16" ry="20" fill="#8C5A2B" />
+    <ellipse cx="143" cy="80" rx="7" ry="6" fill="#8C5A2B" />
+  </>
+);
+
 export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   ie: () => bands(["#169B62", "#fff", "#FF883E"], true),
   fr: () => bands(["#0055A4", "#fff", "#EF4135"], true),
@@ -178,4 +191,5 @@ export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   nz: newZealand,
   ca: canada,
   hk: hongKong,
+  mx: mexico,
 };
