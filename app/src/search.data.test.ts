@@ -400,6 +400,21 @@ const CASES: Record<string, Case[]> = {
     { q: "Calle Morelos 100, Centro, Monterrey, N.L.", expect: (r) => /Morelos/.test(r.label), any: true, near: [-100.3134, 25.6677], km: 0.5 },
     { q: "Av. Chapultepec 480, Col. Americana, 44160 Guadalajara, Jal.", expect: { kind: "address" }, near: [-103.373, 20.672], km: 0.8 },
   ],
+  cl: [
+    { q: "Santiago", expect: { label: "Santiago", kind: "city" }, near: [-70.65, -33.44], km: 6 },
+    { q: "Valparaíso", expect: (r) => /^Valparaíso/.test(r.label), near: [-71.62, -33.045], km: 4 },
+    { q: "Vina del Mar", expect: (r) => /^Viña del Mar/.test(r.label), near: [-71.55, -33.02], km: 4 },
+    { q: "Concepcion", expect: (r) => /^Concepción/.test(r.label), near: [-73.05, -36.827], km: 4 },
+    { q: "Pucón", expect: (r) => /^Pucón/.test(r.label), near: [-71.977, -39.272], km: 3 },
+    { q: "Punta Arenas", expect: (r) => /^Punta Arenas/.test(r.label), near: [-70.91, -53.16], km: 5 },
+    // addresses the Chilean way: the number after the street, the commune, sometimes the city and region
+    { q: "Av. Providencia 1234, Providencia, Santiago", expect: { kind: "address" }, near: [-70.6209, -33.4289], km: 0.3 },
+    { q: "Avda. Libertador B. O'Higgins 1058, Santiago, Región Metropolitana", expect: { kind: "address" }, near: [-70.651, -33.4443], km: 0.3 },
+    { q: "Av. Apoquindo 3000, Of. 301, Las Condes", expect: { kind: "address" }, near: [-70.5989, -33.4169], km: 0.3 },
+    { q: "Pje. Golda Meir 1210, Puerto Montt", expect: { kind: "address" }, near: [-72.9766, -41.4741], km: 0.3 },
+    { q: "Valparaíso 1367, Viña del Mar, V Región", expect: { kind: "address" }, near: [-71.5429, -33.0263], km: 0.3 },
+    { q: "Barros Arana 1010, Concepción", expect: { kind: "address" }, near: [-73.0458, -36.8248], km: 0.3 },
+  ],
   hk: [
     { q: "Hong Kong", expect: { label: "Hong Kong", kind: "city" }, near: [114.158, 22.282], km: 3 },
     { q: "Sha Tin", expect: { label: "Sha Tin", kind: "town" }, near: [114.19, 22.382], km: 3 },

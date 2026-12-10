@@ -36,6 +36,11 @@
   half for hardship), taken 2026-12-09 headless with `scripts/capture-example.mjs` from the
   build of run `20261209-215556-2f4d`. Map data © OpenStreetMap contributors; basemap by Protomaps.
 
+- `example-cl.jpg`: Chile (30 minutes from the Universidad de Chile's Casa Central by public
+  transport, in the lower half for hardship), taken 2026-12-10 headless with
+  `scripts/capture-example.mjs` from the build of runs `20261210-225419-e024` and
+  `20261210-232359-8f87`. Map data © OpenStreetMap contributors; basemap by Protomaps.
+
 - `example-us-<st>.jpg` for the states added from 2026-12-08: the same for each (20 minute bike
   ride to the university named in `STATE_EXAMPLES` in `../examples.ts`, very walkable), taken
   headless with `scripts/capture-example.mjs` from that day's build of the state, fitted to the
