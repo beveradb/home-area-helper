@@ -342,6 +342,22 @@ export const LANGUAGES: Record<string, Language> = {
     ),
     streetStart: words("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"),
   },
+  // Estonian: the kind of street after its name and the number after the street ("Narva mnt 5", "Uus tn 15",
+  // "Kadaka tee 4-12"). The index writes streets as OpenStreetMap does: "tänav" (tn) left off ("Uus 15"),
+  // "maantee" and "puiestee" short (mnt, pst), so typed forms are put that way. (LANGUAGE_GENERIC["et"] in
+  // pipeline/hah/find.py: the kinds of street never looked up by.)
+  et: {
+    numberAfter: true,
+    shortForms: [
+      [/(?<![\p{L}\p{N}])(?:tn|tänav|tanav)\.?(?=[\s,\d]|$)/giu, ""], // "Uus tn 15", "Uus tänav 15"
+      [/(?<![\p{L}\p{N}])maantee(?=[\s,\d]|$)/giu, "mnt"], // "Narva maantee 5"
+      [/(?<![\p{L}\p{N}])mnt\.(?=[\s,\d]|$)/giu, "mnt"],
+      [/(?<![\p{L}\p{N}])puiestee(?=[\s,\d]|$)/giu, "pst"], // "Estonia puiestee 9"
+      [/(?<![\p{L}\p{N}])pst\.(?=[\s,\d]|$)/giu, "pst"],
+      // an allotment society's lanes: the register writes "Lagle AÜ 9", OpenStreetMap "Lagle aiandusühistu"
+      [/(?<![\p{L}\p{N}])aü\.?(?=[\s,\d]|$)/giu, "aiandusühistu"],
+    ],
+  },
   // Switzerland: German, French, Italian and Romansh street names in one country, the number after
   // the street in all of them ("Bahnhofstrasse 12", "Rue du Rhône 8", "Via Nassa 5"); Swiss German
   // writes "Strasse", never "Straße" (the two read the same once folded)

@@ -1924,6 +1924,56 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
 
+## Estonia (`ee`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[21.55, 57.36, 28.48, 59.83]`;
+`pipeline/hah/regions/ee.py`). Kilometres. Built on `hah cloud` (small builders), 2026-12-09.
+Sources and licences: `DATA-SOURCES.md`, "Estonia (`ee`)"; the build report:
+`docs/research/2026-12-08-countries/ee-impl.md`.
+
+- **Zones:** 4,872 areas: Statistics Estonia's 4,712 settlement units of 2021, with 13 towns
+  replaced by their asumid or unofficial districts (Tallinn 84, Tartu 33, Pärnu, Narva, Viljandi,
+  Rakvere and others); 4,631 written with a figure. homearea.info's own index (`zones/ee.py`):
+  `overall` ("Hardship": half the area's employment rate on Eurostat's 2021 census grid, shared out
+  by the address register's homes, half its municipality's or Tallinn district's unemployment and
+  education from the 2021 census), `employment` and `education`; ranked in **tenths of people aged
+  15 to 64**, not of areas. No caution (no protected characteristic).
+- **Roads, places, walkability:** Geofabrik `europe/estonia`, speed profile `ee` (50 in town, 90
+  outside; untuned). Admin levels 2, 6, 7 and 9: the county is shown after a place. Language `et`.
+- **Addresses:** the national address system's extract 17 (ADS, 2026-11-20), one row per door
+  (`ee/ee-addresses-2.csv`, made on the builder; "tn" left off, "AÜ" written "aiandusühistu", as
+  OpenStreetMap writes them). Held out for the answer key: Viljandi linn and Saue vald.
+- **Postcodes:** five digits before the town ("10117 Tallinn"), each at the middle of its addresses
+  (doors and farms).
+- **Timetables:** the ministry's national GTFS (every bus, Elron, Tallinn's trams, the island
+  ferries) and FlixBus's European feed. **Read for Tuesday 2026-12-15** (`TRANSIT_DATE`): Elron's
+  and the trams' services end on 2026-12-31, and the step's own choice (2027-01-12) gave 0 rail
+  and 0 tram connections in the first build. Rebuild transit in January, when the 2027 timetables
+  are in the feed.
+- **Basemap:** cut to Estonia's outline.
+- **Homes:** City24 on the site's map (rent and buy; listings `city24`, through Firecrawl). No links.
+
+### Outputs (`pipeline/out/ee`, built 2026-12-09 on `hah cloud`; validated in run `20261209-214231-181c`)
+
+- Zones 6.9 MB (4,631 areas); walkability 1.5 MB; basemap 97 MB (z8–13 68 MB); 114 MB saved,
+  8,941 files.
+- Geocode: 9,337 place names; 29,172 named things; 31,950 streets; 298,297 register points (15,370
+  held out); 5,436 postcodes; 4,787 admin areas.
+- Transit: 60,115 connections on Tuesday 2026-12-15 (07:00–09:00): bus 57,433, tram 2,191, rail
+  485, ferry 6; 12,791 stops, 3,152 trips; modes bus, train ("Train & tram"), transit. FlixBus 0.
+- Step times on the builder: zones 65 s, roads 79 s, geocode 42 s, basemap 14 s, walkability
+  29 s, transit 3 s.
+
+### Search (2026-12-09)
+
+`app/corpus/search/ee.jsonl`, 451 cases: 95% first right on the build and on the published data
+(`ee/2026-12-09`, published from run `20261209-215039-a173`) (addresses in full 94%,
+with the town 92%, typed 93%; villages 98%, towns and postcodes 100%). The misses are numbers
+OpenStreetMap lacks in held-out Viljandi and Saue (the index has the register's for real users),
+and streets found a few hundred metres off. Floors in `thresholds.json` a few points under. Named
+searches: Tallinn, Tartu, Otepää, Kuressaare, "Parnu", 10111, and four addresses written as
+Estonians write them ("Narva mnt 5", "Ülikooli tn 18, 50090 Tartu").
+
 ## Hong Kong (`hk`)
 
 The whole territory, clipped to a ring of Hong Kong plus about 3 km (`[113.78, 22.12, 114.47,

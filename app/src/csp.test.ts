@@ -40,6 +40,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://media.casasapo.pt",
       // Flatfox's (Switzerland)
       "https://flatfox.ch/thumb/",
+      // City24's (Estonia)
+      "https://static.img-city24.ee/object/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],
