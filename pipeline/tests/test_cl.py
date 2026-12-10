@@ -221,9 +221,29 @@ def test_addresses_read_the_converted_file_and_hold_out_two_communes(cache):
         w.writerow(["Irarrazaval", "3701", "Ñuñoa", "-70.59", "-33.455", "ÑUÑOA"])  # held out
     from hah import address_points
 
-    points, held = address_points.read_points(cl.ADDRESS_POINTS, cl.BBOX)
+    points, held = address_points.read_points(cl.ADDRESS_FILE, cl.BBOX)
     assert ("Avenida Providencia", "1234", "Providencia", "", -70.61, -33.43) in points and held == 1
     assert cl.HELD_OUT and all(m == m.upper() for m in cl.HELD_OUT)
+    assert cl.ADDRESS_POINTS.schema == "rows" and cl.ADDRESS_POINTS.hold_out == cl.ADDRESS_FILE.hold_out
+
+
+def test_streets_take_openstreetmap_s_spelling_nearby():
+    core = cl.street_core
+    assert core("Avenida Irarrázaval") == core("IRARRAZAVAL") == "irarrazaval"
+    assert core("Pasaje Golda Meir") == core("Golda Meir") == "golda meir"
+    assert core("Avenida") == "avenida"  # a kind alone stays itself
+    streets = {"irarrazaval": [("Avenida Irarrázaval", -70.60, -33.454), ("Avenida Irarrázaval", -70.58, -33.455)],
+               "jose ignacio vergara": [("José Ignacio Vergara", -70.595, -33.4575)],
+               "los aromos": [("Los Aromos", -70.70, -33.50), ("Pasaje Los Aromos", -72.9, -41.47)]}
+    rows = [{"street": "Irarrazaval", "lon": "-70.5918", "lat": "-33.4555"},
+            {"street": "Jose Ignacio Vergara", "lon": "-70.5951", "lat": "-33.4576"},
+            {"street": "Los Aromos", "lon": "-72.901", "lat": "-41.471"},  # the one in Puerto Montt, not Santiago's
+            {"street": "Irarrazaval", "lon": "-71.6", "lat": "-35.4"},  # none near: INE's spelling stays
+            {"street": "Calle Sin Par", "lon": "-70.6", "lat": "-33.45"}]
+    tally = {}
+    out = [r["street"] for r in cl.osm_spelling(iter(rows), streets, tally)]
+    assert out == ["Avenida Irarrázaval", "José Ignacio Vergara", "Pasaje Los Aromos", "Irarrazaval", "Calle Sin Par"]
+    assert tally == {"osmSpelling": 3}
 
 
 def test_the_address_file_is_made_when_missing(cache, monkeypatch):

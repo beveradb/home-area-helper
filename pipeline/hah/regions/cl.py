@@ -88,12 +88,87 @@ INE_ADDRESSES = Source(
 #: INE's numbered doors): Vitacura 8,354 of 15,301 (55%), Ñuñoa 12,498 of 24,614 (51%), Las Condes 45%,
 #: Santiago 35%, Puerto Montt 20%, Valdivia 11%, Concepción 8%. The best two are held out.
 HELD_OUT = frozenset({"ÑUÑOA", "VITACURA"})
-ADDRESS_POINTS = AddressPoints(
-    source=INE_ADDRESSES,
-    schema="csv",
-    columns={"street": "street", "number": "number", "city": "city", "lon": "lon", "lat": "lat"},
-    hold_out={"comuna": HELD_OUT},
-)
+COLUMNS = {"street": "street", "number": "number", "city": "city", "lon": "lon", "lat": "lat"}
+#: the file as written (the corpus reads the held-out communes' rows from it)
+ADDRESS_FILE = AddressPoints(source=INE_ADDRESSES, schema="csv", columns=COLUMNS, hold_out={"comuna": HELD_OUT})
+
+# INE writes most streets without their kind and many without accents ("IRARRAZAVAL", "JOSE IGNACIO
+# VERGARA"), where OpenStreetMap has "Avenida Irarrázaval" and "José Ignacio Vergara". The index files
+# a register's point under its own spelling unless OSM's is the same street (``find.group_streets``),
+# so each INE name is replaced by the OSM street nearby that is the same name without its kind and
+# accents: one street in the index, spelled as people and signs spell it.
+#: kinds of street that come first ("Avenida Irarrázaval" is "irarrazaval")
+STREET_KINDS = frozenset("calle avenida av avda pasaje pje psje camino carretera ruta autopista costanera paseo alameda "
+                         "diagonal callejon pasarela plaza circunvalacion senda".split())
+#: how far from an address its street's OSM line may be (degrees, about 1.1 km)
+NEAR_DEG = 0.01
+
+
+def street_core(name: str) -> str:
+    """A street's name without its kind, accents or punctuation ("Avenida Irarrázaval" -> "irarrazaval")."""
+    from ..geocode import normalise
+
+    words = normalise(name).split()
+    while len(words) > 1 and words[0] in STREET_KINDS:
+        words = words[1:]
+    return " ".join(words)
+
+
+def osm_streets(pbf: Path) -> dict[str, list[tuple[str, float, float]]]:
+    """Every named OSM street's name and a point on it per stretch, by ``street_core``."""
+    import osmium
+
+    out: dict[str, list[tuple[str, float, float]]] = {}
+    fp = osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(
+        osmium.filter.KeyFilter("highway"))
+    for o in fp:
+        if not o.is_way():
+            continue
+        name = o.tags.get("name")
+        if not name:
+            continue
+        pts = [(nd.lon, nd.lat) for nd in o.nodes if nd.location.valid()]
+        core = street_core(name)
+        if pts and core:
+            # a point every few nodes: long avenues are many ways, and a long way has many nodes
+            out.setdefault(core, []).extend((name, x, y) for x, y in pts[:: max(1, len(pts) // 8)])
+    return out
+
+
+def osm_spelling(rows, streets: dict[str, list[tuple[str, float, float]]], tally: dict | None = None):
+    """The address rows with the street as OSM spells it, where OSM has the same name nearby."""
+    tally = tally if tally is not None else {}
+    for r in rows:
+        name = r.get("street") or ""
+        near = streets.get(street_core(name))
+        if near:
+            try:
+                lon, lat = float(r["lon"]), float(r["lat"])
+            except (KeyError, TypeError, ValueError):
+                yield r
+                continue
+            best, best_d = None, NEAR_DEG * NEAR_DEG
+            for osm_name, x, y in near:
+                d = (x - lon) ** 2 + (y - lat) ** 2
+                if d <= best_d:
+                    best, best_d = osm_name, d
+            if best is not None:
+                tally["osmSpelling"] = tally.get("osmSpelling", 0) + 1
+                if best != name:
+                    r = {**r, "street": best}
+        yield r
+
+
+def address_rows():
+    """INE's rows, each with OSM's spelling of its street where it has one (the extract read once)."""
+    from .. import address_points
+
+    _addresses_made()
+    return osm_spelling(address_points.csv_rows(ADDRESS_FILE), osm_streets(COUNTRY.osm_pbf()))
+
+
+ADDRESS_POINTS = AddressPoints(source=INE_ADDRESSES, schema="rows", columns=COLUMNS, hold_out={"comuna": HELD_OUT},
+                               rows=lambda: address_rows())
 
 
 def _addresses_made() -> Path:
