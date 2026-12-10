@@ -1,0 +1,467 @@
+{
+ "search": {
+  "result": {
+   "listings": [
+    {
+     "listing": {
+      "id": "2926345888",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 504,
+        "price": 201000,
+        "monthlyCondoFee": 349
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "República",
+       "street": "Rua Conselheiro Crispiniano",
+       "streetNumber": "0125",
+       "zipCode": "01037001",
+       "point": {
+        "lat": -23.545743,
+        "lon": -46.639727,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.545743,-46.639727"
+      },
+      "usableAreas": [
+       40
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [],
+      "createdAt": "2026-12-08T16:28:09.241+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926016975",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 1,
+        "price": 258690,
+        "monthlyCondoFee": 650
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Bela Vista",
+       "street": "Rua Doutor Penaforte Mendes",
+       "streetNumber": "255",
+       "zipCode": "01308010",
+       "point": {
+        "lat": -23.553793,
+        "lon": -46.652179,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.553793,-46.652179"
+      },
+      "usableAreas": [
+       28
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-06T05:20:26.302+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2925445926",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 648,
+        "price": 363020,
+        "monthlyCondoFee": 919
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "República",
+       "street": "Avenida Ipiranga",
+       "streetNumber": "895",
+       "zipCode": "01039000",
+       "point": {
+        "lat": -23.541738,
+        "lon": -46.640007,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.541738,-46.640007"
+      },
+      "usableAreas": [
+       43
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-02T14:45:55.418+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926015248",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 1,
+        "price": 299440,
+        "monthlyCondoFee": 518
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "República",
+       "street": "Rua Dom José de Barros",
+       "streetNumber": "188",
+       "zipCode": "01038903",
+       "point": {
+        "lat": -23.544043,
+        "lon": -46.64008,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.544043,-46.64008"
+      },
+      "usableAreas": [
+       40
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-06T05:19:17.240+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2925439551",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 1,
+        "price": 336850,
+        "monthlyCondoFee": 450
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Liberdade",
+       "street": "Rua João de Carvalho",
+       "streetNumber": "270",
+       "zipCode": "01512030",
+       "point": {
+        "lat": -23.553741,
+        "lon": -46.630227,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.553741,-46.630227"
+      },
+      "usableAreas": [
+       37
+      ],
+      "bedrooms": [
+       2
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-02T14:45:50.346+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926014944",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 1,
+        "price": 239080,
+        "monthlyCondoFee": 370
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Centro",
+       "street": "Avenida Cásper Líbero",
+       "streetNumber": "134",
+       "zipCode": "01033000",
+       "point": {
+        "lat": -23.540408,
+        "lon": -46.636283,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.540408,-46.636283"
+      },
+      "usableAreas": [
+       37
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-06T05:19:25.444+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926015396",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 2700,
+        "price": 1169540,
+        "monthlyCondoFee": 1100
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Zona Oeste",
+       "neighborhood": "Cerqueira César",
+       "street": "Alameda Santos",
+       "streetNumber": "1325",
+       "zipCode": "01419002",
+       "point": {
+        "lat": -23.564556,
+        "lon": -46.65541,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.564556,-46.65541"
+      },
+      "usableAreas": [
+       117
+      ],
+      "bedrooms": [
+       3
+      ],
+      "bathrooms": [
+       3
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-06T05:18:53.191+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2908695124",
+      "unitTypes": [
+       "HOME"
+      ],
+      "unitSubTypes": [
+       "TWO_STORY_HOUSE"
+      ],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 12600,
+        "price": 26700000
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Zona Oeste",
+       "neighborhood": "Jardim América",
+       "street": "Rua Argentina",
+       "streetNumber": "77",
+       "zipCode": "01436010",
+       "point": {
+        "lat": -23.569015,
+        "lon": -46.667222,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.569015,-46.667222"
+      },
+      "usableAreas": [
+       600
+      ],
+      "bedrooms": [
+       8
+      ],
+      "bathrooms": [
+       8
+      ],
+      "parkingSpaces": [
+       20
+      ],
+      "createdAt": "2026-08-29T21:42:48.343+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926374764",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "SALE",
+        "yearlyIptu": 120,
+        "price": 479000,
+        "monthlyCondoFee": 750
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Consolação",
+       "street": "Rua Dona Antônia de Queirós",
+       "zipCode": "01307012",
+       "point": {
+        "source": "GOOGLE",
+        "aproximated": true,
+        "approximateLat": -23.552,
+        "approximateLon": -46.652,
+        "radius": 140
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.552,-46.652"
+      },
+      "usableAreas": [
+       38
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-08T20:24:52.926+00:00"
+     }
+    }
+   ]
+  },
+  "totalCount": 37026
+ }
+}

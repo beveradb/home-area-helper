@@ -4,7 +4,7 @@ import { cap, type Phrases } from "../words";
 import { ENTRIES } from "./filters";
 import type { Listing } from "./types";
 
-const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz", viewau: "view.com.au", homeq: "HomeQ", bienici: "Bien'ici", sreality: "Sreality", daft: "Daft.ie", propertypal: "PropertyPal", boligsiden: "Boligsiden", boligportal: "BoligPortal", fotocasa: "Fotocasa", immoscout: "ImmoScout24", centaline: "Centaline", casasapo: "Casa Sapo", flatfox: "Flatfox", city24: "City24", inmuebles24: "Inmuebles24", casasyterrenos: "Casas y Terrenos", willhaben: "willhaben" };
+const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz", viewau: "view.com.au", homeq: "HomeQ", bienici: "Bien'ici", sreality: "Sreality", daft: "Daft.ie", propertypal: "PropertyPal", boligsiden: "Boligsiden", boligportal: "BoligPortal", fotocasa: "Fotocasa", immoscout: "ImmoScout24", centaline: "Centaline", casasapo: "Casa Sapo", flatfox: "Flatfox", city24: "City24", inmuebles24: "Inmuebles24", casasyterrenos: "Casas y Terrenos", willhaben: "willhaben", quintoandar: "QuintoAndar", zapimoveis: "ZAP Imóveis" };
 
 /** The name people know a source by. */
 export const sourceName = (source: string): string => SOURCES[source] ?? cap(source);
@@ -58,6 +58,9 @@ const MONEY: Record<string, { sign: string; rentPer?: "week" }> = {
   inmuebles24: { sign: "$" },
   casasyterrenos: { sign: "$" },
   willhaben: { sign: "€" },
+  // Brazilian reais
+  quintoandar: { sign: "R$" },
+  zapimoveis: { sign: "R$" },
 };
 
 /** What the price fields of the filter form are called: "Rent, $ per week", "Price, €". */

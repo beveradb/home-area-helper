@@ -197,6 +197,21 @@ class Settings:
     willhaben_max_pages: int = 2
     pace_willhaben_s: float = 4.0
     transports_willhaben: tuple[str, ...] = ("direct", "proxyempire")
+    # QuintoAndar (Brazil, 2026-12-10): its website's map search (POST, the cell's box), up to
+    # quintoandar_page_size homes a page, newest first; a busier cell is asked for a second page. Keyless and it
+    # answers plain requests; the same strict limits as every scraped portal
+    budget_quintoandar: int = 150
+    quintoandar_page_size: int = 100
+    quintoandar_max_pages: int = 2
+    pace_quintoandar_s: float = 4.0
+    transports_quintoandar: tuple[str, ...] = ("direct", "proxyempire")
+    # ZAP Imóveis (Brazil, 2026-12-10; Grupo OLX's glue API, shared with VivaReal): the cell's box (GET, viewport),
+    # flats and houses, 24 homes a page (its limit), up to zapimoveis_max_pages pages. Cloudflare refuses the Mac
+    # (403); a Brazilian residential IP gets through. Photos are not asked for: they are 90% of an answer
+    budget_zapimoveis: int = 100
+    zapimoveis_max_pages: int = 2
+    pace_zapimoveis_s: float = 4.0
+    transports_zapimoveis: tuple[str, ...] = ("proxyempire",)
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -546,6 +561,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["willhaben"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Brazil (the bounds of the ring its data is clipped to: pipeline/hah/regions/br.py). QuintoAndar, to rent and
+    # for sale: the cell's box, cut to the ring by each home's own point (adapters/quintoandar.py); then ZAP Imóveis,
+    # the same box through a Brazilian residential IP (adapters/zapimoveis.py). Prices in reais, rents a month.
+    "br": RegionConfig(
+        id="br",
+        bbox=(-74.0, -33.8, -34.7, 5.3),
+        adapters=["quintoandar", "zapimoveis"],
+        redfin_market=None,
+        currency="BRL",
     ),
 }
 

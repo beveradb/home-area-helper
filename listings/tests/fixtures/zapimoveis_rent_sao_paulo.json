@@ -1,0 +1,465 @@
+{
+ "search": {
+  "result": {
+   "listings": [
+    {
+     "listing": {
+      "id": "2926363410",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 65,
+        "price": 1300,
+        "monthlyCondoFee": 437,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [
+          "INSURANCE_GUARANTEE",
+          "GUARANTOR"
+         ],
+         "monthlyRentalTotalPrice": 1737
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Liberdade",
+       "street": "Rua São Joaquim",
+       "streetNumber": "592",
+       "zipCode": "01508000",
+       "point": {
+        "lat": -23.560202,
+        "lon": -46.633312,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.560202,-46.633312"
+      },
+      "usableAreas": [
+       43
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-08T18:58:31.567+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926179718",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 225,
+        "price": 5400,
+        "monthlyCondoFee": 1080,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 6480
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Zona Oeste",
+       "neighborhood": "Cerqueira César",
+       "street": "Rua Melo Alves",
+       "streetNumber": "262",
+       "zipCode": "01417010",
+       "point": {
+        "lat": -23.559871,
+        "lon": -46.669668,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.559871,-46.669668"
+      },
+      "usableAreas": [
+       46
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       2
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-07T15:38:40.025+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926398824",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 600,
+        "price": 4610,
+        "monthlyCondoFee": 875,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 5485
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Consolação",
+       "street": "Rua Bela Cintra",
+       "streetNumber": "577",
+       "zipCode": "01415000",
+       "point": {
+        "lat": -23.553554,
+        "lon": -46.658039,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.553554,-46.658039"
+      },
+      "usableAreas": [
+       39,
+       42
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-08T23:30:21.972+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2925819195",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "price": 2673,
+        "monthlyCondoFee": 350,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 3023
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Bela Vista",
+       "street": "Avenida Brigadeiro Luís Antônio",
+       "streetNumber": "79",
+       "zipCode": "01318000",
+       "point": {
+        "lat": -23.552449,
+        "lon": -46.637759,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.552449,-46.637759"
+      },
+      "usableAreas": [
+       28
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-12-04T18:27:02.097+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926193234",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 115,
+        "price": 3700,
+        "monthlyCondoFee": 650,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 4350
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Consolação",
+       "street": "Rua Caio Prado",
+       "streetNumber": "363",
+       "zipCode": "01303001",
+       "point": {
+        "lat": -23.550848,
+        "lon": -46.647561,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.550848,-46.647561"
+      },
+      "usableAreas": [
+       40
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-07T17:03:52.871+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2926188163",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 220,
+        "price": 4500,
+        "monthlyCondoFee": 900,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [
+          "SECURITY_DEPOSIT",
+          "CAPITALIZATION_BONDS",
+          "INSURANCE_GUARANTEE"
+         ],
+         "monthlyRentalTotalPrice": 5400
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Consolação",
+       "street": "Rua Caio Prado",
+       "streetNumber": "363",
+       "zipCode": "01303001",
+       "point": {
+        "lat": -23.550848,
+        "lon": -46.647561,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.550848,-46.647561"
+      },
+      "usableAreas": [
+       55
+      ],
+      "bedrooms": [
+       2
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       1
+      ],
+      "createdAt": "2026-12-07T16:59:12.304+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2916258347",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 600,
+        "price": 10000,
+        "monthlyCondoFee": 1950,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 11950
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Zona Oeste",
+       "neighborhood": "Cerqueira César",
+       "street": "Rua da Consolação",
+       "streetNumber": "2825",
+       "zipCode": "01416001",
+       "point": {
+        "lat": -23.558132,
+        "lon": -46.665194,
+        "source": "GOOGLE",
+        "aproximated": false
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.558132,-46.665194"
+      },
+      "usableAreas": [
+       90
+      ],
+      "bedrooms": [
+       2
+      ],
+      "bathrooms": [
+       2
+      ],
+      "parkingSpaces": [
+       2
+      ],
+      "createdAt": "2026-10-07T01:23:11.833+00:00"
+     }
+    },
+    {
+     "listing": {
+      "id": "2924297604",
+      "unitTypes": [
+       "APARTMENT"
+      ],
+      "unitSubTypes": [],
+      "usageTypes": [
+       "RESIDENTIAL"
+      ],
+      "pricingInfos": [
+       {
+        "businessType": "RENTAL",
+        "yearlyIptu": 124,
+        "price": 2300,
+        "monthlyCondoFee": 537,
+        "rentalInfo": {
+         "period": "MONTHLY",
+         "warranties": [],
+         "monthlyRentalTotalPrice": 2837
+        }
+       }
+      ],
+      "address": {
+       "country": "BR",
+       "state": "São Paulo",
+       "city": "São Paulo",
+       "zone": "Centro",
+       "neighborhood": "Higienópolis",
+       "street": "Rua Dona Veridiana",
+       "zipCode": "01238010",
+       "point": {
+        "source": "GOOGLE",
+        "aproximated": true,
+        "approximateLat": -23.541,
+        "approximateLon": -46.65,
+        "radius": 140
+       },
+       "stateAcronym": "SP",
+       "geopoint": "-23.541,-46.650"
+      },
+      "usableAreas": [
+       27,
+       28
+      ],
+      "bedrooms": [
+       1
+      ],
+      "bathrooms": [
+       1
+      ],
+      "parkingSpaces": [
+       0
+      ],
+      "createdAt": "2026-11-25T11:07:47.387+00:00"
+     }
+    }
+   ]
+  },
+  "totalCount": 9001
+ }
+}
