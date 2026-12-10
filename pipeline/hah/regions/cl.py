@@ -1,0 +1,207 @@
+"""Chile: the whole country as one region (2026-12-10), built in the cloud (``hah cloud``).
+
+Sources and why: ``docs/DATA-SOURCES.md`` ("Chile") and the research,
+``docs/research/2026-12-08-countries/cl.md``; what was built: ``docs/DATA.md`` "Chile" and
+``docs/research/2026-12-08-countries/cl-impl.md``. Decisions marked (session) were made by the
+session that added it, for the owner to check.
+
+- Neighbourhoods (session): homearea.info's own index of education and work per urban census zone
+  (zona censal) from INE's Censo 2024 (``zones/cl.py``): schooling, skilled occupations and
+  unemployment; housing beside it. The published small-area index (the Observatorio de Ciudades
+  UC's ISMT) is on 2017's census and zones. Towns and cities only; the countryside is unshaded.
+- Area: continental Chile with Chiloé and the southern islands plus 15 km, as a ring
+  (``scripts/make_country_area.py CHL --home=-76,-56.1,-66.3,-17.4 --km 15 --corners 72``); Easter
+  Island and Juan Fernández are out. The map is cut to Chile's own land.
+- The default view opens on Santiago (40% of the people): the country is 4,300 km long.
+- Roads, places, walkability: Geofabrik's Chile extract (353 MB). Drive profile ``cl`` (session):
+  autopistas 120, open roads 100, built-up 50.
+- Places are written with their region (OSM level 4: "Pucón, Región de la Araucanía"); provinces (6)
+  and communes (8) are read for search; the country at level 2 for ``home``.
+- Addresses: INE's census address frame (4.2 million rows, 3.65 million numbered doors), from the
+  copy OpenAddresses serves without a login (``cl/countrywide``), made readable by
+  ``scripts/make_cl_addresses_csv.py``. The research found no register: this one was found by
+  this session. Two communes are held out for the search answer key (``HELD_OUT``).
+- Addresses are written the Spanish way: the number after the street ("Avenida Providencia 1234",
+  "Pasaje Los Aromos 321", "depto. 502" after it), then the commune ("Providencia, Santiago"):
+  ``language="es"`` with Chile's forms (``app/src/geocode.ts``).
+- No postcodes (session): Correos de Chile's seven-digit codes are almost never written, and the
+  only open list (GeoNames) has one per commune.
+- Timetables (session): Santiago's Red Metropolitana de Movilidad (DTPM: Red buses, Metro, EFE's
+  Tren Nos and Rancagua trains, the airport bus), its current file read from DTPM's page. **The
+  file ends 2026-12-31: the day is pinned to 2026-12-15** (``TRANSIT_DATE``). Other cities publish
+  no open timetable we found (see ``FEEDS`` and ``docs/DATA-SOURCES.md``).
+- Homes: see ``LISTINGS`` and ``HOME_LINKS``.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+from ..address_points import AddressPoints
+from ..sources import ManualDownloadRequired, Source, cache_dir
+from ..transit import Feed
+from ..zones import cl as zones_cl
+from .country import (
+    OSM_ATTRIBUTION,
+    PROTOMAPS_ATTRIBUTION,
+    WALKABILITY_ATTRIBUTION,
+    Country,
+    geofabrik,
+)
+
+# Continental Chile plus 15 km (64 corners; make_country_area.py CHL --home=-76,-56.1,-66.3,-17.4 --km 15
+# --corners 72). Its bounds are the region's box.
+AREA = [
+    [-76.11, -46.55], [-75.28, -45.48], [-75.61, -44.73], [-74.99, -44.16], [-75.23, -43.49], [-74.59, -42.74],
+    [-74.1, -39.88], [-73.65, -39.33], [-74.41, -38.18], [-74.08, -37.88], [-73.93, -36.74], [-73.26, -36.21],
+    [-72.46, -34.58], [-71.87, -32.56], [-72.1, -30.6], [-71.72, -29.73], [-71.9, -28.88], [-71.08, -26.51],
+    [-70.94, -22.9], [-70.46, -21.4], [-70.75, -18.27], [-70.06, -17.39], [-69.44, -17.15], [-68.77, -17.84],
+    [-68.59, -18.77], [-68.02, -19.43], [-68.23, -20.29], [-67.53, -22.28], [-66.64, -23.04], [-67.06, -24.24],
+    [-68.0, -24.78], [-67.97, -27.15], [-69.28, -28.6], [-69.54, -30.52], [-70.06, -31.41], [-69.33, -33.33],
+    [-69.44, -34.29], [-69.97, -35.06], [-70.01, -36.18], [-70.7, -36.92], [-70.74, -37.71], [-70.38, -38.48],
+    [-71.18, -39.84], [-71.46, -40.78], [-71.33, -42.13], [-71.67, -42.65], [-70.72, -44.72], [-71.46, -47.33],
+    [-71.98, -47.81], [-71.9, -48.46], [-73.05, -49.92], [-71.95, -50.45], [-71.61, -51.56], [-68.15, -52.04],
+    [-68.15, -54.33], [-66.2, -54.87], [-65.82, -55.28], [-66.8, -56.21], [-67.66, -56.28], [-73.49, -54.73],
+    [-75.13, -52.96], [-75.73, -51.86], [-76.12, -49.11], [-75.68, -47.43],
+]
+BBOX = [-76.12, -56.28, -65.82, -17.15]
+
+OSM_CL = geofabrik("south-america/chile")
+
+# ---- addresses -------------------------------------------------------------------------------------
+INE_ADDRESSES = Source(
+    key="cl/ine-addresses.csv.gz",
+    # made by a script from OpenAddresses' copy of INE's addresses
+    url="https://batch.openaddresses.io/data#source=cl/countrywide",
+    licence="Chile government transparency law (Ley 20.285; attribution: Instituto Nacional de Estadísticas)",
+    attribution="Instituto Nacional de Estadísticas, census addresses, via digital-guard and OpenAddresses",
+    manual="run scripts/make_cl_addresses_csv.py (in pipeline/)",
+)
+#: communes (as the CSV's ``comuna``, in capitals) kept out of the street index for the search answer
+#: key: their addresses must then be found from OpenStreetMap alone, so they are chosen where OSM
+#: numbers the doors too (Overpass, 2026-12-10: Ñuñoa 12,498 OSM numbers against INE's 24,614 doors).
+HELD_OUT = frozenset({"ÑUÑOA", "PUERTO MONTT"})
+ADDRESS_POINTS = AddressPoints(
+    source=INE_ADDRESSES,
+    schema="csv",
+    columns={"street": "street", "number": "number", "city": "city", "lon": "lon", "lat": "lat"},
+    hold_out={"comuna": HELD_OUT},
+)
+
+
+def _addresses_made() -> Path:
+    """The address CSV, made from OpenAddresses' file by the script the first time (a minute)."""
+    path = cache_dir() / INE_ADDRESSES.key
+    if not (path.exists() and path.stat().st_size > 0):
+        import importlib.util
+
+        script = Path(__file__).parents[2] / "scripts" / "make_cl_addresses_csv.py"
+        spec = importlib.util.spec_from_file_location("make_cl_addresses_csv", script)
+        if spec is None or spec.loader is None:
+            raise ManualDownloadRequired(f"{path} is missing: {INE_ADDRESSES.manual}, or set HAH_NO_ADDRESS_POINTS=1")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.main()
+    return path
+
+
+# ---- timetables ------------------------------------------------------------------------------------
+#: the day read: a Tuesday inside DTPM's file (which ends 2026-12-31), not a holiday (8 December is)
+TRANSIT_DATE = "2026-12-15"
+DTPM_PAGE = "https://www.dtpm.cl/index.php/noticias/gtfs-vigente"
+#: the file current on 2026-12-10 (the name changes with each service plan, about every two months)
+DTPM_FILE = "GTFS_20261114_v2.zip"
+_DTPM_LINK = re.compile(r"/descargas/gtfs/(GTFS_[\w.-]+\.zip)")
+
+
+def dtpm_file(page: str | None = None) -> str:
+    """The current file's name from DTPM's "GTFS vigente" page (or ``DTPM_FILE`` when the page can't
+    be read)."""
+    if page is None:
+        try:
+            import requests
+
+            from ..sources import USER_AGENT
+
+            page = requests.get(DTPM_PAGE, timeout=30, headers={"User-Agent": USER_AGENT}).text
+        except Exception:  # noqa: BLE001 - the known file is a fine answer
+            return DTPM_FILE
+    m = _DTPM_LINK.search(page or "")
+    return m.group(1) if m else DTPM_FILE
+
+
+def dtpm(name: str) -> Feed:
+    return Feed("dtpm", Source(
+        key=f"transit/cl/dtpm-{name}", url=f"https://www.dtpm.cl/descargas/gtfs/{name}",
+        licence="not stated (Directorio de Transporte Público Metropolitano, published for reuse)",
+        attribution="Red Metropolitana de Movilidad, Metro de Santiago and EFE (DTPM, Santiago)"))
+
+
+def feeds() -> list[Feed]:
+    """Santiago's network (DTPM's current file)."""
+    return [dtpm(dtpm_file())]
+
+
+# ---- homes -----------------------------------------------------------------------------------------
+PORTALS: list[str] = []
+HOME_LINKS: list[dict] = []
+LISTINGS: dict | None = None
+
+ATTRIBUTION = [
+    OSM_ATTRIBUTION,
+    PROTOMAPS_ATTRIBUTION,
+    {"text": "Census zones, education and work: INE, Censo de Población y Vivienda 2024 (CC BY-SA 4.0); index by homearea.info",
+     "url": zones_cl.TERMS},
+    {"text": "Addresses: Instituto Nacional de Estadísticas (via OpenAddresses)", "url": "https://www.ine.gob.cl"},
+    {"text": "Timetables: Directorio de Transporte Público Metropolitano (Red, Metro de Santiago, EFE)", "url": DTPM_PAGE},
+    WALKABILITY_ATTRIBUTION,
+]
+
+COUNTRY = Country(
+    id="cl",
+    name="Chile",
+    bbox=BBOX,
+    area=AREA,
+    default_view={"center": [-70.65, -33.47], "zoom": 9.6},
+    osm=[OSM_CL],
+    profile="cl",
+    # 2: the country (the home area); 4: regions, written after a place; 6: provinces; 8: communes
+    admin_levels=(2, 4, 6, 8),
+    show_level=4,
+    home="Chile",
+    # each zone named after the nearest OpenStreetMap neighbourhood
+    zones=lambda out_dir: zones_cl.build_zones(out_dir, places=lambda: zones_cl.osm_places(COUNTRY.osm_pbf())),
+    attribution=ATTRIBUTION,
+    units="metric",
+    locale="en-GB",
+    postcode=None,
+    language="es",
+    country_names=("Chile", "CL", "República de Chile"),
+    address_points=ADDRESS_POINTS,
+    feeds=feeds,
+    holidays="CL",
+    timezone="America/Santiago",
+    mode_labels={"train": "Metro & train"},
+    portals=PORTALS,
+    home_links=HOME_LINKS,
+    listings=LISTINGS,
+    # the ring takes in strips of Argentina, Bolivia and Peru: cut to Chile's own land
+    basemap_outline=("CHL", (-76.0, -56.1, -66.3, -17.4)),
+)
+REGION = COUNTRY.region
+build_zones, build_roads, build_walkability, _build_geocode, build_basemap, _build_transit, build_manifest = COUNTRY.steps()
+
+
+def build_geocode(out_dir: Path) -> dict:
+    """The shared step, once the address CSV is known to be there (it is made by a script)."""
+    if not os.environ.get("HAH_NO_ADDRESS_POINTS"):
+        _addresses_made()
+    return _build_geocode(out_dir)
+
+
+def build_transit(out_dir: Path) -> dict | None:
+    """The shared step on ``TRANSIT_DATE`` (``HAH_TRANSIT_DATE`` overrides it)."""
+    os.environ.setdefault("HAH_TRANSIT_DATE", TRANSIT_DATE)
+    return _build_transit(out_dir)

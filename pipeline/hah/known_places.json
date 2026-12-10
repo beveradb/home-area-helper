@@ -519,6 +519,14 @@
   {"index": "pc", "code": "06700"},
   {"index": "pc", "code": "44100"}
  ],
+ "cl": [
+  {"index": "names", "name": "Santiago", "kind": "city"},
+  {"index": "names", "name": "Valparaíso", "kind": "city"},
+  {"index": "names", "name": "Concepción", "kind": "city"},
+  {"index": "names", "name": "Pucón"},
+  {"index": "names", "name": "Punta Arenas"},
+  {"index": "addr", "name": "Avenida Providencia", "town": "Providencia"}
+ ],
  "ee": [
   {"index": "names", "name": "Tallinn", "kind": "city"},
   {"index": "names", "name": "Tartu", "kind": "city"},
