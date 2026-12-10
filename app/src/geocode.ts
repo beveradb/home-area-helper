@@ -226,8 +226,9 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
-/** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5"). */
-const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)\.?\s*[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+/** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5").
+ * The word ends at a full stop or a space: "Calle Mayor 12, Torrevieja" keeps its town. */
+const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
 /** Mexico's states as written at the end of an address ("Monterrey, N.L.", "León, Gto."), letters only, lower case. */
 const MEXICAN_STATES: Record<string, string> = {
   ags: "Aguascalientes", bc: "Baja California", bcs: "Baja California Sur", camp: "Campeche", chis: "Chiapas", chih: "Chihuahua",

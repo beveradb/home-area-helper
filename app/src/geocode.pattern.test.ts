@@ -5,7 +5,7 @@
  * areas, Ireland's Eircode routing keys, France's five digits before the town.
  */
 import { describe, expect, test } from "vitest";
-import { Geocoder, dropCountry, postcodeInText, type PostcodeFormat } from "./geocode";
+import { tidySpanish, Geocoder, dropCountry, postcodeInText, type PostcodeFormat } from "./geocode";
 
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
@@ -236,6 +236,14 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await ee.search("Estonia puiestee 9"))[0]).toMatchObject({ kind: "address", label: "Estonia pst 9" });
     expect((await ee.search("10111 Tallinn")).map((r) => r.kind)).toContain("postcode");
     expect((await ee.search("Lagle AÜ 9, Kibuna"))[0]).toMatchObject({ kind: "address", label: "Lagle aiandusühistu 9" });
+  });
+  test("a Mexican unit word must end before what follows: Spanish towns starting Torre, Local, Int… keep their name", () => {
+    expect(tidySpanish("Calle Mayor 12, Torrevieja")).toContain("Torrevieja");
+    expect(tidySpanish("Calle Mayor 12, Torrent")).toContain("Torrent");
+    expect(tidySpanish("Calle Mayor 5 Torres")).toContain("Torres");
+    expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Roma Norte")).not.toMatch(/302/);
+    expect(tidySpanish("Calle 5 de Mayo 12 Int. 3")).not.toMatch(/Int/i);
+    expect(tidySpanish("Calle 5 de Mayo 12 Torre B")).not.toMatch(/Torre/);
   });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
