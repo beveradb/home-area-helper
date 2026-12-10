@@ -183,6 +183,21 @@ describe("accepting warnings", () => {
       ["measure-varies@Berlin", "measure-varies@Hamburg", "more-time@Lyon"],
     );
   });
+  test("transit-region is accepted only when every city it names short is", () => {
+    const region: Finding[] = [
+      { id: "transit-region", level: "FAIL", message: "1 of 2", short: ["Fort Wayne"] },
+      { id: "transit-beats-walk@Fort Wayne", level: "WARN", message: "0.5x" },
+    ];
+    expect(blocking(applyAccepted(region, {})).map((f) => f.id)).toEqual(["transit-region", "transit-beats-walk@Fort Wayne"]);
+    const ok = applyAccepted(region, { "transit-beats-walk@Fort Wayne": "Citilink's feed is current; little service" });
+    expect(blocking(ok)).toEqual([]);
+    expect(ok[0].accepted).toContain("Fort Wayne (Citilink's feed is current; little service)");
+    // naming the FAIL itself isn't enough, nor accepting another city
+    expect(blocking(applyAccepted(region, { "transit-region": "fine", "transit-beats-walk@Gary": "x" })).map((f) => f.id)).toContain("transit-region");
+    // nor the rule for every town: each city is looked at
+    expect(blocking(applyAccepted(region, { "transit-beats-walk": "all thin" })).map((f) => f.id)).toEqual(["transit-region"]);
+  });
+
   test("an engine PR is blocked only by what's new: findings in the baseline are known", () => {
     const out = markKnown(fs, ["more-time@Lyon", "transit-beats-walk@Lyon"]);
     expect(blocking(out).map((f) => f.id)).toEqual(["measure-varies@Berlin", "measure-varies@Hamburg"]);

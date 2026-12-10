@@ -376,3 +376,4 @@ def test_a_legacy_zone_name_is_read_whatever_the_system_holds(monkeypatch):
 
     monkeypatch.setattr(transit, "ZoneInfo", no_legacy)
     assert str(transit._zone("US/Central")) == "America/Chicago"
+

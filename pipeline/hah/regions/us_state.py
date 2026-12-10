@@ -92,7 +92,9 @@ PUBLISHER_FEEDS: list[PublisherFeed] = [
     PublisherFeed("rrmetro", "https://gtfs.rrmetro.cadavl.com/RRMETRO/GTFS/GTFS_RRMETRO.zip", (-92.5, 34.6, -92.1, 34.9),
                   "Rock Region METRO", replaces=("mdb-2264",)),  # to 2027-03-18
     PublisherFeed("wrta", "https://gtfs.wrta.cadavl.com/WRTA/GTFS/GTFS_WRTA.zip", (-72.1, 42.0, -71.5, 42.5),
-                  "Worcester Regional Transit Authority", replaces=("mdb-432",)),  # to 2027-03-09
+                  # (a rolling file: from the day it's fetched, 2026-12-09, to 2027-03-09. A service day
+                  # chosen a day earlier, for the other feeds, found no WRTA bus: read inside its own)
+                  "Worcester Regional Transit Authority", same_weekday=True, replaces=("mdb-432",)),
     PublisherFeed("gta", "https://trackmygta.com/gtfs", (-79.95, 35.95, -79.65, 36.2), "Greensboro Transit Agency",
                   replaces=("mdb-615",)),
     # (its server timed out from the Mac on 2026-12-09: a build that can't read it skips it and

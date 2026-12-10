@@ -328,7 +328,7 @@ async function main() {
     console.log(`wrote ${join(out, "plausible.json")} and plausible.md`);
   }
   const blocked = report(r);
-  if (blocked) console.log(`\nFix these, or accept a warning with a reason: --accept "<id>=<why it's fine>" (a FAIL can't be accepted).`);
+  if (blocked) console.log(`\nFix these, or accept a warning with a reason: --accept "<id>=<why it's fine>" (a FAIL can't be accepted, except transit-region: accept each short city's transit-beats-walk@Town).`);
   process.exit(blocked ? 1 : 0);
 }
 
