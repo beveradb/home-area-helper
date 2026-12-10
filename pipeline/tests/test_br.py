@@ -110,10 +110,18 @@ def test_ranked_puts_the_least_hardship_top():
     rich = {"income": 9000, "illiterate": 0.0, "no_water": 0, "no_sewer": 0, "no_rubbish": 0, "no_bath": 0}
     poor = {"income": 900, "illiterate": 0.2, "no_water": 0.4, "no_sewer": 0.9, "no_rubbish": 0.5, "no_bath": 0.1}
     mid = {"income": 2500, "illiterate": 0.05, "no_water": 0.05, "no_sewer": 0.3, "no_rubbish": 0.02, "no_bath": 0.01}
-    r = zones_br.ranked({"a": rich, "b": poor, "c": mid})
+    r = zones_br.ranked({"35a": rich, "35b": poor, "35c": mid})
     assert set(r) == {"overall", "income", "education", "housing"}
-    assert r["overall"]["a"] > r["overall"]["c"] > r["overall"]["b"]
-    assert r["income"]["a"] > r["income"]["b"] and r["housing"]["b"] == 1
+    assert r["overall"]["35a"] > r["overall"]["35c"] > r["overall"]["35b"]
+    assert r["income"]["35a"] > r["income"]["35b"] and r["housing"]["35b"] == 1
+
+
+def test_each_state_is_ranked_on_its_own():
+    # São Paulo's poorest zone is better off than Maranhão's best, yet each is the bottom or top of its own state
+    sp = {f"35{i}": {"income": 3000 + 100 * i, "illiterate": 0.02} for i in range(10)}
+    ma = {f"21{i}": {"income": 800 + 100 * i, "illiterate": 0.2} for i in range(10)}
+    r = zones_br.ranked({**sp, **ma})["overall"]
+    assert r["350"] == 1 and r["359"] == 10 and r["210"] == 1 and r["219"] == 10
 
 
 def test_indicators_are_hardship_words_and_name_no_protected_ingredient():

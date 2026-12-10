@@ -4392,7 +4392,9 @@ water `V00111`, the toilet's drain `V00309`…`V00316`, rubbish `V00397`…`V004
 home's own `V00494`/`V00495`). Three parts, standardised and averaged with equal weights
 (`index.combine`): the log of income, literacy, and basic services (the mean of four standardised
 shares: no mains water, no sewer or septic tank joined to it, no rubbish collection, no bathroom of
-its own). Indicators: overall (hardship words, as the US index), income, education (literacy),
+its own). **Ranked into tenths within each state** (session's decision: ranked across the country,
+nearly all of central São Paulo fell in the top tenth; Canada ranks within each province for the
+same reason). Indicators: overall (hardship words, as the US index), income, education (literacy),
 housing (basic services). **No protected characteristic is an ingredient** (colour or race,
 indigenous, quilombola, kinship and demography tables not read; nor any variable split by the
 head's colour, race or sex): no caution. **Sectors merged:** 468,099 sectors with a median of 414

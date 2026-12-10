@@ -25,7 +25,11 @@ standardised across the country and averaged with equal weights (higher is less 
 income (the log of the heads' mean income), literacy (the share of people of 15 or over who can't
 read and write), and basic services (itself the mean of four standardised shares of homes: without
 mains water, without a sewer, without rubbish collection, without a bathroom of their own). Two
-of the three are needed. Zones are ranked into tenths among Brazil's, **10 the least hardship**.
+of the three are needed. Zones are ranked into tenths **within their state**, 10 the least
+hardship (session's decision: ranked across the whole country, nearly all of central São Paulo
+was in the top tenth and the filter told its districts apart no better than "in the South-East";
+Canada ranks within each province for the same reason). The parts are standardised across the
+country first.
 Beside it, three indicators of one part each: income, education (literacy) and housing (services).
 
 **Merged sectors.** A sector holds a median 414 people (the app's other regions: 1,000 to 3,000),
@@ -127,7 +131,7 @@ INDICATORS = [
               help="Three things about the people and homes in an area, weighted equally: the income of the heads of "
                    "household, how many adults can't read and write, and how many homes lack mains water, a sewer, "
                    "rubbish collection or a bathroom of their own. From Brazil's 2022 census (IBGE). Areas are compared "
-                   "with the rest of Brazil. homearea.info puts the figures together; it is not an official index."),
+                   "with the rest of their state. homearea.info puts the figures together; it is not an official index."),
     Indicator("income", "Income", "Rendimento médio do responsável pelo domicílio", featured=True,
               scale=("Lowest incomes", "Highest incomes"), ends=("Anywhere", "Only the highest-income areas"),
               help="The average monthly income of the heads of household who have one, from Brazil's 2022 census (IBGE)."),
@@ -139,9 +143,10 @@ INDICATORS = [
               help="How many homes have mains water, a sewer, rubbish collection and a bathroom of their own, from "
                    "Brazil's 2022 census (IBGE), combined by homearea.info."),
 ]
-DECILE_NOTE = (f"Ranked among Brazil's census areas (sectors of the 2022 census, small ones merged with their neighbours "
-               f"to at least {MIN_PEOPLE:,} people) on homearea.info's own index from IBGE's figures: 1 is the tenth with "
-               "the most economic hardship, 10 the least.")
+DECILE_NOTE = (f"Ranked among the census areas of the same state (sectors of the 2022 census, small ones merged with their "
+               f"neighbours to at least {MIN_PEOPLE:,} people) on homearea.info's own index from IBGE's figures: 1 is the "
+               "tenth with the most economic hardship, 10 the least. Each state is ranked on its own, as the differences "
+               "between Brazil's regions would otherwise put whole cities in one tenth.")
 COVERAGE_NOTE = ("Economic hardship is only measured inside Brazil. Places with no one living there (parks, industry) and "
                  "areas whose figures IBGE withholds aren't shaded.")
 
@@ -260,12 +265,24 @@ def parts(figures: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
     return {"income": income, "literacy": literacy, "services": services}
 
 
+def within_states(values: dict[str, float]) -> dict[str, int]:
+    """Tenths ranked among each state's own zones (a zone's code starts with its state's two digits)."""
+    by: dict[str, dict[str, float]] = {}
+    for code, v in values.items():
+        by.setdefault(code[:2], {})[code] = v
+    out: dict[str, int] = {}
+    for vals in by.values():
+        out.update(deciles(vals))
+    return out
+
+
 def ranked(figures: dict[str, dict[str, float]]) -> dict[str, dict[str, int]]:
-    """Tenths per indicator, **10 the least hardship**."""
+    """Tenths per indicator, **10 the least hardship**, ranked within each state (the parts are
+    standardised across the country first)."""
     p = parts(figures)
     overall = combine([(p["income"], True), (p["literacy"], True), (p["services"], True)], at_least=2)
-    return {"overall": deciles(overall), "income": deciles(p["income"]), "education": deciles(p["literacy"]),
-            "housing": deciles(p["services"])}
+    return {"overall": within_states(overall), "income": within_states(p["income"]), "education": within_states(p["literacy"]),
+            "housing": within_states(p["services"])}
 
 
 # ---- merging small sectors ---------------------------------------------------------------------
