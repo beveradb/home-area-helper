@@ -117,6 +117,7 @@ MDB = "https://files.mobilitydatabase.org"
 
 
 def _feed(fid: str, url: str, licence: str, attribution: str, *, refresh: bool = True, **kw) -> Feed:
+    """A feed, downloaded again when its copy is old unless ``refresh`` is False (a file that won't change)."""
     return Feed(fid, Source(key=f"transit/br/{fid}.zip", url=url, licence=licence, attribution=attribution),
                 max_age_days=FEED_MAX_AGE_DAYS if refresh else None, **kw)
 
@@ -144,13 +145,16 @@ FEEDS = [
      "URBS (Curitiba), converted by benaytms/urbs-gtfs", {}),
     # Recife: Grande Recife's buses, metro and VLT (the publisher's URL didn't answer)
     ("grande-recife", f"{MDB}/mdb-3704/latest.zip", "not stated", "Grande Recife Consórcio de Transporte", {}),
-    # Fortaleza: METROFOR's metro and VLT lines; ETUFOR's buses (a file of April to July 2026)
+    # Fortaleza: METROFOR's metro and VLT lines; ETUFOR's buses from its file of December 2022 to March 2023, the
+    # last with weekday trips (the current one, April to July 2026, holds only Saturday's and Sunday's: its
+    # weekday service "U" has no trips)
     ("metrofor", "https://info.metrofor.ce.gov.br/gtfs_file", "not stated", "METROFOR (Fortaleza)", {}),
-    ("etufor", f"{MDB}/mdb-3692/latest.zip", "not stated", "ETUFOR (Fortaleza)", {"same_weekday": True}),
+    ("etufor", f"{MDB}/mdb-1863/latest.zip", "not stated", "ETUFOR (Fortaleza; the 2022-23 timetable)",
+     {"same_weekday": True, "refresh": False}),
     # Porto Alegre: EPTC's buses, a file of September to December 2025 (the latest; marked inactive)
-    ("eptc", f"{MDB}/mdb-7/latest.zip", "not stated", "EPTC (Porto Alegre)", {"same_weekday": True}),
+    ("eptc", f"{MDB}/mdb-7/latest.zip", "not stated", "EPTC (Porto Alegre)", {"same_weekday": True, "refresh": False}),
     # Ceará's intercity buses (ARCE, to 2025-12-31)
-    ("arce", f"{MDB}/mdb-2935/latest.zip", "not stated", "ARCE (Ceará intercity buses)", {"same_weekday": True}),
+    ("arce", f"{MDB}/mdb-2935/latest.zip", "not stated", "ARCE (Ceará intercity buses)", {"same_weekday": True, "refresh": False}),
 ]
 #: left out (session): Natal's community feed (github.com/gustavo186/gtfs_onibus_natal, made from Moovit's data):
 #: its trips run at a median 40.6 km/h as the crow flies (a tenth over 74), estimated, not timetabled; Salvador's only
