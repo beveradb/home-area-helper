@@ -50,8 +50,9 @@ def _feed_text(f: dict) -> str:
     """A feed's credit line; with what its terms ask to be shown, when they do (``Feed.credit``)."""
     if not f.get("credit"):
         return f"Timetables: {f['name']}"
-    dates = f"updated {f['updated']}" + (f", valid to {f['validTo']}" if f.get("validTo") else "")
-    return f"Timetables: {f['name']} ({dates}). {f['credit']}"
+    dates = ", ".join([*([f"updated {f['updated']}"] if f.get("updated") else []),
+                       *([f"valid to {f['validTo']}"] if f.get("validTo") else [])])
+    return f"Timetables: {f['name']}{f' ({dates})' if dates else ''}. {f['credit']}"
 
 
 def check(manifest: dict) -> None:

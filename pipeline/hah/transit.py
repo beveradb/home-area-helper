@@ -222,6 +222,22 @@ def _zone(name: str) -> ZoneInfo:
         raise
 
 
+def _last_modified(url: str) -> dt.date | None:
+    """The day the server says the file at ``url`` last changed (its Last-Modified), or None."""
+    import email.utils
+
+    import requests
+
+    from .sources import USER_AGENT
+
+    try:
+        r = requests.head(url, allow_redirects=True, timeout=30, headers={"User-Agent": USER_AGENT})
+        stamp = r.headers.get("Last-Modified") if r.ok else None
+        return email.utils.parsedate_to_datetime(stamp).date() if stamp else None
+    except Exception:  # noqa: BLE001 - no date is shown rather than a wrong one
+        return None
+
+
 def _credit(feed: Feed, path: Path) -> dict:
     """What a feed's terms ask the app to show beside its name: the statement, the day its file was
     last updated (its newest member, as the publisher wrote it) and the last day its service runs."""
@@ -232,6 +248,9 @@ def _credit(feed: Feed, path: Path) -> dict:
             stamps = [dt.date(*i.date_time[:3]) for i in z.infolist() if i.date_time[0] >= 2000]
         if stamps:
             out["updated"] = max(stamps).isoformat()
+        elif updated := _last_modified(feed.source.url):
+            # (MCTS's members are all dated 1980 and it has no feed_info.txt: its server's date)
+            out["updated"] = updated.isoformat()
         if dates := feed_dates(path, calendar_dates=True):
             out["validTo"] = dates[1].isoformat()
     except Exception as e:  # noqa: BLE001 - the statement is still shown; the dates are only missing

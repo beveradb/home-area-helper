@@ -84,7 +84,7 @@ def test_catalogue_and_publisher_feeds_are_refreshed(tmp_path):
     assert all(f.max_age_days == transit.FEED_MAX_AGE_DAYS for f in feeds)
 
 
-def test_a_zip_without_dates_gives_no_updated_date(tmp_path):
+def test_a_zip_without_dates_gives_no_updated_date(tmp_path, monkeypatch):
     import zipfile
 
     z = tmp_path / "f.zip"
@@ -93,5 +93,11 @@ def test_a_zip_without_dates_gives_no_updated_date(tmp_path):
     with zipfile.ZipFile(z) as a, zipfile.ZipFile(rewritten, "w") as b:
         for i in a.infolist():
             b.writestr(zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0)), a.read(i))
+    monkeypatch.setattr(transit, "_last_modified", lambda url: dt.date(2026, 11, 6) if url == "https://mcts/x.zip" else None)
     got = transit._credit(transit.Feed("t", Source(key="x", url="u", licence="", attribution="T"), credit="S."), rewritten)
     assert got == {"credit": "S.", "validTo": "2027-12-31"}
+    # (then the server's Last-Modified: MCTS's zip is dated 1980 throughout)
+    got = transit._credit(transit.Feed("t", Source(key="x", url="https://mcts/x.zip", licence="", attribution="T"), credit="S."), rewritten)
+    assert got == {"credit": "S.", "updated": "2026-11-06", "validTo": "2027-12-31"}
+    line = manifest._feed_text({"name": "T", "credit": "S.", "validTo": "2027-12-31"})
+    assert line == "Timetables: T (valid to 2027-12-31). S."
