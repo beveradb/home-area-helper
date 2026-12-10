@@ -52,6 +52,11 @@ def test_region_config():
     assert "Chile" in c.country_names and c.postcode is None and c.postcodes is None
     assert c.osm[0].url == "https://download.geofabrik.de/south-america/chile-latest.osm.pbf"
     assert c.basemap_outline == ("CHL", (-76.0, -56.1, -66.3, -17.4))
+    assert c.listings == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "goplaceit"}
+    assert c.portals == [] and [h["shape"] for h in c.home_links] == ["box", "box", "box"]
+    assert c.home_links[0]["url"] == ("https://www.portalinmobiliario.com/arriendo/departamento/_DisplayType_M_item*"
+                                      "location_lat:{south}*{north},lon:{west}*{east}")
+    assert "/venta/casa/" in c.home_links[2]["url"]
     # opens on Santiago, not the whole 4,300 km
     assert c.default_view["zoom"] >= 9 and inside(*c.default_view["center"])
 
@@ -317,6 +322,7 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("cl", "Chile", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "none" and m["geocode"]["language"] == "es"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "employment", "housing"]
+    assert m["listings"]["source"] == "goplaceit" and len(m["homeLinks"]) == 3
     texts = " ".join(a["text"] for a in m["attribution"])
     for word in ("INE", "CC BY-SA", "OpenAddresses", "Metro de Santiago", "Transporte Público Regional", "FlixBus", "OpenStreetMap"):
         assert word in texts, word

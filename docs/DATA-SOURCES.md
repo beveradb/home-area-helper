@@ -4289,6 +4289,106 @@ number; INEGI's spelled-out days are written in figures by the converter), and M
 - Photos: Inmuebles24's from `img10.naventcdn.com/avisos/`, Casas y Terrenos' from its S3 buckets and
   `cdn.casasyterrenos.com` (in the CSP); photos on agents' own hosts are dropped.
 
+### Chile (`cl`)
+
+Continental Chile with Chiloé and the southern islands as one region, clipped to a ring of the
+country plus 15 km (`[-76.12, -56.28, -65.82, -17.15]`; `pipeline/hah/regions/cl.py`), built in the
+cloud (2026-12-10). Easter Island and Juan Fernández are out. The default view opens on Santiago
+(the country is 4,300 km long). Research: `docs/research/2026-12-08-countries/cl.md`; build
+report: `cl-impl.md` beside it.
+
+**The measure: homearea.info's own index of education and work per urban census zone**
+(`pipeline/hah/zones/cl.py`), from INE's Censo de Población y Vivienda 2024. **The published
+small-area index was checked first and is out of date:** the Observatorio de Ciudades UC's ISMT
+(keyless ArcGIS, `services9.arcgis.com/kKJR3Qt68ohAWuet/…/ISMT_2022_actualizado/FeatureServer/20`,
+4,846 zones; CC BY-NC 4.0) is the 2017 census on 2017's zones, which don't match 2024's; no 2024
+edition by 2026-12-10 (the Observatorio's services, the `ismtchile` package's site, a web search).
+The Ministry of Social Development's Índice de Prioridad Social is per commune, Santiago region
+only. So, as Portugal beside a 2011 index, our own from the fresh census:
+- *Table:* `storage.googleapis.com/bktdescargascenso2024/Datos_agregados/Base_zona_localidad_CPV24.zip`
+  (2.9 MB; `;`-separated, decimal comma, suppressed cells `*`): 15,006 rows, 5,161 urban zones
+  (`AREA_C` 1, 16.0 million people), 9,845 rural localities (median 106 people: left unshaded) and
+  each commune's "contenedor comunal" (`COD_ZONA` 999: people the census couldn't place; no
+  boundary, left out). Zones under 100 people aren't ranked: **4,835 ranked zones**.
+- *Index:* mean years of schooling of adults (`prom_escolaridad18`), the share of workers who are
+  managers, professionals or technicians (ISCO 1–3 of 1–9; the armed forces, 0, in neither: the
+  usual stand-in for income, which the census doesn't ask) and unemployment
+  (`n_desocupado / (n_ocupado + n_desocupado)`), standardised, equal weights, tenths (10 the
+  least hardship; hardship wording). Beside it: `education` (schooling) and `employment`
+  (unemployment) from one measure each, and `housing` (overcrowded homes, homes beyond repair,
+  households living in another's home: the ISMT's own housing ingredients, on 2024 figures).
+  Left out: indigenous peoples, migrants and nationality, religion, disability, age, sex, marital
+  status and household make-up. No caution needed. Schooling and skilled work correlate 0.93
+  (Spearman), schooling and employment 0.66; the index and housing 0.52.
+- *Check against the ISMT (2017):* per commune (mean of zones, 316 communes in both), Spearman
+  0.72. Lowest communes: Curanilahue, Lota, Cartagena, La Pintana, Lo Espejo, Coronel; highest:
+  Vitacura, Providencia, Las Condes, Ñuñoa, La Reina, Lo Barnechea.
+- *Boundaries:* INE's Cartografía Censo 2024, national GeoPackage
+  (`…/Cartografia/GPKG/Cartografia_censo2024_Pais.zip`, 765 MB), layer `Zonal_CPV24` (SIRGAS 2000,
+  EPSG:4674), `ID_ZONA` (a number) joined to the table's (Santiago's region: 1,865 polygons, 1,863
+  rows). Each zone is named after the nearest OSM neighbourhood or suburb within 1.5 km and its
+  commune ("Bellavista, Providencia"), else the commune.
+- *Licence* (`ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos`, read in research): **CC
+  BY-SA 4.0**: what we derive (the index, the zone tiles) is offered under the same licence.
+
+**Addresses: INE's census addresses via OpenAddresses** (the research found no register: there is
+one). OpenAddresses' `cl/countrywide` (INE's geocoded addresses preserved by digital-guard,
+`preserv-CL` `_pk0004.02`; "Chile government transparency law", attribution to INE, no
+share-alike), job 942462 of 2026-10-23, served without a login at
+`v2.openaddresses.io/batch-prod/job/942462/source.geojson.gz` (116 MB): 4,219,988 rows with
+commune and region, no postcode. `scripts/make_cl_addresses_csv.py` (run by the build when the CSV
+is missing) keeps 3,650,239: a door number (leading zeros dropped; "SN" left out: 167,624), a
+street INE could name ("SIN NOMBRE" and bare numbers like "6", Calle or Pasaje unknown, left out:
+92,662), one row per number per street per commune (309,463 repeats: flats). INE writes most
+streets without their kind and many without accents ("IRARRAZAVAL"): at build time each takes the
+spelling of the OSM street nearby with the same name less its kind and accents ("Avenida
+Irarrázaval"; `osm_spelling` in `regions/cl.py`), so a street is one entry spelled as people write
+it. OpenStreetMap numbers about half of INE's doors in Santiago's richer communes and far fewer
+elsewhere (Overpass, 2026-12-10: Vitacura 55%, Ñuñoa 51%, Las Condes 45%, Santiago 35%, Puerto
+Montt 20%, Valdivia 11%, Concepción 8%): **Vitacura and Ñuñoa are held out** for the answer key.
+Overture's addresses for Chile were not checked (INE's file is the government's own).
+
+**Postcodes: none** (session). Correos de Chile's seven-digit codes are almost never written; the
+only open list (GeoNames' `CL.zip`, CC BY 4.0) has 346 codes, one per commune. `hah validate`
+allows a region without postcodes (Hong Kong's precedent).
+
+**Timetables:**
+- *Santiago:* DTPM's GTFS (Red buses, Metro, EFE's Tren Nos and Rancagua services, the airport
+  bus), keyless, its current file read from `www.dtpm.cl/index.php/noticias/gtfs-vigente` at build
+  time (`GTFS_20261114_v2.zip`, 12.8 MB, valid to 2026-12-31; the name changes with each service
+  plan, about every two months). Licence not stated. **Day pinned to Tuesday 2026-12-15**
+  (`TRANSIT_DATE`; 8 December is a holiday).
+- *The regions' city buses:* the División de Transporte Público Regional (Ministerio de
+  Transportes) publishes GTFS for 19 systems on `dtpr.gob.cl` (keyless; licence not stated): Gran
+  Valparaíso (139 routes), Gran Concepción (102), Temuco (34), Antofagasta, Iquique–Alto Hospicio,
+  Calama, Tocopilla, Puerto Montt, Osorno, Valdivia, Villarrica, Castro, Quellón, Punta Arenas,
+  Buin–Paine, Tomé, Linares, Quintero–Puchuncaví and Chillán (2022). One agency each, three weekly
+  services, every trip timed. **Their calendars end on 2025-12-31** (the site was rebuilt on
+  2025-12-08 and the files not refreshed): each is read on the same weekday inside its own dates
+  (`Feed.same_weekday`). The URLs change with each upload: the current ones are the files attached
+  to the site's "GTFS" pages (`dtpr.gob.cl/wp-json/wp/v2/pe?search=gtfs`, then
+  `/wp-json/wp/v2/media?parent=<id>`).
+- *Coaches:* FlixBus's Chilean feed, `gtfs.gis.flix.tech/gtfs_generic_chile.zip` (568 kB; 26 routes,
+  Iquique to Puerto Montt; `gtfs_generic_cl` answers 403), times in UTC.
+- *Not used:* the Red Regional app's backend (`phone.dtpr.transapp.cl`, keyless, current, 23
+  cities including Rancagua, Talca, La Serena–Coquimbo, Arica, Copiapó, Ovalle and Metro
+  Valparaíso's trains): unofficial, worked out from the app by a third party, and its files have
+  stops, routes and service hours but no trip times (a timetable would have to assume frequencies):
+  **for Andrew to decide**. The Mobility Database's and datos.gob.cl's 2016 files (Temuco, Coquimbo,
+  Rancagua, Talca) answer 404. **Missing:** Rancagua, Talca, La Serena–Coquimbo, Arica, Copiapó,
+  Ovalle, and every EFE regional train (Metro Valparaíso, Biotrén, Corto Laja, Santiago–Chillán):
+  no GTFS anywhere (a student's Biotrén file on GitHub has no licence and a broken time zone).
+
+**Roads:** Geofabrik's Chile extract (353 MB), profile `cl` (session; Ley de Tránsito): autopistas
+120, trunk 100, open roads 100, built-up 50, primaries 70 and secondaries 60 (most are city
+avenues), residential 40; `CL:urban`, `CL:rural`, `CL:motorway`, `CL:trunk` understood. Untuned.
+Admin levels 2 (Chile, home), 4 (regions, shown after a place), 6 (provinces), 8 (communes).
+
+**Search:** language `es` with Chile's forms (`tidySpanish`, `app/src/geocode.ts`): "Pje."/"Psje."
+(Pasaje), "Av."/"Avda.", "Gral.", "Pdte.", "Libertador B. O'Higgins", a flat or office after the
+number ("Depto. 502", "Dpto 21", "Of. 301", "Block 3 Depto 21") left out, and a region as the last
+part ("…, Santiago, Región Metropolitana", "RM", "V Región", "Región del Biobío") left out.
+
 ### Estonia (`ee`)
 
 The whole country as one region, clipped to a ring of the country plus 15 km (`[21.55, 57.36,

@@ -369,6 +369,17 @@ these. The timetables are checked only by counts and reach (30 minutes from Bell
 estimates; five feeds timed at one made-up speed were left out. Tijuana, Puebla and Ecatepec have no
 timetable at all.
 
+## Chile (unmeasured)
+
+Built 2026-12-10. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `cl` road profile (`pipeline/hah/roads/profiles.py`):
+autopistas 120, trunk 100, open roads 100, built-up 50, city avenues 60 to 70, residential 40;
+implied limits `CL:urban`, `CL:rural`, `CL:motorway`, `CL:trunk`. No tuning file; Santiago's traffic
+is surely slower than these. The timetables are checked only by counts and reach (`DATA.md`,
+"Chile"). The regions' city buses are 2025's timetables read a year on (their files ended on
+2025-12-31); Rancagua, Talca, La Serena–Coquimbo and Arica have no timetable at all, and no
+regional train has one.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

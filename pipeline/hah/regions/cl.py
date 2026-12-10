@@ -33,7 +33,8 @@ session that added it, for the owner to check.
   Temuco, Antofagasta, Iquique, Puerto Montt …), whose files ended on 2025-12-31: read on the same
   weekday a year before (``DTPR_FEEDS``). FlixBus's coaches. Missing: Rancagua, Talca, La
   Serena-Coquimbo, Arica, and every regional train (``docs/DATA-SOURCES.md``).
-- Homes: see ``LISTINGS`` and ``HOME_LINKS``.
+- Homes: Goplaceit on the map (its map list by box), Portal Inmobiliario after it (through a
+  Chilean proxy); Portal Inmobiliario's map view by box in links (``HOME_LINKS``).
 """
 
 from __future__ import annotations
@@ -267,9 +268,23 @@ def feeds() -> list[Feed]:
 
 
 # ---- homes -----------------------------------------------------------------------------------------
+# Homes (docs/DATA-SOURCES.md, "Chile"). On the map: Goplaceit's map list by the cell's box (each home's
+# own point), then Portal Inmobiliario's map view through a Chilean IP (Mercado Libre's captcha wall
+# stops most requests) (``listings/hah_listings/adapters/``). No Chilean portal takes a drawn area in a
+# link: Portal Inmobiliario's map view takes a box (Mercado Libre's scheme; checked 2026-12-10 through
+# the proxy: a Providencia box, "100 de 417 inmuebles en esta área", every one inside it). A person's
+# own browser passes its wall.
+PORTAL_INMOBILIARIO = ("https://www.portalinmobiliario.com/{channel}/{kind}/_DisplayType_M_item*location_lat:{{south}}*{{north}},"
+                       "lon:{{west}}*{{east}}")
 PORTALS: list[str] = []
-HOME_LINKS: list[dict] = []
-LISTINGS: dict | None = None
+HOME_LINKS = [
+    {"name": "Portal Inmobiliario: flats to rent", "url": PORTAL_INMOBILIARIO.format(channel="arriendo", kind="departamento"),
+     "shape": "box"},
+    {"name": "Portal Inmobiliario: flats for sale", "url": PORTAL_INMOBILIARIO.format(channel="venta", kind="departamento"),
+     "shape": "box"},
+    {"name": "Portal Inmobiliario: houses for sale", "url": PORTAL_INMOBILIARIO.format(channel="venta", kind="casa"), "shape": "box"},
+]
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "goplaceit"}
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
