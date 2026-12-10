@@ -62,6 +62,9 @@ def test_region_config():
     assert c.osm[0].url == "https://download.geofabrik.de/south-america/brazil-latest.osm.pbf"
     assert c.basemap_outline == ("BRA", (-74.2, -34.0, -34.5, 5.5)) and c.basemap_bands == (12, 13)
     assert c.listings["source"] == "quintoandar" and c.listings["channels"] == ["rent", "buy"]
+    assert c.portals == [] and [h["shape"] for h in c.home_links] == ["box", "box", "box"]
+    assert c.home_links[0]["url"] == "https://www.zapimoveis.com.br/aluguel/?transacao=aluguel&viewport={east},{north}%7C{west},{south}"
+    assert "/venda/?transacao=venda" in c.home_links[1]["url"]
 
 
 def test_module_exposes_the_build_steps():

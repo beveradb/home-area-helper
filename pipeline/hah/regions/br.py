@@ -26,6 +26,8 @@ session that added it, for the owner to check.
   ``language="pt"`` with Brazil's forms (``app/src/geocode.ts``).
 - Postcodes (CEP): eight digits written "01310-100", each at the middle of its CNEFE addresses
   (GeoNames has only one "-000" code per town); the first five digits also find the area.
+- Homes: QuintoAndar on the map (its box search, keyless), ZAP Imóveis after it (through a Brazilian
+  proxy); ZAP's and VivaReal's map views in box links (``HOME_LINKS``).
 - Timetables (session): every keyless schedule feed found (``FEEDS``). Several clocks:
   ``timezone=None``, each feed on its own. **Read for Tuesday 2026-12-15** (``TRANSIT_DATE``):
   Belo Horizonte's and Curitiba's files end on 2026-12-31.
@@ -154,8 +156,18 @@ def feeds() -> list[Feed]:
 
 
 # ---- homes -----------------------------------------------------------------------------------------
+# Homes (docs/DATA-SOURCES.md, "Brazil"). On the map: QuintoAndar's own box search (keyless, rent and sale,
+# strongest in the big cities), then ZAP Imóveis' (Grupo OLX's API, through a Brazilian proxy) where QuintoAndar
+# refuses (``listings/hah_listings/adapters/``). No Brazilian portal takes a drawn area in a link; ZAP's and
+# VivaReal's search pages take a box (``viewport``: checked 2026-12-10 through the proxy, 30 of 30 inside).
+ZAP = "https://www.zapimoveis.com.br/{channel}/?transacao={channel}&viewport={{east}},{{north}}%7C{{west}},{{south}}"
 PORTALS: list[str] = []
-HOME_LINKS: list[dict] = []
+HOME_LINKS = [
+    {"name": "ZAP Imóveis: homes to rent", "url": ZAP.format(channel="aluguel"), "shape": "box"},
+    {"name": "ZAP Imóveis: homes for sale", "url": ZAP.format(channel="venda"), "shape": "box"},
+    {"name": "VivaReal: homes to rent", "url": "https://www.vivareal.com.br/aluguel/?transacao=aluguel&viewport={east},{north}%7C{west},{south}",
+     "shape": "box"},
+]
 LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "quintoandar"}
 
 ATTRIBUTION = [
