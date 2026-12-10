@@ -127,6 +127,12 @@ FEEDS = [
     # São Paulo: SPTrans's buses, with the Metrô's and CPTM's lines (frequency-based; to 2027-07-01)
     ("sptrans", "https://www.sptrans.com.br/umbraco/Surface/PerfilDesenvolvedor/BaixarGTFS?memberName=sptrans",
      "SPTrans terms of use (open data)", "SPTrans (São Paulo; Metrô and CPTM lines included)", {}),
+    # São Paulo state's intercity and metropolitan buses (ARTESP, with EMTU's lines: Grande São Paulo, Campinas,
+    # Baixada Santista, Sorocaba…), the file of 2026-12-03 (to 2026-12-31; a new one every month or two on
+    # ARTESP's CKAN, under a new resource id: change the URL)
+    ("artesp", "https://dadosabertos.artesp.sp.gov.br/dataset/92e8bb31-df66-4700-ad9a-42a48f04fb7f/resource/"
+     "061f18c6-e294-42ca-92ce-52d3030ee12d/download/artesp_gtfs.zip", "CC BY (ARTESP open data)",
+     "ARTESP (São Paulo state; EMTU's metropolitan lines)", {}),
     # Rio de Janeiro: the city's buses and BRT (SMTR); the publisher's URL was 404 on 2026-12-08
     ("rio-smtr", f"{MDB}/mdb-3721/latest.zip", "not stated", "Secretaria Municipal de Transportes do Rio de Janeiro (SMTR)", {}),
     # Belo Horizonte: BHTRANS's buses and its supplementary lines (both end 2026-12-31)
@@ -146,6 +152,12 @@ FEEDS = [
     # Ceará's intercity buses (ARCE, to 2025-12-31)
     ("arce", f"{MDB}/mdb-2935/latest.zip", "not stated", "ARCE (Ceará intercity buses)", {"same_weekday": True}),
 ]
+#: left out (session): Natal's community feed (github.com/gustavo186/gtfs_onibus_natal, made from Moovit's data):
+#: its trips run at a median 40.6 km/h as the crow flies (a tenth over 74), estimated, not timetabled; Salvador's only
+#: files are an unofficial 2024 copy in a university's repository (no zip, no licence). No keyless feed found for
+#: Brasília, Campinas' city buses, Goiânia, Manaus, Belém, Salvador, Rio's metro, trains (SuperVia), VLT or ferries.
+LEFT_OUT = ("natal-community", "salvador-ufba")
+
 #: the day the timetables are read for: Belo Horizonte's and Curitiba's files end on 2026-12-31,
 #: and the step's own choice (a Tuesday clear of Christmas) is in January. ``HAH_TRANSIT_DATE`` wins.
 TRANSIT_DATE = "2026-12-15"
@@ -176,7 +188,7 @@ ATTRIBUTION = [
     {"text": "Economic hardship: homearea.info's own index from Fonte: IBGE, Censo Demográfico 2022 (sectors, income, "
              "literacy, homes)", "url": zones_br.IBGE_PAGE},
     {"text": "Addresses and postcodes: Fonte: IBGE, CNEFE, Censo 2022", "url": zones_br.IBGE_PAGE},
-    {"text": "Timetables: SPTrans, SMTR Rio, BHTRANS, URBS, Grande Recife, METROFOR, ETUFOR, EPTC, ARCE, via their "
+    {"text": "Timetables: SPTrans, ARTESP, SMTR Rio, BHTRANS, URBS, Grande Recife, METROFOR, ETUFOR, EPTC, ARCE, via their "
              "publishers and the Mobility Database", "url": "https://mobilitydatabase.org"},
     WALKABILITY_ATTRIBUTION,
 ]
