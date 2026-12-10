@@ -20,6 +20,9 @@ import requests
 
 log = logging.getLogger(__name__)
 
+# sources whose new download failed in this process: their cached copy is used from then on
+_refresh_failed: set[str] = set()
+
 USER_AGENT = "homearea.info data pipeline (+https://github.com/beveradb/home-area-helper)"
 
 
@@ -55,11 +58,13 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
     dest = cache_dir() / src.key
     if dest.exists() and dest.stat().st_size > 0 and not refresh:
         age_days = (time.time() - dest.stat().st_mtime) / 86400
-        if max_age_days is None or age_days <= max_age_days:
+        if max_age_days is None or age_days <= max_age_days or src.key in _refresh_failed:
             return dest
         try:
             return fetch(src, refresh=True, timeout=timeout)
         except Exception as e:  # noqa: BLE001 - any failure: the copy we have is better than none
+            # (once a run: a build asks for a feed twice, and a dead server costs minutes each time)
+            _refresh_failed.add(src.key)
             log.warning("%s: couldn't download it again (%s); using the copy from %.0f days ago", src.key, e, age_days)
             return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -93,4 +98,3 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
             ) from e
         raise
     return dest
-

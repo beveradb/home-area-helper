@@ -57,3 +57,41 @@ def test_an_agencys_own_feed_replaces_its_stale_catalogue_entry(tmp_path):
     cat.write_text(HEADER + "mdb-2261,gtfs,US,,active,Omaha Metro,,https://mirror/o.zip,,,41.14,41.35,-96.2,-95.8\n")
     feeds = {f.id: f for f in us_state.us_feeds([-104.1, 39.9, -95.3, 43.1], catalogue=cat)}  # Nebraska's box
     assert "mdb-2261" not in feeds and feeds["ometro"].same_weekday
+
+
+def test_a_feed_made_from_another_file_is_never_downloaded_again(tmp_path, monkeypatch):
+    # (EMT Madrid without frequencies is cached under the published file's URL: downloading that
+    # would put the published file in its place)
+    monkeypatch.setenv("HAH_CACHE", str(tmp_path))
+    made = tmp_path / "transit/es/emt-made.zip"
+    made.parent.mkdir(parents=True)
+    made.write_bytes(b"PKmade")
+    import os
+    import time
+
+    os.utime(made, (time.time() - 400 * 86400,) * 2)
+    from hah import sources
+
+    monkeypatch.setattr(sources.requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("downloaded")))
+    src = Source(key="transit/es/emt-made.zip", url="https://published/emt.zip", licence="", attribution="EMT")
+    assert transit._path(transit.Feed("emt", src)) == made
+
+
+def test_catalogue_and_publisher_feeds_are_refreshed(tmp_path):
+    cat = tmp_path / "feeds.csv"
+    cat.write_text(HEADER + "mdb-1,gtfs,US,,active,Some Transit,,https://mirror/1.zip,,,43.0,43.1,-88.0,-87.9\n")
+    feeds = us_state.us_feeds([-92.9, 42.5, -86.8, 47.1], catalogue=cat)
+    assert all(f.max_age_days == transit.FEED_MAX_AGE_DAYS for f in feeds)
+
+
+def test_a_zip_without_dates_gives_no_updated_date(tmp_path):
+    import zipfile
+
+    z = tmp_path / "f.zip"
+    make_feed(z)
+    rewritten = tmp_path / "g.zip"
+    with zipfile.ZipFile(z) as a, zipfile.ZipFile(rewritten, "w") as b:
+        for i in a.infolist():
+            b.writestr(zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0)), a.read(i))
+    got = transit._credit(transit.Feed("t", Source(key="x", url="u", licence="", attribution="T"), credit="S."), rewritten)
+    assert got == {"credit": "S.", "validTo": "2027-12-31"}

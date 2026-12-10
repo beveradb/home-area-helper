@@ -128,8 +128,10 @@ Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project
 
 ## Refreshing data (monthly is plenty)
 
-In the cloud (`hah cloud`, below). Timetables refresh themselves: a cached GTFS feed or catalogue
-older than 7 days is downloaded again by the build. Everything else is read as cached. A fresh
+In the cloud (`hah cloud`, below). Feeds from the Mobility Database catalogue (every US state's,
+and Canada's) and the US agencies' own refresh themselves: a cached copy older than 7 days is
+downloaded again by the build. Other regions' timetables are read as cached: delete them in the
+builder's copy to refresh, as for OSM. Everything else is read as cached. A fresh
 OSM extract is a delete in the builder's copy of the cache, then a build:
 
 ```bash

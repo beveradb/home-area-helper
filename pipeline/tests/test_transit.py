@@ -352,3 +352,15 @@ def test_untimed_stops_are_timed_by_distance_and_the_ends_dropped(tmp_path):
     f = transit.read_feed(feed, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
     got = sorted(zip(f["dep_stop"], f["arr_stop"], f["dep"].tolist(), f["arr"].tolist(), strict=True))
     assert got == [("S1", "S4", 8 * 3600, 8 * 3600 + 300), ("S4", "S2", 8 * 3600 + 300, 8 * 3600 + 1200)]
+
+
+def test_an_untimed_stop_uses_distance_only_when_its_timed_neighbours_both_have_one(tmp_path):
+    # B, the timed stop before C, has no distance: C is timed by its place (halfway, 08:01:40...),
+    # not by A's distance two stops back
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence,shape_dist_traveled\n"
+             "B1,08:00:00,08:00:00,S1,1,0\nB1,08:01:40,08:01:40,S2,2,\nB1,,,S4,3,150\nB1,08:03:20,08:03:20,S3,4,200\n")
+    feed = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "trips.txt": "route_id,service_id,trip_id\nRB,WK,B1\n",
+                                                 "frequencies.txt": ""})
+    f = transit.read_feed(feed, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    at_s4 = [d for s, d in zip(f["dep_stop"], f["dep"].tolist(), strict=True) if s == "S4"]
+    assert at_s4 == [8 * 3600 + 150]

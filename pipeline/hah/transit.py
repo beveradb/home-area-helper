@@ -46,18 +46,18 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from .roads.tiles import lonlat_to_tile
-from .sources import Source
-from .sources import fetch as fetch_source
+from .sources import Source, fetch
 
 log = logging.getLogger(__name__)
 
-# a feed's cached copy is downloaded again when older than this: agencies replace their file in
-# place every few weeks, and a build must read the current one (sources.fetch, max_age_days)
+# how old a feed's cached copy may be before it is downloaded again, for a feed that says it can be
+# (``Feed.max_age_days``): agencies replace their file in place every few weeks
 FEED_MAX_AGE_DAYS = 7
 
 
-def fetch(src: Source) -> Path:
-    return fetch_source(src, max_age_days=FEED_MAX_AGE_DAYS)
+def _path(feed: Feed) -> Path:
+    """The feed's file: downloaded again when older than its ``max_age_days`` (when it has one)."""
+    return fetch(feed.source) if feed.max_age_days is None else fetch(feed.source, max_age_days=feed.max_age_days)
 
 # Connection categories (u8 in the tiles). The engine's modes are sets of these (MODE_CATEGORIES).
 BUS, COACH, RAIL, METRO, TRAM, FERRY, OTHER = 1, 2, 3, 4, 5, 6, 7
@@ -134,6 +134,11 @@ class Feed:
     # operated by MTS or MCTS"). Such a feed is always named in the app's credits, with the date its
     # file was last updated and the date its service runs to (manifest._feed_credits).
     credit: str | None = None
+    # Download the feed again when the cached copy is older than this many days (sources.fetch).
+    # None: read as cached. Only for a feed whose Source URL is the file itself: a feed made from
+    # another file (Victoria's inner zips, EMT Madrid without frequencies, Hong Kong's trams) is
+    # cached under its parent's URL, and downloading that would put the parent in its place.
+    max_age_days: float | None = None
 
 
 @dataclass
@@ -198,10 +203,18 @@ def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ran
 def _credit(feed: Feed, path: Path) -> dict:
     """What a feed's terms ask the app to show beside its name: the statement, the day its file was
     last updated (its newest member, as the publisher wrote it) and the last day its service runs."""
-    with zipfile.ZipFile(path) as z:
-        updated = max(dt.date(*i.date_time[:3]) for i in z.infolist())
-    dates = feed_dates(path, calendar_dates=True)
-    return {"credit": feed.credit, "updated": updated.isoformat(), **({"validTo": dates[1].isoformat()} if dates else {})}
+    out: dict = {"credit": feed.credit}
+    try:
+        with zipfile.ZipFile(path) as z:
+            # (a zip written without dates says 1980: no date, then)
+            stamps = [dt.date(*i.date_time[:3]) for i in z.infolist() if i.date_time[0] >= 2000]
+        if stamps:
+            out["updated"] = max(stamps).isoformat()
+        if dates := feed_dates(path, calendar_dates=True):
+            out["validTo"] = dates[1].isoformat()
+    except Exception as e:  # noqa: BLE001 - the statement is still shown; the dates are only missing
+        log.warning("transit feed %s: no dates for its credit line (%s)", feed.id, e)
+    return out
 
 
 def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date, dt.date] | None:
@@ -347,16 +360,17 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
             WITH n AS (SELECT *, row_number() OVER (PARTITION BY trip_id ORDER BY seq) i FROM st0),
             w AS (SELECT *,
                 last_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER before pi,
-                last_value(CASE WHEN a IS NOT NULL THEN x END IGNORE NULLS) OVER before px,
+                -- (the distance of that same timed stop: NaN when it has none, not an earlier one's)
+                last_value(CASE WHEN a IS NOT NULL THEN coalesce(x, 'NaN'::DOUBLE) END IGNORE NULLS) OVER before px,
                 last_value(d IGNORE NULLS) OVER before pd,
                 first_value(CASE WHEN a IS NOT NULL THEN i END IGNORE NULLS) OVER after ni,
-                first_value(CASE WHEN a IS NOT NULL THEN x END IGNORE NULLS) OVER after nx,
+                first_value(CASE WHEN a IS NOT NULL THEN coalesce(x, 'NaN'::DOUBLE) END IGNORE NULLS) OVER after nx,
                 first_value(a IGNORE NULLS) OVER after na
-              FROM n WINDOW before AS (PARTITION BY trip_id ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
-                            after AS (PARTITION BY trip_id ORDER BY seq ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)),
+              FROM n WINDOW before AS (PARTITION BY trip_id ORDER BY i ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+                            after AS (PARTITION BY trip_id ORDER BY i ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)),
             t AS (SELECT *, CASE WHEN a IS NOT NULL THEN NULL
-                     WHEN x IS NOT NULL AND px IS NOT NULL AND nx IS NOT NULL AND nx > px THEN least(greatest((x - px) / (nx - px), 0), 1)
-                     ELSE (i - pi)::DOUBLE / (ni - pi) END f FROM w)
+                     WHEN x IS NOT NULL AND NOT isnan(px) AND NOT isnan(nx) AND nx > px THEN least(greatest((x - px) / (nx - px), 0), 1)
+                     ELSE least(greatest((i - pi)::DOUBLE / (ni - pi), 0), 1) END f FROM w)
             SELECT trip_id, seq, stop_id,
                    coalesce(a, CAST(round(pd + (na - pd) * f) AS INTEGER)) a, coalesce(d, CAST(round(pd + (na - pd) * f) AS INTEGER)) d,
                    no_board, no_alight
@@ -427,7 +441,8 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
     for feed in feeds:
         read_on = date
         try:
-            path = fetch(feed.source)
+            path = _path(feed)
+            credit = _credit(feed, path) if feed.credit else {}
             if feed.same_weekday and (r := feed_dates(path, calendar_dates=True)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
@@ -481,7 +496,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence, "url": feed.source.url,
                          "connections": n_conn, "stops": feed_stops, "categories": counts,
                          **({"readOn": read_on.isoformat()} if read_on != date else {}),
-                         **(_credit(feed, path) if feed.credit else {})})
+                         **credit})
     tt.stop_lon = np.array(lons, dtype=np.float64)
     tt.stop_lat = np.array(lats, dtype=np.float64)
     tt.dep_stop = np.concatenate(cols["dep_stop"]) if cols["dep_stop"] else np.zeros(0, np.uint32)
@@ -582,7 +597,7 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
             if f.same_weekday:  # read on a day inside its own dates, whatever the date
                 continue
             try:
-                r = feed_dates(fetch(f.source))
+                r = feed_dates(_path(f))
             except Exception as e:  # noqa: BLE001 - reported again, and skipped, when the feed is read
                 log.warning("transit feed %s: no dates (%s)", f.id, e)
                 continue

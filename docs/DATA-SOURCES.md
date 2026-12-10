@@ -1325,10 +1325,13 @@ state has nothing, as possible" (agency figures, city point feeds, records reque
 
 In use since 2026-12-06 (`pipeline/hah/transit.py`; how: `ADDING-A-REGION.md` §6). Every feed is
 read for one Tuesday morning (connections arriving by 09:00, leaving after 07:00); feeds are
-cached under `transit/<region>/` in the data cache. A cached feed (and the Mobility Database
-catalogue) older than 7 days is downloaded again at the next build, falling back to the cached
-copy if that fails (`fetch(..., max_age_days=)`, since 2026-12-09: before then a feed was read
-as first downloaded, forever, and Tulsa's build had no buses although its feed was current). Andrew's decision (2026-12-06): the address
+cached under `transit/<region>/` in the data cache. The Mobility Database catalogue and every
+feed taken from it (with the US agencies' own feeds and Flix's) is downloaded again when the
+cached copy is older than 7 days, falling back to the cached copy if that fails (`Feed.max_age_days`,
+since 2026-12-09: before then a feed was read as first downloaded, forever, and Tulsa's build had
+no buses although its feed was current). Other regions' feeds are still read as cached: some are
+made from another file and cached under its URL (Victoria, EMT Madrid, Hong Kong's trams), and
+Luxembourg's URL is an API page; each needs its own way to refresh. Andrew's decision (2026-12-06): the address
 rule applies to timetables (any publicly reachable feed, terms recorded, credited; no logins or
 getting round blocks).
 

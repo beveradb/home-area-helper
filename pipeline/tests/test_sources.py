@@ -71,3 +71,18 @@ def test_when_the_new_download_fails_the_old_copy_is_used(cached, monkeypatch):
     monkeypatch.setattr(sources.requests, "get", down)
     assert fetch(SRC, max_age_days=7) == dest
     assert dest.read_bytes() == b"PKold"
+
+
+def test_a_failed_download_is_tried_once_a_run(cached, monkeypatch):
+    dest = cached(30)
+    calls = []
+
+    def down(*_a, **_k):
+        calls.append(1)
+        raise requests.ConnectionError("down")
+
+    monkeypatch.setattr(sources, "_refresh_failed", set())
+    monkeypatch.setattr(sources.requests, "get", down)
+    assert fetch(SRC, max_age_days=7) == dest
+    assert fetch(SRC, max_age_days=7) == dest
+    assert len(calls) == 1

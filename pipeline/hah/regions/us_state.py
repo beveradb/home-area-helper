@@ -83,26 +83,27 @@ PUBLISHER_FEEDS: list[PublisherFeed] = [
     PublisherFeed("mcts", "https://kamino.mcts.org/gtfs/google_transit.zip", (-88.15, 42.84, -87.8, 43.2),
                   "Milwaukee County Transit System",
                   "MCTS developer terms (https://www.ridemcts.com/policies/developer-terms): revocable licence to redistribute",
-                  credit="homearea.info is not sponsored or operated by MTS or MCTS."),
-    PublisherFeed("indygo", "https://realtime.indygo.net/InfoPoint/gtfs-zip.ashx", (-86.35, 39.6, -85.95, 39.95), "IndyGo"),  # to 2027-02-13
+                  credit="homearea.info is not sponsored or operated by MTS or MCTS.", replaces=("mdb-2127", "mdb-1318")),
+    PublisherFeed("indygo", "https://realtime.indygo.net/InfoPoint/gtfs-zip.ashx", (-86.35, 39.6, -85.95, 39.95), "IndyGo", replaces=("mdb-1237", "ntd-50050")),  # to 2027-02-13
     PublisherFeed("suntran", "https://GTFS-RT.suntran.com/TMGTFSRealTimeWebService/Static/SunTranGTFS.zip",
-                  (-111.15, 32.0, -110.7, 32.45), "Sun Tran (Tucson)"),  # to 2027-02-13
+                  (-111.15, 32.0, -110.7, 32.45), "Sun Tran (Tucson)", replaces=("mdb-2354",)),  # to 2027-02-13
     PublisherFeed("psta", "https://psta.net/latest/google_transit.zip", (-82.9, 27.6, -82.6, 28.2),
-                  "Pinellas Suncoast Transit Authority"),  # to 2027-06-05
+                  "Pinellas Suncoast Transit Authority", replaces=("mdb-326",)),  # to 2027-06-05
     PublisherFeed("rrmetro", "https://gtfs.rrmetro.cadavl.com/RRMETRO/GTFS/GTFS_RRMETRO.zip", (-92.5, 34.6, -92.1, 34.9),
-                  "Rock Region METRO"),  # to 2027-03-18
+                  "Rock Region METRO", replaces=("mdb-2264",)),  # to 2027-03-18
     PublisherFeed("wrta", "https://gtfs.wrta.cadavl.com/WRTA/GTFS/GTFS_WRTA.zip", (-72.1, 42.0, -71.5, 42.5),
-                  "Worcester Regional Transit Authority"),  # to 2027-03-09
-    PublisherFeed("gta", "https://trackmygta.com/gtfs", (-79.95, 35.95, -79.65, 36.2), "Greensboro Transit Agency"),
+                  "Worcester Regional Transit Authority", replaces=("mdb-432",)),  # to 2027-03-09
+    PublisherFeed("gta", "https://trackmygta.com/gtfs", (-79.95, 35.95, -79.65, 36.2), "Greensboro Transit Agency",
+                  replaces=("mdb-615",)),
     # (its server timed out from the Mac on 2026-12-09: a build that can't read it skips it and
     # says so in transit-meta.json)
     PublisherFeed("fax", "https://gis4u.fresno.gov/downloads/zip/fax_gtfs.zip", (-119.95, 36.65, -119.6, 36.95),
-                  "Fresno Area Express"),
+                  "Fresno Area Express", replaces=("mdb-90",)),
     # Stale at the publisher too, on 2026-12-09: read on the nearest Tuesday inside their dates
     PublisherFeed("marta", "https://itsmarta.com/google_transit_feed/google_transit.zip", (-84.67, 33.43, -84.08, 34.11),
-                  "MARTA", same_weekday=True),  # 2026-08-22 to 2026-12-11
+                  "MARTA", same_weekday=True, replaces=("mdb-368",)),  # 2026-08-22 to 2026-12-11
     PublisherFeed("mmt", "https://coloradosprings.gov/document/googletransit.zip", (-104.93, 38.72, -104.7, 39.0),
-                  "Mountain Metro Transit (Colorado Springs)", same_weekday=True),  # to 2026-10-24
+                  "Mountain Metro Transit (Colorado Springs)", same_weekday=True, replaces=("mdb-2356",)),  # to 2026-10-24
     PublisherFeed("ometro", "https://www.ometro.com/wp-content/uploads/GTFSRT/google_transit.zip",
                   (-96.2, 41.14, -95.8, 41.35), "Omaha Metro", same_weekday=True, replaces=("mdb-2261",)),  # to 2026-12-12
 ]
@@ -113,10 +114,10 @@ def us_feeds(bbox: list[float], catalogue: Path | None = None) -> list:
     covers the country), each read from the database's mirror; and Flix's own US feed."""
     import csv
 
-    from ..transit import Feed
+    from ..transit import FEED_MAX_AGE_DAYS, Feed
 
     w, s, e, n = bbox
-    rows = csv.DictReader(open(catalogue or fetch(MOBILITY_CATALOGUE, max_age_days=7), newline="", encoding="utf-8"))
+    rows = csv.DictReader(open(catalogue or fetch(MOBILITY_CATALOGUE, max_age_days=FEED_MAX_AGE_DAYS), newline="", encoding="utf-8"))
     feeds = []
     for r in rows:
         if r["data_type"] != "gtfs" or r["location.country_code"] != "US" or r["redirect.id"]:
@@ -138,15 +139,15 @@ def us_feeds(bbox: list[float], catalogue: Path | None = None) -> list:
         name = r["provider"].split(",")[0].strip() + (f" ({r['name']})" if r["name"] else "")
         feeds.append(Feed(r["id"], Source(key=f"transit/us/{r['id']}.zip", url=url,
                                           licence=r["urls.license"] or "not stated",
-                                          attribution=name)))
+                                          attribution=name), max_age_days=FEED_MAX_AGE_DAYS))
     replaced = {r for p in PUBLISHER_FEEDS for r in p.replaces}
     feeds = [f for f in feeds if f.id not in replaced]
     for p in PUBLISHER_FEEDS:
         fw, fs, fe, fn = p.box
         if not (fw > e or fe < w or fs > n or fn < s):
             feeds.append(Feed(p.id, Source(key=f"transit/us/{p.id}.zip", url=p.url, licence=p.licence, attribution=p.name),
-                              credit=p.credit, same_weekday=p.same_weekday))
-    feeds.append(Feed("flix-us", FLIX_US, coach=True))
+                              credit=p.credit, same_weekday=p.same_weekday, max_age_days=FEED_MAX_AGE_DAYS))
+    feeds.append(Feed("flix-us", FLIX_US, coach=True, max_age_days=FEED_MAX_AGE_DAYS))
     return feeds
 
 ZCTA_GAZETTEER = Source(
