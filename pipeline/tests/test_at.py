@@ -104,8 +104,10 @@ def test_with_an_account_the_verbuende_files_are_read_on_a_day_of_their_year(cac
     assert len(paths) == len(at.MVO_DATASETS) and all(p.read_bytes().startswith(b"PK") for p in paths)
     assert logins[0][1]["grant_type"] == "password" and logins[0][1]["client_id"] == "dbp-public-ui"
     assert {a for _, a in asked} == {"Bearer tok"}
+    # a token lasts five minutes: a fresh one for each file
+    assert len(logins) == len(at.MVO_DATASETS)
     # cached: no second login
-    at.mvo_download(("someone@example.com", "pw"), post=lambda *_: pytest.fail("logged in again"), get=get)
+    at.mvo_download(("someone@example.com", "pw"), post=lambda *_: pytest.fail("logged in with every file cached"), get=get)
     # a licence not yet accepted says so
     for p in paths:
         p.unlink()

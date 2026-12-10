@@ -262,15 +262,18 @@ def mvo_download(account: tuple[str, str], *, post=None, get=None, year: int = M
     wanted = [(ds, cache_dir() / mvo_source(ds, year).key) for ds in MVO_DATASETS]
     if all(p.exists() and p.stat().st_size > 0 for _, p in wanted):
         return [p for _, p in wanted]
-    r = post(MVO_TOKEN, {"client_id": MVO_CLIENT, "grant_type": "password", "username": account[0], "password": account[1]})
-    if getattr(r, "status_code", 200) != 200:
-        raise RuntimeError(f"data.mobilitaetsverbuende.at refused the login (HTTP {r.status_code}): check MOBILITAETSVERBUENDE_EMAIL and MOBILITAETSVERBUENDE_PASSWORD")
-    headers = {"Authorization": f"Bearer {r.json()['access_token']}", "Accept": "application/zip", "User-Agent": USER_AGENT}
+    def login() -> dict:
+        # a token lasts five minutes (expires_in 300): one login per file, or a big file runs the next one out
+        r = post(MVO_TOKEN, {"client_id": MVO_CLIENT, "grant_type": "password", "username": account[0], "password": account[1]})
+        if getattr(r, "status_code", 200) != 200:
+            raise RuntimeError(f"data.mobilitaetsverbuende.at refused the login (HTTP {r.status_code}): check MOBILITAETSVERBUENDE_EMAIL and MOBILITAETSVERBUENDE_PASSWORD")
+        return {"Authorization": f"Bearer {r.json()['access_token']}", "Accept": "application/zip", "User-Agent": USER_AGENT}
+
     for ds, dest in wanted:
         if dest.exists() and dest.stat().st_size > 0:
             continue
-        resp = get(mvo_source(ds, year).url, headers)
-        if resp.status_code in (401, 403):
+        resp = get(mvo_source(ds, year).url, login())
+        if resp.status_code in (401, 403, 451):
             raise RuntimeError(f"data set {ds}: HTTP {resp.status_code}: accept the data licence once in the platform's web page "
                                "(data.mobilitaetsverbuende.at, signed in)")
         if resp.status_code != 200:
