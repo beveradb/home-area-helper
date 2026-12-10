@@ -19,6 +19,8 @@ export interface Finding {
   message: string;
   /** set when a warning was accepted, with the reason given */
   accepted?: string;
+  /** `transit-region`: the cities that fell short. It is accepted when each one's own warning is */
+  short?: string[];
   /** in the engine-PR baseline (plausible/baseline.json): a data problem already known, so not the change's */
   known?: boolean;
 }
@@ -293,6 +295,7 @@ export function regionFindings(towns: TownMeasure[], transitModes: string[]): Fi
         id: cities.length ? "transit-region" : "transit-towns",
         level: cities.length ? "FAIL" : "WARN",
         message: `public transport beats walking ${bar}× in ${good.length} of the region's ${pool.length} ${what} (${list}): the timetables are missing service (the service day? a big feed missing?)`,
+        short: pool.filter((t) => !good.includes(t)).map((t) => t.town.name),
       });
     else if (pool.length) out.push({ id: "transit-region", level: "PASS", message: `public transport beats walking ${bar}× in ${good.length} of ${pool.length} ${what}` });
   }
@@ -347,14 +350,22 @@ export function peerFindings(region: string, mine: PeerRow[], others: PeerRow[])
 }
 
 /**
- * Accepted warnings: `rule` (every town) or `rule@Town`, with a reason. A FAIL can't be accepted.
+ * Accepted warnings: `rule` (every town) or `rule@Town`, with a reason. A FAIL can't be accepted,
+ * with one exception: `transit-region`, once every city it names as short has its own
+ * `transit-beats-walk` warning accepted. A region of two big cities, one with a current timetable
+ * and little service (Fort Wayne, Columbus GA: checked 2026-12-10), could otherwise never publish;
+ * a city nobody has looked at still fails it.
  * Returns the findings with `accepted` set where it applies.
  */
 export function applyAccepted(findings: Finding[], accepted: Record<string, string>): Finding[] {
+  const reasonFor = (id: string) => accepted[id] ?? accepted[id.split("@")[0]];
   return findings.map((f) => {
+    if (f.level === "FAIL" && f.id === "transit-region" && f.short?.length) {
+      const reasons = f.short.map((town) => reasonFor(`transit-beats-walk@${town}`));
+      return reasons.every(Boolean) ? { ...f, accepted: `each city short of it accepted: ${f.short.map((t, i) => `${t} (${reasons[i]})`).join("; ")}` } : f;
+    }
     if (f.level !== "WARN") return f;
-    const rule = f.id.split("@")[0];
-    const reason = accepted[f.id] ?? accepted[rule];
+    const reason = reasonFor(f.id);
     return reason ? { ...f, accepted: reason } : f;
   });
 }
@@ -371,7 +382,8 @@ export function markKnown(findings: Finding[], known: string[]): Finding[] {
 
 /** What stops a publish or a merge: a FAIL, or a warning nobody accepted (and not a known one). */
 export function blocking(findings: Finding[]): Finding[] {
-  return findings.filter((f) => !f.known && (f.level === "FAIL" || (f.level === "WARN" && !f.accepted)));
+  // (a FAIL is accepted only as applyAccepted allows: transit-region, city by city)
+  return findings.filter((f) => !f.known && (f.level === "FAIL" || f.level === "WARN") && !f.accepted);
 }
 
 /** The sanity sheet: one page a session reads before calling a region done. */
