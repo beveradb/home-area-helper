@@ -76,6 +76,8 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
                     "rue avenue boulevard chemin impasse place cours route passage ruelle sentier allee esplanade faubourg "
                     "via viale vicolo piazza strada corso salita contrada piazzetta "
                     "veia voa plazza streda".split()),
+    # Austria: as German, with Vienna's kinds of street ("Linke Wienzeile", "Rossauer Lände")
+    "at": frozenset("strasse str weg gasse allee platz ring zeile steig stiege kai lande gurtel promenade damm ufer pfad".split()),
     # Estonian: the kind after the name ("Kadaka tee", "Narva mnt", "Sõpruse pst"), as folded; never the
     # word a street is filed under. (OpenStreetMap leaves "tänav" off: "Pikk", not "Pikk tänav".)
     "et": frozenset("tee mnt maantee pst puiestee tn tanav poik plats valjak allee aiandusuhistu".split()),

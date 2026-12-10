@@ -123,6 +123,9 @@ DRIVE_DEFAULTS_KMH = {
     # Hong Kong: 50 wherever unsigned (urban and rural alike); expressways are signed 70 to 110
     # (80 the commonest, so the default); trunk roads 70 or 50 (OSM wiki "Maxspeed", Hong Kong).
     "hk": _metric(80, 50, 50, 40) | {"trunk": 70, "primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 40},
+    # Austria: motorways 130, motorroads (Autostraßen, mostly trunk) 100, open roads 100, built-up
+    # 50 (30 in the many signed zones, tagged; OSM wiki "Default speed limits", 2026-12-09)
+    "at": _metric(130, 100, 50, 30) | {"trunk": 95, "primary": 85, "secondary": 75, "tertiary": 65, "unclassified": 55},
     # Estonia: no motorways in law; open roads 90, built-up 50, living streets 20 (OSM wiki "Default
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
@@ -148,6 +151,8 @@ IMPLIED_KMH = {
            "de:zone20": 20, "de:zone:20": 20, "de:living_street": 7, "de:walk": 7, "walk": 7, "de:bicycle_road": 30},
     "ch": {"ch:urban": 50, "ch:rural": 80, "ch:trunk": 100, "ch:motorway": 120, "ch:zone30": 30, "ch:zone:30": 30,
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
+    "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
+           "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},

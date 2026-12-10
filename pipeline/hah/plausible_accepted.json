@@ -15,6 +15,9 @@
  "ch": {
   "measure-varies": "the Federal Tax Administration's income is one value per commune, as published: Zürich, Geneva, Basel and Bern are each one area, and the help text says so (as Germany's GISD)"
  },
+ "at": {
+  "measure-varies": "homearea.info's own index from Statistik Austria's commune table is one value per commune, Vienna one per district, as published: Graz, Linz, Salzburg and Innsbruck are each one area, and the help text says so (as Switzerland's and Germany's measures)"
+ },
  "mx": {
   "no-timetable@Tijuana": "no open timetable is published for Tijuana (Codeando México's hub and the Mobility Database have none, 2026-12-09): no stop within 5 km, so public transport there is walking only. Checked 2026-12-09",
   "peer-transitRatio@Tijuana": "the same gap: Tijuana has no open timetable (see no-timetable@Tijuana)",

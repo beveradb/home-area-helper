@@ -3893,6 +3893,123 @@ Untuned.
   Newhome and Comparis answered 403 to a plain fetch (research, 2026-12-08); not retried, since
   Flatfox gives homes on the map.
 
+### Austria (`at`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[9.29, 46.18,
+17.42, 49.21]`; `pipeline/hah/regions/at.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/at.md`; build report: `at-impl.md` beside it. Licences
+below were read on each publisher's own page.
+
+**The measure: homearea.info's own index of economic hardship per commune, Vienna by district
+(Statistik Austria, 2024).** Austria publishes no small-area index (checked again 2026-12-09:
+Statistik Austria's open-data catalogue, Stadt Wien's, data.gv.at). Everything finer than the
+commune is sold (the Zählsprengel packages and the 250 m grid; income on the grid €9,267.30 a
+package, for internal or scientific use), and Vienna publishes nothing socio-economic per
+Zählbezirk (only counts of buildings, dwellings and workplaces). So: Statistik Austria's
+"Gemeindeergebnisse der Abgestimmten Erwerbsstatistik und Arbeitsstättenzählung ab 2011"
+(`OGDEXT_AEST_GEMTAB_1.csv`, **CC BY 4.0**, register count of 31 October 2024): 2,115 units (2,092
+communes and Vienna's 23 districts), three measures standardised and averaged with equal weights
+(`index.combine`): the unemployment rate (`ALQ_15PLUS`), the share with tertiary education
+(`EDU_15_TER`) and the share with compulsory schooling only (`100 − EDU_15_SEK − EDU_15_TER`).
+Two more indicators from one measure each: education (compulsory only) and employment
+(unemployment). Left out: the employment rate (largely an age effect: students, early retirement),
+age shares, foreign nationals, household size and families. No protected characteristic is an
+ingredient; no caution. **No income:** none is open per commune (the wage-tax statistics are open
+per Land only). **One value per commune:** Graz, Linz, Salzburg and Innsbruck are each one area,
+and Vienna's districts hold 16,000 to 227,000 people; the help and coverage note say so, and
+`plausible_accepted.json` records it. **Validation:** Spearman **0.84** against Vienna's net
+income per employee by district (Stadt Wien, wage-tax statistics 2021, `vie-bez-biz-ecn-inc-sex-2002f.csv`,
+23 districts). Ten inner and western districts (Innere Stadt, Neubau, Josefstadt, Alsergrund,
+Währing, Mariahilf, Wieden, Hietzing, Döbling, Landstraße) rank in the least-hardship tenth of
+Austria; seven (Favoriten, Simmering, Brigittenau, Meidling, Floridsdorf, Rudolfsheim-Fünfhaus,
+Ottakring) in the most. Graz and Innsbruck rank 9, Salzburg 7, Linz 2 (unemployment 7.9%, and
+29% with compulsory schooling only). **Boundaries:** Statistik Austria's communes of 1
+January 2024 (`STATISTIK_AUSTRIA_GEM_20240101`, WFS, shapefile in EPSG:31287, CC BY 4.0): 2,115
+polygons with Vienna as its 23 districts, the same list as the 2024 figures (the 2025 layer has
+Söchau merged into Fürstenfeld; the 2026 layer has Vienna as one polygon).
+
+**Addresses: the Austrian address register** (BEV, "Adresse Relationale Tabellen –
+Stichtagsdaten", `data.bev.gv.at/download/Adressregister/Adresse_Relationale_Tabellen_Stichtagsdaten.zip`,
+118.5 MB, record date **1 October 2026**; BEV's own product page answers 403 to curl). Licence
+(the zip's `Licensing_Conditions.txt`): unlimited use, every release must quote "© Österreichisches
+Adressregister, data of the record date …" (CC BY 4.0 on data.gv.at). `ADRESSE.csv` (2,529,222
+rows) joined to `STRASSE.csv` (street names per commune: `GKZ` + `SKZ`) and `GEMEINDE.csv` (the
+town written is the commune's name, "Wien" for Vienna). Coordinates are in three Gauss-Krüger
+zones, named on each row (`EPSG` 31254, 31255, 31256): projected to WGS84 with pyproj on the
+builder (`make_addresses` in `regions/at.py`). The number is the first number and its letter
+("12a"; a range "16-18" is filed under 16); plot-number addresses ("GNR 1512", 17,553) are left
+out: **2,509,832 addresses** kept. A rural address is written on its locality ("Obertiefenbach
+9"), which the register files as the street: kept so. Held out for the search corpus: Dornbirn
+(80301; OSM numbers 11,791 doors there against 11,904 in the register) and Baden (30604):
+17,938 addresses.
+
+**Postcodes:** four digits before the town ("1070 Wien"), each at the middle of its addresses in
+the register. GeoNames' AT file (more codes: post office boxes, big recipients) is not needed.
+
+**Language:** `language="at"` (LANGUAGES in `app/src/geocode.ts`, LANGUAGE_GENERIC in `find.py`):
+German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", "Gürtel");
+"Str." and "…g." written out; a flat's parts after the number left out ("Neubaugasse 12/3/14",
+"Stiege 2", "Top 5", "Tür 7"); "A-1070" read as 1070.
+
+**Timetables (keyless only):**
+- **Wiener Linien and Wiener Lokalbahnen** (`wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip`,
+  rebuilt daily, about 99 MB; Stadt Wien OGD, CC BY 4.0): Vienna's U-Bahn, trams, city buses and
+  the Badner Bahn.
+- **ÖBB** (`static.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip`, 174 MB, files
+  inside a folder; data.oebb.at, CC BY 4.0): every train in Austria, S-Bahn included. **A file a
+  timetable year:** 2026's ends on 12 December 2026, and 2027's was not out on 2026-12-09 (404).
+  So the day is pinned to **Thursday 2026-12-10** (`TRANSIT_DATE`); change `OEBB_YEAR` and the
+  date when 2027's appears.
+- FlixBus's European feed as coaches.
+- **Used (since 2026-12-10): the Mobilitätsverbünde Österreich's data platform** (`data.mobilitaetsverbuende.at`,
+  "Datenlizenz Mobilitätsverbünde Österreich", an open licence, accepted once in its web page by
+  Andrew's account): GTFS per Verbund for the 2027 timetable year (VOR 125 MB, Steiermark 64 MB,
+  Tirol 72 MB, Oberösterreich 51 MB, Salzburg 24 MB, Kärnten 22 MB, Vorarlberg 18 MB, Linz AG
+  4.6 MB, and rail 172 MB; dataset list from its public API
+  `/api/public/v1/data-sets?tagFilterModeInclusive=true`). Downloads need a Keycloak token (realm
+  `dbp-public`, client `dbp-public-ui`, password grant) and the accepted licence (without it: HTTP
+  451). Andrew registered on 2026-12-10 (the sign-up has a reCAPTCHA); the account is
+  `MOBILITAETSVERBUENDE_EMAIL` / `MOBILITAETSVERBUENDE_PASSWORD` (`.envrc`, and the builder's
+  secrets). A token lasts five minutes, so the build logs in for each file (`mvo_download`). It
+  reads data sets 52–58, 66 and 69 on Tuesday 2027-01-12: **296,309 connections** (run
+  `20261210-185737-4442`): VOR 121,958 (Vienna's metro 8,397 and trams 25,934 among them),
+  Steiermark 43,106 (Graz's trams 4,712), Tirol 28,128, Salzburg 25,370, Oberösterreich 22,937,
+  Vorarlberg 21,983, Kärnten 14,350, Linz AG 10,343 (bus 6,691, tram 3,652), rail 8,074, FlixBus 60.
+  Without the account the build falls back to the keyless files (86,552 connections, no buses or
+  trams outside Vienna), which `hah plausible` fails (Linz). Transitland mirrors these files behind
+  its own API token; the Mobility Database holds no copy.
+- **The cities' own feeds (checked 2026-12-10, none keyless):** data.gv.at's catalogue holds GTFS
+  only for Wiener Linien and ÖBB. Linz AG Linien publishes line shapes and stops (GML, yearly, on
+  `data.linz.gv.at/katalog/linz_ag/linz_ag_linien/`) and a keyless trip-planner API (EFA XML,
+  "Elektronische Fahrplanauskunft … Sollzeit", CC BY 4.0), but no timetable file: its GTFS entry
+  points to the Verbünde's platform. Graz (Verbund Linie) offers a TRIAS service only after an
+  e-mailed agreement (`ogdtrias@verbundlinie.at`), with no redistribution of the access data.
+  Salzburg and Innsbruck (IVB): nothing found. The Mobility Database: Wiener Linien only (Bean
+  Shuttle deprecated, OVapi mis-tagged AT). Transitland: every Austrian feed is its mirror of the
+  Verbünde's files behind its own API token. So **the Verbünde's platform is the source** (above). A timetable could be rebuilt for Linz alone from the EFA
+  API's departure boards (about 1,000 stops), a sizeable converter: not attempted.
+
+**Roads:** Geofabrik's Austria extract; profile `at`: 50 in town, 100 outside, motorways 130
+(Autostraßen, mostly `trunk`, 100); `AT:urban`, `AT:rural`, `AT:motorway`, `AT:trunk`,
+`AT:zone:30` understood. Untuned.
+
+**Homes: willhaben on the map, and willhaben's nearest-first search in links.**
+- *On the map* (`listings/hah_listings/adapters/willhaben.py`): willhaben's own search pages,
+  sorted by distance from the drawn cell's middle (`sort=2&lat=…&lon=…`, the site's "in der
+  Nähe"), read from the page's `__NEXT_DATA__`; every advert carries its point. Up to two pages
+  of 100 flats and one of houses a lookup, cut to the ring. Probe (Stephansplatz, 2026-12-09):
+  22,110 flats to rent in Austria, the 200 nearest within 0.8 km; 44,657 flats for sale; 16,535
+  houses for sale; 1,555 houses to rent. Adverts on Vienna's stand-in point (by the cathedral,
+  for "somewhere in Vienna") and new-build projects are left out. **Terms:** willhaben's
+  `robots.txt` forbids automated access altogether ("It is expressively forbidden to use spiders,
+  search robots or other automatic methods"), and disallows price, size and keyword parameters;
+  under Andrew's standing yes (2026-12-08) it is used with strict limits: 150 lookups a day, 3
+  requests each, 4 s apart, 12 h cache, an Austrian proxy as fallback. Flagged for Andrew.
+- *Links* (`home_links`, shape `circle`): willhaben's flats to rent, flats for sale and houses for
+  sale, nearest the drawn area's middle first (`…?sort=2&lat={lat}&lon={lon}`). No Austrian portal
+  link carries a drawn shape or a box (willhaben searches by its own area ids; ImmoScout24.at's
+  `shapeId` and derStandard's map URLs not worked out).
+
 ### Portugal (`pt`)
 
 The mainland as one region, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88,
@@ -4261,7 +4378,7 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia and Mexico (2026-12-09). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4532,7 +4649,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
-| Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
@@ -4980,6 +5096,7 @@ What each region has today:
 | ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
 | ch | **Flatfox's public API** (documented, keyless): pins in the drawn area's box, then details (listings, `adapters/flatfox.py`, 2026-12-09); mostly rentals, thin for sale | not needed; Homegate, ImmoScout24.ch, Newhome and Comparis refused plain fetches (2026-12-08) | none that carry a shape | the fallback if Flatfox is down, with **Flatfox** box links to rent and for sale (checked headless, 2026-12-09) |
+| at | none found | **willhaben's own search pages**, nearest first from the cell's middle (`sort=2&lat&lon`; listings `willhaben`, 2026-12-09): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; an Austrian proxy as fallback. Its robots.txt forbids automated access (Andrew's standing yes; flagged). ImmoScout24.at, derStandard and immowelt.at answered plain fetches in research (not built) | none: no Austrian portal link carries a drawn area or a box | the fallback if the service fails, with **willhaben** links nearest the area's middle first (flats to rent, flats for sale, houses for sale) |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |

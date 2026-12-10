@@ -83,3 +83,16 @@ Austria.
 - `docs/research/2026-12-08-countries/{hk,pt,ch,ee,mx,at}-impl.md` (each build's report)
 - `docs/DATA-SOURCES.md`, `docs/DATA.md`, `docs/ACCURACY.md`, `docs/TESTING.md` ("Plausibility")
 - Previous: `docs/sessions/2026-Q4/2026-12-09-france-spain-germany.md`
+
+## Afterwards: Austria live (2026-12-10)
+Andrew registered on the Verbünde's platform; the licence was accepted in its web page (a
+Playwright window, signed in by him); the account went to the builder's secrets
+(`MOBILITAETSVERBUENDE_EMAIL`, `MOBILITAETSVERBUENDE_PASSWORD`). Two fixes on the way: the licence
+must be accepted before any download (HTTP 451), and a token lasts five minutes, so the build now
+logs in for each file (HTTP 401 on the second file otherwise). Run `20261210-185737-4442`: 296,309
+connections (Linz AG 10,343, Graz's trams 4,712), `hah validate` 26 checks passed, `hah plausible
+at` 0 blocking, 0 warnings. Published as `at/2026-12-10`.
+
+To push secrets from the Mac, both `.envrc` files are needed (the AWS keys are in the parent's, the
+account in the repo's): `cd pipeline && direnv exec ~/Projects/beveradb bash -c 'source ../.envrc &&
+uv run hah cloud secrets push NAME…'`.

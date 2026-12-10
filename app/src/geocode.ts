@@ -346,6 +346,22 @@ export function tidyPortuguese(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/**
+ * An Austrian address as the index has it: the flat's parts after the house number left out
+ * ("Neubaugasse 12/3/14", "Neubaugasse 12/Stiege 2/Top 5", "Hauptstraße 5, Top 3", "Tür 4"), and
+ * "A-1010" (the old country prefix) as the postcode alone. The number and its letter stay.
+ */
+const AUSTRIAN_DOOR = /(?<![\p{L}\d])(?:top|stiege|stg|tür|tuer|türe|whg|wohnung|stock|etage)\.?\s*\d{1,3}[a-z]?(?![\p{L}\d])/giu;
+export function tidyAustrian(text: string): string {
+  return text
+    .replace(/(?<![\p{L}\d])a\s?-\s?(\d{4})(?!\d)/giu, "$1") // "A-1010 Wien"
+    .replace(/(\d{1,4}\s?[a-z]?)(?:\s*\/\s*[\p{L}\d.]+(?:\s+\d{1,3}[a-z]?)?)+/giu, "$1") // "12/3/14", "12/Stiege 2/Top 5"
+    .replace(AUSTRIAN_DOOR, "")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -408,6 +424,18 @@ export const LANGUAGES: Record<string, Language> = {
   // Switzerland: German, French, Italian and Romansh street names in one country, the number after
   // the street in all of them ("Bahnhofstrasse 12", "Rue du Rhône 8", "Via Nassa 5"); Swiss German
   // writes "Strasse", never "Straße" (the two read the same once folded)
+  // Austria: German streets, mostly one word ("Neubaugasse", "Mariahilfer Straße"); Vienna's kinds
+  // too ("Zeile", "Kai", "Lände", "Gürtel"); the flat's parts after the number left out
+  at: {
+    numberAfter: true,
+    streetEnd: /(?:strasse|str|gasse|weg|platz|ring|allee|zeile|steig|stiege|kai|lande|gurtel|promenade|damm|ufer|pfad|siedlung|graben)$/,
+    shortForms: [
+      [/(\p{L})str\.?(?=[\s,\d]|$)/giu, "$1straße"],
+      [/(?<![\p{L}\p{N}])str\.?(?=[\s,\d]|$)/giu, "Straße"],
+      [/(\p{L}{2})g\.(?=\s*\d)/giu, "$1gasse"], // "Neubaug. 12"; only before a number: "Salzburg." and "Ing." stay
+    ],
+    tidy: (t) => tidyAustrian(t),
+  },
   ch: {
     numberAfter: true,
     streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|rain|halde|matte|acker|steig|quai|promenade|markt|damm|ufer|pfad)$/,

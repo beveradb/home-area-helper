@@ -1924,6 +1924,53 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
 
+## Austria (`at`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[9.29, 46.18, 17.42, 49.21]`;
+`pipeline/hah/regions/at.py`). Kilometres. Built on `hah cloud` (a small builder, on demand after
+two spot reclaims), 2026-12-09. Sources and licences: `DATA-SOURCES.md`, "Austria (`at`)"; the
+build report: `docs/research/2026-12-08-countries/at-impl.md`.
+
+- **Zones:** 2,115 communes, Vienna as its 23 districts (Statistik Austria, 1 January 2024).
+  Indicators `overall` (homearea.info's own hardship index: unemployment, tertiary education,
+  compulsory schooling only; Statistik Austria 2024), `education` and `employment`, ranked into
+  tenths (10 the least hardship). One value per commune. No caution.
+- **Roads, places, walkability:** Geofabrik `europe/austria`, speed profile `at` (50 in town, 100
+  outside, 130 on motorways; untuned). Admin levels 2, 4, 6 and 8: the Land is shown after a
+  place. Language `at`: the number after the street, Vienna's flat parts ("12/3/14", "Top 5")
+  left out.
+- **Addresses:** BEV's address register (record date 1 October 2026), projected from three
+  Gauss-Krüger zones on the builder (`at/at-addresses.csv`). Held out for the answer key:
+  Dornbirn and Baden.
+- **Postcodes:** four digits before the town ("1070 Wien"), each at the middle of its addresses.
+- **Timetables:** every Verbund's file and Austria's trains from the Mobilitätsverbünde's platform
+  (an account: `MOBILITAETSVERBUENDE_EMAIL`, `MOBILITAETSVERBUENDE_PASSWORD`), read on Tuesday
+  2027-01-12 (`regions/at.py`, `mvo_download`); FlixBus. Without the account: Wiener Linien and ÖBB
+  only (keyless), read on 2026-12-10.
+- **Basemap:** cut to Austria's outline.
+- **Homes:** willhaben on the site's map (rent and buy; listings `willhaben`) and willhaben links
+  nearest the drawn area's middle first.
+
+### Outputs (`pipeline/out/at`, run `20261209-215556-2f4d`, 2026-12-09)
+
+- Zones 9.0 MB (2,115); walkability 12.6 MB; basemap 340 MB (context to z7 27 MB, z8–13 313 MB);
+  846 MB served (19,216 files).
+- Geocode: 54,596 place names; 1,126,580 find rows; 191,596 street rows filed; 2,491,894 register
+  points read (17,938 held out); 2,232 postcodes.
+- Transit (run `20261210-185737-4442`): 296,309 connections on Tuesday 2027-01-12 (07:00–09:00):
+  bus 240,359, tram 36,549, rail 9,735, metro 8,412; 54,164 stops, 21,665 trips; no feed at zero,
+  every stop served on the day. (The keyless build of 2026-12-09: 86,552, Vienna and trains only.)
+- Step times on the builder: zones 35 s, roads 15 min, geocode 6 min, basemap 13 s, walkability
+  3.5 min, transit 2.7 min.
+
+### Search (2026-12-09)
+
+`app/corpus/search/at.jsonl`, 560 cases: 97.9% first right on the build (addresses in full 99%,
+with the town 97%, typed 99%; towns 98%, villages 96%, postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "St. Johann in Tirol" and "St.
+Johann im Pongau", "Neubaugasse 12/3/14, 1070 Wien" and "Mariahilfer Str. 45, Wien". "1070 Wien"
+puts Vienna first and the postcode second.
+
 ## Mexico (`mx`)
 
 The whole country, clipped to a ring of Mexico plus 15 km (`[-118.55, 14.38, -86.54, 32.88]`;

@@ -235,7 +235,8 @@
     "flatfox",
     "city24",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "willhaben"
    ],
    "tag": "types",
    "complete": true,
@@ -481,7 +482,8 @@
     "flatfox",
     "city24",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "willhaben"
    ],
    "field": "m2",
    "complete": true,
@@ -560,7 +562,8 @@
     "flatfox",
     "city24",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "willhaben"
    ],
    "field": "m2",
    "complete": true,
@@ -1395,7 +1398,8 @@
     "sreality",
     "propertypal",
     "boligportal",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1684,7 +1688,8 @@
     "boligsiden",
     "fotocasa",
     "flatfox",
-    "city24"
+    "city24",
+    "willhaben"
    ],
    "field": "daysOnMarket",
    "complete": true,
