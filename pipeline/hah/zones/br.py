@@ -57,7 +57,16 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from ..sources import Source, cache_dir, fetch
-from .index import HARDSHIP_LEVELS, Indicator, combine, deciles, geojson_features, index_meta, write_zones, zone_data
+from .index import (
+    HARDSHIP_LEVELS,
+    Indicator,
+    combine,
+    deciles,
+    geojson_features,
+    index_meta,
+    write_zones,
+    zone_data,
+)
 
 NATION = "br"
 CODE_KEY = "CD_SETOR"

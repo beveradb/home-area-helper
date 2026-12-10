@@ -50,6 +50,36 @@ describe("tidyPortuguese", () => {
   });
 });
 
+describe("Brazilian addresses (tidyPortuguese)", () => {
+  test("parts after a hyphen, the state's letters and the bairro", () => {
+    expect(tidyPortuguese("Rua Augusta, 123 - Consolação, São Paulo - SP, 01305-000")).toBe("Rua Augusta 123, São Paulo, 01305-000");
+    expect(tidyPortuguese("R. Cel. Oscar Porto 800 - Paraíso, São Paulo/SP")).toBe("Rua Coronel Oscar Porto 800, São Paulo");
+    expect(tidyPortuguese("Av. Atlântica, 1702 - Copacabana, Rio de Janeiro - RJ, 22021-001, Brasil")).toBe(
+      "Avenida Atlântica 1702, Rio de Janeiro, 22021-001, Brasil",
+    );
+    expect(tidyPortuguese("Campinas - SP")).toBe("Campinas");
+    expect(tidyPortuguese("Rua Augusta s/n, São Paulo, SP")).toBe("Rua Augusta, São Paulo");
+  });
+  test("the flat, block or house after the number", () => {
+    expect(tidyPortuguese("Av. Paulista, 1578, apto 42, Bela Vista, São Paulo - SP")).toBe("Avenida Paulista 1578, São Paulo");
+    expect(tidyPortuguese("Rua das Flores, 45 bloco B apto 302, Curitiba - PR")).toBe("Rua das Flores 45, Curitiba");
+    // a bairro called Casa Verde is no house
+    expect(tidyPortuguese("Rua X 12, Casa Verde, São Paulo")).toBe("Rua X 12, Casa Verde, São Paulo");
+  });
+  test("the CEP before the town goes last; CEP written before it is left out", () => {
+    expect(tidyPortuguese("01310-100 São Paulo - SP")).toBe("São Paulo, 01310-100");
+    expect(tidyPortuguese("CEP 01310-100")).toBe("01310-100");
+    // Portugal's codes stay where they are
+    expect(tidyPortuguese("Rua Augusta 100, 1100-053 Lisboa")).toBe("Rua Augusta 100, 1100-053 Lisboa");
+  });
+  test("Brazil's short forms", () => {
+    expect(tidyPortuguese("Rod. Anhanguera km 20")).toBe("Rodovia Anhanguera km 20");
+    expect(tidyPortuguese("Pça. N. Sra. da Paz 5, Rio de Janeiro")).toBe("Praça Nossa Senhora da Paz 5, Rio de Janeiro");
+    expect(tidyPortuguese("Av. Mal. Floriano 10")).toBe("Avenida Marechal Floriano 10");
+    expect(tidyPortuguese("Al. Santos 200")).toBe("Alameda Santos 200");
+  });
+});
+
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
 function geocoder(files: Record<string, unknown>) {

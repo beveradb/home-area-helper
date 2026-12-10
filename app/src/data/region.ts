@@ -143,6 +143,23 @@ const ZONE_REGIONS: Record<string, string> = {
   "America/Bahia_Banderas": "mx",
   "America/Hermosillo": "mx",
   "America/Tijuana": "mx",
+  // Brazil's clocks
+  "America/Sao_Paulo": "br",
+  "America/Bahia": "br",
+  "America/Fortaleza": "br",
+  "America/Recife": "br",
+  "America/Maceio": "br",
+  "America/Belem": "br",
+  "America/Araguaina": "br",
+  "America/Santarem": "br",
+  "America/Manaus": "br",
+  "America/Cuiaba": "br",
+  "America/Campo_Grande": "br",
+  "America/Porto_Velho": "br",
+  "America/Boa_Vista": "br",
+  "America/Rio_Branco": "br",
+  "America/Eirunepe": "br",
+  "America/Noronha": "br",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

@@ -84,7 +84,9 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "
-                    "escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos".split()),
+                    "escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"
+                    # Brazil's (2026-12-10)
+                    " rodovia servidao passagem acesso quadra conjunto setor condominio loteamento".split()),
 }
 # Portuguese street names as the register writes them and as OpenStreetMap does: "R FLORES" is
 # "Rua das Flores", "R S PEDRO" "Rua de São Pedro", "AV DR MIGUEL BOMBARDA" "Avenida Doutor Miguel
@@ -98,7 +100,9 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
 PT_KEY_DROP = frozenset(
     "de da do das dos d dom dona e doutor doutora dr dra drive professor professora prof engenheiro eng general gen "
     "coronel cor capitao cap tenente ten comandante cmdt almirante alm conselheiro cons visconde visc marques mq duque dq "
-    "padre pe frei fr infante inf senhor sr presidente pres brigadeiro brig major maj".split())
+    "padre pe frei fr infante inf senhor sr presidente pres brigadeiro brig major maj "
+    # Brazil's titles (2026-12-10): CNEFE files them in a column of their own, OpenStreetMap writes them or not
+    "marechal governador deputado vereador senador desembargador ministro sargento monsenhor cel".split())
 PT_KEY_WORDS = {"sao": "s", "south": "s", "santo": "sto", "santa": "sta", "senhora": "sra", "nossa": "n", "nsa": "n",
                 "avenue": "avenida"}
 

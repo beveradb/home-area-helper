@@ -519,6 +519,17 @@
   {"index": "pc", "code": "06700"},
   {"index": "pc", "code": "44100"}
  ],
+ "br": [
+  {"index": "names", "name": "São Paulo", "kind": "city"},
+  {"index": "names", "name": "Rio de Janeiro", "kind": "city"},
+  {"index": "names", "name": "Belo Horizonte"},
+  {"index": "names", "name": "Brasília"},
+  {"index": "names", "name": "Paraty"},
+  {"index": "pc", "code": "01310-100"},
+  {"index": "pc", "code": "20040-020"},
+  {"index": "addr", "name": "Avenida Paulista", "town": "São Paulo"},
+  {"index": "addr", "name": "Rua Augusta", "town": "São Paulo"}
+ ],
  "ee": [
   {"index": "names", "name": "Tallinn", "kind": "city"},
   {"index": "names", "name": "Tartu", "kind": "city"},
