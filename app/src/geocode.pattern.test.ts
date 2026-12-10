@@ -214,6 +214,17 @@ describe("other languages' addresses (geocode.language)", () => {
     expect(tidyAustrian("Hauptstraße 5/2/7")).toBe("Hauptstraße 5");
     expect(tidyAustrian("Stock-im-Eisen-Platz 3")).toBe("Stock-im-Eisen-Platz 3");
     expect(tidyAustrian("A-6020 Innsbruck")).toBe("6020 Innsbruck");
+  });
+  test("Austria: \"g.\" is Gasse only before a number", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/n.json": { neu: 1 },
+      "geocode/addr/neu.json": [["Neubaugasse", "Wien, 1070", [["12", 16.3493, 48.2003]], [], 0]],
+      "geocode/addr/keys/g.json": { get: 1 },
+      "geocode/addr/get.json": [["Getreidegasse", "Salzburg, 5020", [["9", 13.0431, 47.8001]], [], 0]],
+    };
+    const at = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{4}", shard: 2, position: "before-town", label: "Postcode" }, language: "at", countryNames: ["Austria", "Österreich", "AT"] });
+    expect((await at.search("Neubaug. 12, 1070 Wien"))[0]).toMatchObject({ kind: "address", label: "Neubaugasse 12" });
+    expect((await at.search("Getreidegasse 9, 5020 Salzburg."))[0]).toMatchObject({ kind: "address", label: "Getreidegasse 9" });
     expect(tidyAustrian("Innrain 52, Stiege 1, Top 12, 6020 Innsbruck")).toBe("Innrain 52, 6020 Innsbruck");
   });
   test("Mexico: Spanish streets, \"No.\" or \"#\" before the number, the colonia and the postcode before the town", async () => {

@@ -432,7 +432,7 @@ export const LANGUAGES: Record<string, Language> = {
     shortForms: [
       [/(\p{L})str\.?(?=[\s,\d]|$)/giu, "$1straße"],
       [/(?<![\p{L}\p{N}])str\.?(?=[\s,\d]|$)/giu, "Straße"],
-      [/(\p{L})g\.(?=[\s,\d]|$)/giu, "$1gasse"], // "Neubaug. 12"
+      [/(\p{L}{2})g\.(?=\s*\d)/giu, "$1gasse"], // "Neubaug. 12"; only before a number: "Salzburg." and "Ing." stay
     ],
     tidy: (t) => tidyAustrian(t),
   },
