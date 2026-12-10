@@ -4051,7 +4051,7 @@ other half of the green minibuses, residents' buses, cross-boundary coaches.
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong and Switzerland (2026-12-09). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong and Switzerland (2026-12-09); Mexico (2026-12-09). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4268,6 +4268,9 @@ transports.
 
 #### Mexico (`mx`)
 
+*Shipped (see above); kept as the research record. The register it says is missing exists
+(INEGI's addresses via OpenAddresses), and the refused portals answered through a Mexican proxy.*
+
 **Medium.** **Measure (the easy part):** CONAPO's urban marginalisation index 2020: 50,790
 urban areas (AGEBs; median 1,512 people; 98.9 million of 126 million people), eleven
 ingredients, none protected, and every code joins INEGI's 2020 boundaries. A higher score means
@@ -4319,7 +4322,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
-| Mexico | medium | CONAPO index, 50,790 AGEBs | Casas y Terrenos only | homes (every big portal refused) |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
 | Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
 
@@ -4767,3 +4769,4 @@ What each region has today:
 | ch | **Flatfox's public API** (documented, keyless): pins in the drawn area's box, then details (listings, `adapters/flatfox.py`, 2026-12-09); mostly rentals, thin for sale | not needed; Homegate, ImmoScout24.ch, Newhome and Comparis refused plain fetches (2026-12-08) | none that carry a shape | the fallback if Flatfox is down, with **Flatfox** box links to rent and for sale (checked headless, 2026-12-09) |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
+| mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |

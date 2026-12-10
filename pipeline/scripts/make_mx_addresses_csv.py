@@ -73,11 +73,22 @@ def title_es(text: str) -> str:
     return " ".join(_word(w, i == 0) for i, w in enumerate(text.split()))
 
 
+#: INEGI spells out the day in a street named after a date ("CALLE VEINTISIETE DE OCTUBRE"); people,
+#: signs and OpenStreetMap write it in figures ("Calle 27 de Octubre")
+DAYS = {w: str(i) for i, w in enumerate(
+    "_ UNO DOS TRES CUATRO CINCO SEIS SIETE OCHO NUEVE DIEZ ONCE DOCE TRECE CATORCE QUINCE DIECISÉIS DIECISIETE DIECIOCHO "
+    "DIECINUEVE VEINTE VEINTIUNO VEINTIDÓS VEINTITRÉS VEINTICUATRO VEINTICINCO VEINTISÉIS VEINTISIETE VEINTIOCHO VEINTINUEVE "
+    "TREINTA".split()) if i} | {"DIECISEIS": "16", "VEINTIDOS": "22", "VEINTITRES": "23", "VEINTISEIS": "26", "TREINTA Y UNO": "31"}
+MONTHS = "ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|SETIEMBRE|OCTUBRE|NOVIEMBRE|DICIEMBRE"
+_DATED = re.compile(r"\b(" + "|".join(sorted(DAYS, key=len, reverse=True)) + r") DE (" + MONTHS + r")\b")
+
+
 def street_name(street: str) -> str:
     """The street as people write it, or "" for one INEGI couldn't name."""
     s = re.sub(r"\s+", " ", street or "").strip().upper()
     if not s or s.split(" ")[0] in NOT_A_STREET or NO_NAME.search(s):
         return ""
+    s = _DATED.sub(lambda m: f"{DAYS[m.group(1)]} DE {m.group(2)}", s)
     words = s.split(" ")
     if len(words) < 2 and not any(ch.isdigit() for ch in s):
         return ""  # a kind of street alone ("CALLE")

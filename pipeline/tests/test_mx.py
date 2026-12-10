@@ -201,6 +201,11 @@ def test_street_names_and_numbers_from_inegi():
     assert s("CALZADA DE LOS MISTERIOS") == "Calzada de los Misterios"
     assert s("EJE CENTRAL LÁZARO CÁRDENAS") == "Eje Central Lázaro Cárdenas"
     assert s("CALLE PÍO XII") == "Calle Pío XII"
+    # a date's day in figures, as people and OpenStreetMap write it
+    assert s("CALLE VEINTISIETE DE OCTUBRE") == "Calle 27 de Octubre"
+    assert s("CALLE DIECISÉIS DE SEPTIEMBRE") == "Calle 16 de Septiembre"
+    assert s("AVENIDA TREINTA Y UNO DE MARZO") == "Avenida 31 de Marzo"
+    assert s("CALLE CINCO DE MAYO") == "Calle 5 de Mayo" and s("CALLE CINCO HERMANOS") == "Calle Cinco Hermanos"
     for nothing in ("CALLE NINGUNO", "OTRO SIN REFERENCIA", "SIN REFERENCIA SIN REFERENCIA", "RASGO MONTE", "PRIVADA NINGUNO", "CALLE", ""):
         assert s(nothing) == "", nothing
     n = converter.number_of
@@ -288,6 +293,7 @@ def test_feeds_are_the_hub_s_with_mexico_city_read_inside_its_2025_services():
     assert {"cdmx-cdmx-metrobus", "cdmx-elinsurgente", "jal-jalisco-setran", "yuc-yucatan-vayven", "qro-queretaro-qrobus"} <= set(by)
     assert all(f.same_weekday for f in feeds) and not any(f.coach for f in feeds)
     assert "mex-toluca" not in by and "mex-mex-toluca" in mx.LEFT_OUT
+    assert not {"oax-oaxaca-transporteconcesionado", "oax-puertoescondido", "mich-uruapan", "mich-zitacuaro"} & set(by)
     # whole-state files, not their parts too (the hub lists both)
     assert "jal-guadalajara-setran" not in by and "yuc-merida-vayven" not in by
     assert by["jal-jalisco-setran"].source.url == "https://hdtp.codeandomexico.org/gtfs/mex-jal-jalisco-setran.zip"

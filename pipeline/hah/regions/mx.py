@@ -30,8 +30,8 @@ session that added it, for the owner to check.
   (hdtp.codeandomexico.org, which mirrors the publishers' files): Mexico City (SEMOVI's feed of
   Metro, Metrobús, RTP, trolleybus, light rail, Cablebús, the suburban train and the concession
   corridors; Metrobús's own; El Insurgente), Jalisco (Guadalajara's Mi Tren, Mi Macro and buses;
-  Puerto Vallarta), Yucatán (Va y Ven: Mérida), Querétaro (Qrobús), Estado de México (Jilotepec;
-  Toluca's is left out: placeholder headways), Aguascalientes, Oaxaca, Michoacán and Los Cabos. Most are frequency-based. Missing:
+  Puerto Vallarta), Yucatán (Va y Ven: Mérida), Querétaro (Qrobús), Estado de México (Jilotepec), Aguascalientes, Oaxaca (BinniBus, Huatulco,
+  Salina Cruz), Zamora and Los Cabos; five are left out for made-up times (``LEFT_OUT``). Most are frequency-based. Missing:
   Monterrey, Puebla, León, Tijuana, Juárez, Torreón (no open feed found). **Build transit with
   ``HAH_TRANSIT_DATE``** (2026-12-15 for this build): the step's own choice skips the Christmas
   weeks, and Jalisco's and Yucatán's files end on 2026-12-31. Mexico City's SEMOVI feed runs its
@@ -146,20 +146,21 @@ HUB_FEEDS = [
     ("mex-mex-jilotepec", "CC BY 4.0", "Secretaría de Movilidad del Estado de México (Jilotepec)"),
     ("mex-ags-ags", "CC BY-SA 4.0", "Gobierno del Estado de Aguascalientes"),
     ("mex-oax-oaxaca-binnibus", "not stated", "BinniBus (Secretaría de Movilidad de Oaxaca)"),
-    ("mex-oax-oaxaca-transporteconcesionado", "not stated", "Secretaría de Movilidad de Oaxaca (Oaxaca de Juárez)"),
     ("mex-oax-huatulco", "ODC-By 1.0", "Secretaría de Movilidad de Oaxaca (Huatulco)"),
-    ("mex-oax-puertoescondido", "not stated", "Secretaría de Movilidad de Oaxaca (Puerto Escondido)"),
     ("mex-oax-salinacruz", "ODC-By 1.0", "Secretaría de Movilidad de Oaxaca (Salina Cruz)"),
-    ("mex-mich-uruapan", "not stated", "Instituto del Transporte del Estado de Michoacán (Uruapan)"),
     ("mex-mich-zamora", "CC BY 4.0", "Dirección de Movilidad de Zamora"),
-    ("mex-mich-zitacuaro", "not stated", "Instituto del Transporte del Estado de Michoacán (Zitácuaro)"),
     ("mex-bcs-cabosanlucas", "ODC-By 1.0", "IMPLAN Los Cabos (Cabo San Lucas)"),
 ]
 #: left out (session): Toluca's concession routes (``mex-mex-toluca``, made from OpenStreetMap): every
 #: one of its 622 routes every 5 minutes from 05:00 to 23:00 (a placeholder, not a timetable) and a
 #: stop every few metres (469 a trip), so 7.7 million connections in the two-hour window, twenty
 #: times Mexico City's: it would show Toluca's buses as far better than anywhere else's.
-LEFT_OUT = ("mex-mex-toluca",)
+#: And four whose times are made up at one speed: every trip runs at 48.7 km/h as the crow flies
+#: (Oaxaca's concession routes, Puerto Escondido, Uruapan, Zitácuaro: measured 2026-12-09; a city
+#: bus averages 13 to 18 in the other feeds), every 5 to 8 minutes all day. From central Oaxaca they
+#: made 30 minutes by bus reach 176 km², twice Mexico City's.
+LEFT_OUT = ("mex-mex-toluca", "mex-oax-oaxaca-transporteconcesionado", "mex-oax-puertoescondido", "mex-mich-uruapan",
+            "mex-mich-zitacuaro")
 #: SEMOVI's feed: twelve of its thirteen services, the Metro's among them, end on 2025-12-31
 #: (file of 2024-12-19, the latest on 2026-12-09). Read inside them.
 CDMX_WITHIN = (dt.date(2025, 1, 7), dt.date(2025, 12, 16))
