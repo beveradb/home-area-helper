@@ -171,6 +171,18 @@ def test_unit_names():
     assert zones_pl.unit_name("Pszczyna - obszar wiejski", "2410055") == "Pszczyna (rural)"
 
 
+def test_education_shares_of_the_people_whose_education_is_known():
+    m = zones_pl.measures_of({"edu_all": {"a": 1000.0, "b": 40.0}, "edu_unknown": {"a": 200.0}, "edu_higher": {"a": 200.0},
+                              "edu_primary": {"a": 100.0}, "edu_none": {"a": 20.0}, "unemployed": {"a": 3.0}})
+    assert m["higher_education"] == {"a": 0.25} and m["primary_or_less"] == {"a": 0.15} and m["unemployment"] == {"a": 3.0}
+
+
+def test_missing_values_left_out():
+    rows = [{"id": "071412865058", "values": [{"year": "2024", "val": 0.0, "attrId": 0}]},
+            {"id": "071412865011", "values": [{"year": "2024", "val": 1.7, "attrId": 1}]}]
+    assert zones_pl.read_variable(rows, 2024) == {"1465011": 1.7}
+
+
 def test_bdl_values_and_fallback_to_the_gmina():
     rows = [{"id": "071412865011", "values": [{"year": 2024, "val": 2.1}, {"year": 2023, "val": 2.4}]},
             {"id": "012412010053", "values": [{"year": 2024, "val": 5.0}]},
@@ -236,14 +248,16 @@ def test_build_zones_writes_the_index(cache, tmp_path, monkeypatch):
              for c, n, lon in [("1465058", "Warszawa-Mokotów", 21.0), ("1465088", "Warszawa-Praga-Północ", 21.1),
                                ("0415032", "Czernikowo", 18.9), ("2410054", "Pszczyna", 18.95)]]
     monkeypatch.setattr(zones_pl, "units", lambda: feats)
-    monkeypatch.setattr(zones_pl, "VARIABLES", {"unemployment": (1, 2024, False, "unemployment"),
-                                                "higher_education": (2, 2021, True, "higher education"),
-                                                "primary_or_less": (3, 2021, False, "primary or less"),
-                                                "pit_per_head": (4, 2024, True, "PIT per head")})
-    values = {1: {"071412865058": 1.0, "071412865088": 4.0, "010400015032": 8.0, "012412010053": 3.0},
-              2: {"071412865058": 50.0, "071412865088": 25.0, "010400015032": 10.0, "012412010053": 20.0},
-              3: {"071412865058": 5.0, "071412865088": 15.0, "010400015032": 30.0, "012412010053": 20.0},
-              4: {"071412865011": 4000.0, "010400015032": 900.0, "012412010053": 1500.0}}
+    monkeypatch.setattr(zones_pl, "RAW", {"unemployed": (1, 2024), "edu_all": (2, 2021), "edu_higher": (3, 2021),
+                                          "edu_primary": (4, 2021), "edu_none": (5, 2021), "edu_unknown": (6, 2021), "pit": (7, 2024)})
+    ids = {"mok": "071412865058", "pra": "071412865088", "cze": "010400015032", "psz": "012412010053"}
+    values = {1: {ids["mok"]: 1.0, ids["pra"]: 4.0, ids["cze"]: 8.0, ids["psz"]: 3.0},
+              2: {i: 1000.0 for i in ids.values()},
+              3: {ids["mok"]: 500.0, ids["pra"]: 250.0, ids["cze"]: 100.0, ids["psz"]: 200.0},
+              4: {ids["mok"]: 40.0, ids["pra"]: 120.0, ids["cze"]: 250.0, ids["psz"]: 180.0},
+              5: {i: 10.0 for i in ids.values()},
+              6: {i: 0.0 for i in ids.values()},
+              7: {"071412865011": 4000.0, ids["cze"]: 900.0, ids["psz"]: 1500.0}}
 
     def fake_fetch(var, year):
         p = tmp_path / f"bdl-{var}.json"

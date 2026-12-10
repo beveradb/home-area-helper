@@ -19,7 +19,7 @@ has two halves:
    thing finer than the whole town. A square with fewer than ``MIN_WORKING_AGE`` people of 15
    to 64, or with its employment withheld (-9999 in the grid), takes its unit's rate.
 2. **Its unit's figures** (``education``, ``income`` and the rest of ``overall``), from GUS's
-   Local Data Bank (BDL, level 6): see ``VARIABLES``. A unit without a figure (the parts of a
+   Local Data Bank (BDL, level 6): see ``RAW`` and ``MEASURES``. A unit without a figure (the parts of a
    mixed gmina, Warsaw's districts and the delegatury, for figures GUS gives per gmina only)
    takes its gmina's.
 
@@ -84,8 +84,24 @@ GRID = ee.GRID
 BDL_API = "https://bdl.stat.gov.pl/api/v1"
 BDL_PAGE = "https://bdl.stat.gov.pl/bdl/start"
 BDL_LICENCE = "Free to reuse with the source named (GUS, Bank Danych Lokalnych)"
-#: measure -> (BDL variable id, year, higher is better, what it is)
-VARIABLES: dict[str, tuple[int, int, bool, str]] = {}
+#: the BDL variables read (level 6), as (id, year): chosen 2026-12-10 (``scripts/bdl_variables.py``)
+RAW: dict[str, tuple[int, int]] = {
+    # registered unemployed as a share of people of working age (%), all, 2024 (subject P2670)
+    "unemployed": (79214, 2024),
+    # census 2021, people aged 13 and over by their highest education (subject P4315): all, higher,
+    # primary completed, primary not completed or none, not known
+    "edu_all": (1671256, 2021),
+    "edu_higher": (1671257, 2021),
+    "edu_primary": (1671263, 2021),
+    "edu_none": (1671264, 2021),
+    "edu_unknown": (1671265, 2021),
+    # the gmina's share of its residents' personal income tax, zł per person, 2024 (subject P2627)
+    "pit": (149128, 2024),
+}
+#: measure of the index -> whether higher is better
+MEASURES: dict[str, bool] = {"unemployment": False, "higher_education": True, "primary_or_less": False, "pit_per_head": True}
+SOURCES_READ = ("registered unemployment as a share of people of working age (2024); census 2021, education of people "
+                "aged 13 and over; gminas' share of personal income tax per person (2024)")
 
 UNDERSTAND = "Use it to understand an area, not to rule people out."
 INDICATORS = [
@@ -182,16 +198,38 @@ def fetch_variable(var: int, year: int, *, get=None, pause: float | None = None)
     return dest
 
 
+#: BDL's attributes that say a value isn't there: 0 (blank: Warsaw's districts in a figure given per
+#: gmina), 4 and 91 (confidential or none), 14, 15 (methods changed, none), 50 (not yet available)
+NO_VALUE = frozenset({0, 4, 14, 15, 50, 91})
+
+
 def read_variable(rows: Iterable[dict], year: int) -> dict[str, float]:
-    """``{TERYT: value}`` from BDL's answer for one year."""
+    """``{TERYT: value}`` from BDL's answer for one year (values marked as missing left out)."""
     out: dict[str, float] = {}
     for r in rows:
         code = bdl_teryt(r.get("id", ""))
         if code is None:
             continue
         for v in r.get("values") or []:
-            if str(v.get("year")) == str(year) and isinstance(v.get("val"), (int, float)):
+            if str(v.get("year")) == str(year) and isinstance(v.get("val"), (int, float)) and v.get("attrId", 1) not in NO_VALUE:
                 out[code] = float(v["val"])
+    return out
+
+
+def measures_of(raw: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """The index's measures per unit from the raw variables: education as shares of the people
+    whose education is known."""
+    out: dict[str, dict[str, float]] = {"unemployment": dict(raw.get("unemployed", {})),
+                                        "pit_per_head": dict(raw.get("pit", {})),
+                                        "higher_education": {}, "primary_or_less": {}}
+    for code, total in raw.get("edu_all", {}).items():
+        known = total - raw.get("edu_unknown", {}).get(code, 0.0)
+        if known < 50:
+            continue
+        if code in raw.get("edu_higher", {}):
+            out["higher_education"][code] = raw["edu_higher"][code] / known
+        if code in raw.get("edu_primary", {}):
+            out["primary_or_less"][code] = (raw["edu_primary"][code] + raw.get("edu_none", {}).get(code, 0.0)) / known
     return out
 
 
@@ -310,8 +348,7 @@ def people_deciles(values: dict[str, float], people: dict[str, float]) -> dict[s
 
 def unit_score(measures: dict[str, dict[str, float]]) -> dict[str, float]:
     """The units' half of the index: their measures standardised and averaged."""
-    return combine([(measures[m], up) for m, (_, _, up, _) in VARIABLES.items() if m in measures],
-                   at_least=max(1, len(measures) - 1))
+    return combine([(measures[m], up) for m, up in MEASURES.items() if m in measures], at_least=max(1, len(measures) - 1))
 
 
 def ranked(areas: dict[str, str], employment: dict[str, float], people: dict[str, float],
@@ -322,7 +359,7 @@ def ranked(areas: dict[str, str], employment: dict[str, float], people: dict[str
     overall = combine([(employment, True), (by_area, True)], at_least=2)
     out = {"overall": people_deciles(overall, people),
            "employment": people_deciles(employment, people)}
-    edu = [(measures[m], VARIABLES[m][2]) for m in ("higher_education", "primary_or_less") if m in measures]
+    edu = [(measures[m], MEASURES[m]) for m in ("higher_education", "primary_or_less") if m in measures]
     if edu:
         e = combine(edu, at_least=len(edu))
         out["education"] = people_deciles({a: e[u] for a, u in areas.items() if u in e}, people)
@@ -335,7 +372,7 @@ def ranked(areas: dict[str, str], employment: dict[str, float], people: dict[str
 def meta(zones: int) -> dict:
     sources = [
         {"name": GRID.attribution, "licence": GRID.licence, "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution/population-grids"},
-        {"name": "GUS, Bank Danych Lokalnych: " + "; ".join(v[3] for v in VARIABLES.values()), "licence": BDL_LICENCE, "url": BDL_PAGE},
+        {"name": "GUS, Bank Danych Lokalnych: " + SOURCES_READ, "licence": BDL_LICENCE, "url": BDL_PAGE},
         {"name": BOUNDARIES.attribution, "licence": BOUNDARIES.licence, "url": "https://www.geoportal.gov.pl"},
     ]
     return index_meta(nations={NATION: ("Poland", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE,
@@ -346,8 +383,8 @@ def build_zones(out_dir: Path, homes: Iterable[tuple[float, float, float]]) -> d
     """``homes``: the address register's points as ``(lon, lat, 1)``."""
     features = units()
     codes = [f["properties"][CODE_KEY] for f in features]
-    measures = {m: unit_values(read_variable(json.loads(fetch_variable(var, year).read_text()), year), codes)
-                for m, (var, year, _, _) in VARIABLES.items()}
+    raw = {name: read_variable(json.loads(fetch_variable(var, year).read_text()), year) for name, (var, year) in RAW.items()}
+    measures = {m: unit_values(v, codes) for m, v in measures_of(raw).items()}
     grid = ee.read_grid(ee.grid_rows(fetch(GRID)), country="PL") if not _grid_cache().exists() else _read_grid_cache()
     _write_grid_cache(grid)
     by_cell = ee.homes_by_cell_and_area(homes, features)
