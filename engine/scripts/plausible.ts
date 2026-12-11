@@ -187,17 +187,27 @@ const SPOTS_TRIED = 5;
  * stops than a suburb's grid (Christchurch, 2026-12-11). Only short towns pay for it.
  */
 async function tryOtherSpots(engine: QueryEngine, m: TownMeasure, others: [number, number][], transitModes: string[]): Promise<void> {
-  if (!transitModes.includes("transit")) return;
+  // (a failed search is reported, not routed around)
+  if (!transitModes.includes("transit") || Object.keys(m.errors).length) return;
   const bar = m.town.pop >= CITY_POP ? 1.5 : 1;
   const ratio = (a: TownMeasure["areas"]) => (a.transit30 != null && a.walk30 ? a.transit30 / a.walk30 : 0);
+  let best = ratio(m.areas);
+  let bestAt: [number, number] | null = null;
   for (const at of others) {
-    if (ratio(m.areas) >= bar) return;
-    const t = await measureTown(engine, { ...m.town, at }, transitModes, false, ["walk"]);
-    if (ratio(t.areas) > ratio(m.areas)) {
-      for (const k of Object.keys(t.areas)) if (k.startsWith("walk") || transitModes.some((mode) => k.startsWith(mode))) m.areas[k] = t.areas[k];
-      m.town = { ...m.town, at };
+    if (best >= bar) break;
+    // a candidate costs walking and all-transit only
+    const t = await measureTown(engine, { ...m.town, at }, ["transit"], false, ["walk"]);
+    if (!Object.keys(t.errors).length && ratio(t.areas) > best) {
+      best = ratio(t.areas);
+      bestAt = at;
     }
   }
+  if (!bestAt) return;
+  // the winner, measured again in every mode: every check compares numbers from one point
+  const w = await measureTown(engine, { ...m.town, at: bestAt }, transitModes, false);
+  m.areas = { ...w.areas };
+  m.errors = { ...w.errors };
+  m.town = { ...m.town, at: bestAt };
 }
 
 /** Measure one region (no peers yet). */
