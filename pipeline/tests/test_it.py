@@ -88,7 +88,7 @@ def test_feeds_leave_out_duplicates_and_add_busone_palermo_and_flixbus(cache, mo
     ids = [f.id for f in it.feeds()]
     assert "mdb-3569" in ids and "mdb-1294" in ids and "mdb-3563" in ids
     assert "mdb-1319" not in ids and "tld-6990" not in ids
-    assert {"busone-tper", "busone-amts", "amat-palermo", "flix-eu"} <= set(ids)
+    assert {"busone-tper", "busone-amts", "amat-palermo", "eav", "flix-eu"} <= set(ids)
     feeds = {f.id: f for f in it.feeds()}
     tper = feeds["busone-tper"].source
     assert tper.url == "https://proxy.busone.app/tper/gtfs.zip"

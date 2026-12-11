@@ -285,6 +285,7 @@ SKIP_IDS = (
     "mdb-3587",  # GTT a second time (mdb-2687)
     "tld-322",  # Tuscany's regional trains a second time (tld-7005)
     "mdb-3124",  # Catania's metro and Circumetnea: its file ended in February 2025
+    "tld-4833",  # EAV's test file ("Prova": 321 connections): read from EAV's own site instead
 )
 #: Autolinee Toscane's networks one by one (Transitland's copies): the whole region is read at once (mdb-3563)
 SKIP_PROVIDERS = ("Autolinee Toscane -",)
@@ -319,6 +320,14 @@ AMAT_PALERMO = Source(
 )
 #: FlixBus has no Italian feed of its own (gtfs_generic_it.zip: HTTP 403 on 2026-12-10): its European one
 FLIX_EU = flix("eu")
+#: EAV (Campania): the Circumvesuviana, Cumana, Circumflegrea and Benevento lines, and its buses,
+#: from its own site (current to 2030; the Mobility Database's copy is a test file)
+EAV = Source(
+    key="transit/it/eav.zip",
+    url="https://www.wimob.it/cfile/download.php?file=google-transit.zip",
+    licence="EAV srl open data (licence not stated on the file)",
+    attribution="EAV timetables (Ente Autonomo Volturno)",
+)
 
 
 def busone(slug: str, name: str) -> Feed:
@@ -343,6 +352,7 @@ def _feeds() -> list[Feed]:
         *mobility_feeds(BBOX, ("IT",), prefix="it", skip=SKIP_PROVIDERS, skip_ids=SKIP_IDS),
         *(busone(slug, name) for slug, name in BUSONE.items()),
         Feed("amat-palermo", AMAT_PALERMO, max_age_days=FEED_MAX_AGE_DAYS),
+        Feed("eav", EAV, max_age_days=FEED_MAX_AGE_DAYS),
         Feed("flix-eu", FLIX_EU, coach=True, max_age_days=FEED_MAX_AGE_DAYS),
     ]
 
