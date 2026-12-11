@@ -2046,8 +2046,9 @@ steps a run. Sources and licences: `DATA-SOURCES.md`, "Brazil (`br`)".
   (110 / 100 / 60 in town, local streets 30; untuned). Admin levels 2 (Brasil, home), 4 (states,
   shown after a place name) and 8 (municipalities). Language `pt` with Brazil's forms.
 - **Addresses:** IBGE's CNEFE 2022 (`scripts/make_br_addresses_csv.py`, `br/cnefe-addresses.csv.gz`,
-  1.3 GB): 51,769,747 doors with a number, ADDRESSES_TBD; Cruz Alta and Mucuri held out.
-- **Postcodes:** CEPS_TBD CEPs, written "01310-100", last; each at the middle of its addresses; the
+  1.3 GB): 51,769,747 doors with a number; 51,733,606 in the ring, 35,601 of them held out (Cruz Alta and
+  Mucuri, where OSM numbers 98% and 97% of them), and OpenStreetMap's 1,662,531 numbered addresses.
+- **Postcodes:** 862,840 CEPs (23,590 five-digit areas), written "01310-100", last; each at the middle of its addresses; the
   first five digits an area of their own.
 - **Timetables:** 12 feeds, 2,232,578 connections between 07:00 and 09:00 on Tuesday 2026-12-15
   (`TRANSIT_DATE`), 90,995 stops: bus 2,204,877, coach 10,170 (Rio's executive buses), metro 11,550
@@ -2065,9 +2066,18 @@ steps a run. Sources and licences: `DATA-SOURCES.md`, "Brazil (`br`)".
 
 ### Outputs (`pipeline/out/br`, built on `hah cloud`)
 
-- OUTPUTS_TBD
+- 5.1 GB in 175,513 files: geocode 3.2 GB (173,313 place names; 754,967 named things; 2,874,975
+  streets; 59,546 street shards, the largest 4.0 MB), roads 1.7 GB, zones 186 MB, transit 38 MB,
+  walkability 30 MB, basemap 1.13 GB (kept in the builder's cache, linked).
+- `hah validate` (run `20261211-022648-8644`): 26 checks, 0 failed. `hah plausible`: 0 blocking;
+  Salvador has no timetable (`no-timetable`, accepted).
+- 30 minutes from the centre (`hah plausible`): São Paulo walk 13.5 km², cycle (20) 51.1, bus 42.9,
+  train 30.5, any public transport 56.5; Rio 11.4 / 33.1 / 58.0 by bus; Belo Horizonte 14.4 / 87.1
+  by bus; Fortaleza 11.0 / 83.0; Salvador walk only (2.9).
+- Search corpus (660 cases, run locally against the build): 91.4% first right (addresses 81–86%,
+  towns 99%, CEPs 100%).
 - Step times: addresses (the converter, on a large builder) 30 min, zones 11 min, roads 34 min,
-  walkability 15 min, GEOCODE_TBD, basemap 2 min, transit 30 s.
+  walkability 15 min, geocode 1 h 50 min (xlarge, on demand), basemap 2 min, transit 30 s.
 
 ## Estonia (`ee`)
 

@@ -42,7 +42,19 @@ Branch `feat/sess-20261210-add-br` (worktree `home-area-helper-br`). Built only 
 
 ## Numbers
 
-RESULTS_TBD
+- Runs: converter `20261210-222349-a958`; zones `20261210-234818-0008`; roads `20261210-223330-17f2`;
+  walkability `20261210-231041-458e`; geocode `20261210-234504-2f8e`; basemap/transit
+  `20261210-233800-690d`/`20261210-234230-4712`; validated `20261211-022648-8644` (26 checks, 0
+  failed). Publish: see `DATA.md`.
+- 146,104 zones; 51.7 million doors (35,601 held out) and 1.66 million OSM addresses; 862,840 CEPs;
+  2,232,578 connections (no feed at 0); geocode 3.2 GB, the whole build 5.1 GB.
+- `hah plausible`: 0 blocking; Salvador `no-timetable` accepted. São Paulo transit 30 = 4.2× walk 30.
+- Corpus 91.4% first right of 660 (addresses 81–86%: the held-out towns' OSM addresses are filed
+  under districts, Itabatã for Mucuri; towns 99%; CEPs 100%).
+- Search fixes for every region (`geocode.ts`): when "<word>-<town>" keys fill every lookup try,
+  the rarest word on its own is looked up too ("Rua Procópio Gomes 211, Cruz Alta" found nothing);
+  a place under its own name gets a tenth more rank than one with it only as an old name ("Paraty"
+  was Araquari). Live corpus of every published region (70 of them, 2026-12-11) and the live named searches (701) re-run with them: all above their floors.
 
 ## Gotchas
 

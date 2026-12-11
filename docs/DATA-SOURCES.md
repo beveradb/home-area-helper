@@ -4463,7 +4463,9 @@ Curitiba's and ARTESP's files end on 2026-12-31):**
   Goiânia, Manaus, Belém, Vitória, Florianópolis, the Metrô's and CPTM's own feeds (SPTrans's
   carries their lines), Rio's MetrôRio, SuperVia, VLT and ferries, Trensurb, CBTU. FlixBus has no
   Brazilian feed (403). The jqueguiner/gtfs catalogue's Brazilian city feeds are synthesised.
-- TRANSIT_NUMBERS_TBD
+- **2,232,578 connections** between 07:00 and 09:00 on 2026-12-15, 90,995 stops, no feed at 0:
+  SPTrans 871,801 (metro 11,036, CPTM 4,782), Rio 348,523, ARTESP 278,210, Grande Recife 173,781,
+  BHTRANS 173,244 + 18,550, Curitiba 118,084, EPTC 116,612, ETUFOR 100,653, ARCE 32,676, METROFOR 444.
 
 **Roads:** Geofabrik's Brazil extract (2.1 GB); profile `br` (Código de Trânsito Brasileiro art.
 61): rural dual carriageways 110, single 100; in town arterials 60, local streets 30; primary 70 and
