@@ -350,6 +350,22 @@ const CASES: Record<string, Case[]> = {
     { q: "Rue du Rhône 8, 1204 Genève", expect: { kind: "address" }, near: [6.1466, 46.2037], km: 0.5 },
     { q: "Via Nassa 5, 6900 Lugano", expect: { kind: "address" }, near: [8.9511, 46.0036], km: 0.5 },
   ],
+  pl: [
+    { q: "Warszawa", expect: { label: "Warszawa", kind: "city" }, near: [21.0122, 52.2297], km: 5 },
+    { q: "Warsaw", expect: { label: "Warszawa" }, near: [21.0122, 52.2297], km: 5 },
+    { q: "Krakow", expect: { label: "Kraków" }, near: [19.9383, 50.0614], km: 5 },
+    { q: "Lodz", expect: { label: "Łódź" }, near: [19.4559, 51.7592], km: 5 },
+    { q: "Zakopane", expect: { label: "Zakopane" }, near: [19.9496, 49.2992], km: 4 },
+    { q: "Kazimierz Dolny", expect: { label: "Kazimierz Dolny" }, near: [21.9466, 51.3222], km: 3 },
+    { q: "00-545", expect: { label: "00-545", kind: "postcode" }, near: [21.015, 52.225], km: 3 },
+    { q: "31-008 Kraków", expect: (r) => r.kind === "postcode", any: true, near: [19.94, 50.06], km: 2 },
+    // addresses the Polish way: the kind of street first and short, a flat after a slash or "m."
+    { q: "ul. Marszałkowska 10/12, 00-590 Warszawa", expect: { kind: "address" }, near: [21.0207, 52.2157], km: 0.3 },
+    { q: "Floriańska 1, Kraków", expect: { kind: "address" }, near: [19.9393, 50.0624], km: 0.3 },
+    { q: "ul. Piotrkowska 100 m. 5, Łódź", expect: { kind: "address" }, near: [19.4573, 51.7646], km: 0.4 },
+    { q: "al. Jerozolimskie 44, Warszawa", expect: { kind: "address" }, near: [21.0129, 52.2306], km: 0.4 },
+    { q: "Rynek Główny 1, Kraków", expect: { kind: "address" }, near: [19.9373, 50.0617], km: 0.3 },
+  ],
   ee: [
     { q: "Tallinn", expect: { label: "Tallinn", kind: "city" }, near: [24.745, 59.437], km: 5 },
     { q: "Tartu", expect: { label: "Tartu", kind: "city" }, near: [26.729, 58.378], km: 5 },

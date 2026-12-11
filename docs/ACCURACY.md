@@ -255,6 +255,25 @@ the Great Britain and Netherlands figures above say nothing about this region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Poland (unmeasured)
+
+Built 2026-12-10. **Driving and public transport are unmeasured** (no reference isochrones;
+TravelTime is not called without Andrew).
+
+- Poland (`pl`) uses the `pl` road profile: motorways 140, expressways 120 where tagged (`trunk`
+  110), open roads 90, built-up 50; implied limits `PL:urban`, `PL:rural`, `PL:expressway`,
+  `PL:motorway`, `PL:living_street`, zones. No tuning file.
+- Timetables: every train, WKD, 33 city networks and FlixBus, Tuesday 2026-12-15.
+  `hah plausible` on the build (km², from each town's GeoNames point):
+
+  | Town | Walk 30 | Cycle 20 | Drive 20 | Bus 30 | Train 30 | Transit 30 |
+  |---|---|---|---|---|---|---|
+  | Warsaw | 13.9 | 52.8 | 733.2 | 45.8 | 78.0 | 93.8 |
+  | Kraków | 13.2 | 46.8 | 523.6 | 29.5 | 62.8 | 78.8 |
+  | Wrocław | 14.0 | 56.7 | 472.3 | 27.3 | 40.9 | 52.9 |
+  | Łódź | 13.9 | 51.8 | 498.2 | 23.5 | 36.3 | 52.0 |
+  | Poznań | 12.3 | 48.9 | 526.9 | 20.2 | 64.6 | 78.2 |
+
 ## Austria (unmeasured)
 
 Built 2026-12-09. **Driving and public transport are unmeasured** (no reference isochrones;

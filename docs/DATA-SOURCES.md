@@ -4010,6 +4010,101 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   link carries a drawn shape or a box (willhaben searches by its own area ids; ImmoScout24.at's
   `shapeId` and derStandard's map URLs not worked out).
 
+### Poland (`pl`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[13.83, 48.79,
+24.43, 55.05]`; `pipeline/hah/regions/pl.py`), built in the cloud (2026-12-10). Research:
+`docs/research/2026-12-08-countries/pl.md`; build report: `pl-impl.md` beside it.
+
+**Neighbourhoods: homearea.info's own hardship index (GUS Local Data Bank + Eurostat's census
+grid).** No published small-area index (looked for again 2026-12-10: GUS's poverty maps,
+"Mapy ubóstwa", stop at the powiat; EUROREG's local deprivation studies of 2015-16 are PDFs of
+the 2011 census; GUS's own census grid is population by sex and age only). Built as Estonia's:
+- *Per unit* (GUS, Bank Danych Lokalnych, level 6, keyed API): registered unemployed as a share
+  of people of working age, 2024 (variable 79214); census 2021 education of people aged 13 and
+  over, as shares of those whose education is known: higher (1671257) and primary or less
+  (1671263 + 1671264) of all (1671256) less not known (1671265); the gmina's share of its
+  residents' PIT per person, **2023** (149128: from 2024 a new financing law sets the shares and
+  small gminas jump, Perzów 2,315 to 4,384 zł), cut for the 66 cities with powiat rights to the
+  gmina's part (38.34 / 48.59: their budgets carry the powiat's share too). Warsaw's 18 districts
+  have their own unemployment and education; Kraków's and Łódź's delegatury have none in BDL (the
+  city's figures). Left out: social assistance (as much the gmina's policy as need), anything by
+  age, sex, nationality or disability.
+- *Area by area*: Eurostat's 2021 grid (1 km, `EMP / Y_1564`), shared among units by PRG's
+  address points; **in towns whose urban unit has at least 30,000 people aged 15 to 64, each
+  square cut to the unit is an area of its own** (Wrocław, Poznań and Gdańsk are one gmina each
+  in the statistics).
+- `overall` = the two halves averaged; ranked in tenths of people aged 15 to 64 (equal values
+  share a tenth). Indicators `employment` (grid), `education`, `income` (PIT).
+- *Areas:* GUGiK's register of boundaries (PRG), cadastral units (`jednostki ewidencyjne`, 3,227:
+  gminas, the town and rural parts of mixed gminas, Warsaw's districts, Kraków's and Łódź's
+  delegatury), TERYT codes matching BDL's units.
+- *Licences:* BDL free to reuse with the source named; Eurostat "© European Union", re-use with
+  the source and changes stated; PRG free for any use. **BDL's anonymous access was exhausted on
+  2026-12-10** (its variables list answered 429 to every anonymous client, the builder's too), so
+  a free key was registered with `ANDREW_SIGNUP_EMAIL` (`BDL_API_KEY` in `~/Projects/beveradb/.envrc`
+  and the builder's secrets; sent as `X-ClientId`).
+- *Numbers:* 15,036 areas written (units outside the bigger towns, 1 km squares in them); BDL level 6
+  gave unemployment for 3,899 units, education for 3,799, PIT for 2,477 gminas. Plausibility: Warsaw's
+  centre is all in the upper half (accepted, as Prague's).
+
+**Addresses: PRG address points** (GUGiK, `opendata.geoportal.gov.pl/prg/adresy/PunktyAdresowe/POLSKA.zip`,
+565 MB, Last-Modified 2026-12-10; "free for any use"). One shapefile, EPSG:2180, Deflate64 in the
+zip (`7z` on the builder), fields `NUMER_PORZ, KOD_POCZT, NAZWA_ULC, NAZWA_MSC, TERYT_GMI`.
+`NAZWA_ULC` is the bare name for an "ulica" ("Rodzinna") and keeps other kinds written out
+("Plac Wolności", "Aleja 3 Maja", "Osiedle Młodych"); a village without streets has none (the
+village is then the street). A number written as two ("10/12", a building on two plots) is filed
+under its first. Held out: Piotrków Trybunalski (1062011) and Konstantynów Łódzki (1008011),
+14,003 and 4,758 numbers in OSM (Overpass, 2026-12-10).
+8,592,574 numbered points read (all of the region's rows).
+
+**Postcodes:** `NN-NNN` before the town, from the register (each code at the middle of its
+points). 20,553 codes.
+
+**Timetables:** no national feed. Checked 2026-12-10 (each feed's trips on Tuesday 2026-12-15):
+- Rail: `mkuran.pl/gtfs/polish_trains.zip` (every operator, from PKP PLK; PKP PLK and Koleje
+  Mazowieckie public-sector terms), 7,598 trips; WKD (`wkd.zip`, CC0) ends 2026-12-12: read on its
+  last Tuesday (`same_weekday`).
+- Cities: Warsaw (`mkuran.pl/gtfs/warsaw.zip`: buses, trams, metro as frequencies, SKM; ZTM terms),
+  GZM/Katowice (`gzm.zip`, CC BY 4.0; the gtfs-proxies release has no weekday service after
+  12-04), Kraków (ZTP's three files, CC BY 4.0), **Łódź** (found: ZDiT's
+  `otwarte.miasto.lodz.pl/wp-content/uploads/2025/06/GTFS.zip`, current despite the path; no
+  licence named), **Wrocław** (its portal moved to `open-data.cui.wroclaw.pl` with a new address
+  per weekly file; ODT's mirror `data.odt.org.pl/gtfs/wroclaw-gtfs.zip`, CC0), Poznań (no licence
+  named), Gdańsk (CC BY), Gdynia (CC BY), Szczecin (CC0), Białystok, Lublin, Bydgoszcz, Radom,
+  Toruń, Elbląg, Ełk, Wejherowo, Gorzów (mkuran, CC0), Kielce and Rzeszów (city terms),
+  Częstochowa and Zielona Góra (ODT mirrors), Rybnik, Wałbrzych, Kalisz (kasznia.net, CC BY 4.0),
+  and Olsztyn, Opole, Tarnów, Płock, Legnica, Koszalin from zbiorkom.live's open copies (licence
+  not found: its pages need JavaScript). FlixBus's European file.
+- Rolling files (Poznań, Wrocław, Gdańsk two weeks ahead; Warsaw and rail to early January) are
+  downloaded again when a week old. Not found: Bielsko-Biała, Grudziądz; almost no regional buses
+  (PKS). SKM Warszawa is in both the rail and Warsaw files.
+- Build (2026-12-15): 535,681 connections (bus 413,938, tram 104,217, rail 14,235, metro 3,226,
+  coach 65), 48,658 stops, 29,265 trips; no feed at zero; Warsaw 124,075, GZM 66,756, Wrocław 39,270.
+
+**Roads:** Geofabrik's Poland extract (2.1 GB); profile `pl`: built-up 50, open roads 90,
+expressways 120 (`trunk` 110), motorways 140; `PL:urban`, `PL:rural`, `PL:expressway`,
+`PL:motorway`, `PL:living_street`, zones understood. Untuned.
+
+**Homes: Otodom on the map, and Otodom links that carry the drawn area.**
+- *On the map* (`listings/hah_listings/adapters/otodom.py`): Otodom's own search API
+  (`POST www.otodom.pl/api/query`, `unifiedSearchAds`, the query its map and list use) with the
+  cell as a GeoJSON polygon, newest first, price filters; the query is sent written out (the site
+  sends a hash) with `location.coordinates` added, so every advert has its point (`mapDetails.radius`
+  0 for most; 100 or 500 m marked approximate). Up to 2 pages of 72 flats and 1 of houses a
+  lookup; homes outside the cell dropped. Probe (central Warsaw, 2026-12-10): 145 to rent, 142 for
+  sale placed; a central Warsaw box held 966 rentals of about 25,700 nationally. Limits: 150
+  lookups a day, 4 s apart, 12 h cache, a Polish proxy as fallback. **Terms:** robots.txt
+  disallows `/api/query` (except `?crawl=true`); terms of service not read. Standing yes; flagged.
+  The map's pin call (`unifiedSearchMapPins`) clusters on a fixed grid: not used.
+- *Links* (`portals: ["otodom"]`, `engine/src/portals.ts`): `otodom.pl/pl/wyniki/<wynajem|sprzedaz>/<mieszkanie|dom>/cala-polska?geometry=<encoded polyline>`,
+  the same platform as Imovirtual: filtered on the server (a central Warsaw box: 966 rentals; a
+  301-point ring came back whole).
+- *Others tried:* OLX's API (`/api/v1/offers/?lat&lon&distance` 400 without a city id; points
+  blurred; robots.txt disallows `/api/`); Gratka and Morizon (`mapBounds`/`mapArea` in their
+  search, no coordinates seen); Nieruchomosci-online (a point per advert in its search page: a
+  possible fallback, not built).
+
 ### Portugal (`pt`)
 
 The mainland as one region, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88,
@@ -4506,7 +4601,7 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile (2026-12-10). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile and Poland (2026-12-10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4781,7 +4876,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
-| Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
 | Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
 
@@ -5228,6 +5322,7 @@ What each region has today:
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
 | ch | **Flatfox's public API** (documented, keyless): pins in the drawn area's box, then details (listings, `adapters/flatfox.py`, 2026-12-09); mostly rentals, thin for sale | not needed; Homegate, ImmoScout24.ch, Newhome and Comparis refused plain fetches (2026-12-08) | none that carry a shape | the fallback if Flatfox is down, with **Flatfox** box links to rent and for sale (checked headless, 2026-12-09) |
 | at | none found | **willhaben's own search pages**, nearest first from the cell's middle (`sort=2&lat&lon`; listings `willhaben`, 2026-12-09): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; an Austrian proxy as fallback. Its robots.txt forbids automated access (Andrew's standing yes; flagged). ImmoScout24.at, derStandard and immowelt.at answered plain fetches in research (not built) | none: no Austrian portal link carries a drawn area or a box | the fallback if the service fails, with **willhaben** links nearest the area's middle first (flats to rent, flats for sale, houses for sale) |
+| pl | none found | **Otodom's own search API** (`unifiedSearchAds` with the cell as a polygon and each advert's point; listings `otodom`, 2026-12-10): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Polish proxy as fallback. robots.txt disallows `/api/query` (standing yes; flagged). OLX, Gratka, Morizon tried; Nieruchomosci-online a possible fallback | **Otodom** (`?geometry=` encoded polyline, as Imovirtual) | the fallback if the service fails, with the Otodom area links |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |

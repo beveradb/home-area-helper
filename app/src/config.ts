@@ -49,6 +49,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   nir: { path: "/nir", blurb: "All six counties, and just over the border" },
   no: { path: "/no", blurb: "The mainland and coastal islands" },
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
+  pl: { path: "/pl", blurb: "All sixteen voivodeships" },
   se: { path: "/se", blurb: "All 21 counties" },
   // Alaska and Hawaii: no outline (neither has a neighbour that is a region)
   "us-ak": { path: "/us/ak", blurb: "United States" },

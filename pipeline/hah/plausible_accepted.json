@@ -41,5 +41,8 @@
  "us-va": {
   "transit-beats-walk@Norfolk": "HRT's feed (mdb-473) is current (to 2027-05-22) and read: 386 trips across all of Hampton Roads 07:00-09:00, 418 departures within 1.5 km of downtown Norfolk, mostly every 30-60 minutes. A thin network, not a missing one. Checked 2026-12-11",
   "transit-beats-walk@Virginia Beach": "HRT's feed (mdb-473) is current (to 2027-05-22) and read: 386 trips across all of Hampton Roads 07:00-09:00, 79 departures within 1.5 km of the oceanfront (GeoNames' point for the city). A thin network, not a missing one. Checked 2026-12-11"
+ },
+ "pl": {
+  "measure-varies@Warsaw": "not flat: Warsaw is Poland's best-off city on every figure (registered unemployment 1.7% against a national median near 4%, PIT per head the highest of any city, half of adults in its central districts with a degree), so all of its centre is in the country's upper half; inside it the 1 km squares and districts still differ (Praga-Północ below Mokotów)"
  }
 }

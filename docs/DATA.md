@@ -1924,6 +1924,51 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
 
+## Poland (`pl`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[13.83, 48.79, 24.43, 55.05]`;
+`pipeline/hah/regions/pl.py`). Kilometres. Built on `hah cloud` (large builders, one step a run),
+2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Poland (`pl`)"; the build report:
+`docs/research/2026-12-08-countries/pl-impl.md`.
+
+- **Zones:** PRG's cadastral units (gminas, the town and rural parts of mixed gminas, Warsaw's
+  districts, Kraków's and Łódź's delegatury), the bigger towns as 1 km squares cut to the unit.
+  Indicators `overall` (homearea.info's own hardship index: half the area's employment rate on
+  Eurostat's 2021 grid, half its unit's registered unemployment, census education and PIT per
+  head from GUS's Local Data Bank), `employment`, `education`, `income`, in tenths of people
+  aged 15 to 64 (10 the least hardship). No caution.
+- **Roads, places, walkability:** Geofabrik `europe/poland`, speed profile `pl` (50 in town, 90
+  outside, 120 on expressways, 140 on motorways; untuned). Admin levels 2, 4, 6 and 7: the
+  voivodeship is shown after a place. Language `pl`: the kind of street first and often short
+  ("ul.", "al.", "pl.", "os."), the number after, a flat after "/" or "m." left out.
+- **Addresses:** PRG's address points (GUGiK), projected from EPSG:2180 on the builder
+  (`pl/pl-addresses.csv`). Held out for the answer key: Piotrków Trybunalski and Konstantynów Łódzki.
+- **Postcodes:** `NN-NNN` before the town ("00-950 Warszawa"), each at the middle of its addresses.
+- **Timetables:** every train (mkuran.pl's file from PKP PLK), WKD, 33 city networks and FlixBus,
+  read on Tuesday 2026-12-15 (`regions/pl.py`, `TRANSIT_DATE`). The rail and Warsaw files end in
+  early January: rebuild then with a new date.
+- **Basemap:** cut to Poland's outline.
+- **Homes:** Otodom on the site's map (rent and buy; listings `otodom`) and Otodom links that carry
+  the drawn area.
+
+### Outputs (`pipeline/out/pl`, built 2026-12-10/11 on `hah cloud`, one step a run; validated in run `20261211-024748-6aa6`)
+
+- Zones 21.5 MB (15,036 areas); walkability 33 MB; basemap context to z7 38 MB, z8–13 in two
+  stripes (largest 392 MB); 2.17 GB served (38,083 files).
+- Geocode: 139,255 place names; 2,250,678 find rows; 482,559 street rows filed; 8,592,574 register
+  points read; 20,553 postcodes.
+- Transit: 535,681 connections on Tuesday 2026-12-15 (07:00–09:00): bus 413,938, tram 104,217,
+  rail 14,235, metro 3,226, coach 65; 48,658 stops, 29,265 trips; no feed at zero, every stop served.
+- Step times on the builder: zones 5 min (33 min with BDL and the register fetched), roads 20 min,
+  geocode 63 min, basemap 34 s, walkability 10 min, transit 1 min.
+
+### Search (2026-12-11)
+
+`app/corpus/search/pl.jsonl`, 660 cases: 96.7% first right on the build (addresses in full 97%,
+with the town 95%, typed 99%; towns 100%, villages 90% (shared names), postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "ul. Marszałkowska 10/12, 00-590
+Warszawa", "ul. Piotrkowska 100 m. 5, Łódź", "al. Jerozolimskie 44, Warszawa", "Krakow" and "Lodz".
+
 ## Austria (`at`)
 
 The whole country, clipped to a ring of the country plus 15 km (`[9.29, 46.18, 17.42, 49.21]`;

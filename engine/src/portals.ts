@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "immoscout" | "bienici" | "imovirtual";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "immoscout" | "bienici" | "imovirtual" | "otodom";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,12 +36,12 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, immoscout: 1500, bienici: 1450, imovirtual: 1500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, immoscout: 1500, bienici: 1450, imovirtual: 1500, otodom: 1500 };
 /** Portals that list only one channel (Boligsiden: homes for sale). Others take both. */
 export const ONLY_CHANNEL: Partial<Record<PortalId, PropertyPrefs["channel"]>> = { boligsiden: "buy" };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, immoscout: false, bienici: false, imovirtual: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, immoscout: false, bienici: false, imovirtual: false, otodom: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -230,6 +230,20 @@ export function imovirtualUrl(enc: string, p: PropertyPrefs): string {
 }
 
 /**
+ * Otodom (Poland): the same platform as Imovirtual, so the same `geometry` (a Google encoded polyline,
+ * latitude first, the ring closed) on the whole country's results (`cala-polska`). Fetched 2026-12-10: a
+ * box of central Warsaw (20.99 to 21.03, 52.225 to 52.245) gave 966 flats to rent (the whole country has
+ * about 25,700), the page's own `filterLocations` echoing the box; a 301-point ring (1,420 characters
+ * escaped) came back whole, 247 houses for sale. The path's kind (mieszkanie, dom) narrows it: "any" asks
+ * for flats, most of the homes. Price and room filters: not checked in a link, so not passed. robots.txt
+ * disallows `/api/query` and `?…map=1`, not `geometry=`. Holes: not relied on.
+ */
+export function otodomUrl(enc: string, p: PropertyPrefs): string {
+  const kind = p.propertyType === "houses" ? "dom" : "mieszkanie";
+  return `https://www.otodom.pl/pl/wyniki/${p.channel === "buy" ? "sprzedaz" : "wynajem"}/${kind}/cala-polska?geometry=${encodeURIComponent(enc)}`;
+}
+
+/**
  * Fotocasa's code for a ring: Bing Maps' point compression, longitude first. Each point's
  * difference from the one before (in 1/100,000 degrees) is zig-zagged so it isn't negative, the
  * pair joined into one number, and that written in base 32, lowest digit first, 32 added to every
@@ -340,6 +354,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   immoscout: immoscoutUrl,
   bienici: bieniciUrl,
   imovirtual: imovirtualUrl,
+  otodom: otodomUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

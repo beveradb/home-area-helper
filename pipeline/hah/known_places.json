@@ -500,6 +500,17 @@
   {"index": "addr", "name": "Innrain", "town": "Innsbruck"},
   {"index": "addr", "name": "Neubaugasse", "town": "Wien"}
  ],
+ "pl": [
+  {"index": "names", "name": "Warszawa", "kind": "city"},
+  {"index": "names", "name": "Kraków"},
+  {"index": "names", "name": "Gdańsk"},
+  {"index": "names", "name": "Kazimierz Dolny"},
+  {"index": "pc", "code": "00-545"},
+  {"index": "pc", "code": "31-008"},
+  {"index": "addr", "name": "Marszałkowska", "town": "Warszawa"},
+  {"index": "addr", "name": "Floriańska", "town": "Kraków"},
+  {"index": "addr", "name": "Piotrkowska", "town": "Łódź"}
+ ],
  "ch": [
   {"index": "names", "name": "Zürich", "kind": "city"},
   {"index": "names", "name": "Genève"},

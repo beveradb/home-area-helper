@@ -129,6 +129,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Zurich": "ch",
   "Europe/Vienna": "at",
   "Europe/Tallinn": "ee",
+  "Europe/Warsaw": "pl",
   "Asia/Hong_Kong": "hk",
   // Mexico's clocks (a zone named here wins over "the Americas mean the USA": Tijuana's is Mexico's)
   "America/Mexico_City": "mx",

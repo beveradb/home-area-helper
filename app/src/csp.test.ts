@@ -48,6 +48,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://cache.willhaben.at/mmo/",
       // Goplaceit's and Portal Inmobiliario's (Chile)
       "https://goplaceit.s3.amazonaws.com", "https://gpi-resized-img.s3.amazonaws.com", "https://http2.mlstatic.com",
+      // Otodom's (Poland: OLX Group's image service, its files only)
+      "https://ireland.apollo.olxcdn.com/v1/files/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

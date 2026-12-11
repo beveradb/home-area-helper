@@ -191,6 +191,13 @@ interface Language {
   nameStop?: Set<string>;
   /** articles an address register leaves out of street names ("Rua das Flores" filed as "Rua Flores"): typed, they are not missing from the name */
   streetArticles?: Set<string>;
+  /**
+   * kinds of street that come first and that a name may carry or leave off ("ul. Marszałkowska" is
+   * "Marszałkowska", "al. Jerozolimskie" may be "Aleje Jerozolimskie"), each word to the kind it
+   * means ("" for the usual kind, which names leave off): typed, never missing from a name; a name
+   * of the kind typed is the better answer
+   */
+  streetKinds?: Map<string, string>;
   /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
   tidy?: (text: string) => string;
 }
@@ -372,6 +379,43 @@ export function tidyAustrian(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/** What follows the number in a Polish address and isn't the street's: the flat ("10/12", "10 m. 12", "10 lok. 3"). */
+const POLISH_FLAT = /(?<=\d[a-z]?)(?:\s*\/\s*\d{1,4}[a-z]?|\s*,?\s*(?:m|lok|lokal|mieszk|mieszkanie)\.?\s*\d{1,4}[a-z]?)(?![\p{L}\d])/giu;
+const POLISH_MONTHS = "stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|wrzesnia|października|pazdziernika|listopada|grudnia";
+const POLISH_DATED_STREET = new RegExp(`^(\\s*(?:\\p{L}[^,\\d]*\\s)?\\d{1,2}\\s+(?:${POLISH_MONTHS}))\\s+(\\d{1,4}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
+/**
+ * A Polish address as the index has it: "nr" dropped, the flat after the house number left out
+ * ("Marszałkowska 10/12", "Długa 5 m. 3", "lok. 4"), and a street named after a date ("ul. 3 Maja
+ * 12", "11 Listopada 5") with its number put first, so that the date stays the street's.
+ */
+export function tidyPolish(text: string): string {
+  return text
+    .replace(/\s+/g, " ")
+    .replace(/(?<![\p{L}\d])nr\.?\s*(?=\d)/giu, "") // "ul. Długa nr 5"
+    .replace(POLISH_FLAT, "")
+    .split(",")
+    .map((part) => part.replace(POLISH_DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+/**
+ * Polish kinds of street, as folded, and the kind each means ("" for "ulica", which names leave
+ * off). The address register files "ul. Marszałkowska" as "Marszałkowska" and OpenStreetMap writes
+ * "Aleje Jerozolimskie" in full: either may be typed for either. ("pl" is "place" once read.)
+ */
+const POLISH_KINDS = new Map<string, string>([
+  ...["ulica", "ul"].map((w): [string, string] => [w, ""]),
+  ...["aleja", "aleje", "al"].map((w): [string, string] => [w, "aleja"]),
+  ...["plac", "pl", "place"].map((w): [string, string] => [w, "plac"]),
+  ...["osiedle", "os"].map((w): [string, string] => [w, "osiedle"]),
+  ...["bulwar", "bulw"].map((w): [string, string] => [w, "bulwar"]),
+  ...["wybrzeze", "wyb"].map((w): [string, string] => [w, "wybrzeze"]),
+  ["rondo", "rondo"],
+  ["skwer", "skwer"],
+]);
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -445,6 +489,16 @@ export const LANGUAGES: Record<string, Language> = {
       [/(\p{L}{2})g\.(?=\s*\d)/giu, "$1gasse"], // "Neubaug. 12"; only before a number: "Salzburg." and "Ing." stay
     ],
     tidy: (t) => tidyAustrian(t),
+  },
+  // Polish: the kind of street first, mostly short ("ul. Marszałkowska 10", "al. Jerozolimskie 44",
+  // "pl. Defilad 1"), the number after; the flat after a slash or "m." (2026-12-10). "Rynek", "Szosa",
+  // "Droga", "Trakt" are part of a street's name ("Rynek Główny"), never left off. (LANGUAGE_GENERIC["pl"]
+  // in pipeline/hah/find.py: the kinds of street never looked up by.)
+  pl: {
+    numberAfter: true,
+    tidy: (t) => tidyPolish(t),
+    streetKinds: POLISH_KINDS,
+    streetStart: new Set([...POLISH_KINDS.keys(), ...words("rynek szosa droga trakt")]),
   },
   ch: {
     numberAfter: true,
@@ -1252,7 +1306,17 @@ export class Geocoder {
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     // articles a register leaves out of a street's name ("Rua das Flores" is "Rua Flores" in Portugal's): not missing when typed
     const articles = this.lang?.streetArticles;
-    const stop = (w: string) => STOP.has(w) || !!articles?.has(w);
+    const kinds = this.lang?.streetKinds;
+    const stop = (w: string) => STOP.has(w) || !!articles?.has(w) || !!kinds?.has(w);
+    // (a name's fit without its kind of street, and 1 off when it is of another kind than typed:
+    // "al. Niepodległości" is Aleja Niepodległości before a street of that name, "Niepodległości" the other way)
+    const kindOf = (ws: string[]) => (kinds ? (ws.map((w) => kinds.get(w)).find((k) => k !== undefined) ?? "") : "");
+    const fitOf = (named: string[], name: string) => {
+      if (!kinds) return nameFit(named, name) * 100 - extraWords(named, name);
+      const plain = streetWords(name).filter((w) => !kinds.has(w)).join(" ");
+      const q = named.filter((w) => !kinds.has(w));
+      return nameFit(q, plain) * 100 - extraWords(q, plain) - (kindOf(street) === kindOf(streetWords(name)) ? 0 : 1);
+    };
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !stop(w));
     const core = usable.filter((w) => !this.generic(w));
     // "185 park cir branchville": with commas missing, the only core word may be the town, so
@@ -1355,7 +1419,7 @@ export class Geocoder {
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
         // with commas, words in the street's part that its name lacks count against it
         const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !stop(t) && !DIRECTIONS.has(t)).length : 0;
-        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
+        return { r, at, fit: fitOf(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
       }),
     );
     const found = scored.filter((s): s is NonNullable<typeof s> => !!s);
