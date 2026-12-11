@@ -77,7 +77,7 @@ def test_home_links_are_99co_circles_round_the_area():
 def test_attribution_credits_every_source():
     text = " ".join(a["text"] for a in sg.ATTRIBUTION)
     for name in ("OpenStreetMap", "General Household Survey 2025", "Master Plan 2019", "OneMap", "Housing & Development Board",
-                 "GeoNames", "busrouter.sg", "RushOwl", "LTA DataMall", "December 2026"):
+                 "GeoNames", "busrouter.sg", "RushOwl", "LTA DataMall", "part December 2026"):
         assert name in text, name
 
 
@@ -570,3 +570,17 @@ def test_feeds_take_datamall_trains_when_there_are_some(monkeypatch):
     fs = sg.feeds()
     assert [f.id for f in fs] == ["sg-network", "sg-train"] and made == [True, False]
     assert fs[0].source.key == sg_transit.NETWORK_BUSES.key
+
+
+def test_register_is_onemaps_current_answers_then_the_2020_copy(cache, monkeypatch):
+    stub_sources(cache, monkeypatch)
+    old = onemap(3)  # 560100-560102 and the others, as in 2020
+    now = [dict(old[0], BLK_NO="100A")]  # 560100 asked: renumbered since
+    lines = [{"code": "560100", "results": now}, {"code": "560101", "results": []},  # 560101 asked: gone
+             {"code": "570001", "results": [{"POSTAL": "570001", "BLK_NO": "1", "ROAD_NAME": "NEW ROAD", "BUILDING": "NIL",
+                                             "LATITUDE": "1.37", "LONGITUDE": "103.845"}]}]  # new since 2020
+    put(cache, sg_onemap.HARVEST.key, gzip.compress("".join(json.dumps(x) + "\n" for x in lines).encode()))
+    got = {(r["POSTAL"], r["BLK_NO"]) for r in sg.register_records()}
+    assert ("560100", "100A") in got and ("560100", "100") not in got
+    assert not any(c == "560101" for c, _ in got)
+    assert ("570001", "1") in got and ("560102", "102") in got  # not asked: the 2020 copy's

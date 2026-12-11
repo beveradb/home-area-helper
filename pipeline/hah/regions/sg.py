@@ -10,9 +10,10 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Singapore") and the research,
   The southern islands of Sudong and Semakau (no residents) are outside.
 - Places are written with their planning area (OSM level 6: "Tampines West, Tampines"); level 7 is
   the subzones, level 2 the country ("Singapore", the home area). OSM's names are English.
-- Addresses: OneMap's register as of December 2026, read one postal code at a time through its
-  search (``sg_onemap``: every code in the 2020 community copy ``ONEMAP``, HDB's blocks, GeoNames
-  and OSM; the harvest is kept in the S3 cache) and HDB's own blocks for any it lacks (block
+- Addresses: OneMap's register: the 2020 community copy (``ONEMAP``) topped up with OneMap's
+  current answers (December 2026, ``sg_onemap``: read one postal code at a time, for a third of
+  the copy's codes and every code HDB, GeoNames and OSM have that the copy lacks; kept in the S3
+  cache), and HDB's own blocks for any it lacks (block
   number, postal code, footprint; the street from the code's other buildings or GeoNames). Every address is written as
   block (or house) number and street, with its planning area as the town. The register's building
   and estate names are named things in search (``named_rows``): people give a condominium's name
@@ -101,13 +102,16 @@ def onemap_records() -> list[dict]:
 
 @functools.lru_cache(maxsize=1)
 def register_records() -> tuple[dict, ...]:
-    """OneMap's register as of December 2026: every building its search gives for the postal codes
-    we know of (``sg_onemap``; the harvest is made on a machine with a OneMap account, then kept in
-    the S3 cache: a build never calls OneMap)."""
+    """OneMap's register: its current answers (December 2026, ``sg_onemap``) for every postal code
+    asked, and the 2020 copy for the codes not asked. A code asked that OneMap no longer answers
+    (a building gone) is left out. The harvest is made on a machine with a OneMap account and kept
+    in the S3 cache: a build never calls OneMap."""
     path = cache_dir() / sg_onemap.HARVEST.key
     if not (path.exists() and path.stat().st_size > 0):
         raise ManualDownloadRequired(f"{sg_onemap.HARVEST.key} is not in the cache. {sg_onemap.HARVEST.manual}")
-    return tuple(sg_onemap.records(path))
+    current = list(sg_onemap.records(path))
+    asked = sg_onemap.asked(path)
+    return tuple(current + [r for r in onemap_records() if str(r.get("POSTAL") or "").strip() not in asked])
 
 
 def hdb_blocks() -> Iterator[tuple[str, str, str, float, float]]:
@@ -269,7 +273,7 @@ ATTRIBUTION = [
     {"text": "Type of home: Department of Statistics, General Household Survey 2025 (Singapore Open Data Licence)",
      "url": zones_sg.DATASET_PAGE},
     {"text": "Subzones: Urban Redevelopment Authority, Master Plan 2019 (Singapore Open Data Licence)", "url": zones_sg.BOUNDARIES_PAGE},
-    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (December 2026); HDB blocks: Housing & Development Board",
+    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (2020, part December 2026); HDB blocks: Housing & Development Board",
      "url": "https://www.onemap.gov.sg"},
     GEONAMES_ATTRIBUTION,
     {"text": "Bus routes and first and last buses: LTA DataMall, via busrouter.sg; bus headways: RushOwl's 2021 feed; "

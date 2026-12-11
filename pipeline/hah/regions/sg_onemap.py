@@ -200,6 +200,18 @@ def records(path: Path) -> Iterator[dict]:
                 yield r
 
 
+def asked(path: Path) -> set[str]:
+    """Every postal code a harvest asked OneMap for (answered or not)."""
+    out = set()
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            try:
+                out.add(json.loads(line)["code"])
+            except (ValueError, KeyError):
+                continue
+    return out
+
+
 def osm_postcodes(pbf: Path, bbox: list[float]) -> set[str]:
     """Six-digit ``addr:postcode`` values on OSM's objects inside ``bbox``."""
     import osmium
@@ -240,6 +252,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     h = sub.add_parser("harvest", help="ask OneMap for every known postal code (resumable)")
     h.add_argument("--osm-codes", type=Path, help="a file of extra postal codes, one a line (e.g. from OSM)")
+    h.add_argument("--only", type=Path, help="ask for only these codes (a file, one a line): the gap-fill")
     h.add_argument("--limit", type=int, help="ask for at most this many codes (a trial)")
     h.add_argument("--finish", action="store_true", help="when done, gzip into the cache place")
     h.add_argument("--workers", type=int, default=3, help="calls in flight at once (the pace stays RATE_PER_MIN)")
@@ -247,7 +260,7 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     client = client_from_env()
     extra = set(args.osm_codes.read_text().split()) if args.osm_codes else set()
-    codes = sorted(known_codes(extra))
+    codes = sorted(set(args.only.read_text().split())) if args.only else sorted(known_codes(extra))
     if args.limit:
         codes = codes[: args.limit]
     partial = cache_dir() / (HARVEST.key.removesuffix(".gz") + ".partial")
