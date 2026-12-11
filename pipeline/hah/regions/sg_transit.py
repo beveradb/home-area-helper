@@ -288,8 +288,11 @@ def build_network(pbf: Path, dest: Path | None = None) -> Path:
     services = json.loads(fetch(BUS_SERVICES).read_text(encoding="utf-8"))
     fl = first_last(json.loads(fetch(BUS_FIRSTLAST).read_text(encoding="utf-8")))
     routes, trips, freqs = bus_trips(stops, services, fl, old)
-    if len(routes) < 400:
-        raise RuntimeError(f"only {len(routes)} bus services read from busrouter.sg (605 in December 2026)")
+    # count services that got a timetabled trip, not those with a stop list: a changed first/last file
+    # would otherwise leave every bus without a trip and still pass
+    running = {t["route_id"] for t, _ in trips}
+    if len(running) < 400 or not freqs:
+        raise RuntimeError(f"only {len(running)} bus services with trips read from busrouter.sg (605 in December 2026)")
     rails = osm_rail(pbf)
     r_routes, r_trips, r_freqs, rail_stops = rail_trips(rails, old)
     if len(r_routes) < 12:

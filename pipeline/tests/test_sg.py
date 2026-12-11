@@ -338,3 +338,16 @@ def test_a_built_network_is_not_made_again(tmp_path):
     dest.write_bytes(b"PK")
     assert sg_transit.build_network(tmp_path / "missing.pbf", dest) == dest
     assert isinstance(sg_transit.NETWORK, Source) and sg_transit.NETWORK.key.startswith("transit/sg/sg-network-v")
+
+
+def test_a_bus_network_with_no_trips_is_refused(tmp_path, monkeypatch):
+    # services with stop lists but no first/last times (a changed busrouter file): no buses, so no feed
+    stub = tmp_path / "stub.json"
+    stub.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(sg_transit, "read_2021", lambda path: {})
+    monkeypatch.setattr(sg_transit, "fetch", lambda src: stub)
+    monkeypatch.setattr(sg_transit, "first_last", lambda data: {})
+    routes = [{"route_id": f"bus-{i}"} for i in range(600)]
+    monkeypatch.setattr(sg_transit, "bus_trips", lambda *a: (routes, [], []))
+    with pytest.raises(RuntimeError, match="bus services with trips"):
+        sg_transit.build_network(tmp_path / "missing.pbf", tmp_path / "feed.zip")
