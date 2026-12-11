@@ -32,10 +32,10 @@ from collections.abc import Iterator
 
 from ..address_points import AddressPoints, title
 from ..datagov_sg import dataset, fetch_dataset
-from ..sources import Source, fetch
+from ..sources import ManualDownloadRequired, Source, cache_dir, fetch
 from ..transit import Feed
 from ..zones import sg as zones_sg
-from . import sg_transit
+from . import sg_onemap, sg_transit
 from .country import (GEONAMES_ATTRIBUTION, OSM_ATTRIBUTION, PROTOMAPS_ATTRIBUTION, WALKABILITY_ATTRIBUTION, Country,
                       PostcodeFormat, geofabrik, geonames_postcodes, read_geonames_postcodes)
 
@@ -93,7 +93,19 @@ def planning_area_of():
 
 
 def onemap_records() -> list[dict]:
+    """The 2020 copy of OneMap's register (the codes the harvest asks for; no longer the addresses)."""
     return json.loads(fetch(ONEMAP).read_text(encoding="utf-8"))
+
+
+@functools.lru_cache(maxsize=1)
+def register_records() -> tuple[dict, ...]:
+    """OneMap's register as of December 2026: every building its search gives for the postal codes
+    we know of (``sg_onemap``; the harvest is made on a machine with a OneMap account, then kept in
+    the S3 cache: a build never calls OneMap)."""
+    path = cache_dir() / sg_onemap.HARVEST.key
+    if not (path.exists() and path.stat().st_size > 0):
+        raise ManualDownloadRequired(f"{sg_onemap.HARVEST.key} is not in the cache. {sg_onemap.HARVEST.manual}")
+    return tuple(sg_onemap.records(path))
 
 
 def hdb_blocks() -> Iterator[tuple[str, str, str, float, float]]:
@@ -126,7 +138,7 @@ def address_rows() -> tuple[dict, ...]:
     2020). HDB names a block's street by a code ("YIA06H"): its name is the register's road for the
     other blocks with that code, else GeoNames' street for the block's postal code."""
     out, codes, roads = [], set(), {}
-    for r in onemap_records():
+    for r in register_records():
         number, street = (r.get("BLK_NO") or "").strip(), (r.get("ROAD_NAME") or "").strip()
         code = (r.get("POSTAL") or "").strip()
         try:
@@ -140,7 +152,7 @@ def address_rows() -> tuple[dict, ...]:
         building = (r.get("BUILDING") or "").strip()
         out.append(_row(number, street, code, lon, lat, "" if building == "NIL" else building))
     if len(out) < MIN_REGISTER_ROWS:
-        raise RuntimeError(f"{ONEMAP.key}: only {len(out)} addresses read (141,701 in the 2020 copy)")
+        raise RuntimeError(f"{sg_onemap.HARVEST.key}: only {len(out)} addresses read (141,701 in the 2020 copy)")
     blocks = list(hdb_blocks())
     by_street_code = {st: roads[code] for _b, code, st, _x, _y in blocks if st and roads.get(code) not in (None, "", "NIL")}
     streets = dict(geonames_streets())
@@ -168,7 +180,7 @@ def geonames_streets() -> Iterator[tuple[str, str]]:
 
 
 ADDRESS_POINTS = AddressPoints(
-    source=ONEMAP, schema="rows", rows=address_rows, hold_out=HOLD_OUT,
+    source=sg_onemap.HARVEST, schema="rows", rows=address_rows, hold_out=HOLD_OUT,
     columns={"street": "STREET", "number": "NUMBER", "city": "CITY", "postcode": "POSTCODE", "lon": "LON", "lat": "LAT"})
 
 
@@ -176,7 +188,7 @@ def postcode_rows() -> Iterator[tuple[str, float, float]]:
     """Every building's postal code: the register's (held-out areas too), HDB's blocks and GeoNames
     for codes neither has (build_pattern_postcodes puts a code at the middle of its rows)."""
     seen = set()
-    for r in onemap_records():
+    for r in register_records():
         code = (r.get("POSTAL") or "").strip()
         try:
             lon, lat = float(r["LONGITUDE"]), float(r["LATITUDE"])

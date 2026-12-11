@@ -1,25 +1,28 @@
-"""Singapore's timetable, made by homearea.info (2026-12-10): there is no official GTFS.
+"""Singapore's timetable, made by homearea.info: there is no official GTFS (2026-12-10, buses
+from LTA's DataMall rows since 2026-12-11).
 
-LTA's DataMall (bus routes, first and last buses, headways) needs an AccountKey, and its sign-up
-form has a picture captcha; OneMap's has a reCAPTCHA. Neither could be done by a script, so the
-timetable is put together from open parts, as a frequency-based GTFS feed (one weekday):
+A frequency-based GTFS feed (one weekday), put together here:
 
-- **Buses: busrouter.sg's data** (``github.com/cheeaun/sgbusdata``, MIT; rebuilt from LTA's data
-  by a scheduled job): every stop, every service's stops in order for each direction, and the first
-  and last bus of each service at each stop on weekdays. **Headways** come from the 2021 community
-  feed (RushOwl, from LTA's DataMall: peak and off-peak bands per service and direction), as the
-  pattern of a service changes little; a service that is not in it (new since 2021) runs every
-  ``DEFAULT_BUS_HEADWAY`` seconds. **Times between stops are estimated**: the straight line between
-  them at ``BUS_S_PER_M`` seconds a metre (about 12 km/h as the crow flies, the rate the 2021 feed
-  uses), at least ``MIN_HOP_S``.
+- **Buses: LTA DataMall's BusRoutes** (every service and direction, its stops in order, the
+  distance along the road to each, and the weekday first and last bus). Read from DataMall itself
+  with an AccountKey (``SINGAPORE_DATAMALL_KEY``), else from busrouter.sg's raw copy of the same
+  rows (``github.com/cheeaun/sgbusdata``, MIT, refreshed by a scheduled job). **Times between stops**
+  come from the road distance at ``BUS_KMH`` (16 km/h, stops included: LTA's first and last buses
+  imply a median of 18 km/h end to end in the empty early morning and late evening, 17.6 for the
+  last bus; daytime traffic is slower), at least ``MIN_HOP_S``. The per-stop first-bus times are
+  not used as run times: they are whole minutes and go backwards on 40% of the routes.
+- **Headways: DataMall's BusServices** (AM peak, AM off-peak, PM peak and PM off-peak frequency per
+  service and direction, as a range of minutes: the middle is used), which needs the AccountKey;
+  without it, the 2021 community feed's bands (RushOwl, from DataMall), and ``DEFAULT_BUS_HEADWAY``
+  for a service that is in neither. Stops' names and places: busrouter.sg.
 - **MRT and LRT: OpenStreetMap's route relations** (stations in order for each line and
   direction), so lines and stations opened since 2021 are in (Thomson-East Coast stages 2 to 4,
   Punggol Coast, Circle Line stage 6 where OSM has it as open); a relation or stop that OSM marks
-  as under construction (the Jurong Region Line) is left out. **Run times are estimated** from the
+  as under construction (the Jurong Region Line) is left out. DataMall has nothing to time trains
+  by (station lists, crowding and service alerts only), so **run times are estimated** from the
   straight line between stations: ``RAIL_S`` for stopping plus ``RAIL_S_PER_M`` a metre (about 70
   km/h), which gives the published end-to-end times of the long lines (East-West about 70 minutes,
-  North East 31, Thomson-East Coast 59). The 2021 feed's own run times (whole minutes, East-West
-  101 minutes end to end) are not used. Headways per line come from the 2021 feed; lines it lacks
+  North East 31, Thomson-East Coast 59). Headways per line come from the 2021 feed; lines it lacks
   run every ``DEFAULT_RAIL_HEADWAY`` seconds.
 
 What is estimated is said in ``docs/DATA-SOURCES.md`` ("Singapore") and the region's credits.
@@ -32,14 +35,21 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
 import math
+import os
 import re
+import time
 import zipfile
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 
-from ..sources import Source, cache_dir, fetch
+import requests
+
+from ..sources import USER_AGENT, Source, cache_dir, fetch
+
+log = logging.getLogger(__name__)
 
 BUSROUTER_LICENCE = "MIT (github.com/cheeaun/sgbusdata), from LTA DataMall data"
 BUSROUTER = "https://data.busrouter.sg/v1/{}.min.json"
@@ -50,7 +60,17 @@ def busrouter(name: str) -> Source:
                   attribution="busrouter.sg (Lim Chee Aun), from LTA DataMall")
 
 
-BUS_STOPS, BUS_SERVICES, BUS_FIRSTLAST = busrouter("stops"), busrouter("services"), busrouter("firstlast")
+BUS_STOPS, BUS_SERVICES = busrouter("stops"), busrouter("services")
+
+DATAMALL = "https://datamall2.mytransport.sg/ltaodataservice/{}"
+DATAMALL_LICENCE = "Singapore Open Data Licence (LTA DataMall's API Terms of Service)"
+#: DataMall's BusRoutes as busrouter.sg keeps them (the same rows, refreshed by its scheduled job)
+BUS_ROUTES_COPY = Source(
+    key="transit/sg/sgbusdata-raw-bus-routes-datamall.json",
+    url="https://raw.githubusercontent.com/cheeaun/sgbusdata/main/data/v1/raw/bus-routes.datamall.json",
+    licence=f"{DATAMALL_LICENCE}; copy by busrouter.sg (MIT)",
+    attribution="LTA DataMall (BusRoutes), via busrouter.sg",
+)
 #: the 2021 community feed: headways per bus service, MRT run times and headways
 RUSHOWL = Source(
     key="transit/sg/mdb-1076-rushowl-2021.zip",
@@ -60,19 +80,29 @@ RUSHOWL = Source(
 )
 #: the feed made here (bump the version when this module changes what it writes)
 NETWORK = Source(
-    key="transit/sg/sg-network-v1.zip",
-    url=BUS_SERVICES.url,
-    licence="made by homearea.info from busrouter.sg (MIT), OpenStreetMap (ODbL) and RushOwl's 2021 feed",
-    attribution="homearea.info's Singapore timetable (estimated; see DATA-SOURCES.md)",
+    key="transit/sg/sg-network-v2.zip",
+    url=BUS_ROUTES_COPY.url,
+    licence="made by homearea.info from LTA DataMall (Singapore Open Data Licence), busrouter.sg (MIT), "
+            "OpenStreetMap (ODbL) and RushOwl's 2021 feed",
+    attribution="homearea.info's Singapore timetable (buses from LTA DataMall; see DATA-SOURCES.md)",
 )
 
-BUS_S_PER_M = 0.29
+BUS_KMH = 16.0
 MIN_HOP_S = 30
 DEFAULT_BUS_HEADWAY = 720
 RAIL_S, RAIL_S_PER_M = 50.0, 0.052
 DEFAULT_RAIL_HEADWAY = 300
 #: a weekday service from the first to the last day the feed is meant for
 SERVICE = ("WD", "20260101", "20271231")
+#: DataMall's frequency bands (its API guide): AM peak 06:30-08:30, AM off-peak 08:31-16:59, PM peak
+#: 17:00-19:00, PM off-peak after 19:00. Before 06:30 the AM off-peak frequency is used.
+BANDS = (("AM_Offpeak_Freq", 0, 6 * 3600 + 1800), ("AM_Peak_Freq", 6 * 3600 + 1800, 8 * 3600 + 1800),
+         ("AM_Offpeak_Freq", 8 * 3600 + 1800, 17 * 3600), ("PM_Peak_Freq", 17 * 3600, 19 * 3600),
+         ("PM_Offpeak_Freq", 19 * 3600, 30 * 3600))
+#: fewer bus services with trips than this is a broken download (605 in December 2026)
+MIN_BUS_SERVICES = 400
+#: with DataMall's BusServices read, at least this share of bus trips must take their headways from it
+MIN_DATAMALL_HEADWAY_SHARE = 0.9
 
 
 def metres(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -115,24 +145,99 @@ def read_2021(path: Path) -> dict:
     return {"bands": {k: sorted(v) for k, v in bands.items()}}
 
 
+# ---- LTA DataMall -----------------------------------------------------------------------------------
+class DataMallRefused(RuntimeError):
+    """DataMall refused the AccountKey (401/403): not a DataMall API key, or not active yet."""
+
+
+def datamall_key() -> str:
+    return os.environ.get("SINGAPORE_DATAMALL_KEY", "").strip()
+
+
+def datamall_rows(dataset: str, key: str, *, session=None, sleep=time.sleep, page: int = 500) -> list[dict]:
+    """Every row of a DataMall dataset (``BusServices``, ``BusRoutes``): 500 a call (``$skip``), a
+    second apart. Raises :class:`DataMallRefused` when the key is refused."""
+    s = session or requests
+    rows: list[dict] = []
+    while True:
+        for attempt in range(5):
+            r = s.get(DATAMALL.format(dataset), params={"$skip": len(rows)}, timeout=60,
+                      headers={"AccountKey": key, "accept": "application/json", "User-Agent": USER_AGENT})
+            if r.status_code in (401, 403):
+                raise DataMallRefused(f"DataMall answered {r.status_code} to {dataset}: the AccountKey is not a DataMall API key")
+            if r.status_code == 200:
+                break
+            sleep(5 + 10 * attempt)
+        else:
+            raise RuntimeError(f"DataMall: no answer for {dataset} at {len(rows)}")
+        got = r.json().get("value") or []
+        rows += got
+        if len(got) < page:
+            return rows
+        sleep(1)
+
+
+def datamall_cached(dataset: str, key: str, month: str | None = None) -> Path:
+    """DataMall's ``dataset``, read once a month and kept raw in the cache (``transit/sg/datamall-…``)."""
+    month = month or time.strftime("%Y%m")
+    dest = cache_dir() / f"transit/sg/datamall-{dataset}-{month}.json"
+    if dest.exists() and dest.stat().st_size > 2:
+        return dest
+    rows = datamall_rows(dataset, key)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".partial")
+    tmp.write_text(json.dumps(rows), encoding="utf-8")
+    tmp.replace(dest)
+    return dest
+
+
+def bus_sources() -> tuple[list[dict], list[dict] | None, str]:
+    """(BusRoutes rows, BusServices rows or None, where they came from). With a working DataMall key
+    both come from DataMall; without one (or refused) BusRoutes come from busrouter.sg's copy and
+    there are no BusServices (headways then from the 2021 feed)."""
+    key = datamall_key()
+    if key:
+        try:
+            routes = json.loads(datamall_cached("BusRoutes", key).read_text(encoding="utf-8"))
+            services = json.loads(datamall_cached("BusServices", key).read_text(encoding="utf-8"))
+            return routes, services, "LTA DataMall"
+        except DataMallRefused as e:
+            log.warning("%s; bus routes from busrouter.sg's copy, headways from the 2021 feed", e)
+    else:
+        log.warning("no SINGAPORE_DATAMALL_KEY: bus routes from busrouter.sg's copy, headways from the 2021 feed")
+    return json.loads(fetch(BUS_ROUTES_COPY).read_text(encoding="utf-8")), None, "busrouter.sg's copy of DataMall's BusRoutes"
+
+
 # ---- buses ----------------------------------------------------------------------------------------
-def first_last(firstlast: dict) -> dict[tuple[str, str], tuple[int, int]]:
-    """``{(stop, service): (first, last)}`` on weekdays, in seconds (a last bus after midnight is
-    on the next day: past 24:00). '-' (no weekday service) is left out."""
+def minutes(freq: str) -> float | None:
+    """A DataMall frequency in minutes: '08-12' -> 10, '10' -> 10; '-', '' or 0 (no bus in that band) -> None."""
+    nums = [int(x) for x in re.findall(r"\d+", str(freq or ""))]
+    nums = [n for n in nums if n > 0]
+    return sum(nums[:2]) / len(nums[:2]) if nums else None
+
+
+def datamall_bands(services: list[dict]) -> dict[tuple[str, int], list[tuple[int, int, int]]]:
+    """``{(service, direction): [(start, end, headway s)]}`` from DataMall's BusServices."""
     out = {}
-    for stop, entries in firstlast.items():
-        for e in entries:
-            parts = e.split()
-            if len(parts) < 3:
-                continue
-            first, last = hhmm(parts[1]), hhmm(parts[2])
-            if first is None or last is None:
-                continue
-            if last <= first:
-                last += 24 * 3600
-            # a stop a service both starts and ends at has two entries: the first is its departures
-            out.setdefault((stop, parts[0]), (first, last))
+    for r in services:
+        bands = []
+        for field, a, b in BANDS:
+            m = minutes(r.get(field, ""))
+            if m:
+                bands.append((a, b, round(m * 60)))
+        if bands:
+            out[(str(r.get("ServiceNo", "")).strip(), int(r.get("Direction") or 1))] = bands
     return out
+
+
+def by_direction(rows: list[dict]) -> dict[tuple[str, int], list[dict]]:
+    """DataMall's BusRoutes rows grouped by (service, direction), in stop order."""
+    out: dict[tuple[str, int], list[dict]] = defaultdict(list)
+    for r in rows:
+        out[(str(r["ServiceNo"]).strip(), int(r["Direction"]))].append(r)
+    for v in out.values():
+        v.sort(key=lambda r: int(r["StopSequence"]))
+    return dict(out)
 
 
 def clip_bands(bands: Iterable[tuple[int, int, int]], first: int, last: int) -> list[tuple[int, int, int]]:
@@ -144,36 +249,57 @@ def clip_bands(bands: Iterable[tuple[int, int, int]], first: int, last: int) -> 
     return out
 
 
-def bus_trips(stops: dict, services: dict, fl: dict, old: dict) -> tuple[list, list, list]:
-    """(routes, trips with their stop times, frequencies) for every bus service and direction."""
-    routes, trips, freqs = [], [], []
-    for svc, info in sorted(services.items()):
-        directions = [r for r in info.get("routes", []) if len(r) >= 2]
-        if not directions:
+def window(row: dict) -> tuple[int, int] | None:
+    """The weekday first and last bus at a stop, in seconds (a last bus after midnight is past 24:00);
+    None where there is no weekday service ('-')."""
+    first, last = hhmm(str(row.get("WD_FirstBus") or "")), hhmm(str(row.get("WD_LastBus") or ""))
+    if first is None or last is None:
+        return None
+    return first, last + 24 * 3600 if last <= first else last
+
+
+def hop_seconds(km: float) -> int:
+    return max(MIN_HOP_S, round(km * 3600 / BUS_KMH))
+
+
+def bus_trips(stops: dict, names: dict, routes_rows: list[dict], services: list[dict] | None, old: dict) -> tuple[list, list, list, dict]:
+    """(routes, trips with their stop times, frequencies, counts) for every bus service and direction:
+    stops and road distances from DataMall's BusRoutes, headways from its BusServices, else the
+    2021 feed, else ``DEFAULT_BUS_HEADWAY``. ``counts`` says how many trips took each headway source."""
+    dm = datamall_bands(services or [])
+    routes, trips, freqs = {}, [], []
+    counts = {"datamall": 0, "2021": 0, "default": 0, "no weekday service": 0}
+    for (svc, direction), rows in sorted(by_direction(routes_rows).items()):
+        rows = [r for r in rows if str(r["BusStopCode"]) in stops]
+        if len(rows) < 2:
             continue
-        routes.append({"route_id": f"bus-{svc}", "agency_id": "SG", "route_short_name": svc,
-                       "route_long_name": info.get("name", ""), "route_type": "3"})
-        for d, seq in enumerate(directions):
-            seq = [s for s in seq if s in stops]
-            if len(seq) < 2:
-                continue
-            window = fl.get((seq[0], svc))
-            if window is None:
-                continue  # no weekday service from its first stop
-            bands = old["bands"].get(f"{svc}:WD:{d}") or old["bands"].get(f"{svc}:WD:{1 - d}")
-            bands = clip_bands(bands or [(window[0], window[1] + 1, DEFAULT_BUS_HEADWAY)], *window)
-            if not bands:
-                continue
-            trip_id = f"bus-{svc}-{d}"
-            t, times = 0, []
-            for i, s in enumerate(seq):
-                if i:
-                    a, b = stops[seq[i - 1]], stops[s]
-                    t += max(MIN_HOP_S, round(BUS_S_PER_M * metres((a[0], a[1]), (b[0], b[1]))))
-                times.append((s, t))
-            trips.append(({"route_id": f"bus-{svc}", "service_id": SERVICE[0], "trip_id": trip_id, "direction_id": str(d)}, times))
-            freqs += [{"trip_id": trip_id, "start_time": hms(a), "end_time": hms(b), "headway_secs": str(h)} for a, b, h in bands]
-    return routes, trips, freqs
+        w = window(rows[0])
+        if w is None:
+            counts["no weekday service"] += 1
+            continue
+        d = direction - 1
+        if (svc, direction) in dm:
+            bands, src = dm[(svc, direction)], "datamall"
+        elif old.get("bands", {}).get(f"{svc}:WD:{d}") or old.get("bands", {}).get(f"{svc}:WD:{1 - d}"):
+            bands, src = old["bands"].get(f"{svc}:WD:{d}") or old["bands"][f"{svc}:WD:{1 - d}"], "2021"
+        else:
+            bands, src = [(w[0], w[1] + 1, DEFAULT_BUS_HEADWAY)], "default"
+        bands = clip_bands(bands, *w)
+        if not bands:
+            continue
+        counts[src] += 1
+        routes.setdefault(svc, {"route_id": f"bus-{svc}", "agency_id": "SG", "route_short_name": svc,
+                                "route_long_name": names.get(svc, ""), "route_type": "3"})
+        trip_id = f"bus-{svc}-{d}"
+        t, times = 0, []
+        for i, r in enumerate(rows):
+            if i:
+                km = float(r.get("Distance") or 0) - float(rows[i - 1].get("Distance") or 0)
+                t += hop_seconds(max(km, 0.0))
+            times.append((str(r["BusStopCode"]), t))
+        trips.append(({"route_id": f"bus-{svc}", "service_id": SERVICE[0], "trip_id": trip_id, "direction_id": str(d)}, times))
+        freqs += [{"trip_id": trip_id, "start_time": hms(a), "end_time": hms(b), "headway_secs": str(h)} for a, b, h in bands]
+    return list(routes.values()), trips, freqs, counts
 
 
 # ---- MRT and LRT from OpenStreetMap ----------------------------------------------------------------
@@ -278,24 +404,36 @@ def write_feed(dest: Path, bus_stops: dict, routes: list, trips: list, freqs: li
     return dest
 
 
+def check_buses(trips: list, freqs: list, counts: dict, services_read: bool, source: str) -> None:
+    """Refuse a bus network that would ship broken: too few services with a timetabled trip (count
+    those, not those with a stop list: a changed file once left every bus without a trip and still
+    passed), or, with DataMall's BusServices read, too few trips timed by them (a renamed field)."""
+    running = {t["route_id"] for t, _ in trips}
+    if len(running) < MIN_BUS_SERVICES or not freqs:
+        raise RuntimeError(f"only {len(running)} bus services with trips read from {source} (605 in December 2026)")
+    if services_read:
+        share = counts["datamall"] / max(1, len(trips))
+        if share < MIN_DATAMALL_HEADWAY_SHARE:
+            raise RuntimeError(f"only {share:.0%} of bus trips have DataMall's headways ({counts})")
+
+
 def build_network(pbf: Path, dest: Path | None = None) -> Path:
-    """Make (once) and return the feed: buses from busrouter.sg, MRT and LRT from ``pbf``."""
+    """Make (once) and return the feed: buses from DataMall's rows, MRT and LRT from ``pbf``."""
     dest = dest or cache_dir() / NETWORK.key
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     old = read_2021(fetch(RUSHOWL))
     stops = json.loads(fetch(BUS_STOPS).read_text(encoding="utf-8"))
-    services = json.loads(fetch(BUS_SERVICES).read_text(encoding="utf-8"))
-    fl = first_last(json.loads(fetch(BUS_FIRSTLAST).read_text(encoding="utf-8")))
-    routes, trips, freqs = bus_trips(stops, services, fl, old)
-    # count services that got a timetabled trip, not those with a stop list: a changed first/last file
-    # would otherwise leave every bus without a trip and still pass
-    running = {t["route_id"] for t, _ in trips}
-    if len(running) < 400 or not freqs:
-        raise RuntimeError(f"only {len(running)} bus services with trips read from busrouter.sg (605 in December 2026)")
+    names = {k: v.get("name", "") for k, v in json.loads(fetch(BUS_SERVICES).read_text(encoding="utf-8")).items()}
+    routes_rows, services, source = bus_sources()
+    routes, trips, freqs, counts = bus_trips(stops, names, routes_rows, services, old)
+    log.info("buses from %s: %d services, %d trips; headways: %s", source, len(routes), len(trips), counts)
+    check_buses(trips, freqs, counts, services is not None, source)
     rails = osm_rail(pbf)
     r_routes, r_trips, r_freqs, rail_stops = rail_trips(rails, old)
     if len(r_routes) < 12:
         raise RuntimeError(f"only {len(r_routes)} MRT/LRT routes in OpenStreetMap's relations")
+    if not r_freqs or any(not times for _t, times in r_trips):
+        raise RuntimeError("MRT/LRT routes with no timetabled trip")
     bus_stops = {code: (v[0], v[1], v[2]) for code, v in stops.items()}
     return write_feed(dest, bus_stops, routes + r_routes, trips + r_trips, freqs + r_freqs, rail_stops)
