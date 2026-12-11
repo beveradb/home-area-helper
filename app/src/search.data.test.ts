@@ -357,7 +357,7 @@ const CASES: Record<string, Case[]> = {
     { q: "Lodz", expect: { label: "Łódź" }, near: [19.4559, 51.7592], km: 5 },
     { q: "Zakopane", expect: { label: "Zakopane" }, near: [19.9496, 49.2992], km: 4 },
     { q: "Kazimierz Dolny", expect: { label: "Kazimierz Dolny" }, near: [21.9466, 51.3222], km: 3 },
-    { q: "00-950", expect: { label: "00-950", kind: "postcode" }, near: [21.01, 52.23], km: 3 },
+    { q: "00-545", expect: { label: "00-545", kind: "postcode" }, near: [21.015, 52.225], km: 3 },
     { q: "31-008 Kraków", expect: (r) => r.kind === "postcode", any: true, near: [19.94, 50.06], km: 2 },
     // addresses the Polish way: the kind of street first and short, a flat after a slash or "m."
     { q: "ul. Marszałkowska 10/12, 00-590 Warszawa", expect: { kind: "address" }, near: [21.0193, 52.2253], km: 0.3 },

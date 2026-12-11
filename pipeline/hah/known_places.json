@@ -505,7 +505,7 @@
   {"index": "names", "name": "Kraków"},
   {"index": "names", "name": "Gdańsk"},
   {"index": "names", "name": "Kazimierz Dolny"},
-  {"index": "pc", "code": "00-950"},
+  {"index": "pc", "code": "00-545"},
   {"index": "pc", "code": "31-008"},
   {"index": "addr", "name": "Marszałkowska", "town": "Warszawa"},
   {"index": "addr", "name": "Floriańska", "town": "Kraków"},
