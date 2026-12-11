@@ -130,6 +130,9 @@ DRIVE_DEFAULTS_KMH = {
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Singapore: 50 wherever unsigned, expressways 90 (70 to 90 signed; 80 and 90 common), 40 in
+    # school and silver zones (tagged). maxspeed is tagged in km/h, no implied values (research, 2026-12-08).
+    "sg": _metric(90, 50, 50, 40) | {"trunk": 70, "primary": 60, "secondary": 50, "tertiary": 50, "unclassified": 40},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -162,6 +165,7 @@ IMPLIED_KMH = {
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
     "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
+    "sg": {"sg:urban": 50, "sg:motorway": 90},
     "ee": {"ee:urban": 50, "ee:rural": 90, "ee:living_street": 20},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
