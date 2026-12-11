@@ -42,6 +42,8 @@ NATION = "sg"
 CODE_KEY = "SUBZONE_C"
 NAME_KEY = "name"
 MIN_RESIDENTS = 500
+#: fewer subzones with residents than this in the table is a broken download (236 in GHS 2025)
+MIN_SUBZONES = 200
 
 DWELLING = dataset("d_59f9cd511cc4ba054f4007f9c3bbe405", "sg/ghs2025-subzone-dwelling.csv",
                    "Department of Statistics: residents by subzone and type of dwelling (General Household Survey 2025)")
@@ -103,7 +105,7 @@ def read_dwelling(rows: Iterator[dict]) -> tuple[dict[str, float], dict[str, flo
         else:
             sub[name] = score
             residents[name] = total
-    if len(sub) < 200:
+    if len(sub) < MIN_SUBZONES:
         raise RuntimeError(f"only {len(sub)} subzones with residents read (236 in GHS 2025)")
     return sub, area, residents
 

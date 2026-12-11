@@ -236,7 +236,8 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "ninetynine"
    ],
    "tag": "types",
    "complete": true,
@@ -341,7 +342,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -404,7 +406,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -1399,7 +1402,8 @@
     "propertypal",
     "boligportal",
     "flatfox",
-    "willhaben"
+    "willhaben",
+    "ninetynine"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1689,7 +1693,8 @@
     "fotocasa",
     "flatfox",
     "city24",
-    "willhaben"
+    "willhaben",
+    "ninetynine"
    ],
    "field": "daysOnMarket",
    "complete": true,

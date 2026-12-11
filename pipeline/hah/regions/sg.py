@@ -20,7 +20,7 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Singapore") and the research,
 - Timetables: homearea.info's own estimate (``sg_transit.py``): buses from busrouter.sg, MRT and LRT
   from OpenStreetMap, headways from the 2021 community feed. LTA publishes no GTFS, and its
   DataMall key and OneMap's token both need a sign-up with a captcha.
-- Homes: see ``LISTINGS``, ``PORTALS`` and ``HOME_LINKS`` below.
+- Homes: 99.co on the map (the listings service) and 99.co links round the area (``HOME_LINKS``).
 """
 
 from __future__ import annotations
@@ -116,6 +116,10 @@ def _row(number: str, street: str, code: str, lon: float, lat: float, building: 
             "BUILDING": building, "LON": f"{lon:.6f}", "LAT": f"{lat:.6f}"}
 
 
+#: fewer addresses than this from the register is a broken download (141,701 in the 2020 copy)
+MIN_REGISTER_ROWS = 130_000
+
+
 @functools.lru_cache(maxsize=1)
 def address_rows() -> tuple[dict, ...]:
     """The register's buildings with a number and a road, then HDB's blocks it lacks (built since
@@ -135,7 +139,7 @@ def address_rows() -> tuple[dict, ...]:
             continue
         building = (r.get("BUILDING") or "").strip()
         out.append(_row(number, street, code, lon, lat, "" if building == "NIL" else building))
-    if len(out) < 130_000:
+    if len(out) < MIN_REGISTER_ROWS:
         raise RuntimeError(f"{ONEMAP.key}: only {len(out)} addresses read (141,701 in the 2020 copy)")
     blocks = list(hdb_blocks())
     by_street_code = {st: roads[code] for _b, code, st, _x, _y in blocks if st and roads.get(code) not in (None, "", "NIL")}
@@ -224,10 +228,21 @@ def feeds() -> list[Feed]:
     return [Feed("sg-network", sg_transit.NETWORK)]
 
 
-# Homes (docs/DATA-SOURCES.md, "Singapore"): filled in below once probed.
+# Homes (docs/DATA-SOURCES.md, "Singapore"): 99.co on the map through the listings service (the
+# search API its website calls takes a point and a radius, "near my location"; the homes are cut to
+# the drawn area there), and links to the same search on 99.co: a circle round the area's middle,
+# the radius rounded up to a whole kilometre, at most the 4 km its search offers (the radius is in
+# metres: "{km:1,2,3,4}000"). Checked 2026-12-10: the rent link round Ang Mo Kio showed "322
+# properties for rent near my location", the API's own count. PropertyGuru (the largest portal)
+# refuses every route (Cloudflare); HDB's flat portal API answered 403.
+NINETYNINE = ("https://www.99.co/singapore/{channel}?query_coords={{lat}}%2C{{lon}}&query_type=user_location"
+              "&query_limit=radius&radius_max={{km:1,2,3,4}}000&query_name=Map+area&sort_field=distance&sort_order=asc")
+HOME_LINKS = [
+    {"name": "99.co: homes to rent", "url": NINETYNINE.format(channel="rent"), "shape": "circle"},
+    {"name": "99.co: homes for sale", "url": NINETYNINE.format(channel="sale"), "shape": "circle"},
+]
 PORTALS: list[str] = []
-HOME_LINKS: list[dict] = []
-LISTINGS: dict | None = None
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "ninetynine"}
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
@@ -261,6 +276,9 @@ COUNTRY = Country(
     locale="en-GB",
     postcode=PostcodeFormat(pattern=r"\d{6}", shard=2, label="Postal code", area_label="Postal sector"),
     postcodes=postcode_rows,
+    # English, the number first; Malay kinds of street first ("Jalan …"), "Blk", units and postal
+    # codes as Singapore writes them (LANGUAGES.sg in app/src/geocode.ts; LANGUAGE_GENERIC in find.py)
+    language="sg",
     country_names=("Singapore", "Republic of Singapore", "SG"),
     address_points=ADDRESS_POINTS,
     feeds=feeds,

@@ -362,6 +362,33 @@ export function tidyAustrian(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/**
+ * A Singapore address as the index has it (2026-12-10): "Blk"/"Block" before the number left out
+ * ("Blk 123 Ang Mo Kio Ave 3"), the unit ("#05-67", "#05-67A") left out, and the postal code
+ * however it is written ("Singapore 560123", "S(560123)", "S560123") as the six digits alone after a
+ * comma, so the address is looked up near it. "Singapore" at the end with no code is the country.
+ */
+export function tidySingapore(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  t = t
+    .replace(/(?<![\p{L}\d])#\s?\d{1,3}\s?-\s?\d{1,5}[a-z]?(?![\p{L}\d])/giu, " ") // "#05-67"
+    .replace(/(?<![\p{L}\d])(?:blk|block|bk)\.?\s*(?=\d)/giu, "") // "Blk 123", "Block 123A"
+    .replace(/(?<![\p{L}\d])(?:singapore|spore|s'pore|sg|s)\s*\(?\s*(\d{6})\s*\)?(?!\d)/giu, ", $1") // "Singapore 560123", "S(560123)"
+    .replace(/[\s,]+(?:singapore|republic of singapore)$/i, ""); // "…Ave 3 Singapore"
+  return t
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+/** Singapore's short forms of street words ("Bt Batok St 21", "Jln Bukit Merah", "Lor 1 Toa Payoh", "Upp Thomson Rd"). */
+const SINGAPORE_SHORT: [RegExp, string][] = (
+  [
+    ["bt", "Bukit"], ["jln", "Jalan"], ["lor", "Lorong"], ["upp", "Upper"], ["ctrl", "Central"], ["ctr", "Centre"], ["nth", "North"],
+    ["sth", "South"], ["kg", "Kampong"], ["tg", "Tanjong"], ["hts", "Heights"], ["pk", "Park"], ["c'wealth", "Commonwealth"],
+    ["cwealth", "Commonwealth"], ["ind", "Industrial"],
+  ] as [string, string][]
+).map(([short, full]) => [new RegExp(String.raw`(?<![\p{L}\p{N}'])${short}\.?(?=[\s,]|$)`, "giu"), full]);
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -435,6 +462,13 @@ export const LANGUAGES: Record<string, Language> = {
       [/(\p{L}{2})g\.(?=\s*\d)/giu, "$1gasse"], // "Neubaug. 12"; only before a number: "Salzburg." and "Ing." stay
     ],
     tidy: (t) => tidyAustrian(t),
+  },
+  // Singapore: English, the number first ("123 Ang Mo Kio Avenue 3"); Malay kinds of street come first
+  // ("Jalan Bukit Merah", "Lorong 1 Toa Payoh"): never the word to look one up by (pipeline/hah/find.py)
+  sg: {
+    tidy: (t) => tidySingapore(t),
+    streetStart: words("jalan lorong lengkok persiaran taman"),
+    shortForms: SINGAPORE_SHORT,
   },
   ch: {
     numberAfter: true,

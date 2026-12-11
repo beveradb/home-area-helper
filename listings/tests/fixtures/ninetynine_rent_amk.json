@@ -1,0 +1,384 @@
+{
+ "data": {
+  "main_results": {
+   "headlines": [
+    {
+     "text": "Residential Properties for Rent near my location",
+     "listing_count": {
+      "value": 322,
+      "unit": null,
+      "formatted_string": "322"
+     }
+    }
+   ],
+   "listing_cards": [
+    {
+     "attributes": {
+      "listing_id": "FFaDYdVjY5Z5yvtydYwKbz",
+      "main_category": "hdb",
+      "sub_category": "hdb_3r",
+      "formatted_sub_category": "HDB 3 Rooms",
+      "price": {
+       "value": 3450,
+       "unit": "S$",
+       "formatted_string": "S$ 3,450"
+      },
+      "beds": {
+       "value": "3",
+       "unit": "Beds",
+       "formatted_string": "3 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 785,
+       "unit": "sqft",
+       "formatted_string": "785 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 1979",
+      "furnishing": null,
+      "lease_type": null,
+      "posted_at": 1794787606411571,
+      "formatted_address": "424 Ang Mo Kio Avenue 3 560424",
+      "lat": 1.36860660305158,
+      "lng": 103.850808805402
+     },
+     "listing_title_formatted": [
+      {
+       "text": "424 Ang Mo Kio Avenue 3, 560424"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/424-ang-mo-kio-avenue-3-hdb-FFaDYdVjY5Z5yvtydYwKbz",
+     "photo_urls": [
+      "https://pic2.99.co/v3/m3c4VYsVgjcggTY46MHn63?text=Anni+Tan&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=b7eb638f65df470839655a3b71642bccd05f51d4"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "etj3RDMdFFgBdvNxdW4pwL",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 4800,
+       "unit": "S$",
+       "formatted_string": "S$ 4,800"
+      },
+      "beds": {
+       "value": "3",
+       "unit": "Beds",
+       "formatted_string": "3 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 926,
+       "unit": "sqft",
+       "formatted_string": "926 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": "Partially furnished",
+      "lease_type": null,
+      "posted_at": 1795245877985467,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/centro-residences-condo-etj3RDMdFFgBdvNxdW4pwL",
+     "photo_urls": [
+      "https://pic2.99.co/v3/4s8CtCP6edYqxKXQARRmti?text=Ho+Wen+Wei+%28Alicia%29&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=88f1fcb2f7f1b5134b4c398d2a0e2e9677bfc6cd"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "oEzB6gSpC78mELxgpozC5s",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 1450,
+       "unit": "S$",
+       "formatted_string": "S$ 1,450"
+      },
+      "beds": {
+       "value": "-1",
+       "unit": "Room",
+       "formatted_string": "Common Room"
+      },
+      "bathrooms": null,
+      "floorarea_sqft": {
+       "value": 90,
+       "unit": "sqft",
+       "formatted_string": "90 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": "Fully furnished",
+      "lease_type": null,
+      "posted_at": 1796517362954974,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/rooms/property/centro-residences-condo-oEzB6gSpC78mELxgpozC5s",
+     "photo_urls": [
+      "https://pic2.99.co/v3/kLbqyD2zL5dssvFQT6QTji?text=cass+tan&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=dbf9d6a115b2852f2478b940921dee5abbf3fd36"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "cfQvdc8b64iGFS9BoSshZT",
+      "main_category": "hdb",
+      "sub_category": "hdb_3r",
+      "formatted_sub_category": "HDB 3 Rooms",
+      "price": {
+       "value": 3500,
+       "unit": "S$",
+       "formatted_string": "S$ 3,500"
+      },
+      "beds": {
+       "value": "2",
+       "unit": "Beds",
+       "formatted_string": "2 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 900,
+       "unit": "sqft",
+       "formatted_string": "900 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 1978",
+      "furnishing": null,
+      "lease_type": null,
+      "posted_at": 1794631750949666,
+      "formatted_address": "425 Ang Mo Kio Avenue 3 560425",
+      "lat": 1.36915358068729,
+      "lng": 103.851746834886
+     },
+     "listing_title_formatted": [
+      {
+       "text": "425 Ang Mo Kio Avenue 3, 560425"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/425-ang-mo-kio-avenue-3-hdb-cfQvdc8b64iGFS9BoSshZT",
+     "photo_urls": [
+      "https://pic2.99.co/v3/42xPCVx8AzKSqSWTguTYag?text=liew+christina&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=3b130df9c9002bfe0497ffbdb4240550a14028e0"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "FV9GpFKJdXcg4UNn3gTXhC",
+      "main_category": "hdb",
+      "sub_category": "hdb_4r",
+      "formatted_sub_category": "HDB 4 Rooms",
+      "price": {
+       "value": 550,
+       "unit": "S$",
+       "formatted_string": "S$ 550"
+      },
+      "beds": {
+       "value": "-1",
+       "unit": "Room",
+       "formatted_string": "Common Room"
+      },
+      "bathrooms": null,
+      "floorarea_sqft": {
+       "value": 200,
+       "unit": "sqft",
+       "formatted_string": "200 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2002",
+      "furnishing": "Fully furnished",
+      "lease_type": null,
+      "posted_at": 1796014776880480,
+      "formatted_address": "596C Ang Mo Kio Street 52 563596",
+      "lat": 1.37193571932413,
+      "lng": 103.85014325987
+     },
+     "listing_title_formatted": [
+      {
+       "text": "596C Ang Mo Kio Street 52, 563596"
+      }
+     ],
+     "listing_url": "/singapore/rooms/property/596c-ang-mo-kio-street-52-hdb-FV9GpFKJdXcg4UNn3gTXhC",
+     "photo_urls": [
+      "https://pic2.99.co/v3/hp2YjVqdHBRctTAnm2Jm53?text=Michelle+Lee&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=9c94167f64996b544c1f9d8708f054f3a5c4a67b"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "gNaAZeWEYVancpwHTMCquo",
+      "main_category": "hdb",
+      "sub_category": "hdb_5r",
+      "formatted_sub_category": "HDB 5 Rooms",
+      "price": {
+       "value": 4600,
+       "unit": "S$",
+       "formatted_string": "S$ 4,600"
+      },
+      "beds": {
+       "value": "3",
+       "unit": "Beds",
+       "formatted_string": "3 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1259,
+       "unit": "sqft",
+       "formatted_string": "1,259 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 1980",
+      "furnishing": null,
+      "lease_type": null,
+      "posted_at": 1794617100875419,
+      "formatted_address": "710 Ang Mo Kio Avenue 8 560710",
+      "lat": 1.37104583077812,
+      "lng": 103.848186835874
+     },
+     "listing_title_formatted": [
+      {
+       "text": "710 Ang Mo Kio Avenue 8, 560710"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/710-ang-mo-kio-avenue-8-hdb-gNaAZeWEYVancpwHTMCquo",
+     "photo_urls": [
+      "https://pic2.99.co/v3/RTmWjD5W9AYhs9f3LW58RU?text=Alice+Lim&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=bc30a9098f2139a0b2df8db02738fb973c24a2ec"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "NZzT4pzppwo5JVRZCZeX9p",
+      "main_category": "hdb",
+      "sub_category": "hdb_5r",
+      "formatted_sub_category": "HDB 5 Rooms",
+      "price": {
+       "value": 3800,
+       "unit": "S$",
+       "formatted_string": "S$ 3,800"
+      },
+      "beds": {
+       "value": "3",
+       "unit": "Beds",
+       "formatted_string": "3 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1168,
+       "unit": "sqft",
+       "formatted_string": "1,168 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2001",
+      "furnishing": null,
+      "lease_type": null,
+      "posted_at": 1795682507137685,
+      "formatted_address": "596D Ang Mo Kio Street 52 564596",
+      "lat": 1.37187135282659,
+      "lng": 103.851030423419
+     },
+     "listing_title_formatted": [
+      {
+       "text": "596D Ang Mo Kio Street 52, 564596"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/596d-ang-mo-kio-street-52-hdb-NZzT4pzppwo5JVRZCZeX9p",
+     "photo_urls": [
+      "https://pic2.99.co/v3/W893UFmCt8r99zZ9LHLbuF?text=Thamodharan+Ramu&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=13e41e35223ded7ead8c0609c842374a91d19859"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "in3Wz5J65ssh4JSbH8eBiv",
+      "main_category": "hdb",
+      "sub_category": "hdb_4r",
+      "formatted_sub_category": "HDB 4 Rooms",
+      "price": {
+       "value": 4500,
+       "unit": "S$",
+       "formatted_string": "S$ 4,500"
+      },
+      "beds": {
+       "value": "5",
+       "unit": "Beds",
+       "formatted_string": "5 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1173,
+       "unit": "sqft",
+       "formatted_string": "1,173 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 1979",
+      "furnishing": "Fully furnished",
+      "lease_type": null,
+      "posted_at": 1796887332306047,
+      "formatted_address": "423 Ang Mo Kio Avenue 3 560423",
+      "lat": 1.36876058776016,
+      "lng": 103.851771128044
+     },
+     "listing_title_formatted": [
+      {
+       "text": "423 Ang Mo Kio Avenue 3, 560423"
+      }
+     ],
+     "listing_url": "/singapore/rent/property/423-ang-mo-kio-avenue-3-hdb-in3Wz5J65ssh4JSbH8eBiv",
+     "photo_urls": [
+      "https://pic2.99.co/v3/My3rFyVkd6byQyp7UPGTRM?text=Steven+Property&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=6b869353f951a15e0b2a54aade0d5df8ed301007"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -46,6 +46,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://img10.naventcdn.com/avisos/", "https://cyt-media.s3.amazonaws.com", "https://cyt-media.s3-us-west-2.amazonaws.com", "https://cdn.casasyterrenos.com",
       // willhaben's (Austria: its listing photos under /mmo/)
       "https://cache.willhaben.at/mmo/",
+      // 99.co's (Singapore)
+      "https://pic2.99.co",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

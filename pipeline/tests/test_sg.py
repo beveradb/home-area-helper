@@ -1,0 +1,340 @@
+"""The Singapore adapter. No network and no GDAL: every source is stubbed (CI has none)."""
+
+import csv
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from hah import datagov_sg
+from hah.regions import sg, sg_transit
+from hah.roads.profiles import parse_maxspeed
+from hah.sources import Source
+from hah.zones import sg as zones_sg
+from hah.zones.index import INCOME_LEVELS
+
+
+@pytest.fixture
+def cache(tmp_path, monkeypatch):
+    c = tmp_path / "cache"
+    monkeypatch.setenv("HAH_CACHE", str(c))
+    sg.address_rows.cache_clear()
+    sg.planning_area_of.cache_clear()
+    yield c
+    sg.address_rows.cache_clear()
+    sg.planning_area_of.cache_clear()
+
+
+def put(cache: Path, key: str, text: str | bytes) -> Path:
+    p = cache / key
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(text if isinstance(text, bytes) else text.encode())
+    return p
+
+
+# ---- the region ---------------------------------------------------------------------------------
+def test_region_config():
+    r = sg.REGION
+    assert r["id"] == "sg" and r["name"] == "Singapore" and r["units"] == "metric"
+    inside = {"Raffles Place": (103.8514, 1.2840), "Tampines": (103.945, 1.353), "Jurong East": (103.742, 1.333),
+              "Changi Village": (103.988, 1.389), "Woodlands": (103.786, 1.437), "Sentosa": (103.83, 1.25),
+              "Pulau Ubin": (103.96, 1.41), "Tuas": (103.64, 1.32), "Pulau Tekong": (104.05, 1.40)}
+    for name, (lon, lat) in inside.items():
+        assert sg.COUNTRY.within(lon, lat), name
+    # Johor Bahru, across the strait, is not
+    assert not sg.COUNTRY.within(103.7636, 1.4655)
+    c = sg.COUNTRY
+    assert (c.profile, c.locale, c.timezone, c.holidays, c.language) == ("sg", "en-GB", "Asia/Singapore", "SG", "sg")
+    assert c.admin_levels == (2, 6, 7) and c.show_level == 6 and c.home == "Singapore"
+    assert c.postcode.pattern == r"\d{6}" and c.postcode.shard == 2 and c.postcode.label == "Postal code"
+    assert "Singapore" in c.country_names and c.mode_labels == {"train": "MRT & LRT"}
+    assert c.listings["source"] == "ninetynine" and c.listings["channels"] == ["rent", "buy"]
+
+
+def test_module_exposes_the_build_steps_and_loads_by_its_id():
+    import importlib
+
+    mod = importlib.import_module("hah.regions.sg")
+    assert mod.REGION["id"] == "sg"
+    for step in ("build_zones", "build_roads", "build_walkability", "build_geocode", "build_basemap", "build_transit", "build_manifest"):
+        assert callable(getattr(mod, step))
+
+
+def test_home_links_are_99co_circles_round_the_area():
+    from_template = [h["url"] for h in sg.HOME_LINKS]
+    assert [h["shape"] for h in sg.HOME_LINKS] == ["circle", "circle"]
+    assert from_template[0].startswith("https://www.99.co/singapore/rent?") and from_template[1].startswith("https://www.99.co/singapore/sale?")
+    for u in from_template:
+        assert "query_coords={lat}%2C{lon}" in u and "query_type=user_location" in u and "radius_max={km:1,2,3,4}000" in u
+
+
+def test_attribution_credits_every_source():
+    text = " ".join(a["text"] for a in sg.ATTRIBUTION)
+    for name in ("OpenStreetMap", "General Household Survey 2025", "Master Plan 2019", "OneMap", "Housing & Development Board",
+                 "GeoNames", "busrouter.sg", "RushOwl"):
+        assert name in text, name
+
+
+def test_singapore_speed_limits():
+    from hah.roads.profiles import DRIVE_DEFAULTS_KMH
+
+    d = DRIVE_DEFAULTS_KMH["sg"]
+    assert (d["motorway"], d["trunk"], d["residential"]) == (90, 70, 40)
+    assert parse_maxspeed("50", "primary", "sg") == 50 and parse_maxspeed("SG:urban", "primary", "sg") == 50
+
+
+# ---- data.gov.sg -----------------------------------------------------------------------------------
+class FakeResponse:
+    def __init__(self, status, body):
+        self.status_code, self._body = status, body
+        self.ok = 200 <= status < 300
+
+    def json(self):
+        return self._body
+
+
+class FakeSession:
+    def __init__(self, *answers):
+        self.answers = list(answers)
+        self.asked = []
+
+    def get(self, url, **kw):
+        self.asked.append(url)
+        return self.answers.pop(0)
+
+
+def test_data_gov_sg_asks_again_while_rate_limited_and_takes_201(monkeypatch):
+    monkeypatch.setattr(datagov_sg.time, "sleep", lambda s: None)
+    src = datagov_sg.dataset("d_x", "sg/x.csv", "x")
+    s = FakeSession(FakeResponse(429, {"code": 24, "errorMsg": "TOO_MANY_REQUESTS"}),
+                    FakeResponse(201, {"code": 0, "data": {"status": "DOWNLOAD_SUCCESS", "url": "https://s3.example/x.csv?sig"}}))
+    assert datagov_sg.signed_url(src, session=s) == "https://s3.example/x.csv?sig"
+    assert s.asked == [datagov_sg.POLL.format(id="d_x")] * 2
+    with pytest.raises(RuntimeError):
+        datagov_sg.signed_url(src, tries=1, session=FakeSession(FakeResponse(404, {})))
+
+
+def test_data_gov_sg_cached_file_is_not_asked_for(cache):
+    put(cache, "sg/x.csv", "a,b\n")
+    assert datagov_sg.fetch_dataset(datagov_sg.dataset("d_x", "sg/x.csv", "x")).read_text() == "a,b\n"
+
+
+# ---- the measure ----------------------------------------------------------------------------------
+DWELLING = """Number,Total,HDBDwellings_Total,HDBDwellings_HDB1_and2_RoomFlats1,HDBDwellings_HDB3_RoomFlats,HDBDwellings_HDB4_RoomFlats,HDBDwellings_HDB5_RoomandExecutiveFlats,CondominiumandOtherApartments,LandedProperties,Others
+Total,4204520,3189020,200750,550050,1358580,1079640,730890,246160,38450
+Ang Mo Kio - Total,158720,126520,11120,52320,41690,21390,14500,15770,1930
+Ang Mo Kio Town Centre,4840,2700,-,360,580,1760,2110,-,30
+Cheng San,28000,26000,4000,12000,6000,4000,2000,-,-
+Seletar Hills,9000,-,-,-,-,-,1000,8000,-
+Airport Road,200,-,-,-,-,-,200,-,-
+"""
+
+
+def test_dwelling_score_is_the_residents_mean_rung(monkeypatch):
+    monkeypatch.setattr(zones_sg, "MIN_SUBZONES", 1)
+    sub, area, residents = zones_sg.read_dwelling(csv.DictReader(io.StringIO(DWELLING)))
+    # 360 at 2, 580 at 3, 1,760 at 4, 2,110 at 5 (the 30 "Others" left out)
+    assert sub["Ang Mo Kio Town Centre"] == pytest.approx((360 * 2 + 580 * 3 + 1760 * 4 + 2110 * 5) / 4810)
+    assert sub["Seletar Hills"] > sub["Ang Mo Kio Town Centre"] > sub["Cheng San"]
+    assert "Ang Mo Kio" in area and "Total" not in sub and residents["Airport Road"] == 200
+    # under 500 residents: no score
+    assert set(zones_sg.scores(sub, residents)) == {"Ang Mo Kio Town Centre", "Cheng San", "Seletar Hills"}
+
+
+def test_too_few_subzones_fail():
+    with pytest.raises(RuntimeError):
+        zones_sg.read_dwelling(csv.DictReader(io.StringIO(DWELLING)))  # 4 subzones, not 200
+
+
+def test_validation_against_planning_area_income_and_degrees():
+    area = {"Bukit Timah": 5.2, "Jurong West": 2.9, "Bishan": 3.6}
+    income = ("Number,Total,NoEmployedPerson,15_000_17_499,17_500_19_999,20_000_24_999,25_000_29_999,30_000_34_999,35_000andOver\n"
+              "Bukit Timah,100,10,5,5,10,10,10,20\nJurong West,100,10,2,1,1,0,0,1\nBishan,100,10,5,3,3,2,2,3\nOthers,5,0,0,0,0,0,0,0\n")
+    qual = "Number,Total,University\nBukit Timah,100,60\nJurong West,100,20\nBishan,100,40\n"
+    got = zones_sg.validate(area, csv.DictReader(io.StringIO(income)), csv.DictReader(io.StringIO(qual)))
+    assert got["income_15k"] == (pytest.approx(1.0), 3) and got["university"] == (pytest.approx(1.0), 3)
+
+
+def test_meta_words():
+    m = zones_sg.meta(217)
+    ind = m["indicators"][0]
+    assert ind["id"] == "overall" and ind["label"] == "Type of home" and ind["featured"]
+    assert ind["words"]["levels"] == INCOME_LEVELS and "caution" not in ind["words"]
+    help_ = ind["words"]["help"]
+    assert "General Household Survey 2025" in help_ and "not an official index" in help_ and "income" in help_
+    for word in ("ethnic", "race", "age", "sex"):
+        assert f" {word} " not in help_.lower()
+    assert m["nations"] == {"sg": {"name": "Singapore", "zones": 217}}
+
+
+def test_boundaries_named_as_the_tables_write_them(tmp_path):
+    p = tmp_path / "b.geojson"
+    sq = {"type": "Polygon", "coordinates": [[[103.8, 1.3], [103.81, 1.3], [103.81, 1.31], [103.8, 1.3]]]}
+    p.write_text(json.dumps({"features": [
+        {"properties": {"SUBZONE_N": "ANG MO KIO TOWN CENTRE", "SUBZONE_C": "AMSZ01"}, "geometry": sq},
+        {"properties": {"SUBZONE_N": "CHANGI BAY", "SUBZONE_C": "CHSZ03"}, "geometry": sq}]}))
+    feats = list(zones_sg.boundaries(p, {"ANG MO KIO TOWN CENTRE": "Ang Mo Kio Town Centre"}))
+    assert [f["properties"] for f in feats] == [{"SUBZONE_C": "AMSZ01", "name": "Ang Mo Kio Town Centre"},
+                                                 {"SUBZONE_C": "CHSZ03", "name": "Changi Bay"}]
+    assert zones_sg.codes_by_name(p) == {"ANG MO KIO TOWN CENTRE": "AMSZ01", "CHANGI BAY": "CHSZ03"}
+
+
+# ---- addresses, postal codes, names -----------------------------------------------------------------
+SUBZONES = {"features": [
+    {"properties": {"SUBZONE_N": "A", "SUBZONE_C": "AM01", "PLN_AREA_N": "ANG MO KIO"},
+     "geometry": {"type": "Polygon", "coordinates": [[[103.83, 1.36], [103.86, 1.36], [103.86, 1.39], [103.83, 1.39], [103.83, 1.36]]]}},
+    {"properties": {"SUBZONE_N": "B", "SUBZONE_C": "CL01", "PLN_AREA_N": "CLEMENTI"},
+     "geometry": {"type": "Polygon", "coordinates": [[[103.75, 1.30], [103.78, 1.30], [103.78, 1.33], [103.75, 1.33], [103.75, 1.30]]]}},
+]}
+
+
+def onemap(n_amk: int = 3) -> list[dict]:
+    rows = [{"BLK_NO": str(100 + i), "ROAD_NAME": "ANG MO KIO AVENUE 6", "POSTAL": f"560{100 + i}", "BUILDING": "NIL",
+             "LATITUDE": "1.37", "LONGITUDE": "103.845"} for i in range(n_amk)]
+    rows += [
+        {"BLK_NO": "1", "ROAD_NAME": "SOMMERVILLE ROAD", "POSTAL": "358000", "BUILDING": "THE CONDO", "LATITUDE": "1.371", "LONGITUDE": "103.846"},
+        {"BLK_NO": "2", "ROAD_NAME": "SOMMERVILLE ROAD", "POSTAL": "358001", "BUILDING": "THE CONDO", "LATITUDE": "1.372", "LONGITUDE": "103.847"},
+        {"BLK_NO": "3", "ROAD_NAME": "SOMMERVILLE ROAD", "POSTAL": "358002", "BUILDING": "THE CONDO", "LATITUDE": "1.373", "LONGITUDE": "103.848"},
+        {"BLK_NO": "450", "ROAD_NAME": "CLEMENTI AVENUE 3", "POSTAL": "120450", "BUILDING": "CLEMENTI MALL", "LATITUDE": "1.315", "LONGITUDE": "103.765"},
+        {"BLK_NO": "9", "ROAD_NAME": "ANG MO KIO AVENUE 6", "POSTAL": "560009", "BUILDING": "HDB-ANG MO KIO", "LATITUDE": "1.37", "LONGITUDE": "103.845"},
+        {"BLK_NO": "NIL", "ROAD_NAME": "NIL", "POSTAL": "560999", "BUILDING": "A PARK", "LATITUDE": "1.37", "LONGITUDE": "103.845"},
+    ]
+    return rows
+
+
+def hdb(blocks) -> str:
+    sq = lambda x, y: {"type": "Polygon", "coordinates": [[[x, y], [x + 0.001, y], [x + 0.001, y + 0.001], [x, y + 0.001], [x, y]]]}  # noqa: E731
+    return json.dumps({"features": [{"properties": {"BLK_NO": b, "ST_COD": st, "POSTAL_COD": pc}, "geometry": sq(x, y)}
+                                    for b, st, pc, x, y in blocks]})
+
+
+def stub_sources(cache, monkeypatch, n_amk=3, blocks=()):
+    put(cache, zones_sg.BOUNDARIES.key, json.dumps(SUBZONES))
+    put(cache, sg.ONEMAP.key, json.dumps(onemap(n_amk)))
+    put(cache, sg.HDB_BUILDINGS.key, hdb(blocks))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("SG.txt", "SG\t560777\tAng Mo Kio Avenue 6\t\t\t\t\t\t\t1.3701\t103.8452\t\nSG\t999999\tSomewhere\t\t\t\t\t\t\t1.3\t103.8\t\n")
+    put(cache, sg.GEONAMES_SG.key, buf.getvalue())
+
+
+def test_address_rows_from_the_register_and_new_hdb_blocks(cache, monkeypatch):
+    # 130,000 addresses is the floor for the real file: lowered here
+    stub_sources(cache, monkeypatch, n_amk=3, blocks=[("101", "AMK06", "560101", 103.845, 1.37),
+                                                     ("888A", "AMK06", "560888", 103.846, 1.371),  # built since: street by its street code
+                                                     ("777", "NEW01", "560777", 103.847, 1.372),  # an unknown code: GeoNames' street
+                                                     ("5", "NONE", "560555", 103.848, 1.373)])  # neither: left out
+    monkeypatch.setattr(sg, "MIN_REGISTER_ROWS", 1)
+    rows = sg.address_rows()
+    got = {(r["NUMBER"], r["STREET"], r["CITY"], r["POSTCODE"]) for r in rows}
+    assert ("100", "Ang Mo Kio Avenue 6", "Ang Mo Kio", "560100") in got
+    assert ("450", "Clementi Avenue 3", "Clementi", "120450") in got
+    assert ("888A", "Ang Mo Kio Avenue 6", "Ang Mo Kio", "560888") in got
+    assert ("777", "Ang Mo Kio Avenue 6", "Ang Mo Kio", "560777") in got
+    assert not any(r["NUMBER"] in ("5", "NIL") for r in rows)
+    assert sg.ADDRESS_POINTS.hold_out == {"PLANNING_AREA": frozenset({"CLEMENTI", "SERANGOON"})}
+
+
+def test_too_few_addresses_fail(cache, monkeypatch):
+    stub_sources(cache, monkeypatch)
+    with pytest.raises(RuntimeError):
+        sg.address_rows()
+
+
+def test_postal_codes_from_the_register_hdb_and_geonames(cache, monkeypatch):
+    monkeypatch.setattr(sg, "MIN_REGISTER_ROWS", 1)
+    stub_sources(cache, monkeypatch, blocks=[("888A", "AMK06", "560888", 103.846, 1.371), ("100", "AMK06", "560100", 103.845, 1.37)])
+    codes = [c for c, _, _ in sg.postcode_rows()]
+    assert codes.count("560100") == 1 and "560888" in codes and "560777" in codes and "560999" in codes
+    assert "999999" in codes  # GeoNames' own (inside the box)
+
+
+def test_named_rows_estates_and_buildings(cache, monkeypatch):
+    stub_sources(cache, monkeypatch)
+    monkeypatch.setattr(sg, "MIN_REGISTER_ROWS", 1)
+    named = {(r[0], r[1]): r for r in sg.named_rows()}
+    assert ("The Condo", "Estate") in named  # three buildings: once, at their middle
+    assert named[("The Condo", "Estate")][2:4] == [103.847, 1.372]
+    # Clementi is held out (its streets would give its addresses away); "HDB-…" is no one's name
+    assert not any(k[0] in ("Clementi Mall", "Hdb-Ang Mo Kio") for k in named)
+
+
+# ---- timetables ------------------------------------------------------------------------------------
+def test_first_and_last_bus_from_the_first_entry_after_midnight_too():
+    fl = sg_transit.first_last({"75009": ["10 0500 2300 = = = =", "10 0708 0120 0730 = 0739 0115", "N1 2330 0200 - - - -", "bad"],
+                                "16009": ["10 - - 0600 2400 0615 ="]})
+    assert fl[("75009", "10")] == (5 * 3600, 23 * 3600)
+    assert fl[("75009", "N1")] == (23 * 3600 + 1800, 26 * 3600)  # the last bus after midnight
+    assert ("16009", "10") not in fl  # no weekday service
+
+
+def test_headway_bands_clipped_to_the_service():
+    assert sg_transit.clip_bands([(5 * 3600, 7 * 3600, 600), (7 * 3600, 9 * 3600, 300), (20 * 3600, 24 * 3600, 900)], 6 * 3600, 22 * 3600) == [
+        (6 * 3600, 7 * 3600, 600), (7 * 3600, 9 * 3600, 300), (20 * 3600, 22 * 3600 + 1, 900)]
+
+
+def test_bus_trips_estimate_times_and_take_2021_headways():
+    stops = {"A": [103.80, 1.30, "A"], "B": [103.81, 1.30, "B"], "C": [103.81, 1.3005, "C"]}
+    services = {"10": {"name": "A ⇄ C", "routes": [["A", "B", "C"], ["C", "B", "A"]]}, "99": {"name": "new", "routes": [["A", "C"]]}}
+    fl = {("A", "10"): (6 * 3600, 23 * 3600), ("C", "10"): (6 * 3600, 23 * 3600), ("A", "99"): (7 * 3600, 9 * 3600)}
+    old = {"bands": {"10:WD:0": [(5 * 3600, 9 * 3600, 540), (9 * 3600, 23 * 3600, 720)]}}
+    routes, trips, freqs = sg_transit.bus_trips(stops, services, fl, old)
+    assert [r["route_id"] for r in routes] == ["bus-10", "bus-99"] and all(r["route_type"] == "3" for r in routes)
+    times = dict(((t["trip_id"], s), x) for t, ts in trips for s, x in ts)
+    # 1.1 km at 0.29 s a metre; 55 m is the 30 s floor
+    assert times[("bus-10-0", "B")] == round(0.29 * sg_transit.metres((103.80, 1.30), (103.81, 1.30))) and times[("bus-10-0", "C")] - times[("bus-10-0", "B")] == 30
+    f = {(x["trip_id"], x["start_time"]): x["headway_secs"] for x in freqs}
+    assert f[("bus-10-0", "06:00:00")] == "540" and f[("bus-10-1", "06:00:00")] == "540"  # the other direction's bands
+    assert f[("bus-99-0", "07:00:00")] == str(sg_transit.DEFAULT_BUS_HEADWAY)  # new since 2021
+
+
+def test_rail_from_osm_relations_with_2021_headways():
+    rels = [
+        {"id": 1, "ref": "TEL", "name": "MRT Thomson–East Coast Line (Woodlands North → Bayshore)", "route": "subway",
+         "stops": [(11, "Woodlands North", 103.785, 1.448), (12, "Woodlands", 103.786, 1.437), (13, "Woodlands South", 103.794, 1.427)]},
+        {"id": 2, "ref": "CCL", "name": "MRT Circle Line (Clockwise Loop ↻)", "route": "subway", "stops": [(21, "A", 103.8, 1.3), (22, "B", 103.81, 1.3)]},
+        {"id": 3, "ref": "CCL", "name": "MRT Circle Line (Dhoby Ghaut → Prince Edward Road)", "route": "subway", "stops": [(21, "A", 103.8, 1.3), (22, "B", 103.81, 1.3)]},
+        {"id": 4, "ref": "SKLRT", "name": "LRT Sengkang Line (East Loop ↻)", "route": "light_rail", "stops": [(31, "X", 103.89, 1.39), (32, "Y", 103.9, 1.39)]},
+        {"id": 5, "ref": "Sentosa Express", "name": "Sentosa Express", "route": "monorail", "stops": [(41, "VivoCity", 103.82, 1.264), (42, "Beach", 103.82, 1.25)]},
+    ]
+    old = {"bands": {"TE.0": [(5 * 3600, 24 * 3600, 270)], "SE.0": [(5 * 3600, 24 * 3600, 420)]}}
+    routes, trips, freqs, stops = sg_transit.rail_trips(rels, old)
+    assert [r["route_id"] for r in routes] == ["rail-1", "rail-3", "rail-4", "rail-5"]  # the loop is left out
+    assert [r["route_type"] for r in routes] == ["1", "1", "1", "12"]
+    f = {x["trip_id"]: x["headway_secs"] for x in freqs}
+    assert f["rail-1"] == "270" and f["rail-4"] == "420" and f["rail-5"] == str(sg_transit.DEFAULT_RAIL_HEADWAY)
+    te = dict(trips[0][1])
+    assert te["osm12"] == round(sg_transit.RAIL_S + sg_transit.RAIL_S_PER_M * sg_transit.metres((103.785, 1.448), (103.786, 1.437)))
+    assert stops["osm11"][2] == "Woodlands North"
+
+
+def test_line_keys():
+    rel = lambda ref, name, stops=("A", "B", "C", "D", "E"): {"ref": ref, "name": name, "stops": [(0, s, 0, 0) for s in stops]}  # noqa: E731
+    assert sg_transit.line_key(rel("EWL", "x")) == "EW.0"
+    assert sg_transit.line_key(rel("EWL", "x", ("Tanah Merah", "Expo", "Changi Airport"))) == "CG.0"
+    assert sg_transit.line_key(rel("PGLRT", "LRT Punggol Line (West Loop ↺)")) == "PW.0"
+    assert sg_transit.line_key(rel("NEL", "x")) == "NE.0" and sg_transit.line_key(rel("JRL", "x")) is None
+
+
+def test_the_network_feed_is_written_and_read_by_the_transit_step(tmp_path):
+    from hah.transit import feed_dates
+
+    dest = tmp_path / "net.zip"
+    trip = {"route_id": "bus-10", "service_id": "WD", "trip_id": "bus-10-0", "direction_id": "0"}
+    sg_transit.write_feed(dest, {"A": (103.8, 1.3, "A"), "B": (103.81, 1.3, "B")},
+                          [{"route_id": "bus-10", "agency_id": "SG", "route_short_name": "10", "route_long_name": "", "route_type": "3"}],
+                          [(trip, [("A", 0), ("B", 300)])], [{"trip_id": "bus-10-0", "start_time": "06:00:00", "end_time": "23:00:00", "headway_secs": "600"}], {})
+    with zipfile.ZipFile(dest) as z:
+        assert set(z.namelist()) >= {"agency.txt", "calendar.txt", "routes.txt", "trips.txt", "stops.txt", "stop_times.txt", "frequencies.txt"}
+        assert "Asia/Singapore" in z.read("agency.txt").decode()
+    first, last = feed_dates(dest)
+    assert str(first) == "2026-01-01" and str(last) == "2027-12-31"
+
+
+def test_a_built_network_is_not_made_again(tmp_path):
+    dest = tmp_path / "net.zip"
+    dest.write_bytes(b"PK")
+    assert sg_transit.build_network(tmp_path / "missing.pbf", dest) == dest
+    assert isinstance(sg_transit.NETWORK, Source) and sg_transit.NETWORK.key.startswith("transit/sg/sg-network-v")
