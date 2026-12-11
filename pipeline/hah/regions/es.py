@@ -53,6 +53,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
 from __future__ import annotations
 
 import csv
+import dataclasses
 import os
 from collections.abc import Iterator
 from pathlib import Path
@@ -208,7 +209,13 @@ CATALOGUE_DUPLICATES = ("mdb-2653", "tdg-82386", "mdb-791", "mdb-2820", "mdb-280
 #: the catalogue's second copies of a network it already has (the national access point's file
 #: beside the operator's own): Metrovalencia and TRAM Alicante (FGV), Mallorca's TIB, Palma's EMT,
 #: Granada's buses
-CATALOGUE_SECOND_COPIES = ("mdb-2830", "mdb-2829", "mdb-2766", "tld-4324", "tld-4890")
+CATALOGUE_SECOND_COPIES = ("mdb-2830", "mdb-2829", "mdb-2766", "tld-4324", "tld-4890",
+                           # Zaragoza's tram alone: it is also in mdb-2773, the city's file
+                           "mdb-2801")
+#: Zaragoza's buses and tram (mdb-2773: the national access point's file 1176, byte for byte, checked
+#: 2026-12-11 with a NAP key). Avanza's buses are in calendar.txt only to 2026-10-05, the tram to
+#: 2026-12-31: read on a Tuesday inside the buses' dates, until Avanza publishes the next timetable
+WEEKDAY_BY_CALENDAR = ("mdb-2773",)
 #: Catalonia is read from the ATM's integrated feed (mdb-2826: 198 operators, among them TMB's
 #: metro and buses, the AMB's buses, both trams, FGC, Rodalies and the Generalitat's intercity
 #: buses). Left out because that feed holds them whole: its own smaller twin (mdb-2832), TMB
@@ -224,6 +231,7 @@ def feeds() -> list[Feed]:
     mirror holds for the country (its copies of the national access point's feeds among them),
     and FlixBus's Europe-wide feed as coaches."""
     rest = mobility_feeds(BBOX, ("ES",), prefix="es", skip_ids=CATALOGUE_DUPLICATES + CATALOGUE_SECOND_COPIES + CATALONIA_IN_ATM)
+    rest = [dataclasses.replace(f, same_weekday=True, weekday_by_calendar=True) if f.id in WEEKDAY_BY_CALENDAR else f for f in rest]
     return [*PUBLISHERS, emt_madrid(), *rest, Feed("flix-eu", FLIX_EU, coach=True)]
 
 

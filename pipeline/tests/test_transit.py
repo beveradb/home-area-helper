@@ -416,3 +416,17 @@ def test_a_feed_that_covers_the_day_but_runs_nothing_that_morning_isnt_downloade
     src = Source(key="w", url="https://w", licence="", attribution="W")
     transit.build_timetable([transit.Feed("w", src, max_age_days=7)], TUESDAY, region_tz="Europe/Amsterdam")
     assert asked == [False]
+
+
+def test_a_feed_read_by_its_calendar_dates_skips_days_only_calendar_dates_adds(tmp_path):
+    # buses in calendar.txt to 2027-01-31; a tram's days in calendar_dates.txt to 2027-12-31: read
+    # on a Tuesday inside the buses' dates
+    feed = make_feed(tmp_path / "f.zip", extra={
+        "calendar.txt": "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+                        "WK,1,1,1,1,1,0,0,20270101,20270131\n",
+        "calendar_dates.txt": "service_id,date,exception_type\nTRAM,20271228,1\n"})
+    src = Source(key="z", url="https://z", licence="", attribution="Z")
+    by_all = transit.Feed("z", src, same_weekday=True)
+    by_calendar = transit.Feed("z", src, same_weekday=True, weekday_by_calendar=True)
+    assert transit._weekday_range(by_all, feed) == (dt.date(2027, 1, 1), dt.date(2027, 12, 28))
+    assert transit._weekday_range(by_calendar, feed) == (dt.date(2027, 1, 1), dt.date(2027, 1, 31))
