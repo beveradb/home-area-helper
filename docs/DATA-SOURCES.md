@@ -4489,7 +4489,7 @@ Express every 5 minutes, estimated). **DataMall has nothing to time trains by** 
 2026-12-11: train service alerts, station crowd density and forecasts, station lists, no
 timetables or frequencies), so rail stays estimated. One weekday service, 2026-01-01 to
 2027-12-31: no pinned date. **286,035 connections** on 2027-01-12 (bus 271,572, MRT and LRT
-14,463; 280,775 before). SG_PLAUSIBLE_PLACEHOLDER Cached as `transit/sg/sg-network-v2.zip`: bump the
+14,463; 280,775 before). From Raffles Place, transit 30 reaches 113.3 km² against 12.3 walking (bus 30 48.0, 37.8 before; train 30 94.8) (`hah plausible`). Cached as `transit/sg/sg-network-v2.zip`: bump the
 version when the module changes.
 
 **Roads:** Geofabrik's `asia/malaysia-singapore-brunei` extract, clipped; profile `sg`: 50
