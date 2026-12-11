@@ -48,6 +48,10 @@ Branch `feat/sess-20261210-add-cl` (worktree `home-area-helper-cl`). Built only 
   transit, manifest; validate failed only because `--cache` left out `basemap`, so the basemap's
   links pointed nowhere); `20261210-233106-fa07` (`--from` both, with the basemap cache:
   `hah validate` 22 checks, 0 failed; the corpus). Use `--size large` for Chile next time.
+- **Published `cl/2026-12-10`** (run `20261210-234844-455f`, `--step-by-step --steps manifest --from`
+  the two build runs): validated against live, `hah plausible` 0 blocking, live. Cloudflare's cache
+  purge answered "Authentication error" (a warning; new version, nothing cached). Live corpus 90%
+  first right; the 12 named searches pass on data.homearea.info.
 - Zones 4,835; addresses 3,610,324 INE doors (39,915 held out) and 571,435 OSM; transit 1,026,322
   connections from 21 feeds, none at 0 (DTPM 459,055; DTPR 567,136 across 19 cities; FlixBus 131).
 - `hah plausible cl`: 0 blocking, 0 warnings. 30 minutes from central Santiago: walk 14.0 km², any

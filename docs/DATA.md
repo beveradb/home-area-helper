@@ -2064,7 +2064,7 @@ and licences: `DATA-SOURCES.md`, "Chile (`cl`)"; the build report:
 - **Homes:** Goplaceit on the site's map (rent and buy, listings `goplaceit`), Portal Inmobiliario
   after it (Chilean proxy); Portal Inmobiliario box links.
 
-### Outputs (`pipeline/out/cl`, built on `hah cloud`, validated in run `20261210-233106-fa07`)
+### Outputs (`pipeline/out/cl`, built on `hah cloud`, validated in run `20261210-233106-fa07`, published as `cl/2026-12-10` by run `20261210-234844-455f`)
 
 - 640 MB in 28,362 files (basemap included): roads 173 MB, geocode 290 MB (31,216 place names;
   147,130 named things; 217,641 streets in 6,760 shards, the largest 2.0 MB), zones 2.7 MB, transit
