@@ -37,5 +37,8 @@
  },
  "us-al": {
   "transit-beats-walk@Huntsville": "Orbit's feed (mdb-2081) is current (to 2027-12-31) and read, its untimed stops timed since #125: 33 trips citywide 07:00-09:00, routes about hourly (202 departures within 1.5 km of downtown). A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "pl": {
+  "measure-varies@Warsaw": "not flat: Warsaw is Poland's best-off city on every figure (registered unemployment 1.7% against a national median near 4%, PIT per head the highest of any city, half of adults in its central districts with a degree), so all of its centre is in the country's upper half; inside it the 1 km squares and districts still differ (Praga-Północ below Mokotów)"
  }
 }

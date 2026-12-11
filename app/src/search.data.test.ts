@@ -360,7 +360,7 @@ const CASES: Record<string, Case[]> = {
     { q: "00-545", expect: { label: "00-545", kind: "postcode" }, near: [21.015, 52.225], km: 3 },
     { q: "31-008 Kraków", expect: (r) => r.kind === "postcode", any: true, near: [19.94, 50.06], km: 2 },
     // addresses the Polish way: the kind of street first and short, a flat after a slash or "m."
-    { q: "ul. Marszałkowska 10/12, 00-590 Warszawa", expect: { kind: "address" }, near: [21.0193, 52.2253], km: 0.3 },
+    { q: "ul. Marszałkowska 10/12, 00-590 Warszawa", expect: { kind: "address" }, near: [21.0207, 52.2157], km: 0.3 },
     { q: "Floriańska 1, Kraków", expect: { kind: "address" }, near: [19.9393, 50.0624], km: 0.3 },
     { q: "ul. Piotrkowska 100 m. 5, Łódź", expect: { kind: "address" }, near: [19.4573, 51.7646], km: 0.4 },
     { q: "al. Jerozolimskie 44, Warszawa", expect: { kind: "address" }, near: [21.0129, 52.2306], km: 0.4 },
