@@ -1,393 +1,393 @@
-{"q": "Blk 45 Sommerville Rd Singapore 358278", "cat": "address-full", "at": [103.86728, 1.34522], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "16 Bridport Avenue, Serangoon", "cat": "address", "at": [103.86526, 1.36621], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "24R Lim Tua Tow Road, Serangoon", "cat": "address", "at": [103.8764, 1.35477], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 456 clementi ave 3 #14-365", "cat": "address-typed", "at": [103.76699, 1.31193], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "22 Seletar Green View, Serangoon", "cat": "address", "at": [103.87278, 1.38028], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "19 Jalan Peradun, Serangoon", "cat": "address", "at": [103.86913, 1.38428], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 18 faber dr #10-235", "cat": "address-typed", "at": [103.75893, 1.31868], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 63 Jln Jarak Singapore 809227", "cat": "address-full", "at": [103.87274, 1.38226], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "53 Jalan Pacheli, Serangoon", "cat": "address", "at": [103.86329, 1.35694], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 317c upp paya lebar rd #08-64", "cat": "address-typed", "at": [103.88178, 1.34468], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 10 cooling close #05-137", "cat": "address-typed", "at": [103.86435, 1.35864], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 315 Upp Paya Lebar Rd Singapore 534941", "cat": "address-full", "at": [103.88183, 1.34461], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "416 Clementi Avenue 1, Clementi", "cat": "address", "at": [103.77136, 1.31034], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 15 Recreation Rd Singapore 546510", "cat": "address-full", "at": [103.87456, 1.35237], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "374A Lorong Chuan, Serangoon", "cat": "address", "at": [103.86827, 1.36155], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 50 Colchester Grove Singapore 558386", "cat": "address-full", "at": [103.86688, 1.3573], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 15 West Coast Terrace Singapore 127224", "cat": "address-full", "at": [103.75695, 1.31482], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 40 Lilac Dr Singapore 808227", "cat": "address-full", "at": [103.8607, 1.38141], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 534 Serangoon Nth Ave 4 Singapore 550534", "cat": "address-full", "at": [103.87458, 1.37422], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 101 Mei Hwan Dr Singapore 568407", "cat": "address-full", "at": [103.86149, 1.35375], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 3C Dunsfold Dr Singapore 357718", "cat": "address-full", "at": [103.86095, 1.3442], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 224 Wolskel Rd Singapore 358009", "cat": "address-full", "at": [103.86805, 1.34705], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "2 West Coast Avenue, Clementi", "cat": "address", "at": [103.75582, 1.31515], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 7 Chuan Terrace Singapore 558475", "cat": "address-full", "at": [103.8674, 1.36249], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 74 West Coast Grove Singapore 127872", "cat": "address-full", "at": [103.75627, 1.31362], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 42 toh guan rd east #09-373", "cat": "address-typed", "at": [103.75333, 1.33668], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 540 Serangoon Nth Ave 4 Singapore 550540", "cat": "address-full", "at": [103.87257, 1.37462], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 24n lim tua tow rd #10-394", "cat": "address-typed", "at": [103.8765, 1.35462], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 93b sunset way #06-316", "cat": "address-typed", "at": [103.76517, 1.32579], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 23 Sunset Square Singapore 597320", "cat": "address-full", "at": [103.7673, 1.32743], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 45 Chuan Dr Singapore 554847", "cat": "address-full", "at": [103.86683, 1.35988], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "3 Kensington Park Road, Serangoon", "cat": "address", "at": [103.86603, 1.36464], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 9 tai hwan close #02-356", "cat": "address-typed", "at": [103.86033, 1.35756], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "45 Chiltern Drive, Serangoon", "cat": "address", "at": [103.86556, 1.3491], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 16 ripley cres #02-322", "cat": "address-typed", "at": [103.87189, 1.36409], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "22 Sunset Place, Clementi", "cat": "address", "at": [103.76887, 1.32696], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 94 Farleigh Ave Singapore 557868", "cat": "address-full", "at": [103.86267, 1.36734], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 12a eden grove #10-227", "cat": "address-typed", "at": [103.87189, 1.34487], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 29 Serangoon Garden Way Singapore 555939", "cat": "address-full", "at": [103.87083, 1.36307], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "6 Faber Walk, Clementi", "cat": "address", "at": [103.75544, 1.32219], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 51 walmer dr #10-236", "cat": "address-typed", "at": [103.86889, 1.36563], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 4 cooling close #02-246", "cat": "address-typed", "at": [103.86373, 1.35896], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "2 Sunset Square, Clementi", "cat": "address", "at": [103.76687, 1.32596], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 10 Berwick Dr Singapore 559901", "cat": "address-full", "at": [103.86148, 1.36531], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 28 Chiselhurst Grove Singapore 558611", "cat": "address-full", "at": [103.86571, 1.35894], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 24A Mimosa Rd Singapore 808026", "cat": "address-full", "at": [103.86155, 1.38375], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "77 Faber Drive, Clementi", "cat": "address", "at": [103.758, 1.32093], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "12 Worthing Road, Serangoon", "cat": "address", "at": [103.86812, 1.36704], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "370A Lorong Chuan, Serangoon", "cat": "address", "at": [103.86856, 1.36077], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 11b matlock rise #05-44", "cat": "address-typed", "at": [103.86332, 1.34735], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "130 Serangoon Avenue 3, Serangoon", "cat": "address", "at": [103.86537, 1.35032], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "13A Jalan Lateh, Serangoon", "cat": "address", "at": [103.86972, 1.34544], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "15 Jalan Chermat, Serangoon", "cat": "address", "at": [103.87736, 1.35102], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "22 Stratton Place, Serangoon", "cat": "address", "at": [103.86667, 1.38036], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 24 Maju Ave Singapore 556696", "cat": "address-full", "at": [103.8658, 1.36525], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 287 lor chuan #05-148", "cat": "address-typed", "at": [103.86797, 1.35845], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 32 jln girang #04-60", "cat": "address-typed", "at": [103.86749, 1.34834], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 59a serangoon garden way #02-45", "cat": "address-typed", "at": [103.86561, 1.36336], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 410 serangoon ctrl #11-192", "cat": "address-typed", "at": [103.87384, 1.34778], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 25B Cotswold Close Singapore 359654", "cat": "address-full", "at": [103.86107, 1.34612], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "16 Taman Mas Merah, Clementi", "cat": "address", "at": [103.76289, 1.30822], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 28a jubilee rd #08-127", "cat": "address-typed", "at": [103.76724, 1.30591], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 16 Kasai Rd Singapore 808263", "cat": "address-full", "at": [103.86727, 1.38645], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 33 luxus hill ave #11-05", "cat": "address-typed", "at": [103.87255, 1.38048], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 5 Jln Kesoma Singapore 538125", "cat": "address-full", "at": [103.87897, 1.34631], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 19 jln rindu #12-209", "cat": "address-typed", "at": [103.87624, 1.34469], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 71 serangoon garden way #12-84", "cat": "address-typed", "at": [103.86523, 1.36371], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 115 Chuan Dr Singapore 554576", "cat": "address-full", "at": [103.86607, 1.36153], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "32 Walmer Drive, Serangoon", "cat": "address", "at": [103.86801, 1.36524], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "65 Brighton Crescent, Serangoon", "cat": "address", "at": [103.87113, 1.36271], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 67 seletar hills dr #13-37", "cat": "address-typed", "at": [103.87421, 1.38553], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "55 Medway Drive, Serangoon", "cat": "address", "at": [103.86291, 1.36391], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "1 Jalan Chermat, Serangoon", "cat": "address", "at": [103.87701, 1.35066], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 24 Upp Neram Rd Singapore 805987", "cat": "address-full", "at": [103.86588, 1.38702], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 12 Lor Gambir Singapore 536596", "cat": "address-full", "at": [103.87629, 1.34519], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 21C Plantation Ave Singapore 556402", "cat": "address-full", "at": [103.87308, 1.35855], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 17A Dunsfold Dr Singapore 357727", "cat": "address-full", "at": [103.8608, 1.34546], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "16 Jalan Labu Ayer, Serangoon", "cat": "address", "at": [103.8741, 1.34413], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 11D Marlene Ave Singapore 556671", "cat": "address-full", "at": [103.87154, 1.36006], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 13 stratton place #08-299", "cat": "address-typed", "at": [103.86703, 1.37997], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 101 Clementi Rd Singapore 129787", "cat": "address-full", "at": [103.76937, 1.30176], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 20 tai hwan place #08-186", "cat": "address-typed", "at": [103.86079, 1.35723], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "48 Jalan Riang, Serangoon", "cat": "address", "at": [103.86641, 1.34702], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 26 marlene ave #10-61", "cat": "address-typed", "at": [103.87067, 1.36122], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 15j lim tua tow rd #08-250", "cat": "address-typed", "at": [103.87591, 1.35422], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "22F Lorong Selangat, Serangoon", "cat": "address", "at": [103.86833, 1.34618], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "1 Brookvale Drive, Clementi", "cat": "address", "at": [103.76748, 1.33079], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 14 worthing rd #11-292", "cat": "address-typed", "at": [103.8681, 1.36711], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "67 Crowhurst Drive, Serangoon", "cat": "address", "at": [103.86213, 1.36367], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "6 Nim Terrace, Serangoon", "cat": "address", "at": [103.863, 1.37907], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 26 Jln Keruing Singapore 808946", "cat": "address-full", "at": [103.8733, 1.3845], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 42 seletar terrace #13-132", "cat": "address-typed", "at": [103.86928, 1.38076], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "74 Seletar Green View, Serangoon", "cat": "address", "at": [103.87131, 1.38021], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 96 faber terrace #06-390", "cat": "address-typed", "at": [103.75627, 1.3213], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 4 Jln Lempeng Singapore 128794", "cat": "address-full", "at": [103.75994, 1.31791], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "32 Jalan Selaseh, Serangoon", "cat": "address", "at": [103.87266, 1.3853], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 68 west coast grove #09-63", "cat": "address-typed", "at": [103.75617, 1.31377], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 3 corfe place #11-365", "cat": "address-typed", "at": [103.86062, 1.36009], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "217 Serangoon Avenue 4, Serangoon", "cat": "address", "at": [103.87226, 1.35761], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 16 Vaughan Rd Singapore 358101", "cat": "address-full", "at": [103.87133, 1.34765], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 18 cowdray ave #07-179", "cat": "address-typed", "at": [103.86578, 1.36641], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "25 Coniston Grove, Serangoon", "cat": "address", "at": [103.86709, 1.3586], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 18 West Coast Dr Singapore 127966", "cat": "address-full", "at": [103.75678, 1.31636], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "30 Luxus Hill Avenue, Serangoon", "cat": "address", "at": [103.87268, 1.38084], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 66 Begonia Dr Singapore 809924", "cat": "address-full", "at": [103.86175, 1.38724], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 45 jln jarak #05-120", "cat": "address-typed", "at": [103.87366, 1.38212], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "42 Bodmin Drive, Serangoon", "cat": "address", "at": [103.86237, 1.36216], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "59 Portchester Avenue, Serangoon", "cat": "address", "at": [103.86321, 1.36722], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 19 Chiselhurst Grove Singapore 558602", "cat": "address-full", "at": [103.86605, 1.35917], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 3 Seletar Cres Singapore 807155", "cat": "address-full", "at": [103.87158, 1.38691], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 15A Pillai Rd Singapore 535905", "cat": "address-full", "at": [103.87948, 1.34696], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "120 Braddell Road, Serangoon", "cat": "address", "at": [103.86424, 1.34452], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "36 Sunset View, Clementi", "cat": "address", "at": [103.76871, 1.3254], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 38 Tai Hwan Grove Singapore 555483", "cat": "address-full", "at": [103.85927, 1.35651], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 327 serangoon ave 3 #13-198", "cat": "address-typed", "at": [103.86852, 1.3506], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 170 Pandan Loop Singapore 128365", "cat": "address-full", "at": [103.75558, 1.30925], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 18 seletar cres #13-63", "cat": "address-typed", "at": [103.87132, 1.38632], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 26 faber cres #12-234", "cat": "address-typed", "at": [103.75709, 1.31938], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "24 Jalan Peradun, Serangoon", "cat": "address", "at": [103.86947, 1.38448], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "15A Serangoon Garden Way, Serangoon", "cat": "address", "at": [103.87252, 1.36253], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "21 Blandford Drive, Serangoon", "cat": "address", "at": [103.86183, 1.35932], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "15 Plantation Avenue, Serangoon", "cat": "address", "at": [103.87334, 1.359], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 1B Lynwood Grove Singapore 358677", "cat": "address-full", "at": [103.86274, 1.34408], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 75 Farleigh Ave Singapore 557849", "cat": "address-full", "at": [103.863, 1.36625], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 41 jln jarak #06-394", "cat": "address-typed", "at": [103.87386, 1.3821], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "48 Jalan Selaseh, Serangoon", "cat": "address", "at": [103.87212, 1.38427], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 42 jln riang #05-94", "cat": "address-typed", "at": [103.86656, 1.34713], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "25 Tai Hwan Close, Serangoon", "cat": "address", "at": [103.86062, 1.35794], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "54 Joon Hiang Road, Serangoon", "cat": "address", "at": [103.87502, 1.35336], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 50 west coast grove #07-104", "cat": "address-typed", "at": [103.75576, 1.31395], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 48 worthing rd #06-09", "cat": "address-typed", "at": [103.86818, 1.36861], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "62 Bridport Avenue, Serangoon", "cat": "address", "at": [103.86407, 1.36759], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 97 Neram Rd Singapore 807791", "cat": "address-full", "at": [103.86768, 1.38219], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 17 Jln Ketumbit Singapore 808869", "cat": "address-full", "at": [103.87476, 1.38407], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 1C Saint Helier's Ave Singapore 555789", "cat": "address-full", "at": [103.87286, 1.36081], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "18 Sunset Vale, Clementi", "cat": "address", "at": [103.76749, 1.33014], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 104 Tai Hwan Heights Singapore 555449", "cat": "address-full", "at": [103.86282, 1.35674], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 3e jln hwi yoh #02-296", "cat": "address-typed", "at": [103.87312, 1.36343], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 11 faber terrace #11-220", "cat": "address-typed", "at": [103.75575, 1.32043], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 58 Chiselhurst Grove Singapore 558641", "cat": "address-full", "at": [103.86551, 1.35731], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 9 how sun rd #03-257", "cat": "address-typed", "at": [103.88107, 1.34483], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 28 jln jarak #10-09", "cat": "address-typed", "at": [103.87431, 1.38253], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 73a lor gambir #04-324", "cat": "address-typed", "at": [103.87496, 1.34567], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 18a cotswold close #06-28", "cat": "address-typed", "at": [103.86188, 1.34717], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 59 Jln Girang Singapore 359228", "cat": "address-full", "at": [103.86635, 1.34788], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 55 mimosa dr #05-115", "cat": "address-typed", "at": [103.85992, 1.38416], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 10 saint helier's ave #11-38", "cat": "address-typed", "at": [103.87172, 1.36162], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 500 West Coast Rd Singapore 127431", "cat": "address-full", "at": [103.75277, 1.3154], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 39 li hwan terrace #05-147", "cat": "address-typed", "at": [103.86501, 1.35531], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 7 serangoon ave 2 #03-29", "cat": "address-typed", "at": [103.87087, 1.34839], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 24 sommerville walk #09-311", "cat": "address-typed", "at": [103.87062, 1.34604], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 15b west coast rd #08-18", "cat": "address-typed", "at": [103.76714, 1.29295], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 2d jln mas kuning #11-190", "cat": "address-typed", "at": [103.76277, 1.30745], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 146C Braddell Rd Singapore 359951", "cat": "address-full", "at": [103.86212, 1.34412], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 260A Lor Chuan Singapore 556757", "cat": "address-full", "at": [103.86883, 1.35621], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 2 Seletar Terrace Singapore 806903", "cat": "address-full", "at": [103.86801, 1.38076], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "7 Joon Hiang Road, Serangoon", "cat": "address", "at": [103.87538, 1.35241], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "11 Tai Hwan Crescent, Serangoon", "cat": "address", "at": [103.86087, 1.35554], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 27 Mackerrow Rd Singapore 358589", "cat": "address-full", "at": [103.86513, 1.34514], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 17c serangoon garden way #10-322", "cat": "address-typed", "at": [103.87202, 1.36275], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 21a jln rindu #14-258", "cat": "address-typed", "at": [103.87621, 1.3448], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "46 Joon Hiang Road, Serangoon", "cat": "address", "at": [103.87518, 1.35317], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 31 Jln Kelulut Singapore 809048", "cat": "address-full", "at": [103.87514, 1.38309], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 42 tai hwan terrace #09-139", "cat": "address-typed", "at": [103.85989, 1.35736], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 17 Hythe Rd Singapore 557498", "cat": "address-full", "at": [103.86717, 1.36712], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 18 jln peradun #06-303", "cat": "address-typed", "at": [103.86942, 1.38415], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 26 Daisy Ave Singapore 359502", "cat": "address-full", "at": [103.86657, 1.34497], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "367 Clementi Avenue 2, Clementi", "cat": "address", "at": [103.77165, 1.31294], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "23 Chepstow Close, Serangoon", "cat": "address", "at": [103.8723, 1.36443], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "101 Seletar Hills Drive, Serangoon", "cat": "address", "at": [103.87258, 1.38653], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 88 Lor Gambir Singapore 536653", "cat": "address-full", "at": [103.87435, 1.34648], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 78 bridport ave #02-168", "cat": "address-typed", "at": [103.86344, 1.36831], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "62 Bloxhome Drive, Serangoon", "cat": "address", "at": [103.86208, 1.36332], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 44 seletar green view #12-359", "cat": "address-typed", "at": [103.87215, 1.38025], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "149 Chuan Drive, Serangoon", "cat": "address", "at": [103.86575, 1.36238], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 33J West Coast Rd Singapore 127334", "cat": "address-full", "at": [103.76647, 1.29436], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 28 carisbrooke grove #03-152", "cat": "address-typed", "at": [103.86473, 1.3587], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 91 braemar dr #09-16", "cat": "address-typed", "at": [103.86005, 1.36269], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 31 Mimosa Vale Singapore 807942", "cat": "address-full", "at": [103.86022, 1.38244], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 9 jln rindu #02-110", "cat": "address-typed", "at": [103.87685, 1.34472], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 1 mas kuning terrace #07-275", "cat": "address-typed", "at": [103.7649, 1.30825], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 7a bartley rd #14-176", "cat": "address-typed", "at": [103.87229, 1.34405], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 66 bloxhome dr #02-29", "cat": "address-typed", "at": [103.86195, 1.36346], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "35 Tai Hwan Terrace, Serangoon", "cat": "address", "at": [103.85964, 1.35716], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "40 Tai Hwan Grove, Serangoon", "cat": "address", "at": [103.85932, 1.35647], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "17 Berwick Drive, Serangoon", "cat": "address", "at": [103.86022, 1.36294], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 101 luxus hill ave #09-92", "cat": "address-typed", "at": [103.87056, 1.38039], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 6 saint helier's ave #08-165", "cat": "address-typed", "at": [103.87219, 1.36143], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 5 Taman Mas Merah Singapore 128135", "cat": "address-full", "at": [103.76268, 1.30851], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 69 Seletar Green View Singapore 805189", "cat": "address-full", "at": [103.87142, 1.37987], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "46 Tai Hwan Grove, Serangoon", "cat": "address", "at": [103.85969, 1.35638], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 39 Grace Walk Singapore 554520", "cat": "address-full", "at": [103.86928, 1.35854], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 390 Belgravia Dr Singapore 804700", "cat": "address-full", "at": [103.86605, 1.38032], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 210 belgravia dr #05-366", "cat": "address-typed", "at": [103.86545, 1.37958], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 42 Kasai Rd Singapore 808289", "cat": "address-full", "at": [103.86579, 1.38674], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "2S Burghley Drive, Serangoon", "cat": "address", "at": [103.8649, 1.3569], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 37 Bridport Ave Singapore 559327", "cat": "address-full", "at": [103.86431, 1.36679], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 43 colchester grove #08-29", "cat": "address-typed", "at": [103.8675, 1.35773], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "51 Serangoon Garden Way, Serangoon", "cat": "address", "at": [103.86646, 1.36345], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 60 Braddell Rd Singapore 359906", "cat": "address-full", "at": [103.86799, 1.3437], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "10 Mei Hwan Road, Serangoon", "cat": "address", "at": [103.85848, 1.35471], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 25 Portchester Ave Singapore 556307", "cat": "address-full", "at": [103.86424, 1.36591], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 3 Jln Lekub Singapore 808724", "cat": "address-full", "at": [103.87066, 1.38311], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "352 Clementi Avenue 2, Clementi", "cat": "address", "at": [103.77136, 1.31427], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 27 mimosa terrace #08-181", "cat": "address-typed", "at": [103.86115, 1.38478], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 11 Sommerville Rd Singapore 358233", "cat": "address-full", "at": [103.8697, 1.34433], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "1 West Coast View, Clementi", "cat": "address", "at": [103.76667, 1.29462], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "82 Toh Guan Road East, Clementi", "cat": "address", "at": [103.75767, 1.33456], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 2b berwick dr #05-399", "cat": "address-typed", "at": [103.86173, 1.36586], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 50 jln mas kuning #06-225", "cat": "address-typed", "at": [103.7642, 1.30791], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 16 Jln Girang Singapore 359187", "cat": "address-full", "at": [103.86831, 1.34792], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 25 lynwood grove #05-302", "cat": "address-typed", "at": [103.86251, 1.34819], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 69 braemar dr #14-195", "cat": "address-typed", "at": [103.86075, 1.36188], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 2C Saint Helier's Ave Singapore 555793", "cat": "address-full", "at": [103.87296, 1.3612], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 13 chuan walk #05-349", "cat": "address-typed", "at": [103.86759, 1.35637], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 93 neram rd #12-48", "cat": "address-typed", "at": [103.86776, 1.38267], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 113 West Coast Grove Singapore 126895", "cat": "address-full", "at": [103.75594, 1.31247], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "46 Kelulut Hill, Serangoon", "cat": "address", "at": [103.87279, 1.38462], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 31 Jln Mas Puteh Singapore 128633", "cat": "address-full", "at": [103.76216, 1.30842], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "35 Conway Grove, Serangoon", "cat": "address", "at": [103.86537, 1.3579], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 72 Huddington Ave Singapore 557642", "cat": "address-full", "at": [103.86465, 1.36959], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "7A Wolskel Road, Serangoon", "cat": "address", "at": [103.87103, 1.34614], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 6 Raglan Grove Singapore 556255", "cat": "address-full", "at": [103.86892, 1.36401], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 12 jln sindor #02-03", "cat": "address-typed", "at": [103.87265, 1.38293], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "30 Tai Hwan Lane, Serangoon", "cat": "address", "at": [103.86242, 1.35618], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "22 Dunsfold Drive, Serangoon", "cat": "address", "at": [103.861, 1.34779], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "35A Teck Chye Terrace, Serangoon", "cat": "address", "at": [103.87681, 1.35343], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "35A Lorong Ong Lye, Serangoon", "cat": "address", "at": [103.87928, 1.3462], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 234 Pandan Loop Singapore 128422", "cat": "address-full", "at": [103.75194, 1.3149], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "194 Pandan Loop, Clementi", "cat": "address", "at": [103.75202, 1.31033], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 36 Bridport Ave Singapore 559326", "cat": "address-full", "at": [103.86474, 1.36682], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 39f west coast park #02-156", "cat": "address-typed", "at": [103.75539, 1.31902], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 9e jln riang #03-231", "cat": "address-typed", "at": [103.86792, 1.34747], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 55 jln ketumbit #13-147", "cat": "address-typed", "at": [103.87346, 1.38526], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "25A Brighton Crescent, Serangoon", "cat": "address", "at": [103.86871, 1.36102], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 54 Saraca View Singapore 807320", "cat": "address-full", "at": [103.85961, 1.38784], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 78 Kasai Rd Singapore 808325", "cat": "address-full", "at": [103.86439, 1.38632], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 54 lilac dr #04-59", "cat": "address-typed", "at": [103.86035, 1.38102], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 37 Faber Park Singapore 129119", "cat": "address-full", "at": [103.76058, 1.32047], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 7 serangoon garden rise #13-156", "cat": "address-typed", "at": [103.86066, 1.36525], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 8 li hwan view #09-171", "cat": "address-typed", "at": [103.86466, 1.35482], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "21 Begonia Road, Serangoon", "cat": "address", "at": [103.86235, 1.38759], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 533 Serangoon Nth Ave 4 Singapore 550533", "cat": "address-full", "at": [103.8746, 1.37454], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "81 Seletar Hills Drive, Serangoon", "cat": "address", "at": [103.8732, 1.38634], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 7 Farleigh Ave Singapore 557798", "cat": "address-full", "at": [103.86529, 1.36452], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 4 faber walk #04-187", "cat": "address-typed", "at": [103.75558, 1.32224], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 36A Berwick Dr Singapore 554554", "cat": "address-full", "at": [103.86051, 1.36363], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "14 Pillai Road, Serangoon", "cat": "address", "at": [103.87952, 1.34736], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 35 Nim Terrace Singapore 804377", "cat": "address-full", "at": [103.86368, 1.37962], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 8 braemar dr #04-166", "cat": "address-typed", "at": [103.86309, 1.36021], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 52 Li Hwan Terrace Singapore 556980", "cat": "address-full", "at": [103.86409, 1.35498], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 425 Serangoon Ave 1 Singapore 550425", "cat": "address-full", "at": [103.8766, 1.34813], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 512 west coast dr #03-299", "cat": "address-typed", "at": [103.76021, 1.30996], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "88 Neram Road, Serangoon", "cat": "address", "at": [103.86736, 1.38266], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 35 Mimosa Rd Singapore 807997", "cat": "address-full", "at": [103.86209, 1.38377], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 52 Hythe Rd Singapore 557533", "cat": "address-full", "at": [103.86755, 1.36922], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 14 west coast view #07-398", "cat": "address-typed", "at": [103.76631, 1.29489], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 8 Stokesay Dr Singapore 555767", "cat": "address-full", "at": [103.86366, 1.36427], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "61 Bloxhome Drive, Serangoon", "cat": "address", "at": [103.86195, 1.36295], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 273A Lor Chuan Singapore 556766", "cat": "address-full", "at": [103.86785, 1.35713], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 19 Li Hwan Close Singapore 557142", "cat": "address-full", "at": [103.86438, 1.35573], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "46 Tai Hwan Crescent, Serangoon", "cat": "address", "at": [103.85949, 1.35531], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 10 Recreation Rd Singapore 546505", "cat": "address-full", "at": [103.87523, 1.35217], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "10 Seletar Crescent, Serangoon", "cat": "address", "at": [103.8713, 1.38727], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 540 serangoon nth ave 4 #07-296", "cat": "address-typed", "at": [103.87257, 1.37462], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "16 Jalan Pacheli, Serangoon", "cat": "address", "at": [103.86254, 1.35535], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 33 kensington park rd #08-392", "cat": "address-typed", "at": [103.86627, 1.36618], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 39 saraca place #08-56", "cat": "address-typed", "at": [103.85919, 1.38679], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "19 Lilac Drive, Serangoon", "cat": "address", "at": [103.86138, 1.38161], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 100 Cowdray Ave Singapore 558101", "cat": "address-full", "at": [103.86401, 1.36901], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "1 Lilac Road, Serangoon", "cat": "address", "at": [103.86196, 1.38232], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 17 luxus hill dr #02-306", "cat": "address-typed", "at": [103.87416, 1.38091], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 338b west coast rd #13-337", "cat": "address-typed", "at": [103.75812, 1.3116], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 36 begonia walk #02-384", "cat": "address-typed", "at": [103.86083, 1.38724], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "105 Jalan Jarak, Serangoon", "cat": "address", "at": [103.87073, 1.38268], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "40 Chuan Drive, Serangoon", "cat": "address", "at": [103.86648, 1.36042], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 28 jln riang #02-70", "cat": "address-typed", "at": [103.86693, 1.3474], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 27 quemoy rd #04-359", "cat": "address-typed", "at": [103.88136, 1.34421], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 18 Sommerville Rd Singapore 358241", "cat": "address-full", "at": [103.86895, 1.34502], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 10 Sunset Place Singapore 597359", "cat": "address-full", "at": [103.76834, 1.32603], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "blk 39 jln keruing #06-283", "cat": "address-typed", "at": [103.87388, 1.38449], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 23 braemar dr #14-176", "cat": "address-typed", "at": [103.86232, 1.36032], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "9A Jalan Rindu, Serangoon", "cat": "address", "at": [103.8768, 1.34472], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "25 Lorong Selangat, Serangoon", "cat": "address", "at": [103.86753, 1.34617], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 66 seletar hills dr #14-12", "cat": "address-typed", "at": [103.8744, 1.38599], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 14 Conway Grove Singapore 558196", "cat": "address-full", "at": [103.86516, 1.35914], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 37 bloxhome dr #13-274", "cat": "address-typed", "at": [103.8627, 1.36207], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 7 Mimosa Vale Singapore 807930", "cat": "address-full", "at": [103.86075, 1.38315], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 16 croucher rd #08-120", "cat": "address-typed", "at": [103.86598, 1.34594], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 11 Jln Pelajau Singapore 808706", "cat": "address-full", "at": [103.87104, 1.38575], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 9 seletar green ave #02-64", "cat": "address-typed", "at": [103.87378, 1.38131], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 18 How Sun Ave Singapore 538671", "cat": "address-full", "at": [103.88078, 1.34492], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 11 neram cres #10-218", "cat": "address-typed", "at": [103.86705, 1.38549], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 33F Nim Rd Singapore 804965", "cat": "address-full", "at": [103.86424, 1.38156], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 26a chiltern dr #11-04", "cat": "address-typed", "at": [103.86528, 1.3487], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 422 Serangoon Ctrl Singapore 550422", "cat": "address-full", "at": [103.876, 1.34885], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "25 Chuan Close, Serangoon", "cat": "address", "at": [103.86142, 1.34947], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "Blk 28A Maju Ave Singapore 556698", "cat": "address-full", "at": [103.86583, 1.36537], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
-{"q": "blk 7 faber terrace #12-393", "cat": "address-typed", "at": [103.75592, 1.32025], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
-{"q": "Blk 5 Brighton Cres Singapore 559148", "cat": "address-full", "at": [103.87034, 1.36276], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 38A Sommerville Rd Singapore 358308", "cat": "address-full", "at": [103.86767, 1.34552], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 67A Brighton Cres Singapore 559212", "cat": "address-full", "at": [103.87116, 1.36276], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 11 recreation lane #03-141", "cat": "address-typed", "at": [103.87414, 1.35171], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 505 west coast dr #02-380", "cat": "address-typed", "at": [103.75998, 1.31228], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 37e nim rd #07-06", "cat": "address-typed", "at": [103.86396, 1.38145], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "4 Jalan Redop, Serangoon", "cat": "address", "at": [103.87046, 1.38314], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "49 Faber Drive, Clementi", "cat": "address", "at": [103.75925, 1.3198], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "20 Jalan Joran, Serangoon", "cat": "address", "at": [103.86957, 1.38548], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "15 Kensington Park Road, Serangoon", "cat": "address", "at": [103.86619, 1.36553], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 21 pollen cres #08-64", "cat": "address-typed", "at": [103.85909, 1.38231], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 36 cowdray ave #05-137", "cat": "address-typed", "at": [103.86531, 1.36696], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 7 Pollen Cres Singapore 807523", "cat": "address-full", "at": [103.85942, 1.3825], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "427 Clementi Avenue 3, Clementi", "cat": "address", "at": [103.7638, 1.31197], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 1H Yio Chu Kang Rd Singapore 545514", "cat": "address-full", "at": [103.87743, 1.35419], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "2A Maju Avenue, Serangoon", "cat": "address", "at": [103.86575, 1.36463], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 19 Conway Circle Singapore 558264", "cat": "address-full", "at": [103.86465, 1.35985], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 35 West Coast Terrace Singapore 127244", "cat": "address-full", "at": [103.75752, 1.31516], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 89 Mimosa Cres Singapore 808042", "cat": "address-full", "at": [103.86349, 1.38325], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 307 Serangoon Ave 2 Singapore 550307", "cat": "address-full", "at": [103.86707, 1.35463], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 15 Alnwick Rd Singapore 559969", "cat": "address-full", "at": [103.86793, 1.36471], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 19 Wolskel Rd Singapore 357966", "cat": "address-full", "at": [103.87022, 1.34644], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 254 Wolskel Rd Singapore 358039", "cat": "address-full", "at": [103.86715, 1.34675], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "38 West Coast Avenue, Clementi", "cat": "address", "at": [103.75661, 1.31412], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 10 Colchester Grove Singapore 558350", "cat": "address-full", "at": [103.86735, 1.35908], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 16 West Coast Green Singapore 127902", "cat": "address-full", "at": [103.75688, 1.31505], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 2 sunset dr #09-373", "cat": "address-typed", "at": [103.76859, 1.32484], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 314 Serangoon Ave 2 Singapore 550314", "cat": "address-full", "at": [103.86552, 1.35292], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 8b recreation lane #10-394", "cat": "address-typed", "at": [103.8747, 1.35185], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 5039 ang mo kio industrial park 2 #06-316", "cat": "address-typed", "at": [103.86111, 1.37219], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 2 Sunset Walk Singapore 597173", "cat": "address-full", "at": [103.76796, 1.32411], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 2 Chuan View Singapore 554742", "cat": "address-full", "at": [103.86771, 1.36162], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "9 Li Hwan Close, Serangoon", "cat": "address", "at": [103.86451, 1.35592], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 66 tai hwan grove #02-356", "cat": "address-typed", "at": [103.85903, 1.35624], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "20 Bukit Arang Road, Serangoon", "cat": "address", "at": [103.87034, 1.34718], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 149 serangoon garden way #02-322", "cat": "address-typed", "at": [103.86217, 1.36593], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "8 Sunset Vale, Clementi", "cat": "address", "at": [103.76876, 1.32926], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 11 Grace Walk Singapore 557755", "cat": "address-full", "at": [103.8686, 1.35895], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 6 how sun rd #10-227", "cat": "address-typed", "at": [103.88135, 1.34492], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 11A Saint Helier's Ave Singapore 555809", "cat": "address-full", "at": [103.87171, 1.36101], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "18 Faber Walk, Clementi", "cat": "address", "at": [103.75536, 1.3235], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 16 worthing rd #10-236", "cat": "address-typed", "at": [103.86809, 1.36719], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 28 cowdray ave #02-246", "cat": "address-typed", "at": [103.86551, 1.36674], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "105C Sunset Way, Clementi", "cat": "address", "at": [103.76519, 1.32714], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 72 Bloxhome Dr Singapore 559767", "cat": "address-full", "at": [103.86177, 1.36368], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 30 Chuan Terrace Singapore 558498", "cat": "address-full", "at": [103.86666, 1.36236], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 53 Mimosa Walk Singapore 807900", "cat": "address-full", "at": [103.86025, 1.38121], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "106A Faber Drive, Clementi", "cat": "address", "at": [103.75658, 1.32054], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "14 Chuan Place, Serangoon", "cat": "address", "at": [103.86797, 1.36028], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "11H Marlene Avenue, Serangoon", "cat": "address", "at": [103.87137, 1.36014], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 46 mackerrow rd #05-44", "cat": "address-typed", "at": [103.8635, 1.34518], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "24 Serangoon Garden Rise, Serangoon", "cat": "address", "at": [103.86094, 1.36476], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "34 Jalan Girang, Serangoon", "cat": "address", "at": [103.86742, 1.34835], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "12A Jalan Labu Manis, Serangoon", "cat": "address", "at": [103.8727, 1.3448], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "140 Tamarind Road, Serangoon", "cat": "address", "at": [103.85969, 1.38918], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 3A Marlene Ave Singapore 556605", "cat": "address-full", "at": [103.87246, 1.35984], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 33 marlene ave #05-148", "cat": "address-typed", "at": [103.86994, 1.36115], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 66 jln girang #04-60", "cat": "address-typed", "at": [103.8658, 1.34789], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 29 saint helier's ave #02-45", "cat": "address-typed", "at": [103.87046, 1.36181], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 221 serangoon ave 4 #11-192", "cat": "address-typed", "at": [103.87181, 1.35915], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 14 Clifton Vale Singapore 359688", "cat": "address-full", "at": [103.86475, 1.34607], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "44 Taman Mas Merah, Clementi", "cat": "address", "at": [103.76373, 1.30846], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 7a jln mas puteh #08-127", "cat": "address-typed", "at": [103.76159, 1.30845], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 115 Mimosa Cres Singapore 808063", "cat": "address-full", "at": [103.86281, 1.38501], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 420 belgravia dr #11-05", "cat": "address-typed", "at": [103.86555, 1.38062], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 47 Jln Rindu Singapore 537534", "cat": "address-full", "at": [103.87665, 1.34577], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 2 lor gambir #12-209", "cat": "address-typed", "at": [103.87603, 1.34509], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 2 serangoon nth ave 2 #12-84", "cat": "address-typed", "at": [103.87563, 1.3692], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 1 Serangoon Garden Terrace Singapore 554468", "cat": "address-full", "at": [103.8608, 1.3658], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "8 York Place, Serangoon", "cat": "address", "at": [103.8656, 1.36785], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "51 Brockhampton Drive, Serangoon", "cat": "address", "at": [103.86076, 1.36101], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 88 seletar terrace #13-37", "cat": "address-typed", "at": [103.86945, 1.38189], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "17 Penshurst Place, Serangoon", "cat": "address", "at": [103.86496, 1.36298], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "11 Jalan Labu Merah, Serangoon", "cat": "address", "at": [103.87371, 1.34579], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 51 Kelulut Hill Singapore 805855", "cat": "address-full", "at": [103.87294, 1.38392], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 37 Lor Ong Lye Singapore 536445", "cat": "address-full", "at": [103.87906, 1.34577], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 31 Raglan Grove Singapore 556276", "cat": "address-full", "at": [103.86967, 1.36484], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 71 Wolskel Rd Singapore 357975", "cat": "address-full", "at": [103.86931, 1.34683], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "7A Jalan Rindu, Serangoon", "cat": "address", "at": [103.87705, 1.34466], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 51 Medway Dr Singapore 556551", "cat": "address-full", "at": [103.86303, 1.36375], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 131 tamarind rd #08-299", "cat": "address-typed", "at": [103.86063, 1.38853], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 101 Clementi St 14 Singapore 120101", "cat": "address-full", "at": [103.76893, 1.32209], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 19a tavistock ave #08-186", "cat": "address-typed", "at": [103.8625, 1.36863], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "14 Jalan Ria, Serangoon", "cat": "address", "at": [103.86623, 1.34624], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 40 medway dr #10-61", "cat": "address-typed", "at": [103.86412, 1.36324], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 12 recreation rd #08-250", "cat": "address-typed", "at": [103.87518, 1.35224], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "8B Lorong Biawak, Serangoon", "cat": "address", "at": [103.87056, 1.34764], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "36 Sunset Heights, Clementi", "cat": "address", "at": [103.76913, 1.32833], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 32 chuan place #11-292", "cat": "address-typed", "at": [103.86769, 1.3609], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "58 Farleigh Avenue, Serangoon", "cat": "address", "at": [103.8638, 1.36603], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "28 Boon Lay Way, Clementi", "cat": "address", "at": [103.75182, 1.32818], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 32 Jln Lebat Daun Singapore 808803", "cat": "address-full", "at": [103.86901, 1.38503], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 8 stratton place #13-132", "cat": "address-typed", "at": [103.86727, 1.38033], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "27H Nim Road, Serangoon", "cat": "address", "at": [103.86372, 1.38193], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 17 faber park #06-390", "cat": "address-typed", "at": [103.75897, 1.32178], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 2K Jln Lempeng Singapore 128820", "cat": "address-full", "at": [103.75944, 1.3176], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "90 Kasai Road, Serangoon", "cat": "address", "at": [103.86404, 1.38608], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 10 west coast green #09-63", "cat": "address-typed", "at": [103.75672, 1.31497], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 16 cowdray ave #11-365", "cat": "address-typed", "at": [103.86584, 1.36636], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "60 Boundary Road, Serangoon", "cat": "address", "at": [103.87529, 1.3542], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 6 Sommerville Walk Singapore 358177", "cat": "address-full", "at": [103.87024, 1.34389], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 11 crowhurst dr #07-179", "cat": "address-typed", "at": [103.86401, 1.36183], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "22 Conway Grove, Serangoon", "cat": "address", "at": [103.8651, 1.35875], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 56 West Coast Cres Singapore 128038", "cat": "address-full", "at": [103.76626, 1.29953], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "32 Luxus Hill Drive, Serangoon", "cat": "address", "at": [103.87459, 1.38058], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 21 Begonia Rd Singapore 809809", "cat": "address-full", "at": [103.86235, 1.38759], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 42 jln kelulut #05-120", "cat": "address-typed", "at": [103.87481, 1.38373], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "23 Borthwick Drive, Serangoon", "cat": "address", "at": [103.86262, 1.36076], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "42 Ripley Crescent, Serangoon", "cat": "address", "at": [103.87072, 1.36451], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 21 Chuan Terrace Singapore 558489", "cat": "address-full", "at": [103.86699, 1.36252], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 36 Seletar Hills Dr Singapore 807051", "cat": "address-full", "at": [103.87566, 1.38487], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 45 Sunshine Terrace Singapore 535716", "cat": "address-full", "at": [103.8738, 1.34557], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "8 Pollen View, Serangoon", "cat": "address", "at": [103.85893, 1.38039], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "2900 Ang Mo Kio Avenue 3, Serangoon", "cat": "address", "at": [103.86654, 1.37025], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 24 Tai Hwan Heights Singapore 555373", "cat": "address-full", "at": [103.86043, 1.35808], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 205 serangoon ctrl #13-198", "cat": "address-typed", "at": [103.87345, 1.35278], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 203B Pandan Loop Singapore 128393", "cat": "address-full", "at": [103.75342, 1.31286], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 49 seletar hills dr #13-63", "cat": "address-typed", "at": [103.87463, 1.38516], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 8 faber ave #12-234", "cat": "address-typed", "at": [103.75813, 1.31759], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "9 Jalan Redop, Serangoon", "cat": "address", "at": [103.8701, 1.38347], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "2F Saint Helier's Avenue, Serangoon", "cat": "address", "at": [103.87272, 1.36114], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "2 Bloxhome Drive, Serangoon", "cat": "address", "at": [103.86423, 1.36138], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "20 Raglan Grove, Serangoon", "cat": "address", "at": [103.86956, 1.36441], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 16 Lor Selangat Singapore 358709", "cat": "address-full", "at": [103.86876, 1.34572], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 16 Grace Walk Singapore 557736", "cat": "address-full", "at": [103.8689, 1.35813], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 38 jln kelulut #06-394", "cat": "address-typed", "at": [103.87497, 1.38369], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "9 Jalan Sindor, Serangoon", "cat": "address", "at": [103.87278, 1.38325], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 6 jln ria #05-94", "cat": "address-typed", "at": [103.86644, 1.34642], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "12 Tai Hwan Drive, Serangoon", "cat": "address", "at": [103.86029, 1.35572], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "5 Lim Tua Tow Road, Serangoon", "cat": "address", "at": [103.87685, 1.35367], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 103 west coast grove #07-104", "cat": "address-typed", "at": [103.75635, 1.31214], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 26 chuan dr #06-09", "cat": "address-typed", "at": [103.86704, 1.36039], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "15 Brighton Avenue, Serangoon", "cat": "address", "at": [103.87261, 1.36202], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 26 Nim Dr Singapore 807667", "cat": "address-full", "at": [103.86559, 1.38421], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 5 Jln Lekub Singapore 808726", "cat": "address-full", "at": [103.87069, 1.38322], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 9 Tai Hwan Close Singapore 555645", "cat": "address-full", "at": [103.86033, 1.35756], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "80 Sunset Way, Clementi", "cat": "address", "at": [103.7662, 1.32462], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 20 Tai Hwan Lane Singapore 555337", "cat": "address-full", "at": [103.86217, 1.35649], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 62 kensington park rd #02-296", "cat": "address-typed", "at": [103.86713, 1.36796], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 50 faber terrace #11-220", "cat": "address-typed", "at": [103.75726, 1.32107], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 10 Chuan Garden Singapore 558529", "cat": "address-full", "at": [103.86918, 1.36318], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 27 jln kesoma #03-257", "cat": "address-typed", "at": [103.87864, 1.34603], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 28 jln kelulut #10-09", "cat": "address-typed", "at": [103.87551, 1.38358], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 11 lor lew lian #04-324", "cat": "address-typed", "at": [103.87611, 1.35148], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 89 wolskel rd #06-28", "cat": "address-typed", "at": [103.86843, 1.34634], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 91 Jln Girang Singapore 359260", "cat": "address-full", "at": [103.86552, 1.34724], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 10 seletar green walk #05-115", "cat": "address-typed", "at": [103.87399, 1.37998], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 2 tai hwan ave #11-38", "cat": "address-typed", "at": [103.86162, 1.35737], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 12 West Coast Rise Singapore 127458", "cat": "address-full", "at": [103.75333, 1.3153], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 20 lichfield rd #05-147", "cat": "address-typed", "at": [103.87032, 1.36438], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 110 serangoon garden way #03-29", "cat": "address-typed", "at": [103.86426, 1.36477], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 28 sommerville walk #09-311", "cat": "address-typed", "at": [103.87071, 1.34596], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 62 west coast rd #08-18", "cat": "address-typed", "at": [103.76852, 1.29515], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 27 jln mas kuning #11-190", "cat": "address-typed", "at": [103.76327, 1.3081], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 22 Pollen View Singapore 806859", "cat": "address-full", "at": [103.85929, 1.38049], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 19 Marlene Ave Singapore 556637", "cat": "address-full", "at": [103.87101, 1.36044], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 4D Tamarind Rd Singapore 806139", "cat": "address-full", "at": [103.86078, 1.38964], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "15B Lim Tua Tow Road, Serangoon", "cat": "address", "at": [103.87619, 1.35445], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "94 Tai Hwan Heights, Serangoon", "cat": "address", "at": [103.86255, 1.35692], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 23 Mackerrow Rd Singapore 358623", "cat": "address-full", "at": [103.86528, 1.3452], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 7a saint helier's ave #10-322", "cat": "address-typed", "at": [103.87203, 1.36085], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 6 lor gambir #14-258", "cat": "address-typed", "at": [103.87613, 1.34513], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "9K Recreation Lane, Serangoon", "cat": "address", "at": [103.8742, 1.35163], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 9 Jln Keruing Singapore 808930", "cat": "address-full", "at": [103.87325, 1.38504], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 44 tavistock ave #09-139", "cat": "address-typed", "at": [103.86405, 1.3696], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 27 Jln Pacheli Singapore 557366", "cat": "address-full", "at": [103.86276, 1.35625], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 3 jln redop #06-303", "cat": "address-typed", "at": [103.87005, 1.38317], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 58 Daisy Ave Singapore 359534", "cat": "address-full", "at": [103.86564, 1.34492], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "380 Clementi Avenue 5, Clementi", "cat": "address", "at": [103.76757, 1.31834], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "2 Chuan Garden, Serangoon", "cat": "address", "at": [103.8694, 1.36345], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "5 Seletar Road, Serangoon", "cat": "address", "at": [103.86983, 1.38716], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 24C Lor How Sun Singapore 536524", "cat": "address-full", "at": [103.88022, 1.34535], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 24d brighton ave #02-168", "cat": "address-typed", "at": [103.87253, 1.36059], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "45 Bodmin Drive, Serangoon", "cat": "address", "at": [103.8621, 1.36195], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 15h nim rd #12-359", "cat": "address-typed", "at": [103.86445, 1.38232], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "13 Serangoon Garden Terrace, Serangoon", "cat": "address", "at": [103.8611, 1.36568], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 181 West Coast Rd Singapore 127373", "cat": "address-full", "at": [103.76111, 1.30813], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 11 chepstow close #03-152", "cat": "address-typed", "at": [103.87216, 1.36397], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 88 bridport ave #09-16", "cat": "address-typed", "at": [103.86343, 1.36876], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 15 Neram Cres Singapore 807820", "cat": "address-full", "at": [103.86679, 1.38553], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 31 lor how sun #02-110", "cat": "address-typed", "at": [103.87965, 1.34538], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 21 mas kuning terrace #07-275", "cat": "address-typed", "at": [103.76525, 1.30837], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 3 how sun close #14-176", "cat": "address-typed", "at": [103.88127, 1.34378], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 49 bodmin dr #02-29", "cat": "address-typed", "at": [103.86197, 1.36209], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "34 Tavistock Avenue, Serangoon", "cat": "address", "at": [103.86324, 1.36927], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "26 Tai Hwan Heights, Serangoon", "cat": "address", "at": [103.86045, 1.35814], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "79 Bloxhome Drive, Serangoon", "cat": "address", "at": [103.86137, 1.36361], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 59 luxus hill dr #09-92", "cat": "address-typed", "at": [103.87544, 1.38097], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 23 tai hwan close #08-165", "cat": "address-typed", "at": [103.86056, 1.35791], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 34 Taman Mas Merah Singapore 128163", "cat": "address-full", "at": [103.76346, 1.30839], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 100 Seletar Green View Singapore 805084", "cat": "address-full", "at": [103.87057, 1.38018], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "32 Tai Hwan Heights, Serangoon", "cat": "address", "at": [103.86058, 1.35834], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 4 Serangoon Garden Dr Singapore 554414", "cat": "address-full", "at": [103.86026, 1.36443], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 9 Luxus Hill View Singapore 804508", "cat": "address-full", "at": [103.87324, 1.38107], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 34 nim terrace #05-366", "cat": "address-typed", "at": [103.86377, 1.37926], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 11 Lilac Walk Singapore 808144", "cat": "address-full", "at": [103.86206, 1.38135], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "509 Serangoon North Avenue 4, Serangoon", "cat": "address", "at": [103.87615, 1.37141], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 3A Brighton Cres Singapore 559226", "cat": "address-full", "at": [103.87044, 1.36283], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 15 conway circle #08-29", "cat": "address-typed", "at": [103.86472, 1.35973], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "16A Saint Helier's Avenue, Serangoon", "cat": "address", "at": [103.87095, 1.36202], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 146L Braddell Rd Singapore 359959", "cat": "address-full", "at": [103.86254, 1.34398], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "3 Berwick Drive, Serangoon", "cat": "address", "at": [103.86201, 1.36561], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 6 Ripley Cres Singapore 556184", "cat": "address-full", "at": [103.87166, 1.36359], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 36 Jln Redop Singapore 808582", "cat": "address-full", "at": [103.87068, 1.38467], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "359 Clementi Avenue 2, Clementi", "cat": "address", "at": [103.76986, 1.31349], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 92 begonia dr #08-181", "cat": "address-typed", "at": [103.86054, 1.38758], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 48 Mimosa View Singapore 805628", "cat": "address-full", "at": [103.85941, 1.38523], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "39 Sommerville Road, Serangoon", "cat": "address", "at": [103.86779, 1.34499], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "10G Begonia Drive, Serangoon", "cat": "address", "at": [103.86479, 1.38699], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 17 west coast terrace #05-399", "cat": "address-typed", "at": [103.757, 1.31486], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 3 sunset grove #06-225", "cat": "address-typed", "at": [103.7652, 1.32516], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 141A Serangoon Nth Ave 1 Singapore 551141", "cat": "address-full", "at": [103.87445, 1.36786], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 78 jln mas kuning #05-302", "cat": "address-typed", "at": [103.76499, 1.30849], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 50 jln girang #14-195", "cat": "address-typed", "at": [103.86641, 1.34838], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 13A Lor Selangat Singapore 358706", "cat": "address-full", "at": [103.86829, 1.34555], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 68 bridport ave #05-349", "cat": "address-typed", "at": [103.86393, 1.36776], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 12 tai hwan close #12-48", "cat": "address-typed", "at": [103.86065, 1.35741], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 3A Conway Circle Singapore 558288", "cat": "address-full", "at": [103.86501, 1.35938], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "21 Nim Drive, Serangoon", "cat": "address", "at": [103.865, 1.38392], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 7 West Coast Way Singapore 126990", "cat": "address-full", "at": [103.75536, 1.31526], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "57 Mimosa Terrace, Serangoon", "cat": "address", "at": [103.86068, 1.38365], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 71 Jln Mas Puteh Singapore 128653", "cat": "address-full", "at": [103.76151, 1.30899], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "72 Cowdray Avenue, Serangoon", "cat": "address", "at": [103.86438, 1.36807], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 48 Hythe Rd Singapore 557529", "cat": "address-full", "at": [103.86757, 1.36907], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 16 vaughan rd #02-03", "cat": "address-typed", "at": [103.8713, 1.34763], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "116 Serangoon Avenue 3, Serangoon", "cat": "address", "at": [103.86639, 1.34937], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "54 Lilac Drive, Serangoon", "cat": "address", "at": [103.86035, 1.38102], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "37 Tai Yuan Heights, Serangoon", "cat": "address", "at": [103.86863, 1.35969], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "45C Dunsfold Drive, Serangoon", "cat": "address", "at": [103.86065, 1.34858], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 90 Bartley Rd Singapore 539788", "cat": "address-full", "at": [103.8797, 1.34287], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "44 Lorong Penchalak, Serangoon", "cat": "address", "at": [103.87646, 1.34666], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 171 Pandan Loop Singapore 128458", "cat": "address-full", "at": [103.75401, 1.31287], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 228 pandan loop #02-156", "cat": "address-typed", "at": [103.74924, 1.3134], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "blk 21b brighton cres #03-231", "cat": "address-typed", "at": [103.86904, 1.36133], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 19 west coast lane #13-147", "cat": "address-typed", "at": [103.75826, 1.31299], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "23A Jalan Lateh, Serangoon", "cat": "address", "at": [103.86938, 1.34417], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 8 Jln Lebat Daun Singapore 808779", "cat": "address-full", "at": [103.86881, 1.38362], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 12 Brockhampton Dr Singapore 559061", "cat": "address-full", "at": [103.86261, 1.35987], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 14 seletar cres #04-59", "cat": "address-typed", "at": [103.87112, 1.38632], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 16 Lilac Dr Singapore 808206", "cat": "address-full", "at": [103.86127, 1.38203], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 102 mimosa cres #13-156", "cat": "address-typed", "at": [103.8642, 1.38369], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 11 faber heights #09-171", "cat": "address-typed", "at": [103.7568, 1.3226], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "208B Serangoon Central, Serangoon", "cat": "address", "at": [103.87361, 1.3546], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 368C Lor Chuan Singapore 556789", "cat": "address-full", "at": [103.86863, 1.3602], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "69 Dedap Road, Serangoon", "cat": "address", "at": [103.86424, 1.38828], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 305 Serangoon Ave 2 Singapore 550305", "cat": "address-full", "at": [103.86696, 1.35385], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 116 seletar terrace #04-187", "cat": "address-typed", "at": [103.86971, 1.38254], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 8 Hemsley Ave Singapore 557675", "cat": "address-full", "at": [103.86622, 1.36839], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "47 Faber Walk, Clementi", "cat": "address", "at": [103.75474, 1.32179], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 26 Serangoon Garden Terrace Singapore 554446", "cat": "address-full", "at": [103.86118, 1.36527], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 39 sunshine terrace #04-166", "cat": "address-typed", "at": [103.87358, 1.34561], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 18 Boon Lay Way Singapore 609966", "cat": "address-full", "at": [103.75271, 1.32857], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 7 Bridport Ave Singapore 559298", "cat": "address-full", "at": [103.86502, 1.36597], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 30 lichfield rd #03-299", "cat": "address-typed", "at": [103.87065, 1.36471], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "237 Serangoon Avenue 3, Serangoon", "cat": "address", "at": [103.87014, 1.35381], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 609 Clementi West St 1 Singapore 120609", "cat": "address-full", "at": [103.76552, 1.30409], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 16 Nim Dr Singapore 807659", "cat": "address-full", "at": [103.86638, 1.38405], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 26 mimosa walk #07-398", "cat": "address-typed", "at": [103.86092, 1.38302], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 62 Jln Pacheli Singapore 557401", "cat": "address-full", "at": [103.86349, 1.35657], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "10 West Coast Terrace, Clementi", "cat": "address", "at": [103.7572, 1.31434], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "Blk 67 Tai Hwan Cres Singapore 555621", "cat": "address-full", "at": [103.85914, 1.35583], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 44 Bodmin Dr Singapore 559643", "cat": "address-full", "at": [103.86229, 1.36224], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "22A Marlene Avenue, Serangoon", "cat": "address", "at": [103.87084, 1.36111], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 24 Li Hwan Place Singapore 557018", "cat": "address-full", "at": [103.86526, 1.35538], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "20 Tai Hwan Grove, Serangoon", "cat": "address", "at": [103.85945, 1.35688], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 1d yio chu kang rd #07-296", "cat": "address-typed", "at": [103.87751, 1.35412], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "43 Seletar Hills Drive, Serangoon", "cat": "address", "at": [103.87509, 1.38474], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 315 serangoon ave 2 #08-392", "cat": "address-typed", "at": [103.86597, 1.35293], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 56 kingswear ave #08-56", "cat": "address-typed", "at": [103.86513, 1.36925], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "4 Kingswear Avenue, Serangoon", "cat": "address", "at": [103.86627, 1.36751], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 20 Saraca Rd Singapore 807366", "cat": "address-full", "at": [103.86652, 1.38471], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "20A Mimosa Road, Serangoon", "cat": "address", "at": [103.86136, 1.3839], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 6 crichton close #02-306", "cat": "address-typed", "at": [103.86457, 1.35787], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 37 mimosa rd #13-337", "cat": "address-typed", "at": [103.86205, 1.3838], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 236 belgravia dr #02-384", "cat": "address-typed", "at": [103.86618, 1.37982], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "348A West Coast Road, Clementi", "cat": "address", "at": [103.75707, 1.312], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "125 Saraca Road, Serangoon", "cat": "address", "at": [103.85976, 1.38549], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 17 jln jitong #02-70", "cat": "address-typed", "at": [103.86962, 1.38412], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 16 golden walk #04-359", "cat": "address-typed", "at": [103.8617, 1.35569], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 62 Jln Riang Singapore 359027", "cat": "address-full", "at": [103.86604, 1.34674], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 369A Upp Paya Lebar Rd Singapore 534968", "cat": "address-full", "at": [103.88014, 1.34794], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 47 sommerville rd #06-283", "cat": "address-typed", "at": [103.86718, 1.34524], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 58 sunset view #14-176", "cat": "address-typed", "at": [103.76948, 1.32732], "km": 0.3, "src": "onemap-held-out", "county": "Clementi"}
+{"q": "11 Jalan Lakum, Serangoon", "cat": "address", "at": [103.87219, 1.38556], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "22 Bridport Avenue, Serangoon", "cat": "address", "at": [103.86512, 1.36638], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 33 lor how sun #14-12", "cat": "address-typed", "at": [103.87961, 1.34543], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 39A Lor Selangat Singapore 358728", "cat": "address-full", "at": [103.8672, 1.34595], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 86 seletar terrace #13-274", "cat": "address-typed", "at": [103.86951, 1.38188], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 51 Cowdray Ave Singapore 558052", "cat": "address-full", "at": [103.86453, 1.36738], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 20 bodmin dr #08-120", "cat": "address-typed", "at": [103.86323, 1.36142], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 2 Neram Cres Singapore 807808", "cat": "address-full", "at": [103.86791, 1.38573], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 39 cotswold close #02-64", "cat": "address-typed", "at": [103.86164, 1.34774], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 32 Jln Redop Singapore 808578", "cat": "address-full", "at": [103.87066, 1.38448], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 357 belgravia dr #10-218", "cat": "address-typed", "at": [103.86482, 1.38077], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 26 How Sun Walk Singapore 538448", "cat": "address-full", "at": [103.87813, 1.34504], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 12 nim cres #11-04", "cat": "address-typed", "at": [103.86726, 1.38334], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 53 Luxus Hill Ave Singapore 804841", "cat": "address-full", "at": [103.87201, 1.38046], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "66 Braddell Road, Serangoon", "cat": "address", "at": [103.8677, 1.34383], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 233 Serangoon Ave 3 Singapore 550233", "cat": "address-full", "at": [103.86914, 1.35513], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "blk 7 chuan dr #12-393", "cat": "address-typed", "at": [103.86798, 1.35955], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
+{"q": "Blk 5 Marlene Ave Singapore 556611", "cat": "address-full", "at": [103.87218, 1.3599], "km": 0.3, "src": "onemap-held-out", "county": "Serangoon"}
 {"q": "Singapore 498937", "cat": "postcode", "at": [103.97572, 1.3592], "km": 0.3, "src": "built-postcodes"}
-{"q": "247983", "cat": "postcode", "at": [103.81755, 1.30176], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 399083", "cat": "postcode", "at": [103.87685, 1.31149], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 148949", "cat": "postcode", "at": [103.80223, 1.29621], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 328321", "cat": "postcode", "at": [103.84938, 1.32494], "km": 0.3, "src": "built-postcodes"}
+{"q": "247976", "cat": "postcode", "at": [103.815, 1.29796], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 399073", "cat": "postcode", "at": [103.87716, 1.31181], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 143061", "cat": "postcode", "at": [103.81196, 1.29375], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 328279", "cat": "postcode", "at": [103.86686, 1.32755], "km": 0.3, "src": "built-postcodes"}
 {"q": "singapore 550519", "cat": "postcode", "at": [103.87459, 1.37199], "km": 0.3, "src": "built-postcodes"}
-{"q": "753354", "cat": "postcode", "at": [103.81825, 1.45064], "km": 0.3, "src": "built-postcodes"}
+{"q": "752463", "cat": "postcode", "at": [103.81397, 1.456], "km": 0.3, "src": "built-postcodes"}
 {"q": "S(120301)", "cat": "postcode", "at": [103.76491, 1.32218], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 370051", "cat": "postcode", "at": [103.88551, 1.32452], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 058282", "cat": "postcode", "at": [103.84425, 1.28918], "km": 0.3, "src": "built-postcodes"}
-{"q": "159087", "cat": "postcode", "at": [103.81462, 1.29014], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 429237", "cat": "postcode", "at": [103.90612, 1.31071], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 359126", "cat": "postcode", "at": [103.86921, 1.34551], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(729641)", "cat": "postcode", "at": [103.7551, 1.40015], "km": 0.3, "src": "built-postcodes"}
-{"q": "038987", "cat": "postcode", "at": [103.85838, 1.29543], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 619973", "cat": "postcode", "at": [103.7205, 1.3303], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(379497)", "cat": "postcode", "at": [103.88547, 1.32918], "km": 0.3, "src": "built-postcodes"}
+{"q": "059299", "cat": "postcode", "at": [103.84685, 1.28721], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 159014", "cat": "postcode", "at": [103.81735, 1.29182], "km": 0.3, "src": "built-postcodes"}
+{"q": "429161", "cat": "postcode", "at": [103.90387, 1.30841], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 359484", "cat": "postcode", "at": [103.86734, 1.34471], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 729761", "cat": "postcode", "at": [103.78025, 1.41038], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(039392)", "cat": "postcode", "at": [103.85624, 1.29129], "km": 0.3, "src": "built-postcodes"}
+{"q": "618409", "cat": "postcode", "at": [103.71846, 1.33988], "km": 0.3, "src": "built-postcodes"}
 {"q": "918104", "cat": "postcode", "at": [103.99668, 1.37532], "km": 0.3, "src": "built-postcodes"}
-{"q": "339164", "cat": "postcode", "at": [103.8677, 1.31434], "km": 0.3, "src": "built-postcodes"}
-{"q": "266591", "cat": "postcode", "at": [103.79775, 1.3278], "km": 0.3, "src": "built-postcodes"}
-{"q": "821160", "cat": "postcode", "at": [103.91571, 1.39531], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 487533", "cat": "postcode", "at": [103.9533, 1.33665], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 416849", "cat": "postcode", "at": [103.91139, 1.32207], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 440047", "cat": "postcode", "at": [103.91253, 1.30572], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 549566", "cat": "postcode", "at": [103.88544, 1.36687], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 098638", "cat": "postcode", "at": [103.81615, 1.26721], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 069916", "cat": "postcode", "at": [103.84713, 1.28143], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(299698)", "cat": "postcode", "at": [103.81552, 1.32389], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(018948)", "cat": "postcode", "at": [103.86245, 1.27103], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(119544)", "cat": "postcode", "at": [103.79082, 1.27974], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(779385)", "cat": "postcode", "at": [103.81562, 1.40244], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 798408", "cat": "postcode", "at": [103.87087, 1.40827], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 654291", "cat": "postcode", "at": [103.75479, 1.34345], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 640609", "cat": "postcode", "at": [103.70059, 1.33794], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 458572", "cat": "postcode", "at": [103.92154, 1.31318], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 437000", "cat": "postcode", "at": [103.89507, 1.30766], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 089948", "cat": "postcode", "at": [103.83577, 1.27602], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 600120", "cat": "postcode", "at": [103.73601, 1.33576], "km": 0.3, "src": "built-postcodes"}
-{"q": "361002", "cat": "postcode", "at": [103.87923, 1.33449], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 198731", "cat": "postcode", "at": [103.85937, 1.30351], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 669114", "cat": "postcode", "at": [103.75728, 1.35922], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 408968", "cat": "postcode", "at": [103.90397, 1.31787], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 629131", "cat": "postcode", "at": [103.69774, 1.30446], "km": 0.3, "src": "built-postcodes"}
-{"q": "569810", "cat": "postcode", "at": [103.85259, 1.3626], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 596711", "cat": "postcode", "at": [103.76894, 1.33958], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 730756", "cat": "postcode", "at": [103.79329, 1.44576], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 691301", "cat": "postcode", "at": [103.73746, 1.35895], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 507141", "cat": "postcode", "at": [103.9683, 1.3605], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 789632", "cat": "postcode", "at": [103.83475, 1.38668], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 238463", "cat": "postcode", "at": [103.84088, 1.29951], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(308528)", "cat": "postcode", "at": [103.84319, 1.32329], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 637757", "cat": "postcode", "at": [103.6309, 1.31325], "km": 0.3, "src": "built-postcodes"}
-{"q": "Singapore 179429", "cat": "postcode", "at": [103.85106, 1.28861], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(718895)", "cat": "postcode", "at": [103.72296, 1.43432], "km": 0.3, "src": "built-postcodes"}
-{"q": "259203", "cat": "postcode", "at": [103.82281, 1.31267], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 519259", "cat": "postcode", "at": [103.94319, 1.38194], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 312082", "cat": "postcode", "at": [103.84885, 1.33562], "km": 0.3, "src": "built-postcodes"}
-{"q": "S(189198)", "cat": "postcode", "at": [103.85934, 1.30032], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 680144", "cat": "postcode", "at": [103.75248, 1.38083], "km": 0.3, "src": "built-postcodes"}
-{"q": "576122", "cat": "postcode", "at": [103.84261, 1.35401], "km": 0.3, "src": "built-postcodes"}
-{"q": "singapore 479253", "cat": "postcode", "at": [103.93117, 1.33719], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 330053", "cat": "postcode", "at": [103.86816, 1.32432], "km": 0.3, "src": "built-postcodes"}
+{"q": "266127", "cat": "postcode", "at": [103.80371, 1.32171], "km": 0.3, "src": "built-postcodes"}
+{"q": "820647", "cat": "postcode", "at": [103.91545, 1.39806], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(486303)", "cat": "postcode", "at": [103.9502, 1.33191], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 419539", "cat": "postcode", "at": [103.90652, 1.32864], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 440080", "cat": "postcode", "at": [103.90781, 1.30235], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 544984", "cat": "postcode", "at": [103.89438, 1.38118], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 098585", "cat": "postcode", "at": [103.82253, 1.26417], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 069867", "cat": "postcode", "at": [103.84703, 1.28056], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 299897", "cat": "postcode", "at": [103.82435, 1.32492], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(018984)", "cat": "postcode", "at": [103.85407, 1.28008], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(118137)", "cat": "postcode", "at": [103.78634, 1.27876], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(779301)", "cat": "postcode", "at": [103.815, 1.40297], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(798546)", "cat": "postcode", "at": [103.87861, 1.38544], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 658625", "cat": "postcode", "at": [103.75192, 1.37085], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 641499", "cat": "postcode", "at": [103.72552, 1.34832], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 455977", "cat": "postcode", "at": [103.92063, 1.31773], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 438500", "cat": "postcode", "at": [103.89936, 1.30427], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 088453", "cat": "postcode", "at": [103.84371, 1.27968], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 609651", "cat": "postcode", "at": [103.73664, 1.33731], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 367824", "cat": "postcode", "at": [103.88036, 1.33731], "km": 0.3, "src": "built-postcodes"}
+{"q": "190462", "cat": "postcode", "at": [103.86084, 1.30459], "km": 0.3, "src": "built-postcodes"}
+{"q": "669606", "cat": "postcode", "at": [103.75914, 1.35574], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 408665", "cat": "postcode", "at": [103.89837, 1.33281], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 627850", "cat": "postcode", "at": [103.69532, 1.33349], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 569642", "cat": "postcode", "at": [103.85781, 1.36176], "km": 0.3, "src": "built-postcodes"}
+{"q": "599518", "cat": "postcode", "at": [103.77387, 1.32403], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 730797", "cat": "postcode", "at": [103.80305, 1.44366], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 690232", "cat": "postcode", "at": [103.73272, 1.35907], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 507178", "cat": "postcode", "at": [103.96752, 1.36374], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 786719", "cat": "postcode", "at": [103.83481, 1.38966], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 239710", "cat": "postcode", "at": [103.83569, 1.29939], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 308064", "cat": "postcode", "at": [103.8358, 1.32244], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(638049)", "cat": "postcode", "at": [103.63043, 1.30581], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 179030", "cat": "postcode", "at": [103.8446, 1.2915], "km": 0.3, "src": "built-postcodes"}
+{"q": "Singapore 718914", "cat": "postcode", "at": [103.73233, 1.43981], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(258671)", "cat": "postcode", "at": [103.82425, 1.3111], "km": 0.3, "src": "built-postcodes"}
+{"q": "518664", "cat": "postcode", "at": [103.9447, 1.38111], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 311156", "cat": "postcode", "at": [103.84526, 1.33315], "km": 0.3, "src": "built-postcodes"}
+{"q": "S(189692)", "cat": "postcode", "at": [103.85649, 1.29721], "km": 0.3, "src": "built-postcodes"}
+{"q": "681683", "cat": "postcode", "at": [103.74549, 1.40385], "km": 0.3, "src": "built-postcodes"}
+{"q": "singapore 579295", "cat": "postcode", "at": [103.84265, 1.34908], "km": 0.3, "src": "built-postcodes"}
+{"q": "471613", "cat": "postcode", "at": [103.91775, 1.33257], "km": 0.3, "src": "built-postcodes"}
+{"q": "Kampong Ubi", "cat": "town-bare", "at": [103.9, 1.31667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Marsiling", "cat": "town-bare", "at": [103.77407, 1.43254], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Lam San Village", "cat": "village-bare", "at": [103.73139, 1.37694], "km": 3.0, "src": "geonames", "top": 5}
 {"q": "Kampong Pasir Ris", "cat": "town-bare", "at": [103.93194, 1.37833], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Sembawang Estate", "cat": "town-bare", "at": [103.82861, 1.45083], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Jurong West", "cat": "town-bare", "at": [103.72278, 1.35028], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Rochor", "cat": "town-bare", "at": [103.85239, 1.30415], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "Bukit Mandai Village", "cat": "village-bare", "at": [103.75667, 1.41222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "HarbourFront", "cat": "village-bare", "at": [103.8201, 1.2652], "km": 3.0, "src": "geonames", "top": 5}
 {"q": "Marine Parade", "cat": "town-bare", "at": [103.90778, 1.30306], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Matilda Estate", "cat": "town-bare", "at": [103.90278, 1.39944], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Bedok New Town", "cat": "town-bare", "at": [103.94167, 1.32639], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Ulu Bedok", "cat": "town-bare", "at": [103.93333, 1.33333], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Teck Whye", "cat": "town-bare", "at": [103.75197, 1.3803], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "Kampong Ubi", "cat": "town-bare", "at": [103.9, 1.31667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chia Keng", "cat": "village-bare", "at": [103.89167, 1.36], "km": 3.0, "src": "geonames", "top": 5}
 {"q": "Jurong Town", "cat": "town-bare", "at": [103.72278, 1.33417], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Bukit Panjang New Town", "cat": "town-bare", "at": [103.76472, 1.37972], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Sungai Simpang", "cat": "town-bare", "at": [103.82667, 1.43806], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "Changi Village", "cat": "village-bare", "at": [103.98674, 1.39037], "km": 3.0, "src": "geonames", "top": 5}
-{"q": "Kampong Java Teban", "cat": "town-bare", "at": [103.73333, 1.33333], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "River Valley", "cat": "town-bare", "at": [103.83608, 1.29606], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dairy Farm", "cat": "town-bare", "at": [103.77449, 1.36639], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Orchard", "cat": "village-bare", "at": [103.83469, 1.30256], "km": 3.0, "src": "geonames", "top": 5}
 {"q": "Queenstown Estate", "cat": "town-bare", "at": [103.8025, 1.29417], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sungai Simpang", "cat": "town-bare", "at": [103.82667, 1.43806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nature Reserve", "cat": "village-bare", "at": [103.77625, 1.3732], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bukit Panjang New Town", "cat": "town-bare", "at": [103.76472, 1.37972], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tanjong Pagar", "cat": "village-bare", "at": [103.83333, 1.28333], "km": 3.0, "src": "geonames", "top": 5}
 {"q": "Woodlands", "cat": "town-bare", "at": [103.78877, 1.43801], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Boon Lay", "cat": "town-bare", "at": [103.694, 1.311], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Yew Tee", "cat": "town-bare", "at": [103.74738, 1.39665], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Novena", "cat": "town-bare", "at": [103.8438, 1.31697], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Anak Bukit", "cat": "town-bare", "at": [103.77301, 1.34067], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "Dairy Farm", "cat": "town-bare", "at": [103.77449, 1.36639], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Yio Chu Kang", "cat": "town-bare", "at": [103.85139, 1.39111], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "River Valley", "cat": "town-bare", "at": [103.83608, 1.29606], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Punggol", "cat": "town-bare", "at": [103.90694, 1.41444], "km": 6.0, "src": "geonames", "top": 5}
 {"q": "Sengkang New Town", "cat": "town-bare", "at": [103.89444, 1.39167], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Eunos", "cat": "town-bare", "at": [103.89822, 1.32252], "km": 4.0, "src": "geonames", "top": 5}
-{"q": "Ang Mo Kio New Town", "cat": "town-bare", "at": [103.83972, 1.38028], "km": 6.0, "src": "geonames", "top": 5}
-{"q": "Marsiling", "cat": "town-bare", "at": [103.77407, 1.43254], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Keat Hong Village", "cat": "town-bare", "at": [103.74417, 1.37778], "km": 4.0, "src": "geonames", "top": 5}
 {"q": "Ang Mo Kio", "cat": "town-bare", "at": [103.84256, 1.37673], "km": 2.11, "src": "ura-planning-area", "top": 5}
 {"q": "Bedok", "cat": "town-bare", "at": [103.93087, 1.325], "km": 2.63, "src": "ura-planning-area", "top": 5}
 {"q": "Bishan", "cat": "town-bare", "at": [103.83773, 1.35516], "km": 1.56, "src": "ura-planning-area", "top": 5}
@@ -443,10 +443,11 @@
 {"q": "Western Water Catchment", "cat": "town-bare", "at": [103.69556, 1.38081], "km": 4.71, "src": "ura-planning-area", "top": 5}
 {"q": "Woodlands", "cat": "town-bare", "at": [103.78853, 1.44177], "km": 2.08, "src": "ura-planning-area", "top": 5}
 {"q": "Yishun", "cat": "town-bare", "at": [103.8434, 1.41903], "km": 2.58, "src": "ura-planning-area", "top": 5}
+{"q": "Bendemeer", "cat": "suburb-bare", "at": [103.86214, 1.32227], "km": 1.0, "src": "ura-subzone", "top": 5}
+{"q": "Toh Guan", "cat": "suburb-bare", "at": [103.74569, 1.33636], "km": 1.0, "src": "ura-subzone", "top": 5}
 {"q": "Samulun", "cat": "suburb-bare", "at": [103.70289, 1.30741], "km": 1.09, "src": "ura-subzone", "top": 5}
 {"q": "Kovan", "cat": "suburb-bare", "at": [103.88011, 1.36178], "km": 1.09, "src": "ura-subzone", "top": 5}
 {"q": "Tanjong Rhu", "cat": "suburb-bare", "at": [103.8769, 1.30127], "km": 1.18, "src": "ura-subzone", "top": 5}
-{"q": "Toh Guan", "cat": "suburb-bare", "at": [103.74569, 1.33636], "km": 1.0, "src": "ura-subzone", "top": 5}
 {"q": "Punggol Field", "cat": "suburb-bare", "at": [103.9124, 1.39444], "km": 1.0, "src": "ura-subzone", "top": 5}
 {"q": "Kian Teck", "cat": "suburb-bare", "at": [103.69964, 1.33365], "km": 1.12, "src": "ura-subzone", "top": 5}
 {"q": "Punggol Town Centre", "cat": "suburb-bare", "at": [103.90148, 1.4087], "km": 1.0, "src": "ura-subzone", "top": 5}
@@ -522,4 +523,3 @@
 {"q": "Everton Park", "cat": "suburb-bare", "at": [103.83584, 1.27608], "km": 1.0, "src": "ura-subzone", "top": 5}
 {"q": "Marina East (Mp)", "cat": "suburb-bare", "at": [103.8832, 1.29116], "km": 1.01, "src": "ura-subzone", "top": 5}
 {"q": "Townsville", "cat": "suburb-bare", "at": [103.84766, 1.36464], "km": 1.0, "src": "ura-subzone", "top": 5}
-{"q": "Leedon Park", "cat": "suburb-bare", "at": [103.79552, 1.31596], "km": 1.11, "src": "ura-subzone", "top": 5}
