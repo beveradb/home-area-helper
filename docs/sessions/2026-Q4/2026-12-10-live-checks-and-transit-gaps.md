@@ -113,17 +113,14 @@ I checked each of the 28 cities' feeds against the publisher. The causes:
 - **New Zealand and Finland** republished through the fixed check: `nz/2026-12-11` and
   `fi/2026-12-11`, each 0 warnings.
 - **Baseline** rewritten over all 77 live regions: 5 regions with known findings (from 17), none blocked: small-town states (wv, ri, ms, nh) and Oklahoma City's peer ratio.
-- **Zaragoza: waiting on Andrew.** Spain's NAP (`nap.transportes.gob.es`) has the city's buses
-  (dataset 1176) under an open licence (commercial use allowed, `/licencia-datos`). Its API
-  (`/api/index.html`, Swagger at `/api/swagger/v1/swagger.json`) takes an `ApiKey` header, from a
-  free account. Registration asks for email, name, organisation and role, with no Spanish ID, but
-  the form has a reCAPTCHA, so a person has to submit it. **Andrew:** register at
-  `https://nap.transportes.gob.es/Account/SignIn` and put the key in `~/Projects/beveradb/.envrc` as
-  `NAP_API_KEY`. Then a session adds header support to `sources.fetch` and the feed to `es.py`
-  (`/api/Fichero/download/{ficheroId}`), and runs `hah cloud secrets push NAP_API_KEY`.
+- **Zaragoza (#140), with Andrew's NAP key (`SPAIN_NAP_GOB_KEY`, home-area-helper/.envrc).** The
+  national access point's file (dataset 975, file 1176) is byte-for-byte the mirror's `mdb-2773`.
+  Avanza hasn't published buses after 2026-10-05 (its `calendar.txt`); only the tram runs to
+  2026-12-31. `Feed.weekday_by_calendar` reads it on a Tuesday inside the buses' dates: 2026-09-29,
+  19,048 connections, 17,899 by bus. `mdb-2801` (the tram alone) is no longer read twice.
+  Published `es/2026-12-11`: 0 warnings. The key is unused while the mirror keeps up.
 
 ## Open threads
-- Zaragoza: waiting on Andrew's NAP key (above).
 - Other countries' feeds still never refresh (Spain's, Portugal's and New Zealand's publisher
   feeds; derived feeds need their parent refreshed and re-derived).
 - Ties in `stop_sequence` order hops arbitrarily in `conn` (this predates the session).
