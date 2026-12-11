@@ -135,7 +135,12 @@ through the area's portal link.
   index of unemployment and education per commune, Vienna by district, from Statistik Austria;
   every address in the national address register; Vienna's city network and ÖBB's trains, no
   regional buses; homes to rent and buy on the site's map from willhaben, and willhaben links
-  nearest the drawn area first). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  nearest the drawn area first). **Poland** (`/pl`: the site's own index of hardship, half from
+  the 2021 census's employment rate on a 1 km grid (each square its own area in the bigger towns),
+  half from each gmina's or Warsaw district's unemployment, education and income tax; every
+  address in the national register of address points; every train and the timetables of 33 city
+  networks; homes to rent and buy on the site's map from Otodom, and Otodom links that carry the
+  drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per
