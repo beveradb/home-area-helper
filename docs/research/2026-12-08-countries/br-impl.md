@@ -45,7 +45,9 @@ Branch `feat/sess-20261210-add-br` (worktree `home-area-helper-br`). Built only 
 - Runs: converter `20261210-222349-a958`; zones `20261210-234818-0008`; roads `20261210-223330-17f2`;
   walkability `20261210-231041-458e`; geocode `20261210-234504-2f8e`; basemap/transit
   `20261210-233800-690d`/`20261210-234230-4712`; validated `20261211-022648-8644` (26 checks, 0
-  failed). Publish: see `DATA.md`.
+  failed). Published as `br/2026-12-10` (run `20261211-030854-063e`: validated against live, `hah
+  plausible` 0 blocking); live corpus 91.4% and the named searches pass against data.homearea.info.
+  The publish's CDN cache purge failed ("Authentication error"): regions.json caught up after its 5 minutes.
 - 146,104 zones; 51.7 million doors (35,601 held out) and 1.66 million OSM addresses; 862,840 CEPs;
   2,232,578 connections (no feed at 0); geocode 3.2 GB, the whole build 5.1 GB.
 - `hah plausible`: 0 blocking; Salvador `no-timetable` accepted. São Paulo transit 30 = 4.2× walk 30.

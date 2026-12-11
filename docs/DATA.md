@@ -2064,7 +2064,7 @@ steps a run. Sources and licences: `DATA-SOURCES.md`, "Brazil (`br`)".
 - **Homes:** QuintoAndar on the site's map (rent and buy, listings `quintoandar`), ZAP Imóveis after
   it (through a Brazilian proxy); ZAP Imóveis and VivaReal box links.
 
-### Outputs (`pipeline/out/br`, built on `hah cloud`)
+### Outputs (`pipeline/out/br`, built on `hah cloud`; published as `br/2026-12-10`, run `20261211-030854-063e`)
 
 - 5.1 GB in 175,513 files: geocode 3.2 GB (173,313 place names; 754,967 named things; 2,874,975
   streets; 59,546 street shards, the largest 4.0 MB), roads 1.7 GB, zones 186 MB, transit 38 MB,
