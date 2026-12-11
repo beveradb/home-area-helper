@@ -479,12 +479,14 @@ def test_a_feed_the_region_already_credits_gets_no_second_line():
 
 
 @pytest.mark.parametrize("region", ["se", "fi", "dk", "isl", "be", "lu", "de", "ch", "ee", "hk", "sg", "es", "cz", "pt"])
-def test_each_timetable_is_credited_once(region, tmp_path):
+def test_each_timetable_is_credited_once(region, tmp_path, monkeypatch):
     """Sweden, Finland, Denmark and Iceland credited their national feed twice until 2026-12-11:
     the region's own line and the feed's. The region's line now says which feeds it credits."""
     import importlib
 
     mod = importlib.import_module(f"hah.regions.{region}")
+    if region == "sg":  # its feed is made from the OSM extract: no download in a test
+        monkeypatch.setattr(mod.sg_transit, "build_network", lambda *a, **k: tmp_path / "network.zip")
     own = {fid for a in mod.ATTRIBUTION for fid in a.get("feeds", ())}
     assert own, f"{region}: its own timetable line should say which feeds it credits"
     if region not in ("lu", "es", "cz", "pt"):  # (those read a catalogue or an API for their list)
