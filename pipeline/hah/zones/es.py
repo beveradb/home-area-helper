@@ -172,7 +172,8 @@ INDICATORS = [
               help="Five figures about the people living in a census section, weighted equally: typical income, how many "
                    "people live on a low income, unemployment, and how many adults left education early or have no "
                    "higher education. They come from Spain's statistics office, INE. Areas are compared with the rest "
-                   "of Spain. homearea.info puts the figures together; it is not an official index."),
+                   "of mainland Spain and the Balearic Islands (the Canary Islands, Ceuta and Melilla are not on this "
+                   "map yet). homearea.info puts the figures together; it is not an official index."),
     Indicator("income", "Income", "Renta neta media por persona", featured=True, scale=("Lowest incomes", "Highest incomes"),
               ends=("Anywhere", "Only the highest-income areas"),
               help="The average income per person after tax, from tax records. Published by Spain's statistics office, "

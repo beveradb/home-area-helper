@@ -19,8 +19,9 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
   Ceuta. Portugal's border strip, Andorra, Gibraltar and a strip of France are inside, as for
   every country's margin.
 - Roads, places, walkability: Geofabrik's Spain extract (it has Ceuta and Melilla and no
-  Canaries; the ring cuts the first two off). No drive profile for Spain yet (lead): the Dutch
-  one stands in. Spain's general limits: 50 in town (30 on streets with one lane each way, 20 on
+  Canaries; the ring cuts the first two off). Drive profile ``es`` (``roads/profiles.py``;
+  untuned): where no limit is tagged, motorways 120, trunk roads 100, primary to tertiary 80 to
+  60, minor roads 50, residential streets 30. Spain's general limits: 50 in town (30 on streets with one lane each way, 20 on
   single-level streets, since 2021), 90 outside, 120 on motorways (autopistas and autovías).
 - Places are written with their province ("Alcalá de Henares, Madrid"): OpenStreetMap level 6,
   with the comunidad autónoma (4) above and the municipality (8) below.
@@ -53,6 +54,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
 from __future__ import annotations
 
 import csv
+import dataclasses
 import os
 from collections.abc import Iterator
 from pathlib import Path
@@ -208,7 +210,13 @@ CATALOGUE_DUPLICATES = ("mdb-2653", "tdg-82386", "mdb-791", "mdb-2820", "mdb-280
 #: the catalogue's second copies of a network it already has (the national access point's file
 #: beside the operator's own): Metrovalencia and TRAM Alicante (FGV), Mallorca's TIB, Palma's EMT,
 #: Granada's buses
-CATALOGUE_SECOND_COPIES = ("mdb-2830", "mdb-2829", "mdb-2766", "tld-4324", "tld-4890")
+CATALOGUE_SECOND_COPIES = ("mdb-2830", "mdb-2829", "mdb-2766", "tld-4324", "tld-4890",
+                           # Zaragoza's tram alone: it is also in mdb-2773, the city's file
+                           "mdb-2801")
+#: Zaragoza's buses and tram (mdb-2773: the national access point's file 1176, byte for byte, checked
+#: 2026-12-11 with a NAP key). Avanza's buses are in calendar.txt only to 2026-10-05, the tram to
+#: 2026-12-31: read on a Tuesday inside the buses' dates, until Avanza publishes the next timetable
+WEEKDAY_BY_CALENDAR = ("mdb-2773",)
 #: Catalonia is read from the ATM's integrated feed (mdb-2826: 198 operators, among them TMB's
 #: metro and buses, the AMB's buses, both trams, FGC, Rodalies and the Generalitat's intercity
 #: buses). Left out because that feed holds them whole: its own smaller twin (mdb-2832), TMB
@@ -224,6 +232,7 @@ def feeds() -> list[Feed]:
     mirror holds for the country (its copies of the national access point's feeds among them),
     and FlixBus's Europe-wide feed as coaches."""
     rest = mobility_feeds(BBOX, ("ES",), prefix="es", skip_ids=CATALOGUE_DUPLICATES + CATALOGUE_SECOND_COPIES + CATALONIA_IN_ATM)
+    rest = [dataclasses.replace(f, same_weekday=True, weekday_by_calendar=True) if f.id in WEEKDAY_BY_CALENDAR else f for f in rest]
     return [*PUBLISHERS, emt_madrid(), *rest, Feed("flix-eu", FLIX_EU, coach=True)]
 
 
@@ -242,7 +251,7 @@ ATTRIBUTION = [
     {"text": "Timetables: Renfe (CC BY 4.0), Consorcio Regional de Transportes de Madrid, EMT Madrid, FGC, EMT València, "
              "Metrovalencia, Generalitat Valenciana, Bizkaibus, Metro Bilbao, EMT Málaga, TIB Mallorca, Vitrasa, and the "
              "operators in the Mobility Database", "url": "https://data.renfe.com"},
-    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech"},
+    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech", "feeds": ["flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
@@ -253,8 +262,7 @@ COUNTRY = Country(
     area=AREA,
     default_view={"center": [-3.2, 40.1], "zoom": 5.2},
     osm=[OSM_ES],
-    # no Spanish profile yet: the Dutch one is the closest (50 urban; Spain is 90 rural, 120 motorway)
-    profile="es",
+    profile="es",  # Spain's own defaults (roads/profiles.py)
     # 4: comunidad autónoma; 6: provincia; 8: municipio
     admin_levels=(4, 6, 8),
     show_level=6,

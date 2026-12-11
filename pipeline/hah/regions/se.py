@@ -3,19 +3,22 @@
 Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Sweden". Decisions marked
 (lead) were made by the lead session on 2026-12-08 for the owner to check.
 
-- Neighbourhoods (lead): Statistics Sweden's socio-economic index (low economic standard,
-  pre-secondary education only, and long-term social assistance or unemployment; none a protected
-  characteristic), which SCB publishes for 3,363 RegSO areas, worked out here by the same
-  formula for the 6,160 DeSO areas from SCB's DeSO tables (``zones/se.py``; CC0). Two ingredients
-  are SCB's exactly; the third has a stand-in (the unemployed as a share of people aged 20 to 65),
-  because nothing on long-term assistance or unemployment is published per DeSO. Added up to
-  RegSO it correlates 0.997 with the published index.
+- Neighbourhoods (lead): homearea.info's own score per DeSO, on the formula of Statistics
+  Sweden's socio-economic index (low economic standard, pre-secondary education only, and
+  long-term social assistance or unemployment; none a protected characteristic), which SCB
+  publishes for 3,363 RegSO areas only; never call ours SCB's index. Worked out for the 6,160
+  DeSO areas from SCB's DeSO tables (``zones/se.py``; CC0). Low income is SCB's ingredient
+  exactly; education is read for ages 25 to 65, the band SCB publishes per DeSO (its index
+  describes 20 to 64); the third has a stand-in (the unemployed as a share of people aged 20 to
+  65), because nothing on long-term assistance or unemployment is published per DeSO. Added up
+  to RegSO it correlates 0.997 with the published index.
 - Area (lead): the country plus 25 km, as a ring (``scripts/make_country_area.py SWE --home
   10,55,25,69.5``): Sweden's rectangle holds much of Norway and Finland. Gotland and Öland are
   inside; so is the Danish shore of the Øresund (Copenhagen), without a neighbourhood figure.
-- Roads, places, walkability, addresses: Geofabrik's Sweden extract. No drive profile for Sweden
-  yet (lead): Norway's stands in (50 in town matches; Sweden's open road is 70 against Norway's
-  80, its motorways 110 as Norway's).
+- Roads, places, walkability, addresses: Geofabrik's Sweden extract. Drive profile ``se``
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 110, trunk roads 90,
+  primary to tertiary 80 to 60, minor roads 50, residential streets 40 (Sweden's general limits:
+  70 outside built-up areas unless signed, 50 inside, motorways 110).
 - Addresses (lead): none besides OpenStreetMap, which has about 1.01 million of Sweden's roughly
   3.7 million addresses (27%). Lantmäteriet's register (Belägenhetsadress) is free but needs a
   Geotorget account and a legal review, so it is not read.
@@ -90,13 +93,14 @@ ATTRIBUTION = [
     OSM_ATTRIBUTION,
     PROTOMAPS_ATTRIBUTION,
     {"text": "Socio-economic conditions: Statistics Sweden (SCB), tables TAB6685, TAB6534 and TAB6680 for 2024 (CC0). "
-             "homearea.info works SCB's socio-economic index out for each DeSO area and ranks the areas into tenths; "
-             "SCB publishes the index for larger areas only and doesn't endorse this site.",
+             "homearea.info's own score for each DeSO area, on the formula of SCB's socio-economic index, ranked into "
+             "tenths; SCB publishes its index for larger areas only and doesn't endorse this site.",
      "url": "https://www.statistikdatabasen.scb.se/"},
     {"text": "Neighbourhood boundaries: Statistics Sweden (SCB), DeSO 2025 (CC0)",
      "url": "https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/demografiska-statistikomraden-deso/"},
     GEONAMES_ATTRIBUTION,
-    {"text": "Timetables: Samtrafiken, GTFS Sverige 2 (CC0), via Trafiklab", "url": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/"},
+    {"text": "Timetables: Samtrafiken, GTFS Sverige 2 (CC0), via Trafiklab", "url": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/",
+     "feeds": ["sverige"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
@@ -107,8 +111,7 @@ COUNTRY = Country(
     area=AREA,
     default_view={"center": [16.0, 62.0], "zoom": 4.2},
     osm=[OSM_SE],
-    # no Swedish profile yet: Norway's is the closest (50 urban, 80 rural against Sweden's 70, 110 motorway)
-    profile="se",
+    profile="se",  # Sweden's own defaults (roads/profiles.py)
     # 2: Sverige (the home area); 4: län (county, 21); 7: kommun (290). 6 is sameby, not for search.
     admin_levels=(2, 4, 7),
     show_level=4,

@@ -23,7 +23,9 @@ export type Sheet =
   | { kind: "homes"; index: number }
   | { kind: "why" }
   | { kind: "info" }
-  | { kind: "check" };
+  | { kind: "check" }
+  /** "How the scores are made"; closing it returns to `back` (How this works, the neighbourhood sheet) */
+  | { kind: "method"; back?: Sheet };
 
 /** A spot on the map being checked against the search ("why not here?"). */
 export interface PointCheck {

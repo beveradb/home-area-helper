@@ -26,7 +26,9 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Germany") and the research,
   4.0; no shapes; valid about a month from each daily rebuild), and FlixBus's European feed as
   coaches. **Set ``HAH_TRANSIT_DATE`` when building transit in December:** the step's own choice
   skips the weeks around Christmas and New Year, which leaves no Tuesday inside the feed's month,
-  and it then picks one after the feed ends (0 connections; 2026-12-09). Built for 2026-12-15.
+  and it then picks one after the feed ends (0 connections; 2026-12-09). The published build
+  (2026-12-09) was made with ``HAH_TRANSIT_DATE=2026-12-15``: nothing in this file pins the day,
+  so a rebuild without it reads another one.
 - Homes: ImmoScout24, on the map and in links that carry the drawn area (``PORTALS`` below).
 """
 
@@ -142,7 +144,8 @@ ATTRIBUTION = [
              "Schleswig-Holstein, Saarland, Sachsen, Sachsen-Anhalt, Thüringen), via OpenAddresses",
      "url": "https://openaddresses.io"},
     GEONAMES_ATTRIBUTION,
-    {"text": "Timetables: gtfs.de, data from DELFI e.V. (CC BY 4.0); FlixBus", "url": "https://gtfs.de"},
+    {"text": "Timetables: gtfs.de, data from DELFI e.V. (CC BY 4.0); FlixBus", "url": "https://gtfs.de",
+     "feeds": ["gtfs-de", "flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

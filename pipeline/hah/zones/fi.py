@@ -70,7 +70,7 @@ MIN_MEASURES = 4
 #: the fewest people or households a rate is worked out over (Paavo's own threshold for publishing)
 MIN_BASE = 30
 
-PAAVO_URL = "https://stat.fi/en/services/statistical-data-services/geographic-data/paavo"
+PAAVO_URL = "https://stat.fi/en/services/statistical-data-services/geographic-data/geographic-data-by-postal-code-area"
 PAAVO = Source(
     key=f"fi/pno_tilasto_{EDITION}.geojson",
     url=("https://geo.stat.fi/geoserver/postialue/wfs?service=WFS&version=2.0.0&request=GetFeature"
@@ -111,7 +111,9 @@ INDICATORS = [
                    "Finland's postcode area statistics."),
 ]
 
-DECILE_NOTE = ("Ranked among Finland's 3,018 postcode areas on homearea.info's own index, made from Statistics Finland's "
+#: ``{scored}``: the areas written (2,817 in the 2026 edition): the others have too few people for figures
+DECILE_NOTE = ("Ranked among the {scored:,} of Finland's 3,018 postcode areas with enough figures for a score, on "
+               "homearea.info's own index, made from Statistics Finland's "
                f"Paavo figures ({EDITION} edition): 1 is the tenth with the most economic hardship, 10 the least. Postcode "
                "areas are coarse in the cities: more than half of people live in an area of over 5,000 people, and a "
                "Helsinki area has about 7,600, so one figure covers a whole district.")
@@ -201,8 +203,8 @@ def postcode_points(features: Iterable[dict] | None = None) -> Iterator[tuple[st
 
 
 def meta(zones: int) -> dict:
-    m = index_meta(nations={NATION: ("Finland", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE, coverage_note=COVERAGE_NOTE,
-                   sources=[{"name": PAAVO.attribution, "licence": PAAVO.licence, "url": PAAVO_URL}])
+    m = index_meta(nations={NATION: ("Finland", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE.format(scored=zones),
+                   coverage_note=COVERAGE_NOTE, sources=[{"name": PAAVO.attribution, "licence": PAAVO.licence, "url": PAAVO_URL}])
     # the hardship index's own level words (as the US one's): it doesn't call places "best" and "worst"
     m["indicators"][0]["words"]["levels"] = [dict(level) for level in HARDSHIP_LEVELS]
     return m

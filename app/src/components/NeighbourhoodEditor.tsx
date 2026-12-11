@@ -1,6 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
-import { useId, useMemo } from "react";
-import { buildCriteria, type Criterion, getLevel, indicatorsNote, levelLabel, levelsFor, withLevel } from "../criteria";
+import { Fragment, useId, useMemo } from "react";
+import { buildCriteria, type Criterion, getLevel, levelLabel, levelsFor, withLevel } from "../criteria";
+import { rankedInParts, rankingLine } from "../methodology/ranking";
 import { useApp } from "../state/store";
 import { noFilters } from "../state/types";
 import { cap, t } from "../words";
@@ -44,15 +45,36 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
   const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
   const featured = criteria.filter((c) => c.featured);
   const rest = criteria.filter((c) => !c.featured);
-  const note = indicatorsNote(manifest);
+  // whom areas are compared with, where the score is chosen, and the way to how it's made
+  const openSheet = useApp((s) => s.openSheet);
+  // said under the main score, so it's read where the score is chosen
+  const rankedAfter = featured.find((c) => c.kind === "deprivation");
+  // not twice: a measure whose own help already says whom areas are compared with (South Carolina's
+  // "Areas are compared with the rest of South Carolina") keeps only the way to how it's made, unless
+  // the region is ranked in parts, where the consequence across a border is the point
+  const sayRanking = !(rankedAfter?.help && /\bcompared with\b/i.test(rankedAfter.help) && !rankedInParts(manifest.id, manifest));
+  const ranking = sayRanking ? rankingLine(manifest) : null;
+  const rankingNote = (ranking || rankedAfter) && (
+    <div className="ranking">
+      {ranking && <p className="hint">{ranking}</p>}
+      {/* from the edit sheet, closing the explainer comes back to it; from the question, to the question */}
+      <button className="link" onClick={() => openSheet({ kind: "method", back: useApp.getState().sheet ?? undefined })}>
+        How is this score made?
+      </button>
+    </div>
+  );
   const restOn = rest.filter((c) => getLevel(filters, c) > 0).length;
   const anyOn = criteria.some((c) => getLevel(filters, c) > 0);
   const setFilters = useApp((s) => s.setFilters);
   return (
     <section className="editor" aria-label={cap(t(manifest.locale).neighbourhood)}>
       {featured.map((c) => (
-        <LevelPicker key={c.id} criterion={c} />
+        <Fragment key={c.id}>
+          <LevelPicker criterion={c} />
+          {c === rankedAfter && rankingNote}
+        </Fragment>
       ))}
+      {!rankedAfter && rankingNote}
       {rest.length > 0 && (
         <details className="more" open={restOn > 0 || undefined}>
           <summary>More detail{restOn ? ` (${restOn} set)` : ""}</summary>
@@ -74,7 +96,6 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
           Set all back to Any
         </button>
       )}
-      {note && <p className="hint">{note}</p>}
     </section>
   );
 }

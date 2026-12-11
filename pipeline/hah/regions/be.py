@@ -9,8 +9,9 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Belgium".
   Multiple Deprivation 2011 are not used (2011, the sector codes from before the 2025 reform, and
   an employment domain that counts disability benefits).
 - Box: the country and a few kilometres round it.
-- Roads, places, walkability: Geofabrik's Belgium extract. There is no Belgian drive profile yet:
-  the Dutch one stands in (lead). Belgium's general limits differ by region (see the report and
+- Roads, places, walkability: Geofabrik's Belgium extract. Drive profile ``be``
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 120, trunk roads 90,
+  primary to tertiary 75 to 55, minor roads 50, residential streets 30. Belgium's general limits differ by region (see the report and
   ``docs/DATA-SOURCES.md``): motorways 120; open roads 70 in Flanders and Brussels, 90 in
   Wallonia; built-up 50, and 30 in the whole Brussels region.
 - Admin areas: the country (2, so that places over the border rank after those at home),
@@ -102,7 +103,7 @@ ATTRIBUTION = [
      "url": "https://statbel.fgov.be/en/open-data/statistical-sectors-2026"},
     {"text": "Addresses and postcodes: BeST Address, BOSA and the Flemish, Brussels and Walloon regions (CC BY 4.0)",
      "url": "https://opendata.bosa.be"},
-    {"text": "Timetables: GTFS.be, from SNCB/NMBS, De Lijn, TEC and STIB/MIVB", "url": "https://gtfs.be"},
+    {"text": "Timetables: GTFS.be, from SNCB/NMBS, De Lijn, TEC and STIB/MIVB", "url": "https://gtfs.be", "feeds": ["gtfs-be"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

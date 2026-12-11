@@ -12,8 +12,10 @@ session that added it, for the owner to check.
 - Area: the country plus 15 km, as a ring (``scripts/make_country_area.py EST --home
   21.6,57.4,28.3,59.9 --km 15``): Ruhnu and the western islands inside, Valka and Ivangorod over
   the border too. Geofabrik's Estonia extract has little beyond the border.
-- Roads, places, walkability: Geofabrik's Estonia extract. Drive profile ``ee``: open roads 90,
-  built-up 50, the dual carriageways as tagged.
+- Roads, places, walkability: Geofabrik's Estonia extract. Drive profile ``ee``
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 100, trunk roads 90,
+  primary to tertiary 80 to 60, minor roads 50, residential streets 40 (open roads 90, built-up
+  50; the dual carriageways as tagged).
 - Places are written with their county (maakond, OSM level 6: "Otepää, Valga maakond");
   municipalities (7) and settlement units and city districts (9) are read for search.
 - Addresses: the national address system (ADS) of the Land and Spatial Development Board, its
@@ -250,7 +252,8 @@ ATTRIBUTION = [
     {"text": "Neighbourhoods: homearea.info's own index from Eurostat's 2021 census grid (© European Union) and "
              "Statistics Estonia's 2021 census (CC BY-SA 4.0)", "url": zones_ee.STAT_PAGE},
     {"text": "Addresses and postcodes: Maa- ja Ruumiamet, address data system (ADS); unofficial areas", "url": ADS_PAGE},
-    {"text": "Timetables: Regionaal- ja Põllumajandusministeerium (peatus.ee); FlixBus", "url": "https://www.peatus.ee"},
+    {"text": "Timetables: Regionaal- ja Põllumajandusministeerium (peatus.ee); FlixBus", "url": "https://www.peatus.ee",
+     "feeds": ["ee-national", "flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

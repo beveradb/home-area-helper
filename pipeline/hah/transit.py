@@ -147,6 +147,11 @@ class Feed:
     # feed (2026-12-09) has one small 2026 service and twelve, Metro's and RTP's among them, that end
     # on 2025-12-31: its span holds the service date, but its network doesn't run on it.
     within: tuple[dt.date, dt.date] | None = None
+    # With ``same_weekday``: take its dates from feed_info.txt or calendar.txt, not from every day
+    # calendar_dates.txt adds. Zaragoza's file (2026-12-11) has buses in calendar.txt to 2026-10-05
+    # and its tram in calendar_dates.txt to 2026-12-31: by all its days the service date is inside,
+    # and only the tram runs on it. These follow the file when the operator publishes new dates.
+    weekday_by_calendar: bool = False
 
 
 @dataclass
@@ -244,6 +249,13 @@ def _last_modified(url: str) -> dt.date | None:
         return email.utils.parsedate_to_datetime(stamp).date() if stamp else None
     except Exception:  # noqa: BLE001 - no date is shown rather than a wrong one
         return None
+
+
+def _weekday_range(feed: Feed, path: Path) -> tuple[dt.date, dt.date] | None:
+    """The dates a ``same_weekday`` feed is read inside (``Feed.within``, ``weekday_by_calendar``)."""
+    if feed.within:
+        return feed.within
+    return feed_dates(path) if feed.weekday_by_calendar else feed_dates(path, calendar_dates=True)
 
 
 def _credit(feed: Feed, path: Path) -> dict:
@@ -491,7 +503,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         read_on = date
         try:
             path = _path(feed)
-            if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
+            if feed.same_weekday and (r := _weekday_range(feed, path)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
@@ -511,7 +523,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
                 else:
                     log.info("transit feed %s: no service on %s in the cached copy; downloaded it again", feed.id, read_on)
                     path = fresh
-                    if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
+                    if feed.same_weekday and (r := _weekday_range(feed, path)):
                         read_on = same_weekday_inside(date, *r)
                     f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
             credit = _credit(feed, path) if feed.credit else {}

@@ -12,8 +12,9 @@ marked (lead) were made by the lead session on 2026-12-08 for the owner to check
   Thionville, and the national timetable reaches them; the neighbourhood measure, the addresses
   and the postcodes stop at the border. Roads and places come from Geofabrik's Luxembourg extract
   alone, which ends a little past the border.
-- Roads: there is no Luxembourg drive profile yet: Belgium's stands in (lead). Luxembourg's
-  general limits are 50 in built-up areas, 90 on open roads and 130 on motorways (110 in the wet).
+- Roads: drive profile ``lu`` (``roads/profiles.py``; untuned): where no limit is tagged,
+  motorways 130, trunk roads 100, primary to tertiary 80 to 60, minor roads 50, residential
+  streets 40. Luxembourg's general limits are 50 in built-up areas, 90 on open roads and 130 on motorways (110 in the wet).
 - Admin areas: the country (2, so that places over the border rank after those at home), cantons
   (6) and communes (8); the commune is shown ("Kirchberg, Luxembourg", "Belval, Sanem"). The
   country's own ``name`` in OpenStreetMap is Luxembourgish: "Lëtzebuerg".
@@ -136,7 +137,7 @@ ATTRIBUTION = [
     {"text": "Addresses and postcodes: Administration du cadastre et de la topographie, BD-Adresses (CC0)",
      "url": "https://data.public.lu/fr/datasets/adresses-georeferencees-bd-adresses/"},
     {"text": "Timetables: Administration des transports publics, Luxembourg (CC BY)",
-     "url": "https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/"},
+     "url": "https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/", "feeds": ["lu-gtfs"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

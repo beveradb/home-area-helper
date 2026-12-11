@@ -163,7 +163,8 @@ INDICATORS = [
                    "household. From Insee's 2021 income figures for 200 metre squares, added up by homearea.info."),
     Indicator("education", "Education", "No diploma, people aged 15 or over out of education (census 2022)", featured=True,
               scale=("Fewest qualifications", "Most qualifications"), ends=("Anywhere", "Only the most qualified areas"),
-              help="How many of the adults who have finished their education left it with a diploma. From Insee's 2022 census."),
+              help="How many of the people aged 15 or over who have finished their education left it with no diploma, or "
+                   "with no more than the primary school certificate. From Insee's 2022 census."),
     Indicator("employment", "Employment", "Unemployment rate, ages 15 to 64 (census 2022)",
               scale=("Most unemployment", "Least unemployment"), ends=("Anywhere", "Only the lowest-unemployment areas"),
               help="How many of the people who are working or looking for work say they are unemployed. From Insee's 2022 "

@@ -278,7 +278,7 @@ ATTRIBUTION = [
     GEONAMES_ATTRIBUTION,
     {"text": "Bus routes and first and last buses: LTA DataMall, via busrouter.sg; bus headways: RushOwl's 2021 feed; "
              "MRT and LRT: OpenStreetMap; run times estimated by homearea.info",
-     "url": "https://datamall.lta.gov.sg"},
+     "url": "https://datamall.lta.gov.sg", "feeds": ["sg-network"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

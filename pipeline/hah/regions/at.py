@@ -29,16 +29,14 @@ session that added it, for the owner to check.
   ("Neubaugasse 12/3/14", "Top 5", "Stiege 2").
 - Postcodes: four digits before the town ("1070 Wien"), each at the middle of its addresses in the
   register.
-- Timetables (session): what is open without a login. Wiener Linien and Wiener Lokalbahnen
-  (Vienna's metro, trams, buses and the Badner Bahn; daily file, CC BY 4.0) and ÖBB's timetable of
-  2026 (every train in the country, S-Bahn included; CC BY 4.0), plus FlixBus's European feed as
-  coaches. Missing: every regional and city bus outside Vienna, and the trams of Graz, Linz,
-  Innsbruck and Gmunden. Those are published by the Mobilitätsverbünde Österreich
-  (data.mobilitaetsverbuende.at) only after a sign-up with a reCAPTCHA and a licence agreement:
-  not done here. **Both files end on 12 December 2026** with the timetable year (ÖBB's 2027 file
-  was not out on 2026-12-09; Wiener Linien's daily file then held the 2026 year only), so the day
-  is pinned to Thursday 2026-12-10 (``TRANSIT_DATE``); after 13 December, change ``OEBB_YEAR``
-  and the date.
+- Timetables (since 2026-12-10): the Mobilitätsverbünde Österreich's data platform
+  (data.mobilitaetsverbuende.at): every Verbund's GTFS (data sets 52 to 58, 66 and 69: every bus,
+  tram and train in the country), read with Andrew's account (``MOBILITAETSVERBUENDE_EMAIL``,
+  ``MOBILITAETSVERBUENDE_PASSWORD``) on Tuesday 2027-01-12 (``MVO_TRANSIT_DATE``), plus FlixBus's
+  European feed as coaches. Without the account the build falls back to what is open without a
+  login: Wiener Linien and Wiener Lokalbahnen (daily file, CC BY 4.0) and ÖBB's timetable of 2026
+  (every train), both ending on 12 December 2026, so that fallback is pinned to Thursday
+  2026-12-10 (``TRANSIT_DATE``; after 13 December, change ``OEBB_YEAR`` and the date).
 - Homes: willhaben on the map (its search page, sorted by distance from the drawn area's middle,
   cut to the area: ``listings/hah_listings/adapters/willhaben.py``), and willhaben's own search,
   nearest the area's middle first, in links.

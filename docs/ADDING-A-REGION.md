@@ -145,6 +145,22 @@ under the USA. A country that is one region (the Netherlands) needs its shape in
 regions (Germany by Land, say) needs an entry in `COUNTRIES` (`config.ts`), its parts' shapes and
 its own `countries` entry in the script: the USA's is the template.
 
+## 4c. How its scores are made
+
+Every region explains its neighbourhood score, travel times and place search in plain words in
+"How the scores are made" (DESIGN.md, "How the scores are made"). Write
+`app/src/methodology/regions/<id>.ts`, exporting `methodology` (the `Methodology` shape in
+`app/src/methodology/types.ts`, whose comments say what each field holds), from the region's
+zones module (`pipeline/hah/zones/<cc>.py`), its region module and its `docs/DATA-SOURCES.md`
+entry: every sentence must be true of the data the region publishes. US states share `us.ts`
+(a function of the state's name), so a new state needs nothing. `ranking.scope` must agree with
+`rankingScope` in `app/src/methodology/ranking.ts`: a region ranked within its parts (Great
+Britain by nation, Canada by province, Brazil by state) is listed there in `SPLIT`, with two
+parts to name in the example. `app/src/methodology/methodology.test.ts` checks every region in
+`REGIONS` (`config.ts`) has its file, that the scopes agree and that every source link is https.
+What every region shares (what "our own index" means, the 1 to 10 scale, walkability, how travel
+times are worked out) is written once in `app/src/methodology/shared.ts`: don't repeat it.
+
 ## 5. Property portals
 
 Portal URL builders live in `engine/src/portals.ts`; a region lists the ones it supports in
@@ -183,6 +199,11 @@ and bus, coach, train and "any public transport" wherever there are timetables. 
      `Feed(..., coach=True)`, they file routes as buses; their times are in UTC, which the step handles).
    Licences: the address rule applies (any publicly reachable feed; record its terms; credit it;
    no logins or getting round blocks). Record each in `DATA-SOURCES.md`.
+   Credits: the manifest step adds a "Timetables:" line per feed (`manifest._feed_credits`; past
+   eight, one line saying where the rest came from, by host: `FEED_HUBS`). Where the region's
+   own attribution already has a line for a feed, give that line `"feeds": ["<feed id>", …]` so
+   the feed isn't credited twice (a build-only key; it isn't published). A new hub that
+   republishes other people's files goes in `FEED_HUBS`.
 2. **Add the step** to the region module:
    ```python
    def build_transit(out_dir):
@@ -417,7 +438,8 @@ What a country needs, in the order that works:
 5. **The app**: `REGIONS` in `config.ts`, `_redirects`, the flag (`components/flags/countries.tsx`),
    `COUNTRY_REGIONS` in `make_overview_map.py` (run it: the shape on the overview map and the
    region's outline), `ZONE_REGIONS` in `data/region.ts` (its clock), an example and its picture
-   (`node scripts/capture-example.mjs`), the portal's name in `HomesSheet.tsx`.
+   (`node scripts/capture-example.mjs`), the portal's name in `HomesSheet.tsx`, and its
+   explainer, `app/src/methodology/regions/<id>.ts` (section 4c; the test fails without it).
 6. **Search**: `known_places.json`; a line in `COUNTRIES` in `make_search_corpus.py`
    (`country_cases`: GeoNames' places and the built postcodes; a country with a register adds
    held-out addresses); floors in `thresholds.json`; named searches; a journey.

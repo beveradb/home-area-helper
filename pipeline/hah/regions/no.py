@@ -11,8 +11,10 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Norway". 
 - Area (lead): the country plus 25 km, as a ring (``scripts/make_country_area.py NOR --home
   4,57.5,31.5,71.5``): Norway's rectangle holds half of Sweden and much of Finland. Svalbard and
   Jan Mayen are outside it.
-- Roads, places, walkability: Geofabrik's Norway extract, with the ``no`` drive profile (50 in
-  town, 80 outside, 110 on motorways).
+- Roads, places, walkability: Geofabrik's Norway extract, with the ``no`` drive profile
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 110, trunk roads 85,
+  primary to tertiary 75 to 55, minor roads 50, residential streets 40 (Norway's general limits:
+  50 in town, 80 outside, motorways 90 to 110 as signed).
 - Addresses (lead): Kartverket's Matrikkelen Adresse, the official register (CC BY 4.0), read
   as published: one semicolon-separated file in a zip, coordinates in ETRS89 degrees. Streets are
   written in their own case ("Henriks vei") and post towns in capitals ("OSLO"): the towns alone
