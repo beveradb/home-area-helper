@@ -37,5 +37,9 @@
  },
  "us-al": {
   "transit-beats-walk@Huntsville": "Orbit's feed (mdb-2081) is current (to 2027-12-31) and read, its untimed stops timed since #125: 33 trips citywide 07:00-09:00, routes about hourly (202 departures within 1.5 km of downtown). A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "us-va": {
+  "transit-beats-walk@Norfolk": "HRT's feed (mdb-473) is current (to 2027-05-22) and read: 386 trips across all of Hampton Roads 07:00-09:00, 418 departures within 1.5 km of downtown Norfolk, mostly every 30-60 minutes. A thin network, not a missing one. Checked 2026-12-11",
+  "transit-beats-walk@Virginia Beach": "HRT's feed (mdb-473) is current (to 2027-05-22) and read: 386 trips across all of Hampton Roads 07:00-09:00, 79 departures within 1.5 km of the oceanfront (GeoNames' point for the city). A thin network, not a missing one. Checked 2026-12-11"
  }
 }
