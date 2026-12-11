@@ -288,6 +288,9 @@ describe("Otodom (Poland)", () => {
     });
     const [link] = areaLinks([[...ring, ring[0]]], { channel: "rent", propertyType: "any" }, ["otodom"]);
     expect(link.url.split("geometry=")[1].length).toBeLessThanOrEqual(1500);
+  });
+});
+
 describe("Idealista (Italy)", () => {
   // the box of central Milan fetched on 2026-12-10 ("607 case in affitto nella tua zona disegnata")
   const box: Position[] = [[9.18, 45.47], [9.2, 45.47], [9.2, 45.46], [9.18, 45.46], [9.18, 45.47]];

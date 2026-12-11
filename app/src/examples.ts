@@ -250,6 +250,12 @@ export const EXAMPLES: Record<string, Example> = {
     image: santiago,
     search: {
       targets: [newTarget({ id: "example", label: "Universidad de Chile, Casa Central", at: [-70.6505, -33.4438], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
   it: {
     caption: "Within 30 minutes of Roma Termini by public transport, in the lower half for hardship",
     image: rome,
