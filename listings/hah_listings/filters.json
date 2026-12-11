@@ -237,6 +237,11 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
+    "subito",
+    "ninetynine",
     "quintoandar",
     "zapimoveis"
    ],
@@ -285,6 +290,9 @@
     "fotocasa",
     "inmuebles24",
     "casasyterrenos",
+    "goplaceit",
+    "portalinmobiliario",
+    "subito",
     "quintoandar",
     "zapimoveis"
    ],
@@ -345,7 +353,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -408,7 +417,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -488,6 +498,10 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
+    "subito",
     "quintoandar",
     "zapimoveis"
    ],
@@ -570,6 +584,10 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
+    "subito",
     "quintoandar",
     "zapimoveis"
    ],
@@ -692,7 +710,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -746,7 +765,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -894,6 +914,8 @@
     "redfin",
     "rightmove",
     "boligportal",
+    "otodom",
+    "subito",
     "quintoandar",
     "zapimoveis"
    ],
@@ -924,7 +946,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "subito"
    ],
    "tag": "garage",
    "complete": false,
@@ -1037,7 +1060,9 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom",
+    "subito"
    ],
    "tag": "ac",
    "complete": false,
@@ -1061,7 +1086,8 @@
     "rent"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "dishwasher",
    "complete": false,
@@ -1147,7 +1173,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "basement",
    "complete": false,
@@ -1409,7 +1436,8 @@
     "propertypal",
     "boligportal",
     "flatfox",
-    "willhaben"
+    "willhaben",
+    "ninetynine"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1433,6 +1461,8 @@
     "daft",
     "propertypal",
     "fotocasa",
+    "otodom",
+    "subito",
     "quintoandar"
    ],
    "tag": "newHome",
@@ -1700,7 +1730,10 @@
     "fotocasa",
     "flatfox",
     "city24",
-    "willhaben"
+    "willhaben",
+    "otodom",
+    "subito",
+    "ninetynine"
    ],
    "field": "daysOnMarket",
    "complete": true,

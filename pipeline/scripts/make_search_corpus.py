@@ -712,7 +712,7 @@ def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[di
         with open(ap_mod.cache_dir() / ap.source.key, encoding="utf-8", newline="") as f:
             rows = ({k.upper(): v for k, v in r.items()} for r in csv.DictReader(f))
             points, _ = ap_mod.parse_rows((r for r in rows if held(r)), "openaddresses", country.bbox)
-    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at"}
+    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be", "is", "cs", "ch", "et", "at", "pl"}
     before_town = getattr(country.postcode, "position", "end") == "before-town"
     out = []
     for street, number, city, code, lon, lat in rng.sample(points, min(n, len(points))):
@@ -724,6 +724,80 @@ def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[di
         q, cat = [(f"{line}, {place}, {country.name}", "address-full"), (f"{line}, {city}", "address"),
                   (f"{line} {city}".lower(), "address-typed")][shape]
         out.append({"q": q, "cat": cat, "at": [lon, lat], "km": 0.3, "src": "register-held-out", "county": city})
+    return out
+
+
+#: Singapore's ways with a street's kind, as people shorten them ("Ang Mo Kio Ave 3", "Bt Batok St 21")
+SG_SHORT = {"Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Crescent": "Cres", "Central": "Ctrl",
+            "North": "Nth", "South": "Sth", "Bukit": "Bt", "Jalan": "Jln", "Lorong": "Lor", "Upper": "Upp"}
+
+
+def sg_cases() -> list[dict]:
+    """Singapore: 300 held-out addresses (Clementi and Serangoon) written the Singapore ways
+    ("Blk 123 Clementi Ave 3 Singapore 120123", "123 Clementi Avenue 3, Clementi", "blk 123
+    clementi ave 3 #05-67"), postal codes as people type them ("560123", "Singapore 560123",
+    "S(560123)"), GeoNames' places and URA's planning areas and subzones (an outside key for OSM's
+    names: the government's own)."""
+    import importlib
+    from dataclasses import replace
+
+    from hah import address_points as ap_mod
+
+    rng = random.Random(SEED)
+    sg = importlib.import_module("hah.regions.sg")
+    ap = sg.ADDRESS_POINTS
+    held = [r for r in ap.rows() if ap_mod._held(r, ap.hold_out)]
+    points, _ = ap_mod.parse_csv_rows(iter(held), replace(ap, hold_out={}), sg.COUNTRY.bbox)
+    out = []
+    for street, number, city, code, lon, lat in rng.sample(points, min(300, len(points))):
+        short = " ".join(SG_SHORT.get(w, w) for w in street.split())
+        shape = rng.randrange(3)
+        unit = f"#{rng.randrange(2, 15):02d}-{rng.randrange(1, 400):02d}"
+        q, cat = [(f"Blk {number} {short} Singapore {code}" if code else f"Blk {number} {short}, {city}", "address-full"),
+                  (f"{number} {street}, {city}", "address"),
+                  (f"blk {number} {short} {unit}".lower(), "address-typed")][shape]
+        out.append({"q": q, "cat": cat, "at": [lon, lat], "km": 0.3, "src": "onemap-held-out", "county": city})
+    shards = sorted((Path(__file__).resolve().parents[1] / "out/sg/geocode/pc").glob("*.json"))
+    for p in rng.sample(shards, min(60, len(shards))):
+        d = json.loads(p.read_text())
+        full = sorted(k for k in d if len(k) == 6)
+        if full:
+            k = rng.choice(full)
+            q = [k, f"Singapore {k}", f"S({k})", f"singapore {k}"][rng.randrange(4)]
+            out.append({"q": q, "cat": "postcode", "at": d[k], "km": 0.3, "src": "built-postcodes"})
+    out += geonames_places("SG", rng, 60, [103.59, 1.15, 104.1, 1.48])
+    out += sg_ura_areas(rng)
+    return out
+
+
+def sg_ura_areas(rng: random.Random, n: int = 80) -> list[dict]:
+    """URA's planning areas and subzones (Master Plan 2019), bare, judged within a radius from the
+    area's size."""
+    from shapely.geometry import shape
+
+    from hah.datagov_sg import fetch_dataset
+    from hah.zones import sg as zones_sg
+
+    data = json.loads(fetch_dataset(zones_sg.BOUNDARIES).read_text(encoding="utf-8"))
+    areas: dict[str, list] = {}
+    subs = []
+    for f in data["features"]:
+        g = shape(f["geometry"]).buffer(0)
+        p = f["properties"]
+        areas.setdefault(p["PLN_AREA_N"], []).append(g)
+        subs.append((p["SUBZONE_N"], g))
+    out = []
+    from shapely.ops import unary_union
+
+    for name, gs in sorted(areas.items()):
+        g = unary_union(gs)
+        pt = g.representative_point()
+        km = round(max(1.5, (g.area * 111 * 111 / 3.14159) ** 0.5), 2)
+        out.append({"q": name.title(), "cat": "town-bare", "at": [round(pt.x, 5), round(pt.y, 5)], "km": km, "src": "ura-planning-area", "top": 5})
+    for name, g in rng.sample(subs, min(n, len(subs))):
+        pt = g.representative_point()
+        km = round(max(1.0, (g.area * 111 * 111 / 3.14159) ** 0.5 + 0.3), 2)
+        out.append({"q": name.title(), "cat": "suburb-bare", "at": [round(pt.x, 5), round(pt.y, 5)], "km": km, "src": "ura-subzone", "top": 5})
     return out
 
 
@@ -741,10 +815,16 @@ COUNTRIES = {
     "cz": lambda: country_cases("cz", "CZ", show=_spaced(3)),
     "ch": lambda: country_cases("ch", "CH", bbox=[5.9, 45.8, 10.5, 47.85]),
     "at": lambda: country_cases("at", "AT", bbox=[9.5, 46.37, 17.17, 49.02]),
+    # codes written "00-001"
+    "pl": lambda: country_cases("pl", "PL", places=300, bbox=[14.1, 49.0, 24.15, 54.84], show=lambda k: f"{k[:2]}-{k[2:]}" if len(k) == 5 else k),
     "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
     # the mainland (Fernando de Noronha is out of the ring); CEPs written "01310-100"
     "br": lambda: country_cases("br", "BR", places=300, bbox=[-74.0, -33.8, -34.7, 5.3],
                                 show=lambda k: f"{k[:5]}-{k[5:]}" if len(k) == 8 else k),
+    # no postcodes; continental Chile (GeoNames' Easter Island and Juan Fernández fall outside the box)
+    "cl": lambda: country_cases("cl", "CL", places=300, bbox=[-76.0, -56.1, -66.3, -17.4]),
+    # the mainland, Sicily, Sardinia and the small islands; ANNCSU has no postcodes, so held-out addresses carry none
+    "it": lambda: country_cases("it", "IT", places=300, bbox=[6.6, 35.4, 18.6, 47.1]),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     # the islands too; the box stops at the borders (Valka and Ivangorod are in the ring, not the index's towns)
     "ee": lambda: country_cases("ee", "EE", bbox=[21.6, 57.5, 28.2, 59.75]),
@@ -753,6 +833,8 @@ COUNTRIES = {
     # no postcodes; GeoNames has about 90 places in Hong Kong of 500 people or more
     "hk": lambda: country_cases("hk", "HK", bbox=[113.8, 22.1, 114.5, 22.6], places=120),
     "isl": lambda: country_cases("isl", "IS"),
+    # held-out addresses written the Singapore ways, postal codes, GeoNames' and URA's places
+    "sg": sg_cases,
     "lu": lambda: country_cases("lu", "LU", places=120),
     "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),
     # the mainland (GeoNames' Madeira and Azores fall outside the box); codes written "1000-289"

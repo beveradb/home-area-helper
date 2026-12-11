@@ -135,14 +135,34 @@ through the area's portal link.
   index of unemployment and education per commune, Vienna by district, from Statistik Austria;
   every address in the national address register; Vienna's city network and ÖBB's trains, no
   regional buses; homes to rent and buy on the site's map from willhaben, and willhaben links
-  nearest the drawn area first). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  nearest the drawn area first). **Poland** (`/pl`: the site's own index of hardship, half from
+  the 2021 census's employment rate on a 1 km grid (each square its own area in the bigger towns),
+  half from each gmina's or Warsaw district's unemployment, education and income tax; every
+  address in the national register of address points; every train and the timetables of 33 city
+  networks; homes to rent and buy on the site's map from Otodom, and Otodom links that carry the
+  drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  nearest the drawn area first). **Italy** (`/it`: the site's own index of employment and schooling
+  for areas of about 1,500 to 3,000 people, from ISTAT's census sections, with income per commune
+  beside it; every address in ANNCSU, the national archive of house numbers; Trenitalia, Italo and
+  sixty city and regional networks; homes to rent and buy on the site's map from Subito, and
+  Idealista links that carry the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per
   census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
   City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
   networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
-  the box round the drawn area). **Brazil** (`/br`, the whole country as one region: the site's own
+  the box round the drawn area). **Chile** (`/cl`: the mainland and Chiloé, opening on Santiago;
+  the site's own index of schooling, skilled work and unemployment per urban census zone from the
+  2024 census, towns and cities only; INE's 3.6 million addresses; Santiago's Metro, buses and
+  trains, the city buses of 18 other cities (2025's timetables) and FlixBus; homes to rent and buy
+  on the site's map from Goplaceit and Portal Inmobiliario, and Portal Inmobiliario links for the
+  box round the drawn area). **Singapore** (`/sg`: the site's own score of the type of home
+  people live in per URA subzone, from the General Household Survey 2025 (no income figures are
+  published for areas this small); OneMap's buildings and HDB's blocks, with condominium and estate
+  names and six-digit postal codes; buses, MRT and LRT on a timetable the site estimates from open
+  data (no official one is published); homes to rent and buy on the site's map from 99.co, and
+  99.co links round the drawn area). **Brazil** (`/br`, the whole country as one region: the site's own
   index of income, literacy and basic services per census sector from IBGE's 2022 census, small
   sectors merged to about 1,000 people, favelas kept apart; IBGE's 52 million census addresses and
   every CEP; São Paulo's buses, metro and trains, the state's metropolitan buses, Rio's buses and

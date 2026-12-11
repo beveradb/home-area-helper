@@ -155,6 +155,29 @@ const hongKong = () => (
   </>
 );
 
+/** Chile: white over red, a blue square at the hoist with a white star. */
+const chile = () => (
+  <>
+    {bands(["#fff", "#D52B1E"], false)}
+    <rect width="100" height="100" fill="#0039A6" />
+    {star(50, 50, 30, 5, "#fff")}
+  </>
+);
+
+/** Singapore: red over white, with a white crescent moon and five white stars in a ring in the red half's hoist. */
+const singapore = () => (
+  <>
+    <rect width="300" height="100" fill="#EF3340" />
+    <rect y="100" width="300" height="100" fill="#fff" />
+    <circle cx="70" cy="50" r="36" fill="#fff" />
+    <circle cx="84" cy="50" r="34" fill="#EF3340" />
+    {[0, 72, 144, 216, 288].map((a) => {
+      const r = (a - 90) * (Math.PI / 180);
+      return star(98 + Math.cos(r) * 17, 52 + Math.sin(r) * 17, 7.5, 5, "#fff", String(a));
+    })}
+  </>
+);
+
 /**
  * Mexico: green, white and red, with the arms in the middle: at a flag's size the eagle on its cactus
  * is a brown shape over a green wreath (without it, the flag is Italy's).
@@ -203,4 +226,6 @@ export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   hk: hongKong,
   mx: mexico,
   br: brazil,
+  cl: chile,
+  sg: singapore,
 };

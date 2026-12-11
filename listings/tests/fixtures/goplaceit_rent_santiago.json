@@ -1,0 +1,253 @@
+{
+ "response": {
+  "num": 117,
+  "ids": [
+   12461488,
+   12337390,
+   12537224,
+   12052302,
+   12418492,
+   11870047,
+   12178213,
+   11867987,
+   6989588,
+   11840842,
+   12887129
+  ],
+  "featured": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "created_at": [
+   "2024-07-23T17:50:39Z",
+   "2024-05-27T14:13:56Z",
+   "2024-08-20T23:48:32Z",
+   "2024-01-17T14:14:31Z",
+   "2024-07-04T22:43:34Z",
+   "2023-10-20T14:48:38Z",
+   "2024-03-18T00:05:02Z",
+   "2023-10-20T01:30:51Z",
+   "2020-06-24T10:24:47Z",
+   "2023-10-02T13:52:00Z",
+   "2025-07-31T06:24:46Z"
+  ],
+  "mts": [
+   58.0,
+   90.0,
+   122.0,
+   55.0,
+   65.0,
+   62.0,
+   90.0,
+   140.0,
+   140.0,
+   1922.0,
+   295.0
+  ],
+  "baths": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   5,
+   4
+  ],
+  "beds": [
+   1,
+   3,
+   4,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   10,
+   6
+  ],
+  "prices": [
+   685.8058746517385,
+   870.4459178272065,
+   1107.8402590528083,
+   907.1648084248324,
+   1055.0859610026746,
+   759.6618919219256,
+   907.1648084248324,
+   1994.1124662950547,
+   1525.6862687144908,
+   36162.88804493536,
+   4747.886824512035
+  ],
+  "modes": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "types": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1
+  ],
+  "images": [
+   "https://goplaceit-pro.s3.amazonaws.com/propiedades/82d281d0-f9e5-4ae1-9384-49abfa827da4-220x220.png",
+   "https://goplaceit-pro.s3.amazonaws.com/propiedades/9ad9e119-727c-479e-8edd-ff135bc73451-220x220.jpg",
+   "https://goplaceit-pro.s3.amazonaws.com/propiedades/fb9a8c21-164c-4880-8ecd-fc57119dd80d-220x220.JPG",
+   "https://goplaceit.s3.amazonaws.com/propiedades/806650cb-02f7-43a9-8c24-0d5a3d13ae51-220x220.jpg",
+   "https://goplaceit.s3.amazonaws.com/propiedades/497c8402-e164-4caa-a558-656f29ba230d-220x220.JPG",
+   "https://goplaceit.s3.amazonaws.com/propiedades/3b25eaa1-af8f-4869-be2f-f644d479b9e9-220x220.JPG",
+   "https://goplaceit.s3.amazonaws.com/propiedades/79075e57-79de-40af-a933-8b0d9ab42988-220x220.jpg",
+   "https://goplaceit.s3.amazonaws.com/propiedades/bd3137ce-1fb6-41b1-a957-89110b39b4e6-220x220.jpg",
+   null,
+   "https://gpi-resized-img.s3.amazonaws.com/1/25123/11840842/220x220_5209_EKGzbtflqQi1jtyugpKI20230819212128.jpg",
+   "https://gpi-resized-img.s3.amazonaws.com/1/68673/12887129/220x220_72242_lQcfPoOLEYst4I4rlmyZ20250514205703.jpg"
+  ],
+  "grid_lat_lng": [
+   {
+    "lat": -33.435,
+    "lng": -70.61999999999999
+   },
+   {
+    "lat": -33.42,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.42,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.42,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.605
+   },
+   {
+    "lat": -33.42,
+    "lng": -70.61999999999999
+   },
+   {
+    "lat": -33.435,
+    "lng": -70.61999999999999
+   }
+  ],
+  "lat_lng": [
+   {
+    "lat": -33.434961,
+    "lng": -70.612706
+   },
+   {
+    "lat": -33.422474,
+    "lng": -70.607967
+   },
+   {
+    "lat": -33.422415,
+    "lng": -70.60287
+   },
+   {
+    "lat": -33.434842,
+    "lng": -70.60397
+   },
+   {
+    "lat": -33.424132,
+    "lng": -70.600318
+   },
+   {
+    "lat": -33.438809,
+    "lng": -70.602971
+   },
+   {
+    "lat": -33.433733,
+    "lng": -70.610646
+   },
+   {
+    "lat": -33.431277,
+    "lng": -70.603684
+   },
+   {
+    "lat": -33.4320524,
+    "lng": -70.6056557
+   },
+   {
+    "lat": -33.4206208,
+    "lng": -70.6158237
+   },
+   {
+    "lat": -33.4364412,
+    "lng": -70.6185462
+   }
+  ],
+  "location_ids": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "projects": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

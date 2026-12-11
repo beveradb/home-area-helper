@@ -134,6 +134,20 @@ DRIVE_DEFAULTS_KMH = {
     # single 100, unpaved 60; in town "trânsito rápido" 80, arterial 60, collector 40, local 30.
     # OSM's primary and secondary roads are town arterials as often as rural highways: between the two.
     "br": _metric(110, 100, 60, 30) | {"trunk": 100, "primary": 70, "secondary": 60, "tertiary": 50, "unclassified": 40, "road": 40},
+    # Chile (2026-12-10, session; Ley de Tránsito): autopistas 120, open roads 100, built-up 50 (since
+    # 2018); urban arterials and residential streets a step below (most primaries here are city avenues)
+    "cl": _metric(120, 100, 50, 40) | {"trunk": 100, "primary": 70, "secondary": 60, "tertiary": 50, "unclassified": 50},
+    # Poland: motorways 140, expressways (S roads, mostly trunk) 120 on two carriageways and 100 on one,
+    # open roads 90 (100 on two carriageways), built-up 50, living streets 20 (OSM wiki "Default speed
+    # limits", 2026-12-10). Trunk is S roads and the busiest national roads (90 to 100): 110 between.
+    "pl": _metric(140, 90, 50, 40) | {"trunk": 110},
+    # Italy: autostrade 130, strade extraurbane principali (dual carriageways, mostly trunk) 110,
+    # other open roads 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-10). Many town
+    # centres are ZTL (limited-traffic zones, access tags) and 30 zones, tagged where they are.
+    "it": _metric(130, 90, 50, 40) | {"trunk": 105, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Singapore: 50 wherever unsigned, expressways 90 (70 to 90 signed; 80 and 90 common), 40 in
+    # school and silver zones (tagged). maxspeed is tagged in km/h, no implied values (research, 2026-12-08).
+    "sg": _metric(90, 50, 50, 40) | {"trunk": 70, "primary": 60, "secondary": 50, "tertiary": 50, "unclassified": 40},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -157,17 +171,23 @@ IMPLIED_KMH = {
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
     "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
            "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
+    "it": {"it:urban": 50, "it:rural": 90, "it:trunk": 110, "it:motorway": 130, "it:zone30": 30, "it:zone:30": 30,
+           "it:living_street": 10},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "br": {"br:urban": 60, "br:rural": 100, "br:motorway": 110, "br:trunk": 100, "br:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
+    "pl": {"pl:urban": 50, "pl:rural": 90, "pl:expressway": 120, "pl:motorway": 140, "pl:living_street": 20,
+           "pl:zone30": 30, "pl:zone:30": 30, "pl:zone20": 20, "pl:zone:20": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
     "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
     "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
+    "sg": {"sg:urban": 50, "sg:motorway": 90},
     "ee": {"ee:urban": 50, "ee:rural": 90, "ee:living_street": 20},
+    "cl": {"cl:urban": 50, "cl:rural": 100, "cl:motorway": 120, "cl:trunk": 100},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

@@ -212,6 +212,45 @@ class Settings:
     zapimoveis_max_pages: int = 2
     pace_zapimoveis_s: float = 4.0
     transports_zapimoveis: tuple[str, ...] = ("proxyempire",)
+    # Goplaceit (Chile, 2026-12-10): its website's map search (GET), the cell's box, up to goplaceit_page_size
+    # homes a request, houses and flats together; a fuller cell is asked for a second page. It answers plain
+    # requests (100 kB for 461 homes); the same strict limits as the sources above
+    budget_goplaceit: int = 150
+    goplaceit_page_size: int = 500
+    goplaceit_max_pages: int = 2
+    pace_goplaceit_s: float = 4.0
+    transports_goplaceit: tuple[str, ...] = ("direct", "proxyempire")
+    # Portal Inmobiliario (Chile, 2026-12-10): its map view of the cell's box, a 1.4 MB page of 100 homes, one
+    # page of flats and one of houses a lookup. Mercado Libre's wall turned away two of three tries (a Chilean
+    # residential IP once got through), so it is the fallback, on a Chilean IP only, with a low day budget
+    budget_portalinmobiliario: int = 40
+    portalinmobiliario_max_pages: int = 1
+    pace_portalinmobiliario_s: float = 4.0
+    transports_portalinmobiliario: tuple[str, ...] = ("proxyempire",)
+    # Otodom (Poland): its website's own GraphQL search (POST www.otodom.pl/api/query, unifiedSearchAds) with the
+    # cell as a GeoJSON polygon, newest first; each advert carries its point. Up to otodom_max_pages pages of
+    # otodom_page_size flats (72 is the most it returns), then one page of houses. robots.txt disallows /api/query,
+    # so the same strict limits as every scraped portal
+    budget_otodom: int = 150
+    otodom_page_size: int = 72
+    otodom_max_pages: int = 2
+    pace_otodom_s: float = 4.0
+    transports_otodom: tuple[str, ...] = ("direct", "proxyempire")
+    # Subito (Italy): its search pages by point and radius (the circle round the cell's middle reaching its
+    # corners), flats then houses, the first page of 30 each (robots.txt disallows paging; GET). robots.txt
+    # forbids automated access in its preamble, so the same strict limits as every scraped portal
+    budget_subito: int = 150
+    pace_subito_s: float = 4.0
+    transports_subito: tuple[str, ...] = ("direct", "proxyempire")
+    # 99.co (Singapore): the search API its website calls, the homes within a radius of the cell's middle,
+    # nearest first (GET), up to ninetynine_max_pages pages; its pages sit behind Cloudflare, its API not.
+    # The same strict limits as every scraped portal
+    budget_ninetynine: int = 150
+    ninetynine_page_size: int = 50
+    ninetynine_max_pages: int = 2
+    ninetynine_max_radius_m: int = 4000
+    pace_ninetynine_s: float = 4.0
+    transports_ninetynine: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -561,6 +600,46 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["willhaben"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Chile (the bounds of the ring its data is clipped to: pipeline/hah/regions/cl.py). Goplaceit, to rent and
+    # for sale: the cell's box, cut to the ring by each home's own point (adapters/goplaceit.py); then Portal
+    # Inmobiliario's map of the box through a Chilean residential IP (adapters/portalinmobiliario.py). Prices in
+    # pesos (a price in UF or dollars turned into pesos), rents a month.
+    "cl": RegionConfig(
+        id="cl",
+        bbox=(-76.12, -56.28, -65.82, -17.15),
+        adapters=["goplaceit", "portalinmobiliario"],
+        redfin_market=None,
+        currency="CLP",
+    ),
+    # Poland (about the country's bounds plus a margin: pipeline/hah/regions/pl.py has the ring). Otodom, to rent and
+    # for sale: the newest homes in the cell, each at its own point (adapters/otodom.py).
+    "pl": RegionConfig(
+        id="pl",
+        bbox=(14.0, 48.9, 24.25, 55.0),
+        adapters=["otodom"],
+        redfin_market=None,
+        currency="PLN",
+    ),
+    # Italy (the bounds of the ring its data is clipped to: pipeline/hah/regions/it.py). Subito, to rent and for
+    # sale: the newest homes within a circle round the cell's middle, cut to the ring by each home's own point
+    # (adapters/subito.py).
+    "it": RegionConfig(
+        id="it",
+        bbox=(6.39, 35.33, 18.71, 47.25),
+        adapters=["subito"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Singapore (the bounds of the ring its data is clipped to: pipeline/hah/regions/sg.py). 99.co, to rent and
+    # for sale: the homes within a radius of the cell's middle, cut to the ring by each home's building; prices
+    # in Singapore dollars, rents a month; rooms in shared flats tagged (adapters/ninetynine.py).
+    "sg": RegionConfig(
+        id="sg",
+        bbox=(103.598, 1.203, 104.095, 1.478),
+        adapters=["ninetynine"],
+        redfin_market=None,
+        currency="SGD",
     ),
     # Brazil (the bounds of the ring its data is clipped to: pipeline/hah/regions/br.py). QuintoAndar, to rent and
     # for sale: the cell's box, cut to the ring by each home's own point (adapters/quintoandar.py); then ZAP Imóveis,

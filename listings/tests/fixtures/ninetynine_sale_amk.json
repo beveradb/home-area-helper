@@ -1,0 +1,410 @@
+{
+ "data": {
+  "main_results": {
+   "headlines": [
+    {
+     "text": "Residential Properties for Sale near my location",
+     "listing_count": {
+      "value": 386,
+      "unit": null,
+      "formatted_string": "386"
+     }
+    }
+   ],
+   "listing_cards": [
+    {
+     "attributes": {
+      "listing_id": "KLKCsEHP2devDxxgHhHLMY",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 2856000,
+       "unit": "S$",
+       "formatted_string": "S$ 2,856,000"
+      },
+      "beds": {
+       "value": "4",
+       "unit": "Beds",
+       "formatted_string": "4 Beds"
+      },
+      "bathrooms": {
+       "value": 3,
+       "unit": "Baths",
+       "formatted_string": "3 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1280,
+       "unit": "sqft",
+       "formatted_string": "1,280 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": null,
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1794332407000000,
+      "formatted_address": "2450 Ang Mo Kio Avenue 8 569811",
+      "lat": 1.36993284962264,
+      "lng": 103.849558091776
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Ang Mo Kio Xchange"
+      },
+      {
+       "text": "2450 Ang Mo Kio Avenue 8, 569811"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/ang-mo-kio-xchange-condo-KLKCsEHP2devDxxgHhHLMY",
+     "photo_urls": [
+      "https://pic2.99.co/v3/r8Gn77AZEFCDzqESyRMum5?text=Oscar+Tsui&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=26005c2c96bb46e7ca9cbdd3d023d86f674fd2ba"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "XX7afgDmaPw5r43KV6ryY3",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 1900000,
+       "unit": "S$",
+       "formatted_string": "S$ 1,900,000"
+      },
+      "beds": {
+       "value": "3",
+       "unit": "Beds",
+       "formatted_string": "3 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1300,
+       "unit": "sqft",
+       "formatted_string": "1,300 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": null,
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1795510077731996,
+      "formatted_address": "2450 Ang Mo Kio Avenue 8 569811",
+      "lat": 1.36993284962264,
+      "lng": 103.849558091776
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Ang Mo Kio Xchange"
+      },
+      {
+       "text": "2450 Ang Mo Kio Avenue 8, 569811"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/ang-mo-kio-xchange-condo-XX7afgDmaPw5r43KV6ryY3",
+     "photo_urls": [
+      "https://pic2.99.co/v3/NEpZkHD7rzVXJvF7iXVNdW?text=TAN+YIWEN+%28ELLIE+TAN%29&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=d43d59340bfdd212794622cfb71ed86a3f880cbf"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "jGzkh4dSVYBqkEWcbq2VLf",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 2919500,
+       "unit": "S$",
+       "formatted_string": "S$ 2,919,500"
+      },
+      "beds": {
+       "value": "4",
+       "unit": "Beds",
+       "formatted_string": "4 Beds"
+      },
+      "bathrooms": {
+       "value": 3,
+       "unit": "Baths",
+       "formatted_string": "3 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1281,
+       "unit": "sqft",
+       "formatted_string": "1,281 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1796399868187098,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-jGzkh4dSVYBqkEWcbq2VLf",
+     "photo_urls": [
+      "https://pic2.99.co/v3/sJmVLofgkC8KdsEasTcM7G?text=Daniel+Liew&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=aaf0612539b4785862096c35aa3922848c9e5667"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "NanaWwm6SWNkx9qnaPhxTG",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 1849000,
+       "unit": "S$",
+       "formatted_string": "S$ 1,849,000"
+      },
+      "beds": {
+       "value": "2",
+       "unit": "Beds",
+       "formatted_string": "2 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 904,
+       "unit": "sqft",
+       "formatted_string": "904 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1796453362721784,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-NanaWwm6SWNkx9qnaPhxTG",
+     "photo_urls": [
+      "https://pic2.99.co/v3/ZpfSViCWDDG28wppDCEwBE?text=Tricia+Lim+Z+F&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=229226db99d4347a66820db8e8bfaa88f7a048a9"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "E8GGZSWcssSipvn7rb55du",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 2800000,
+       "unit": "S$",
+       "formatted_string": "S$ 2,800,000"
+      },
+      "beds": {
+       "value": "4",
+       "unit": "Beds",
+       "formatted_string": "4 Beds"
+      },
+      "bathrooms": {
+       "value": 3,
+       "unit": "Baths",
+       "formatted_string": "3 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1281,
+       "unit": "sqft",
+       "formatted_string": "1,281 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1795802116151161,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-E8GGZSWcssSipvn7rb55du",
+     "photo_urls": [
+      "https://pic2.99.co/v3/K7HuJydRdwD2XNZqr6BuaE?text=Deborah+Tan&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=96b4849aa366865bcda59e500af468feb9a1bf6d"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "cdWCtcizEdauwbghDBpDXd",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 1849000,
+       "unit": "S$",
+       "formatted_string": "S$ 1,849,000"
+      },
+      "beds": {
+       "value": "2",
+       "unit": "Beds",
+       "formatted_string": "2 Beds"
+      },
+      "bathrooms": {
+       "value": 2,
+       "unit": "Baths",
+       "formatted_string": "2 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 904,
+       "unit": "sqft",
+       "formatted_string": "904 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1794564885005936,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-cdWCtcizEdauwbghDBpDXd",
+     "photo_urls": [
+      "https://pic2.99.co/v3/762PCFJk37K48yCPVvP3Db?text=Aden+Lim&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=85de8a28ca786fb547dce1763af2a547b7e7f295"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "MoUydk4xCvXYcqz8Ln8sbA",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 2856000,
+       "unit": "S$",
+       "formatted_string": "S$ 2,856,000"
+      },
+      "beds": {
+       "value": "4",
+       "unit": "Beds",
+       "formatted_string": "4 Beds"
+      },
+      "bathrooms": {
+       "value": 3,
+       "unit": "Baths",
+       "formatted_string": "3 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1281,
+       "unit": "sqft",
+       "formatted_string": "1,281 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1795340264749652,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-MoUydk4xCvXYcqz8Ln8sbA",
+     "photo_urls": [
+      "https://pic2.99.co/v3/jpKJRLmMdS4hFe2JuTx685?text=Eric+Toh&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=0182994b76c32a8c3f72aeb07a4e537c4ff683e3"
+     ]
+    },
+    {
+     "attributes": {
+      "listing_id": "WHR8JYMzVSj3NFtjXfHn3i",
+      "main_category": "condo",
+      "sub_category": "generic_condo",
+      "formatted_sub_category": "Condo",
+      "price": {
+       "value": 2856000,
+       "unit": "S$",
+       "formatted_string": "S$ 2,856,000"
+      },
+      "beds": {
+       "value": "4",
+       "unit": "Beds",
+       "formatted_string": "4 Beds"
+      },
+      "bathrooms": {
+       "value": 3,
+       "unit": "Baths",
+       "formatted_string": "3 Baths"
+      },
+      "floorarea_sqft": {
+       "value": 1281,
+       "unit": "sqft",
+       "formatted_string": "1,281 sqft"
+      },
+      "buildup_sqft": null,
+      "landarea_sqft": null,
+      "top": "Built: 2014",
+      "furnishing": null,
+      "lease_type": "99 yrs",
+      "posted_at": 1794574218143318,
+      "formatted_address": "59 Ang Mo Kio Avenue 8 567752",
+      "lat": 1.3703043031814,
+      "lng": 103.848386313887
+     },
+     "listing_title_formatted": [
+      {
+       "text": "Centro Residences"
+      },
+      {
+       "text": "59 Ang Mo Kio Avenue 8, 567752"
+      }
+     ],
+     "listing_url": "/singapore/sale/property/centro-residences-condo-WHR8JYMzVSj3NFtjXfHn3i",
+     "photo_urls": [
+      "https://pic2.99.co/v3/sap79hFpkZvGzG3YCH7FEX?text=S&sampling=lanczos&version=1&height=600&width=800&mode=fill&quality=80&convert_if_png=true&signature=9fa19dd01bff3dd07ba68465af2dbdb3a16e4d08"
+     ]
+    }
+   ]
+  }
+ }
+}

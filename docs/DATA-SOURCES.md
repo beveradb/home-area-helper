@@ -4010,6 +4010,243 @@ German streets, mostly one word, with Vienna's kinds ("Zeile", "Kai", "Lände", 
   link carries a drawn shape or a box (willhaben searches by its own area ids; ImmoScout24.at's
   `shapeId` and derStandard's map URLs not worked out).
 
+### Poland (`pl`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[13.83, 48.79,
+24.43, 55.05]`; `pipeline/hah/regions/pl.py`), built in the cloud (2026-12-10). Research:
+`docs/research/2026-12-08-countries/pl.md`; build report: `pl-impl.md` beside it.
+
+**Neighbourhoods: homearea.info's own hardship index (GUS Local Data Bank + Eurostat's census
+grid).** No published small-area index (looked for again 2026-12-10: GUS's poverty maps,
+"Mapy ubóstwa", stop at the powiat; EUROREG's local deprivation studies of 2015-16 are PDFs of
+the 2011 census; GUS's own census grid is population by sex and age only). Built as Estonia's:
+- *Per unit* (GUS, Bank Danych Lokalnych, level 6, keyed API): registered unemployed as a share
+  of people of working age, 2024 (variable 79214); census 2021 education of people aged 13 and
+  over, as shares of those whose education is known: higher (1671257) and primary or less
+  (1671263 + 1671264) of all (1671256) less not known (1671265); the gmina's share of its
+  residents' PIT per person, **2023** (149128: from 2024 a new financing law sets the shares and
+  small gminas jump, Perzów 2,315 to 4,384 zł), cut for the 66 cities with powiat rights to the
+  gmina's part (38.34 / 48.59: their budgets carry the powiat's share too). Warsaw's 18 districts
+  have their own unemployment and education; Kraków's and Łódź's delegatury have none in BDL (the
+  city's figures). Left out: social assistance (as much the gmina's policy as need), anything by
+  age, sex, nationality or disability.
+- *Area by area*: Eurostat's 2021 grid (1 km, `EMP / Y_1564`), shared among units by PRG's
+  address points; **in towns whose urban unit has at least 30,000 people aged 15 to 64, each
+  square cut to the unit is an area of its own** (Wrocław, Poznań and Gdańsk are one gmina each
+  in the statistics).
+- `overall` = the two halves averaged; ranked in tenths of people aged 15 to 64 (equal values
+  share a tenth). Indicators `employment` (grid), `education`, `income` (PIT).
+- *Areas:* GUGiK's register of boundaries (PRG), cadastral units (`jednostki ewidencyjne`, 3,227:
+  gminas, the town and rural parts of mixed gminas, Warsaw's districts, Kraków's and Łódź's
+  delegatury), TERYT codes matching BDL's units.
+- *Licences:* BDL free to reuse with the source named; Eurostat "© European Union", re-use with
+  the source and changes stated; PRG free for any use. **BDL's anonymous access was exhausted on
+  2026-12-10** (its variables list answered 429 to every anonymous client, the builder's too), so
+  a free key was registered with `ANDREW_SIGNUP_EMAIL` (`BDL_API_KEY` in `~/Projects/beveradb/.envrc`
+  and the builder's secrets; sent as `X-ClientId`).
+- *Numbers:* 15,036 areas written (units outside the bigger towns, 1 km squares in them); BDL level 6
+  gave unemployment for 3,899 units, education for 3,799, PIT for 2,477 gminas. Plausibility: Warsaw's
+  centre is all in the upper half (accepted, as Prague's).
+
+**Addresses: PRG address points** (GUGiK, `opendata.geoportal.gov.pl/prg/adresy/PunktyAdresowe/POLSKA.zip`,
+565 MB, Last-Modified 2026-12-10; "free for any use"). One shapefile, EPSG:2180, Deflate64 in the
+zip (`7z` on the builder), fields `NUMER_PORZ, KOD_POCZT, NAZWA_ULC, NAZWA_MSC, TERYT_GMI`.
+`NAZWA_ULC` is the bare name for an "ulica" ("Rodzinna") and keeps other kinds written out
+("Plac Wolności", "Aleja 3 Maja", "Osiedle Młodych"); a village without streets has none (the
+village is then the street). A number written as two ("10/12", a building on two plots) is filed
+under its first. Held out: Piotrków Trybunalski (1062011) and Konstantynów Łódzki (1008011),
+14,003 and 4,758 numbers in OSM (Overpass, 2026-12-10).
+8,592,574 numbered points read (all of the region's rows).
+
+**Postcodes:** `NN-NNN` before the town, from the register (each code at the middle of its
+points). 20,553 codes.
+
+**Timetables:** no national feed. Checked 2026-12-10 (each feed's trips on Tuesday 2026-12-15):
+- Rail: `mkuran.pl/gtfs/polish_trains.zip` (every operator, from PKP PLK; PKP PLK and Koleje
+  Mazowieckie public-sector terms), 7,598 trips; WKD (`wkd.zip`, CC0) ends 2026-12-12: read on its
+  last Tuesday (`same_weekday`).
+- Cities: Warsaw (`mkuran.pl/gtfs/warsaw.zip`: buses, trams, metro as frequencies, SKM; ZTM terms),
+  GZM/Katowice (`gzm.zip`, CC BY 4.0; the gtfs-proxies release has no weekday service after
+  12-04), Kraków (ZTP's three files, CC BY 4.0), **Łódź** (found: ZDiT's
+  `otwarte.miasto.lodz.pl/wp-content/uploads/2025/06/GTFS.zip`, current despite the path; no
+  licence named), **Wrocław** (its portal moved to `open-data.cui.wroclaw.pl` with a new address
+  per weekly file; ODT's mirror `data.odt.org.pl/gtfs/wroclaw-gtfs.zip`, CC0), Poznań (no licence
+  named), Gdańsk (CC BY), Gdynia (CC BY), Szczecin (CC0), Białystok, Lublin, Bydgoszcz, Radom,
+  Toruń, Elbląg, Ełk, Wejherowo, Gorzów (mkuran, CC0), Kielce and Rzeszów (city terms),
+  Częstochowa and Zielona Góra (ODT mirrors), Rybnik, Wałbrzych, Kalisz (kasznia.net, CC BY 4.0),
+  and Olsztyn, Opole, Tarnów, Płock, Legnica, Koszalin from zbiorkom.live's open copies (licence
+  not found: its pages need JavaScript). FlixBus's European file.
+- Rolling files (Poznań, Wrocław, Gdańsk two weeks ahead; Warsaw and rail to early January) are
+  downloaded again when a week old. Not found: Bielsko-Biała, Grudziądz; almost no regional buses
+  (PKS). SKM Warszawa is in both the rail and Warsaw files.
+- Build (2026-12-15): 535,681 connections (bus 413,938, tram 104,217, rail 14,235, metro 3,226,
+  coach 65), 48,658 stops, 29,265 trips; no feed at zero; Warsaw 124,075, GZM 66,756, Wrocław 39,270.
+
+**Roads:** Geofabrik's Poland extract (2.1 GB); profile `pl`: built-up 50, open roads 90,
+expressways 120 (`trunk` 110), motorways 140; `PL:urban`, `PL:rural`, `PL:expressway`,
+`PL:motorway`, `PL:living_street`, zones understood. Untuned.
+
+**Homes: Otodom on the map, and Otodom links that carry the drawn area.**
+- *On the map* (`listings/hah_listings/adapters/otodom.py`): Otodom's own search API
+  (`POST www.otodom.pl/api/query`, `unifiedSearchAds`, the query its map and list use) with the
+  cell as a GeoJSON polygon, newest first, price filters; the query is sent written out (the site
+  sends a hash) with `location.coordinates` added, so every advert has its point (`mapDetails.radius`
+  0 for most; 100 or 500 m marked approximate). Up to 2 pages of 72 flats and 1 of houses a
+  lookup; homes outside the cell dropped. Probe (central Warsaw, 2026-12-10): 145 to rent, 142 for
+  sale placed; a central Warsaw box held 966 rentals of about 25,700 nationally. Limits: 150
+  lookups a day, 4 s apart, 12 h cache, a Polish proxy as fallback. **Terms:** robots.txt
+  disallows `/api/query` (except `?crawl=true`); terms of service not read. Standing yes; flagged.
+  The map's pin call (`unifiedSearchMapPins`) clusters on a fixed grid: not used.
+- *Links* (`portals: ["otodom"]`, `engine/src/portals.ts`): `otodom.pl/pl/wyniki/<wynajem|sprzedaz>/<mieszkanie|dom>/cala-polska?geometry=<encoded polyline>`,
+  the same platform as Imovirtual: filtered on the server (a central Warsaw box: 966 rentals; a
+  301-point ring came back whole).
+- *Others tried:* OLX's API (`/api/v1/offers/?lat&lon&distance` 400 without a city id; points
+  blurred; robots.txt disallows `/api/`); Gratka and Morizon (`mapBounds`/`mapArea` in their
+  search, no coordinates seen); Nieruchomosci-online (a point per advert in its search page: a
+  possible fallback, not built).
+### Italy (`it`)
+
+The whole country as one region: the mainland, Sicily, Sardinia and the small islands, clipped to
+one ring of the country plus 15 km (`[6.39, 35.33, 18.71, 47.25]`; a hull, since the islands are
+many: the sea and Corsica in it hold no data; `pipeline/hah/regions/it.py`), built in the cloud
+(2026-12-10). San Marino and the Vatican are in Geofabrik's extract and so in the region, without
+neighbourhood figures. Research: `docs/research/2026-12-08-countries/it.md`; build report:
+`it-impl.md` beside it. Licences below were read on each publisher's own page.
+
+**The measure: homearea.info's own index of economic hardship per small area, from ISTAT's census
+of 2021.** Italy publishes no national small-area index (checked again 2026-12-10): IDISE 2023
+covers 161 communes, each scaled to its own mean ("comparable only within a commune"), and IFC
+and IVSM are per commune (IVSM from the 2011 census). So: ISTAT's "Basi territoriali e variabili
+censuarie" (`esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip`, 254.5
+MB, 20 regional workbooks, **CC BY 4.0** in ISTAT's description of the data): 503,909 populated
+census sections, counts. Three measures, **each indirectly standardised for age** (older Italians
+left school earlier; students and the retired aren't in work): the share with lower secondary
+schooling or less (`P86`+`P87`+`P88`), the share with a degree (`P90`) and the number in work aged
+15 to 64 (`P101`), each as observed over expected, the expected count from the area's six broad
+age bands times Italy's national rates per band (Eurostat's Labour Force Survey for 2021,
+`edat_lfse_03` and `lfsa_ergan`, read 2026-12-10; 75+ estimated, as the survey stops at 74),
+scaled together to the census's national totals (`NATIONAL_RATES`, `calibrated` in `zones/it.py`).
+Estimating the rates from the sections themselves failed three ways (free, bounded and
+shape-constrained least squares): their age structures are too alike, and too tied to what each
+area is like. Ratios are shrunk towards 1 by 10 expected
+people. The three are standardised and averaged with equal weights (`index.combine`) and ranked
+into tenths, 10 the least hardship. Indicators: `overall`, `education` (low schooling),
+`employment`. Left out: citizenship (`IT*`, `ST*`), household size (`PF*`), empty dwellings
+(`A3`: holiday homes). No protected characteristic is an ingredient (age is used only to
+standardise); no caution. **Income** is its own indicator: MEF's mean total income per taxpayer
+per commune, tax year 2024 (Dipartimento delle Finanze, `Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_2024.zip`,
+7,897 communes; CC BY 4.0 as dati.gov.it lists it; the page states no licence). The postcode-level
+file (41 cities) is not used: no postcode boundaries are open.
+
+**Areas.** Sections are tiny (median about 50 people), so they are merged into areas of at least
+1,500 residents (`MIN_POP`): a commune of fewer than 3,000 people is one area; in a larger one,
+within each of ISTAT's first-level sub-communal areas (`COM_ASC1`: Rome's municipi, Milan's
+municipi…), the sections are put in Hilbert-curve order through their centres and cut into runs
+of at least 1,500 people (a short last run joins the one before; empty sections go with their
+neighbours). **33,947 areas** from 756,376 section polygons (ISTAT's `R01_21.zip` … `R20_21.zip`,
+WGS 84 / UTM 32N, CC BY 4.0), dissolved with shapely on the builder (20 minutes). Names: the
+commune, and its sub-communal area where it has them ("Roma, Municipio I").
+
+**Validation** (`scripts/it_validate_index.py`, on the builder): 62 of the 161 IDISE communes could be joined (their IDISE areas are ISTAT's sub-communal areas; the others
+use areas the census file doesn't name). Spearman's rho between our score summed over each IDISE area and
+IDISE (turned so both rise with less hardship): **median 0.64**, above 0.5 in 40, below 0 in 3. Rome
+0.61 (146 areas), Milan 0.72, Naples 0.87, Turin 0.79, Palermo 0.92, Genoa 0.86, Bologna 0.48,
+Florence 0.26. IDISE has income, work intensity and housing in it, which ours can't. Against MEF's
+mean income per commune (our score summed per commune): **rho 0.73** over 7,890 communes.
+
+**Addresses: ANNCSU** (Archivio Nazionale dei Numeri Civici delle Strade Urbane, Agenzia delle
+Entrate and ISTAT; the national file `anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_ITA`,
+336.7 MB zip, a 2.2 GB CSV of 1 December 2026; **CC BY 4.0** as dati.gov.it lists it, the
+ANNCSU site states none). 27.4 million numbers, three quarters with coordinates; rows without
+coordinates, without a number (`snc`) or with number 0 are left out. The file has no commune
+name and no postcode: the commune's Italian name comes from ISTAT's list of communes
+(`Elenco-comuni-italiani.csv`, CC BY 4.0). Street names are in capitals without accents ("VIA SAN
+NICOLO'"): written in Italian title case with the accent put back ("Via San Nicolò"; `title_it`),
+and OpenStreetMap's spelling wins wherever it has the street. The number keeps its letter
+("12a", "12bis") and Florence's and Genoa's red numbers their "r" ("12r"). **20,440,757 addresses** kept (numbered, with coordinates)
+**Held out** for the search corpus: Verona (023091) and Bergamo (016024), two of the
+best-numbered cities in OpenStreetMap (`scripts/it_osm_address_coverage.py`, 2026-12-10: 97% and
+93% of ANNCSU's numbers found within 60 m in OSM; for comparison Milan 62%, Rome 13%, Naples 4%:
+OSM alone would not do).
+
+**Postcodes (CAP):** five digits before the town ("20121 Milano"). ANNCSU has none and Poste
+Italiane's are not open: each code at the median of OpenStreetMap's addresses that carry it
+(at least three; 2.7 million tagged), else GeoNames' point (CC BY 4.0). 4,849 codes in the build.
+
+**Language:** `language="it"` (LANGUAGES in `app/src/geocode.ts`, `tidyItalian`; LANGUAGE_GENERIC
+in `find.py`; LANGUAGE_NAME_STOP in `geocode.py`): the number after the street, the kinds of
+street first (via, viale, piazza, corso, vicolo, largo, lungotevere, Venice's calle, campo and
+fondamenta, località, frazione…), short forms written out ("V.le", "P.zza", "C.so", "L.go"),
+"n."/"civico"/"snc" dropped, "Via Roma, 12" read as "Via Roma 12", a red number ("12 rosso",
+"12/r") as "12r", the stair and flat after the number left out ("scala B", "int. 4"), and the
+province's two letters after the town dropped ("20121 Milano MI", "Rho (MI)"). Places show their
+province (OSM level 6).
+
+**Timetables:** no national feed is open (the national access point, `cciss.it/nap`, needs a
+login). Read (`feeds()` in `regions/it.py`) on **Tuesday 2026-12-15** (pinned: Palermo's file
+ends on 2026-12-31; after the timetable change of 13 December):
+- **The Mobility Database's Italian feeds** (its mirrors, keyless): Trenitalia's national file
+  (built by BusOne from the NAP's NeTEx), Italo, Trenord, ATM Milano, Roma Servizi per la
+  Mobilità (ATAC and the others), GTT Torino, ANM Napoli, AMT Genova, Cotral, Autolinee Toscane
+  (the whole region), GEST (Florence's trams), Tuscany's regional trains, ACTV, STA (South
+  Tyrol), Trentino Trasporti, TPL FVG, START Romagna, SETA, TEP, AMTAB (Bari), CTM (Cagliari),
+  ARST, EAV and more. Left out as duplicates (`SKIP_IDS`): Trenitalia's regional pieces, a second
+  Italo, ACTV, GTT and Trentino, Autolinee Toscane's networks one by one; and Catania's metro
+  (its file ended in February 2025).
+- **BusOne's own files** (`proxy.busone.app/<slug>/gtfs.zip`) for networks the Mobility Database
+  lacks: TPER (Bologna), AMTS (Catania), ATV (Verona), Brescia, ATM Messina, ASF (Como),
+  Autoguidovie, Arriva, Valle d'Aosta, Dolomiti Bus, CO.S.MO., ATAF Foggia, Contram, Giachino,
+  GrandaBus. **Terms** (its page and `X-BusOne-Terms` header, read 2026-12-10): free for
+  individuals and non-profits, other organisations need written permission; credit "BusOne
+  (https://busone.app) e fonte originale"; redistribution and derivatives allowed. It asks
+  clients to identify themselves (`X-BusOne-Client`, `X-BusOne-Use`): the build sends
+  "homearea.info" and **`personal`** (session's call: Andrew's free, non-commercial site; check).
+- **AMAT Palermo** from the city's open data (`opendata.comune.palermo.it/…/amat_gtfs.zip`, to
+  2026-12-31; the Mobility Database lists it inactive).
+- FlixBus's Italian feed as coaches.
+
+**980,949 connections** on Thursday 2026-12-10, 07:00-09:00 (run `20261211-033405-59e2`): bus
+919,447, tram 24,066, metro 17,440, rail 17,300, ferry 1,644, coach 229; 150,970 stops, 55,300
+trips. Biggest: Autolinee Toscane 123,666, Rome 120,683, ATM Milano 62,400 (metro 9,851, tram
+13,418), TPER Bologna 44,378, STA 43,350, Cotral 41,867, TPL FVG 41,006, GTT 28,839, AMT Genova
+26,829, ANM Napoli 21,266, AMAT Palermo 18,622, Trenitalia 10,439 (rail 9,695), Trenord 3,984.
+At zero: Valle d'Aosta's buses (no weekday service inside its dates). Not read on the day itself:
+CTM Cagliari (its file starts 2026-12-11: read on Thursday 2026-12-17). EAV's trains 321 (its
+buses' timetable ended 2025-10-31). FlixBus 229.
+
+**Roads:** Geofabrik's Italy extract (2.3 GB); profile `it`: 50 in town, 90 outside, main dual
+carriageways (mostly `trunk`) 110, autostrade 130; `IT:urban`, `IT:rural`, `IT:trunk`,
+`IT:motorway`, `IT:zone30` understood. Untuned. ZTL (limited-traffic zones) count only where
+tagged as access restrictions.
+
+**Homes: Subito on the map, Idealista's drawn area in links.**
+- *On the map* (`listings/hah_listings/adapters/subito.py`): Subito's own search by point and
+  radius (`/annunci-locali/<affitto|vendita>/<appartamenti|ville-singole-e-a-schiera>/?rad=&lat=&lon=`,
+  the site's "vicino a un punto"): the circle round the cell's middle that reaches its corners,
+  newest first, read from the page's `__NEXT_DATA__`, cut to the ring by each advert's pin.
+  Probe (central Milan, 3 km, 2026-12-10, from the Mac, direct, all 200): 885 flats to rent in
+  the circle, 21 of the first 30 with a pin, 14 inside the box; 870 flats for sale, 29 of 30 with
+  a pin, 11 inside; 11 houses for sale, 9 with a pin; no houses to rent. Round the Duomo at 2 km:
+  432 flats to rent, every pin within 2.00 km. About a third of adverts (mostly private
+  landlords) have no pin and are left out. Photos on `images.sbito.it` (in the CSP). **Terms:**
+  Subito's `robots.txt` (read 2026-12-10) forbids automated access in its preamble, allows `/`,
+  and disallows paging (`o=`), `/hades/`, `/li?`, `/vi/` and `/utente/`: so only page one of each
+  search is fetched, and no filter parameters are sent. The JSON API behind it
+  (`hades.subito.it/v1/search/items`, keyless, 100 a request) answered but its robots.txt is
+  `Disallow: /`: not used (it would triple the homes per lookup; Andrew's call). Under Andrew's
+  standing yes on blocks (2026-12-08): 150 lookups a day, 2 requests each, 4 s apart, 12 h cache,
+  an Italian proxy as fallback.
+- *Links that carry the area* (`portals: ["idealista"]`, `idealistaUrl` in `engine/src/portals.ts`):
+  Idealista's `/aree/affitto-case/` and `/aree/vendita-case/` with `shape=((<polyline>))`,
+  latitude first, ring closed. Fetched through Firecrawl on 2026-12-10: a 2 × 1 km box in central
+  Milan gave "607 case in affitto nella tua zona disegnata", every address on the page inside it;
+  a 251-point ring gave "2.327 case in vendita nella tua zona disegnata" and came back whole.
+  Immobiliare.it's `vrt=lat,lng;…` could not be checked: DataDome refused an Italian proxy (403)
+  and Firecrawl timed out twice. Casa.it refused (DataDome).
+- *Rough links* (`home_links`, shape `circle`): Subito's radius search for flats to rent, flats
+  for sale and houses for sale (`rad` in metres, rounded up to 1, 2, 3, 5, 10, 20 or 50 km; 2 and
+  3 km fetched for real).
+
 ### Portugal (`pt`)
 
 The mainland as one region, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88,
@@ -4171,6 +4408,97 @@ other half of the green minibuses, residents' buses, cross-boundary coaches.
   by its own district ids; Squarefoot, Spacious and House730 refused plain requests (research).
   No radius or box link either.
 
+### Singapore (`sg`)
+
+The whole country as one region, clipped to Singapore's subzones widened by about 400 m (the
+middle of the Johor Strait at the Causeway: Johor Bahru stays out; `[103.598, 1.203, 104.095,
+1.478]`; `pipeline/hah/regions/sg.py`), built in the cloud (2026-12-10). Research:
+`docs/research/2026-12-08-countries/sg.md`; the build: `sg-impl.md` beside it. Everything from
+data.gov.sg is under the **Singapore Open Data Licence 1.0** (read: commercial use, redistribution
+and derivatives allowed; name the source, link the licence, imply no endorsement), fetched through
+its poll-download API (`hah/datagov_sg.py`: a signed S3 link per request, HTTP 201 as often as
+200, about three calls in ten seconds without a key).
+
+**The measure: our own "Type of home" score per URA subzone** (no published small-area index:
+the research's search stands). From the General Household Survey 2025's residents by subzone and
+type of dwelling (`d_59f9cd511cc4ba054f4007f9c3bbe405`): each resident's home is a rung (1- and
+2-room HDB 1, 3-room 2, 4-room 3, 5-room and executive 4, condominium and other flats 5, landed 6;
+"Others" left out), a subzone's score is the mean rung, ranked into tenths over the **217
+subzones with 500 or more residents** (236 have any). Validated against GHS 2025 planning-area
+figures: Spearman **0.74** with the share of working households earning S$15,000 a month or more
+(29 areas), 0.46 with the share of graduates. Adding floor area (`d_10013e9a…`) made it worse
+(0.64): left out. Not used: the subzone tables by ethnic group and by age and sex (protected).
+Words: "Type of home", from "Smaller public flats" to "Private and landed homes", with the
+income levels' words; the help text says it is not income and not an official index.
+**Boundaries:** URA Master Plan 2019 subzones, no sea (`d_8594ae9ff96d0c708bc2af633048edfb`, 332
+polygons, WGS84), joined by name (all match).
+
+**Addresses: OneMap's buildings as of 2020** (the community copy
+`github.com/xkjyeah/singapore-postal-codes`, `buildings.json`, 141,726 records gathered 2017-2020;
+the copy says OneMap's Open Data Licence and has none of its own: used under Andrew's
+include-all rule, credited to SLA's OneMap) plus **HDB's blocks built since**
+(`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks with postal codes; 498 codes not in the copy;
+297 added, their street from the other blocks with HDB's street code, else GeoNames). Every
+address is block (or house) number and street, its planning area as the town. **The register's
+building and estate names** are named things in search (15,329: a name on three buildings or
+more, or ending "Estate" or "Conservation Area", is an Estate at their middle; otherwise a
+Building with its address). Held out for the answer key: Clementi and Serangoon planning areas
+(15,231 points). OneMap's own API needs a token from an account whose sign-up has a reCAPTCHA:
+not done.
+
+**Postal codes:** six digits, one per building (`PostcodeFormat(r"\d{6}", shard 2)`, "Postal
+code", areas by the first two digits, "Postal sector"): the register's, HDB's blocks, then
+GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **122,098 codes**. Typed as "560123",
+"Singapore 560123" or "S(560123)" (`tidySingapore` in `app/src/geocode.ts`).
+
+**Language (`language: "sg"`):** English, the number first. "Blk"/"Block" before the number and
+the unit ("#05-67") are dropped; short street words are spelled out (Bt, Jln, Lor, Upp, Ctrl,
+Nth, Sth, Kg, Tg, Hts, Pk, C'wealth, Ind; Ave, St, Rd, Dr, Cres were already); Malay kinds of
+street that come first (Jalan, Lorong, Lengkok, Persiaran, Taman) are never the word a street is
+filed under (`LANGUAGE_GENERIC["sg"]`). OSM's `name` is English (no `english_names`).
+
+**Timetables: homearea.info's own estimate** (`hah/regions/sg_transit.py`): no official GTFS.
+**LTA DataMall's AccountKey could not be had** (its sign-up form, `request-for-api.html`, has a
+picture captcha: a human step). So: **buses** from **busrouter.sg** (`data.busrouter.sg/v1/
+{stops,services,firstlast}.min.json`, MIT, rebuilt from LTA's data; 5,210 stops, 605 services
+with their stops in order, first and last bus at each stop), **headways** from the 2021 RushOwl
+feed (`mdb-1076`, no licence stated: peak and off-peak bands per service and direction; 148 of
+765 service directions are new since 2021 and run every 12 minutes), **times between stops
+estimated** at 0.29 s a metre as the crow flies (the 2021 feed's own rate; at least 30 s);
+**MRT and LRT** from OpenStreetMap's route relations (stations in order; Thomson-East Coast to
+Bayshore, Punggol Coast and Circle Line stage 6 as OSM has them; the Jurong Region Line, tagged
+`construction`, and stations tagged under construction left out; the airport's Skytrain left
+out), run times **estimated** (50 s a stop plus 0.052 s a metre: East-West end to end about 70
+minutes, North East 31, Thomson-East Coast 52), headways from the 2021 feed per line (Sentosa
+Express every 5 minutes, estimated). One weekday service, 2026-01-01 to 2027-12-31: no pinned
+date. **280,775 connections** on 2027-01-12 (bus 266,312, MRT and LRT 14,463). From Raffles
+Place, transit 30 reaches 110.7 km² against 12.3 walking (`hah plausible`). Cached as
+`transit/sg/sg-network-v1.zip`: bump the version when the module changes.
+
+**Roads:** Geofabrik's `asia/malaysia-singapore-brunei` extract, clipped; profile `sg`: 50
+wherever unsigned, expressways 90, trunk 70, residential 40; `maxspeed` is numeric. Untuned.
+
+**Homes: 99.co on the map, and 99.co links round the area.**
+- *On the map* (`listings/hah_listings/adapters/ninetynine.py`): the search API 99.co's website
+  calls (`GET www.99.co/api/v11/web/search/listings`) with `query_type=user_location`,
+  `query_coords` and `radius_max` (metres): the homes within the radius, nearest first, each
+  with its building's point, price (S$, rents a month), beds, baths, floor area, HDB/condo/landed,
+  year built, listed date, photo (pic2.99.co, in the CSP). Found in its scripts on 2026-12-10: a
+  `map_bounds` box alone, or a point with any other query type, is ignored (all 23,208 rentals
+  come back). The cell's middle and the radius to its farthest corner are sent (at most 4 km);
+  homes are cut to the area; rooms in shared flats are tagged `roomShare`. Up to two pages of
+  50, 4 s apart, **150 lookups a day**, 12 h cache. **Its pages sit behind Cloudflare, its API
+  not:** direct (browser fingerprint) answered from the US and through a Singapore proxy; the
+  transports are direct, ProxyEmpire (SG), Firecrawl. Probed with 6 requests (4 through
+  Firecrawl). **Terms:** not read (the site's pages refuse plain fetches).
+- *Links* (`home_links`, shape `circle`): the same search on 99.co's site
+  (`/singapore/rent|sale?query_coords=…&query_type=user_location&query_limit=radius&radius_max=…`),
+  the radius rounded up to 1-4 km. Checked through Firecrawl: Ang Mo Kio's rent link showed "322
+  properties for rent near my location", the API's count. No portal carries a drawn shape.
+- *Tried:* PropertyGuru (Cloudflare challenge, every route), HDB's Flat Portal API
+  (`api.homes.hdb.gov.sg`, 403 with its own Origin and Referer; behind a queue page), PropNex
+  (answers, but no box or coordinates in its lists): not built.
+
 ### Mexico (`mx`)
 
 The whole country as one region, clipped to a ring of the country plus 15 km (`[-118.55, 14.38,
@@ -4289,6 +4617,134 @@ number; INEGI's spelled-out days are written in figures by the converter), and M
 - Photos: Inmuebles24's from `img10.naventcdn.com/avisos/`, Casas y Terrenos' from its S3 buckets and
   `cdn.casasyterrenos.com` (in the CSP); photos on agents' own hosts are dropped.
 
+### Chile (`cl`)
+
+Continental Chile with Chiloé and the southern islands as one region, clipped to a ring of the
+country plus 15 km (`[-76.12, -56.28, -65.82, -17.15]`; `pipeline/hah/regions/cl.py`), built in the
+cloud (2026-12-10). Easter Island and Juan Fernández are out. The default view opens on Santiago
+(the country is 4,300 km long). Research: `docs/research/2026-12-08-countries/cl.md`; build
+report: `cl-impl.md` beside it.
+
+**The measure: homearea.info's own index of education and work per urban census zone**
+(`pipeline/hah/zones/cl.py`), from INE's Censo de Población y Vivienda 2024. **The published
+small-area index was checked first and is out of date:** the Observatorio de Ciudades UC's ISMT
+(keyless ArcGIS, `services9.arcgis.com/kKJR3Qt68ohAWuet/…/ISMT_2022_actualizado/FeatureServer/20`,
+4,846 zones; CC BY-NC 4.0) is the 2017 census on 2017's zones, which don't match 2024's; no 2024
+edition by 2026-12-10 (the Observatorio's services, the `ismtchile` package's site, a web search).
+The Ministry of Social Development's Índice de Prioridad Social is per commune, Santiago region
+only. So, as Portugal beside a 2011 index, our own from the fresh census:
+- *Table:* `storage.googleapis.com/bktdescargascenso2024/Datos_agregados/Base_zona_localidad_CPV24.zip`
+  (2.9 MB; `;`-separated, decimal comma, suppressed cells `*`): 15,006 rows, 5,161 urban zones
+  (`AREA_C` 1, 16.0 million people), 9,845 rural localities (median 106 people: left unshaded) and
+  each commune's "contenedor comunal" (`COD_ZONA` 999: people the census couldn't place; no
+  boundary, left out). Zones under 100 people aren't ranked: **4,835 ranked zones**.
+- *Index:* mean years of schooling of adults (`prom_escolaridad18`), the share of workers who are
+  managers, professionals or technicians (ISCO 1–3 of 1–9; the armed forces, 0, in neither: the
+  usual stand-in for income, which the census doesn't ask) and unemployment
+  (`n_desocupado / (n_ocupado + n_desocupado)`), standardised, equal weights, tenths (10 the
+  least hardship; hardship wording). Beside it: `education` (schooling) and `employment`
+  (unemployment) from one measure each, and `housing` (overcrowded homes, homes beyond repair,
+  households living in another's home: the ISMT's own housing ingredients, on 2024 figures).
+  Left out: indigenous peoples, migrants and nationality, religion, disability, age, sex, marital
+  status and household make-up. No caution needed. Schooling and skilled work correlate 0.93
+  (Spearman), schooling and employment 0.66; the index and housing 0.52.
+- *Check against the ISMT (2017):* per commune (mean of zones, 316 communes in both), Spearman
+  0.72. Lowest communes: Curanilahue, Lota, Cartagena, La Pintana, Lo Espejo, Coronel; highest:
+  Vitacura, Providencia, Las Condes, Ñuñoa, La Reina, Lo Barnechea.
+- *Boundaries:* INE's Cartografía Censo 2024, national GeoPackage
+  (`…/Cartografia/GPKG/Cartografia_censo2024_Pais.zip`, 765 MB), layer `Zonal_CPV24` (SIRGAS 2000,
+  EPSG:4674), `ID_ZONA` (a number) joined to the table's (Santiago's region: 1,865 polygons, 1,863
+  rows). Each zone is named after the nearest OSM neighbourhood or suburb within 1.5 km and its
+  commune ("Bellavista, Providencia"), else the commune.
+- *Licence* (`ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos`, read in research): **CC
+  BY-SA 4.0**: what we derive (the index, the zone tiles) is offered under the same licence.
+
+**Addresses: INE's census addresses via OpenAddresses** (the research found no register: there is
+one). OpenAddresses' `cl/countrywide` (INE's geocoded addresses preserved by digital-guard,
+`preserv-CL` `_pk0004.02`; "Chile government transparency law", attribution to INE, no
+share-alike), job 942462 of 2026-10-23, served without a login at
+`v2.openaddresses.io/batch-prod/job/942462/source.geojson.gz` (116 MB): 4,219,988 rows with
+commune and region, no postcode. `scripts/make_cl_addresses_csv.py` (run by the build when the CSV
+is missing) keeps 3,650,239: a door number (leading zeros dropped; "SN" left out: 167,624), a
+street INE could name ("SIN NOMBRE" and bare numbers like "6", Calle or Pasaje unknown, left out:
+92,662), one row per number per street per commune (309,463 repeats: flats). INE writes most
+streets without their kind and many without accents ("IRARRAZAVAL"): at build time each takes the
+spelling of the OSM street nearby with the same name less its kind and accents ("Avenida
+Irarrázaval"; `osm_spelling` in `regions/cl.py`), so a street is one entry spelled as people write
+it. OpenStreetMap numbers about half of INE's doors in Santiago's richer communes and far fewer
+elsewhere (Overpass, 2026-12-10: Vitacura 55%, Ñuñoa 51%, Las Condes 45%, Santiago 35%, Puerto
+Montt 20%, Valdivia 11%, Concepción 8%): **Vitacura and Ñuñoa are held out** for the answer key.
+Overture's addresses for Chile were not checked (INE's file is the government's own).
+
+**Postcodes: none** (session). Correos de Chile's seven-digit codes are almost never written; the
+only open list (GeoNames' `CL.zip`, CC BY 4.0) has 346 codes, one per commune. `hah validate`
+allows a region without postcodes (Hong Kong's precedent).
+
+**Timetables:**
+- *Santiago:* DTPM's GTFS (Red buses, Metro, EFE's Tren Nos and Rancagua services, the airport
+  bus), keyless, its current file read from `www.dtpm.cl/index.php/noticias/gtfs-vigente` at build
+  time (`GTFS_20261114_v2.zip`, 12.8 MB, valid to 2026-12-31; the name changes with each service
+  plan, about every two months). Licence not stated. **Day pinned to Tuesday 2026-12-15**
+  (`TRANSIT_DATE`; 8 December is a holiday).
+- *The regions' city buses:* the División de Transporte Público Regional (Ministerio de
+  Transportes) publishes GTFS for 19 systems on `dtpr.gob.cl` (keyless; licence not stated): Gran
+  Valparaíso (139 routes), Gran Concepción (102), Temuco (34), Antofagasta, Iquique–Alto Hospicio,
+  Calama, Tocopilla, Puerto Montt, Osorno, Valdivia, Villarrica, Castro, Quellón, Punta Arenas,
+  Buin–Paine, Tomé, Linares, Quintero–Puchuncaví and Chillán (2022). One agency each, three weekly
+  services, every trip timed. **Their calendars end on 2025-12-31** (the site was rebuilt on
+  2025-12-08 and the files not refreshed): each is read on the same weekday inside its own dates
+  (`Feed.same_weekday`). The URLs change with each upload: the current ones are the files attached
+  to the site's "GTFS" pages (`dtpr.gob.cl/wp-json/wp/v2/pe?search=gtfs`, then
+  `/wp-json/wp/v2/media?parent=<id>`).
+- *Coaches:* FlixBus's Chilean feed, `gtfs.gis.flix.tech/gtfs_generic_chile.zip` (568 kB; 26 routes,
+  Iquique to Puerto Montt; `gtfs_generic_cl` answers 403), times in UTC.
+- *Not used:* the Red Regional app's backend (`phone.dtpr.transapp.cl`, keyless, current, 23
+  cities including Rancagua, Talca, La Serena–Coquimbo, Arica, Copiapó, Ovalle and Metro
+  Valparaíso's trains): unofficial, worked out from the app by a third party, and its files have
+  stops, routes and service hours but no trip times (a timetable would have to assume frequencies):
+  **for Andrew to decide**. The Mobility Database's and datos.gob.cl's 2016 files (Temuco, Coquimbo,
+  Rancagua, Talca) answer 404. **Missing:** Rancagua, Talca, La Serena–Coquimbo, Arica, Copiapó,
+  Ovalle, and every EFE regional train (Metro Valparaíso, Biotrén, Corto Laja, Santiago–Chillán):
+  no GTFS anywhere (a student's Biotrén file on GitHub has no licence and a broken time zone).
+
+**Roads:** Geofabrik's Chile extract (353 MB), profile `cl` (session; Ley de Tránsito): autopistas
+120, trunk 100, open roads 100, built-up 50, primaries 70 and secondaries 60 (most are city
+avenues), residential 40; `CL:urban`, `CL:rural`, `CL:motorway`, `CL:trunk` understood. Untuned.
+Admin levels 2 (Chile, home), 4 (regions, shown after a place), 6 (provinces), 8 (communes).
+
+**Search:** language `es` with Chile's forms (`tidySpanish`, `app/src/geocode.ts`): "Pje."/"Psje."
+(Pasaje), "Av."/"Avda.", "Gral.", "Pdte.", "Libertador B. O'Higgins", a flat or office after the
+number ("Depto. 502", "Dpto 21", "Of. 301", "Block 3 Depto 21") left out, and a region as the last
+part ("…, Santiago, Región Metropolitana", "RM", "V Región", "Región del Biobío") left out.
+
+**Homes: Goplaceit on the map, then Portal Inmobiliario; Portal Inmobiliario box links.**
+- *On the map* (`listings/hah_listings/adapters/goplaceit.py`): Goplaceit's website map list (GET,
+  the cell's box), every home with its own point, flats and houses together, up to 500 a request,
+  2 pages; plain requests (a Chilean ProxyEmpire IP as fallback); 150 lookups a day, 4 s apart,
+  12 h cache. Probe (2026-12-10, 5 requests): a Providencia box, 117 to rent and 461 flats for sale,
+  all inside it. Prices come in US dollars at Goplaceit's fixed rate (947.8 pesos, inferred: 67 of
+  112 prices land on round pesos at it) and are turned back to pesos to the nearest thousand. No
+  address or title; small photos. Its robots.txt disallows the website's map and listing pages,
+  not the API host.
+- *Then* (`adapters/portalinmobiliario.py`): Portal Inmobiliario's map view of the box (Mercado
+  Libre's; a 1.4 MB page of 100 homes with titles, photos and points; UF prices turned into pesos at
+  the page's rate), one page of flats and one of houses, **only through a Chilean residential IP**
+  and often stopped by Mercado Libre's captcha wall anyway (the probe: one page through, the next
+  try from another Chilean IP walled; Firecrawl walled): 40 lookups a day. Mercado Libre's terms
+  forbid automated access; the wall is an active block (Andrew's standing yes, strict limits).
+- *Links*: no Chilean portal takes a drawn area in a link. **Portal Inmobiliario's map view by box**
+  (`portalinmobiliario.com/<arriendo|venta>/<departamento|casa>/_DisplayType_M_item*location_lat:S*N,lon:W*E`,
+  Mercado Libre's scheme): checked through the proxy, the Providencia box answered "100 de 417
+  inmuebles en esta área", every one inside it (only `arriendo/departamento` was fetched; a person's
+  own browser passes the wall). TocToc builds a `viewboard=W,S,E,N` link in its code, but the page
+  still showed the whole commune: not used.
+- Tried and not built: TocToc (its search API answers 403 `recaptcha_required`; its commune pages
+  carry points but take no box), iCasas (no coordinates in its lists; its map endpoint is disallowed
+  in robots.txt), inmuebles.mercadolibre.cl (a proof-of-work bot check). Yapo (Cloudflare 403),
+  Económicos (no coordinates) and Houm not retried. Mercado Libre's API needs a token (403 keyless).
+- Photos: Goplaceit's from `goplaceit.s3.amazonaws.com` and `gpi-resized-img.s3.amazonaws.com`,
+  Portal Inmobiliario's from `http2.mlstatic.com` (in the CSP).
+
 ### Estonia (`ee`)
 
 The whole country as one region, clipped to a ring of the country plus 15 km (`[21.55, 57.36,
@@ -4372,7 +4828,13 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
   `polygons`/`hulknurk` and `bounds` parameters; kv.ee's map takes `lat`, `lng`, `distance` (a
   circle) and a `poly` hash. Neither could be confirmed to show the area, so no links ship.
 
-### Brazil (`br`)
+## Researched on 2026-12-08, not yet shipped
+
+**The queue of countries to add next is the "At a glance" table below** (kept current: a
+country leaves it when it ships). A new session asked for "more countries" starts there: pick the
+easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
+Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile, Poland and Brazil (2026-12-10); Italy and Singapore (2026-12-11). Their notes below are kept as history.
 
 The whole country as one region (Andrew: whole countries, as Canada; not the research's five IBGE
 regions), clipped to a ring of the country plus 15 km (`[-74.72, -34.48, -34.05, 6.01]`;
@@ -4489,12 +4951,6 @@ secondary 60 (town arterials as often as rural highways). `BR:urban`, `BR:rural`
   (answers through the proxy but ignores the area; no coordinates), VivaReal's API (the same adverts
   as ZAP's), QuintoAndar's links (a place name only). Imovelweb not tried.
 
-## Researched on 2026-12-08, not yet shipped
-
-**The queue of countries to add next is the "At a glance" table below** (kept current: a
-country leaves it when it ships). A new session asked for "more countries" starts there: pick the
-easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
-Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
 #98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Brazil (2026-12-10). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
@@ -4604,6 +5060,8 @@ decision**); Squarefoot, Spacious and House730 refused. No hard blocker.
 
 #### Italy (`it`)
 
+*Shipped (see "Italy (`it`)" above); kept as the research record.*
+
 **Medium to hard.** **Measure: no national small-area index and no small-area income.** Our own
 from ISTAT's 2021 census sections would have two domains only (education, employment), and the
 **503,909 populated sections are tiny** (median 52 people in Liguria): they must be merged to
@@ -4700,6 +5158,9 @@ unless Otodom's map call is worked out in a browser.**
 
 #### Singapore (`sg`)
 
+*Shipped (see above); kept as the research record. Timetables were estimated from busrouter.sg,
+OSM and the 2021 feed; 99.co's API answered where its pages refuse.*
+
 No overall grade in the report. **Measure:** no index; income and education are published only
 for planning areas (55). Our own "housing affluence" score per subzone (332; 223 with 500
 residents or more; median 9,260 people) from dwelling type: in a trial it agreed with
@@ -4751,6 +5212,10 @@ link. **The owner decides whether to try ZAP and VivaReal through Firecrawl for 
 
 #### Chile (`cl`)
 
+*Shipped (see above); kept as the research record. The register it says is missing exists (INE's
+census addresses via OpenAddresses), the regions publish city bus timetables (DTPR), and Goplaceit
+answers plain requests with points.*
+
 **Medium** (researched last and least). **Measure:** our own index per census zone from the
 2024 census (5,161 urban zones, median 2,936 people): schooling, occupation and housing. No
 income (the census doesn't ask). The licence is CC BY-SA 4.0: what we derive is share-alike
@@ -4767,10 +5232,10 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
-| Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
-| Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
-| Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
-| Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
+
+Empty since 2026-12-11: every country researched on 2026-12-08 has shipped (the last, Italy,
+Poland, Singapore, Brazil and Chile, on 2026-12-10/11). The next countries need research first:
+`docs/roadmap/05-new-regions.md`, "Europe (not researched yet)", and the rest of the world.
 
 ---
 
@@ -5215,8 +5680,12 @@ What each region has today:
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
 | ch | **Flatfox's public API** (documented, keyless): pins in the drawn area's box, then details (listings, `adapters/flatfox.py`, 2026-12-09); mostly rentals, thin for sale | not needed; Homegate, ImmoScout24.ch, Newhome and Comparis refused plain fetches (2026-12-08) | none that carry a shape | the fallback if Flatfox is down, with **Flatfox** box links to rent and for sale (checked headless, 2026-12-09) |
 | at | none found | **willhaben's own search pages**, nearest first from the cell's middle (`sort=2&lat&lon`; listings `willhaben`, 2026-12-09): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; an Austrian proxy as fallback. Its robots.txt forbids automated access (Andrew's standing yes; flagged). ImmoScout24.at, derStandard and immowelt.at answered plain fetches in research (not built) | none: no Austrian portal link carries a drawn area or a box | the fallback if the service fails, with **willhaben** links nearest the area's middle first (flats to rent, flats for sale, houses for sale) |
+| pl | none found | **Otodom's own search API** (`unifiedSearchAds` with the cell as a polygon and each advert's point; listings `otodom`, 2026-12-10): rent and buy, flats then houses, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Polish proxy as fallback. robots.txt disallows `/api/query` (standing yes; flagged). OLX, Gratka, Morizon tried; Nieruchomosci-online a possible fallback | **Otodom** (`?geometry=` encoded polyline, as Imovirtual) | the fallback if the service fails, with the Otodom area links |
+| it | none open to us: Immobiliare.it's and Idealista's APIs are partner-only (not applied for) | **Subito's own search pages** by point and radius (`/annunci-locali/…/?rad=&lat=&lon=`; listings `subito`, 2026-12-10): rent and buy, flats then houses, the first page of 30 each (robots.txt disallows paging), at most 2 requests a lookup, 4 s apart, 150 lookups a day, cut to the ring by each advert's pin; adverts without a pin (about a third) left out; an Italian proxy as fallback. Its JSON API (`hades.subito.it`) answered but its robots.txt disallows everything: not used. Immobiliare.it (DataDome: 403 direct and through an Italian proxy; Firecrawl timed out), Idealista.it (403 direct) and Casa.it (403, DataDome) refused plain fetches | **Idealista** (`/aree/…-case/?shape=((…))`, encoded polyline, latitude first, closed; checked through Firecrawl 2026-12-10). Immobiliare's `vrt=` unverified (blocked) | the fallback if the service fails, with **Subito** point-and-radius links (flats to rent, flats for sale, houses for sale) |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
 | hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
 | br | none: Mercado Livre's API is closed to keyless use | **QuintoAndar's own box search** (`POST apigw.prod.quintoandar.com.br/house-listing-search/v2/search/list`, keyless, direct; rent and sale, two pages of 100; 150 lookups a day, 4 s apart; 2026-12-10), then **ZAP Imóveis' glue API** with a viewport, **only through a Brazilian residential IP** (Cloudflare refuses others; 100 a day; asked when QuintoAndar refuses). OLX ignores the area; VivaReal's API repeats ZAP's adverts | none: no Brazilian portal takes a drawn area in a link | the fallback if the service fails, with **ZAP Imóveis** (rent, sale) and **VivaReal** (rent) map views by box (`viewport`; 30 of 30 inside, 2026-12-10) |
+| cl | none open: Mercado Libre's API (Portal Inmobiliario's owner) needs a token (403 keyless) | **Goplaceit's map list** by the cell's box (direct, each home's own point; 150 lookups a day, 4 s apart; 2026-12-10), then **Portal Inmobiliario's map view** of the box through a Chilean residential IP (often walled by Mercado Libre's captcha; 40 a day; Andrew's standing yes on blocks). TocToc (reCAPTCHA), iCasas (no coordinates) not built | none: no Chilean portal takes a drawn area in a link (TocToc's `viewboard` didn't apply) | the fallback if the service fails, with **Portal Inmobiliario** map links by box (flats to rent, flats for sale, houses for sale; Providencia box: 417 flats to rent, 2026-12-10) |
 | ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |
+| sg | none found: HDB's flat portal API refused (403); URA's and LTA's APIs are past deals or need keys | **99.co's search API** (`api/v11/web/search/listings`, `query_type=user_location`, a point and radius round the cell, nearest first; listings `ninetynine`, 2026-12-10): rent and buy, two pages of 50, 4 s apart, 150 lookups a day; its pages are behind Cloudflare, its API answers direct (ProxyEmpire SG, Firecrawl as fallbacks). PropertyGuru refused every route | none carry a drawn shape | **99.co** links round the area's middle (rent, sale; radius 1-4 km), checked 2026-12-10 |

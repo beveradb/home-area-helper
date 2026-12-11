@@ -1924,6 +1924,51 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
 
+## Poland (`pl`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[13.83, 48.79, 24.43, 55.05]`;
+`pipeline/hah/regions/pl.py`). Kilometres. Built on `hah cloud` (large builders, one step a run),
+2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Poland (`pl`)"; the build report:
+`docs/research/2026-12-08-countries/pl-impl.md`.
+
+- **Zones:** PRG's cadastral units (gminas, the town and rural parts of mixed gminas, Warsaw's
+  districts, Kraków's and Łódź's delegatury), the bigger towns as 1 km squares cut to the unit.
+  Indicators `overall` (homearea.info's own hardship index: half the area's employment rate on
+  Eurostat's 2021 grid, half its unit's registered unemployment, census education and PIT per
+  head from GUS's Local Data Bank), `employment`, `education`, `income`, in tenths of people
+  aged 15 to 64 (10 the least hardship). No caution.
+- **Roads, places, walkability:** Geofabrik `europe/poland`, speed profile `pl` (50 in town, 90
+  outside, 120 on expressways, 140 on motorways; untuned). Admin levels 2, 4, 6 and 7: the
+  voivodeship is shown after a place. Language `pl`: the kind of street first and often short
+  ("ul.", "al.", "pl.", "os."), the number after, a flat after "/" or "m." left out.
+- **Addresses:** PRG's address points (GUGiK), projected from EPSG:2180 on the builder
+  (`pl/pl-addresses.csv`). Held out for the answer key: Piotrków Trybunalski and Konstantynów Łódzki.
+- **Postcodes:** `NN-NNN` before the town ("00-950 Warszawa"), each at the middle of its addresses.
+- **Timetables:** every train (mkuran.pl's file from PKP PLK), WKD, 33 city networks and FlixBus,
+  read on Tuesday 2026-12-15 (`regions/pl.py`, `TRANSIT_DATE`). The rail and Warsaw files end in
+  early January: rebuild then with a new date.
+- **Basemap:** cut to Poland's outline.
+- **Homes:** Otodom on the site's map (rent and buy; listings `otodom`) and Otodom links that carry
+  the drawn area.
+
+### Outputs (`pipeline/out/pl`, built 2026-12-10/11 on `hah cloud`, one step a run; validated in run `20261211-024748-6aa6`)
+
+- Zones 21.5 MB (15,036 areas); walkability 33 MB; basemap context to z7 38 MB, z8–13 in two
+  stripes (largest 392 MB); 2.17 GB served (38,083 files).
+- Geocode: 139,255 place names; 2,250,678 find rows; 482,559 street rows filed; 8,592,574 register
+  points read; 20,553 postcodes.
+- Transit: 535,681 connections on Tuesday 2026-12-15 (07:00–09:00): bus 413,938, tram 104,217,
+  rail 14,235, metro 3,226, coach 65; 48,658 stops, 29,265 trips; no feed at zero, every stop served.
+- Step times on the builder: zones 5 min (33 min with BDL and the register fetched), roads 20 min,
+  geocode 63 min, basemap 34 s, walkability 10 min, transit 1 min.
+
+### Search (2026-12-11)
+
+`app/corpus/search/pl.jsonl`, 660 cases: 96.7% first right on the build (addresses in full 97%,
+with the town 95%, typed 99%; towns 100%, villages 90% (shared names), postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "ul. Marszałkowska 10/12, 00-590
+Warszawa", "ul. Piotrkowska 100 m. 5, Łódź", "al. Jerozolimskie 44, Warszawa", "Krakow" and "Lodz".
+
 ## Austria (`at`)
 
 The whole country, clipped to a ring of the country plus 15 km (`[9.29, 46.18, 17.42, 49.21]`;
@@ -1970,6 +2015,56 @@ with the town 97%, typed 99%; towns 98%, villages 96%, postcodes 100%). Floors i
 `thresholds.json` a few points under. Named searches include "St. Johann in Tirol" and "St.
 Johann im Pongau", "Neubaugasse 12/3/14, 1070 Wien" and "Mariahilfer Str. 45, Wien". "1070 Wien"
 puts Vienna first and the postcode second.
+
+## Italy (`it`)
+
+The whole country: the mainland, Sicily, Sardinia and the small islands, clipped to one ring of
+the country plus 15 km (`[6.39, 35.33, 18.71, 47.25]`; `pipeline/hah/regions/it.py`). Kilometres.
+Built on `hah cloud` step by step (large builders, on demand after a spot reclaim), 2026-12-10/11.
+Sources and licences: `DATA-SOURCES.md`, "Italy (`it`)"; the build report:
+`docs/research/2026-12-08-countries/it-impl.md`.
+
+- **Zones:** 33,946 areas of at least 1,500 people, merged from ISTAT's 2021 census sections
+  (whole communes under 3,000 people; elsewhere runs of sections in Hilbert order within each
+  sub-communal area). Indicators `overall` (homearea.info's own hardship index: schooling, degrees
+  and employment, each indirectly standardised for age with Eurostat's national rates; ISTAT 2021),
+  `education`, `employment`, and `income` (MEF's mean income per taxpayer per commune, 2024),
+  ranked into tenths (10 the least hardship, or the highest income). No caution.
+- **Roads, places, walkability:** Geofabrik `europe/italy`, speed profile `it` (50 in town, 90
+  outside, 110 on main dual carriageways, 130 on autostrade; untuned). Admin levels 2, 4, 6 and 8:
+  the province is shown after a place. Language `it` (`tidyItalian`).
+- **Addresses:** ANNCSU's national file of 1 December 2026 (numbered rows with coordinates),
+  title-cased with accents put back on the builder (`it/it-addresses.csv`). Held out for the answer
+  key: Verona and Bergamo.
+- **Postcodes:** five digits before the town, each at the median of OpenStreetMap's addresses with
+  it (at least three), else GeoNames' point.
+- **Timetables:** the Mobility Database's Italian feeds (Trenitalia's national file, Italo,
+  Trenord, the city networks and regional buses; duplicates left out), BusOne's files for the
+  networks it lacks, AMAT Palermo, EAV and FlixBus's European feed, read on Thursday 2026-12-10
+  (`TRANSIT_DATE`: Trenitalia's file for the timetable from 13 December is provisional).
+- **Basemap:** cut to Italy's outline (`ITA`).
+- **Homes:** Subito on the site's map (rent and buy; listings `subito`), Idealista links that
+  carry the drawn area, Subito radius links.
+
+### Outputs (`pipeline/out/it`, 2026-12-11)
+
+- Zones 63 MB (33,946); walkability 46 MB; geocode 1.3 GB; basemap 709 MB (z0-7, and z8-13 in
+  two files split by area).
+- Geocode: 200,898 place names; 946,232 find rows; 1,191,630 street rows filed; 20,440,734
+  ANNCSU points read (74,781 held out); 4,849 postcodes.
+- Transit (run `20261211-033405-59e2`, the publish): 980,949 connections on Thursday 2026-12-10
+  (07:00–09:00): bus 919,447, tram 24,066, metro 17,440, rail 17,300, ferry 1,644, coach 229;
+  150,970 stops, 55,300 trips; one small feed idle (Valle d'Aosta's buses).
+- Step times on the builder: zones 7 min (the census workbooks, then dissolving 756,376 sections),
+  roads 14 min, geocode 36 min, basemap 30 s, walkability 13 min, transit 20 s.
+
+### Search (2026-12-11)
+
+`app/corpus/search/it.jsonl`, 660 cases: **96% first right** on the build (addresses in full 97%,
+with the town 95%, typed 98%; towns 99%, villages 90%, postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "Via Zamboni, 33, 40126 Bologna BO",
+"Corso Buenos Aires 33, Milano (MI)", "P.zza del Duomo 1, Milano" and "La Spezia". The held-out
+addresses carry no postcode (ANNCSU has none).
 
 ## Mexico (`mx`)
 
@@ -2027,6 +2122,65 @@ low because a bare name is shared by dozens of places in Mexico ("San José", "G
 held-out numbers OpenStreetMap lacks (the answer is then the street). Named searches
 (`search.data.test.ts`) include "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad
 de México, CDMX" and "Calle Morelos 100, Centro, Monterrey, N.L.".
+
+## Chile (`cl`)
+
+Continental Chile with Chiloé and the southern islands, clipped to a ring of the country plus 15 km
+(`[-76.12, -56.28, -65.82, -17.15]`; `pipeline/hah/regions/cl.py`); Easter Island and Juan Fernández
+are out. Kilometres. The default view opens on Santiago. Built on `hah cloud`, 2026-12-10. Sources
+and licences: `DATA-SOURCES.md`, "Chile (`cl`)"; the build report:
+`docs/research/2026-12-08-countries/cl-impl.md`.
+
+- **Zones:** 4,835 urban census zones (INE's Censo 2024, zones of 100 people or more), four
+  indicators: `overall` ("Economic hardship", homearea.info's own index of adults' schooling, skilled
+  occupations and unemployment; tenths, 10 the least hardship; no caution), `education`
+  (schooling), `employment` (unemployment) and `housing` (overcrowding, homes beyond repair,
+  allegados). The countryside (rural localities) is unshaded. Each zone is named after the nearest
+  OSM neighbourhood or suburb and its commune. Derived from CC BY-SA 4.0 data: share-alike.
+- **Roads, places, walkability:** Geofabrik `south-america/chile` (353 MB), speed profile `cl`
+  (120 / 100 / 50, city avenues 60–70, residential 40; untuned). Admin levels 2 (Chile, home), 4
+  (regions, shown after a place name), 6 (provinces) and 8 (communes). Language `es` with Chile's
+  forms ("Pje.", "Gral.", "Pdte.", "Depto.", "Of.", "Block", a region at the end).
+- **Addresses:** INE's census addresses via OpenAddresses (`scripts/make_cl_addresses_csv.py`,
+  `cl/ine-addresses.csv.gz`, made by the build when missing): 3,610,324 doors in the ring after
+  39,915 held out (Ñuñoa and Vitacura), each street spelled as OSM spells it nearby; and
+  OpenStreetMap's 571,435 numbered addresses.
+- **Postcodes:** none.
+- **Timetables:** 21 feeds, 1,026,322 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`TRANSIT_DATE`), 24,259 stops: Santiago's DTPM feed 459,055 (bus 448,945, Metro 9,798, EFE's
+  suburban trains 312, filed as trams); the regions' city buses (DTPR, read on Tuesday 2025-12-30,
+  inside their files): Concepción 241,594, Valparaíso 82,123, Buin–Paine 79,507, Antofagasta 43,383,
+  Temuco 38,102, Chillán 14,814, Valdivia 12,724, Iquique 11,718, Osorno 9,529, Puerto Montt 9,079,
+  Punta Arenas 7,470, Calama 7,337, Tomé 3,625, Quintero 1,781, Linares 1,221, Villarrica 1,143,
+  Castro 740, Tocopilla 719, Quellón 527; FlixBus 131 coach. No feed at 0. Modes: bus, "Metro &
+  train" and any public transport. None for Rancagua, Talca, La Serena–Coquimbo, Arica, or any
+  regional train.
+- **Basemap:** cut to Chile's outline, z0–7 context (6.7 MB) and z8–13 (183 MB).
+- **Homes:** Goplaceit on the site's map (rent and buy, listings `goplaceit`), Portal Inmobiliario
+  after it (Chilean proxy); Portal Inmobiliario box links.
+
+### Outputs (`pipeline/out/cl`, built on `hah cloud`, validated in run `20261210-233106-fa07`, published as `cl/2026-12-10` by run `20261210-234844-455f`)
+
+- 640 MB in 28,362 files (basemap included): roads 173 MB, geocode 290 MB (31,216 place names;
+  147,130 named things; 217,641 streets in 6,760 shards, the largest 2.0 MB), zones 2.7 MB, transit
+  17 MB, walkability 4.3 MB, basemap 190 MB.
+- Step times (small builder, on demand): zones 3 min (the 765 MB GeoPackage), roads 70 s, geocode
+  15 min (the address converter 1 min, OSM's spelling for INE's streets), basemap 23 s; walkability
+  ran out of memory on the small builder (32 GB) and was built on a large one with transit (1 min).
+- `hah validate`: 22 checks, 0 failed. `hah plausible`: 0 blocking, 0 warnings (Santiago, Puente
+  Alto, Antofagasta, Viña del Mar, Puerto Montt).
+- 30 minutes from the centre: Santiago walk 14.0 km², cycle (20 min) 62.8, bus 48.8, Metro and
+  train 99.3, any public transport 146.7; Puente Alto 11.6 / 51.3 by public transport; Antofagasta
+  8.3 / 33.5; Viña del Mar 11.3 / 48.0; Puerto Montt 12.2 / 28.2.
+
+### Search (2026-12-10)
+
+`app/corpus/search/cl.jsonl`, 450 cases: 90% first right (addresses in full 84%, with the commune
+86%, typed 88%; towns 99%, villages 93%); floors a few points under. Most address misses are
+held-out doors in Ñuñoa and Vitacura that OpenStreetMap doesn't number, or whose street OSM names
+otherwise ("Campoamor" for INE, another name in OSM): the answer is then a same-named street
+elsewhere. Named searches (`search.data.test.ts`) include "Avda. Libertador B. O'Higgins 1058,
+Santiago, Región Metropolitana" and "Av. Apoquindo 3000, Of. 301, Las Condes".
 
 ## Brazil (`br`)
 
@@ -2182,3 +2336,50 @@ hundreds of metres away) and village names written differently ("Tsing Fai San T
 OSM's "San Tsuen"). Named searches (`search.data.test.ts`) include estates ("Taikoo Shing", "Mei
 Foo Sun Chuen") and "88 o king road tseung kwan o" (a street word that is also the town's).
 
+
+## Singapore (`sg`)
+
+The whole country, clipped to its subzones widened by about 400 m (`[103.598, 1.203, 104.095,
+1.478]`; `pipeline/hah/regions/sg.py`): the ring follows the middle of the Johor Strait, so Johor
+Bahru is outside; Sudong and Semakau (no residents) too. Kilometres. Built on `hah cloud` (spot,
+small), 2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Singapore (`sg`)".
+
+- **Zones:** 332 URA Master Plan 2019 subzones; 217 scored (500 residents or more). One indicator:
+  `overall`, "Type of home": the residents' mean rung of dwelling type (GHS 2025), ranked into
+  tenths, 10 the largest and most private homes (levels worded as for income). Our own score, not
+  an index; Spearman 0.74 with planning-area household income of S$15,000 or more.
+- **Roads, places, walkability:** Geofabrik `asia/malaysia-singapore-brunei`, clipped; profile `sg`
+  (50 unsigned, expressways 90; untuned). Admin levels 2 (Singapore, home), 6 (planning areas,
+  shown after a place) and 7 (subzones). `language: "sg"`: the number first, "Blk" and units
+  dropped, Bt/Jln/Lor/Upp/Ctrl… spelled out, Malay kinds of street never the filing word.
+- **Addresses:** OneMap's buildings as of 2020 (community copy) plus 297 HDB blocks built since:
+  126,754 points, 15,231 held out (Clementi, Serangoon); 15,329 building and estate names.
+- **Postcodes:** 122,098 six-digit codes (register, HDB, GeoNames), "Postal code".
+- **Timetables:** one feed made here (`sg_transit.py`): busrouter.sg's buses with 2021 headways,
+  OSM's MRT and LRT, run times estimated. The "train" button is "MTR & LRT" ("MRT & LRT").
+- **Basemap:** Protomaps to z13, not cut to an outline.
+- **Homes:** 99.co on the site's map (rent and buy, listings `ninetynine`) and 99.co links round
+  the area (circle, 1-4 km).
+
+### Outputs (`pipeline/out/sg`, built 2026-12-10 on `hah cloud`, run `20261211-030021-3204`)
+
+- Zones 0.1 MB (217 scored subzones); roads 15 MB (walk 286,489 nodes / 745,278 edges, cycle
+  152,912 / 285,913, drive 98,750 / 165,762); geocode 49 MB (1,244 place names; 50,287 named
+  things, 15,329 of them the register's; 5,229 streets; 126,754 register points, 15,231 held out;
+  122,098 postal codes); walkability 0.4 MB; transit 4.6 MB; basemap 6.1 MB (z13).
+- Timetable for Tuesday 2027-01-12 (the feed runs 2026-01-01 to 2027-12-31), 07:00 to 09:00:
+  280,775 connections, 5,613 stops, 12,026 trips: bus 266,312, metro (MRT, LRT, Sentosa Express)
+  14,463. One feed, not at 0. `hah plausible`: from the centre (Downtown), 30 minutes reach 12.3
+  km² on foot, 37.8 by bus, 94.8 by train and 110.7 by any public transport (Woodlands: 9.1,
+  20.5, 39.7, 63.9). 0 blocking, 0 warnings.
+- Step times on the builder: zones under a second, roads 12 s, geocode 39 s, walkability 26 s,
+  transit 2 s (the feed itself is made once, about 5 s, and cached).
+
+### Search (2026-12-10)
+
+`app/corpus/search/sg.jsonl`, 525 cases (300 held-out register addresses written the Singapore
+ways, 60 postal codes as typed, GeoNames' places and URA's planning areas and subzones): 95.4%
+first right (in full with "Blk" and the code 96%, with the town 95%, typed with a unit 94%; postal
+codes 100%; planning areas 93%, subzones 99%); floors a few points under. Most misses are
+held-out numbers OSM lacks (the answer is the street), GeoNames' old names ("Bedok New Town",
+"Kampong Java Teban") and two areas outside the ring (Changi Bay, the Southern Group).

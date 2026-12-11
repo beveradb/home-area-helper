@@ -332,6 +332,24 @@ const CASES: Record<string, Case[]> = {
     { q: "Mariahilfer Str. 45, Wien", expect: { kind: "address" }, near: [16.3552, 48.2], km: 0.3 },
     { q: "Hauptplatz 1, 8010 Graz", expect: { kind: "address" }, near: [15.4382, 47.0705], km: 0.3 },
   ],
+  it: [
+    { q: "Roma", expect: { label: "Roma", kind: "city" }, near: [12.4964, 41.9028], km: 6 },
+    { q: "Rome", expect: { label: "Roma" }, near: [12.4964, 41.9028], km: 6 },
+    { q: "Milano", expect: { label: "Milano" }, near: [9.19, 45.4642], km: 5 },
+    { q: "Napoli", expect: { label: "Napoli" }, near: [14.2681, 40.8518], km: 5 },
+    { q: "Orvieto", expect: { label: "Orvieto" }, near: [12.11, 42.718], km: 3 },
+    // a name starting with an article
+    { q: "La Spezia", expect: (r) => /Spezia/.test(r.label), near: [9.824, 44.102], km: 4 },
+    // 00118 is on the south-east edge of Rome (Morena), not at the centre where GeoNames puts it
+    { q: "00118", expect: { label: "00118", kind: "postcode" }, near: [12.617, 41.811], km: 2 },
+    { q: "20121 Milano", expect: (r) => r.kind === "postcode", any: true, near: [9.19, 45.472], km: 2 },
+    // addresses the Italian way: the number after the street, often after a comma, the province's letters at the end
+    { q: "Via del Corso 12, Roma", expect: { kind: "address" }, near: [12.4766, 41.9075], km: 0.4 },
+    { q: "Via Zamboni, 33, 40126 Bologna BO", expect: { kind: "address" }, near: [11.352, 44.497], km: 0.3 },
+    { q: "Corso Buenos Aires 33, Milano (MI)", expect: { kind: "address" }, near: [9.2108, 45.4808], km: 0.3 },
+    { q: "P.zza del Duomo 1, Milano", expect: (r) => /Duomo/.test(r.label), near: [9.1909, 45.4641], km: 0.4 },
+    { q: "Università di Bologna", expect: (r) => /Bologna/.test(r.label), any: true, near: [11.35, 44.496], km: 3 },
+  ],
   ch: [
     { q: "Zürich", expect: { label: "Zürich", kind: "city" }, near: [8.5417, 47.3769], km: 5 },
     { q: "Zurich", expect: { label: "Zürich" }, near: [8.5417, 47.3769], km: 5 },
@@ -349,6 +367,22 @@ const CASES: Record<string, Case[]> = {
     { q: "Bahnhofstrasse 12, 8001 Zürich", expect: { kind: "address" }, near: [8.5393, 47.3721], km: 0.5 },
     { q: "Rue du Rhône 8, 1204 Genève", expect: { kind: "address" }, near: [6.1466, 46.2037], km: 0.5 },
     { q: "Via Nassa 5, 6900 Lugano", expect: { kind: "address" }, near: [8.9511, 46.0036], km: 0.5 },
+  ],
+  pl: [
+    { q: "Warszawa", expect: { label: "Warszawa", kind: "city" }, near: [21.0122, 52.2297], km: 5 },
+    { q: "Warsaw", expect: { label: "Warszawa" }, near: [21.0122, 52.2297], km: 5 },
+    { q: "Krakow", expect: { label: "Kraków" }, near: [19.9383, 50.0614], km: 5 },
+    { q: "Lodz", expect: { label: "Łódź" }, near: [19.4559, 51.7592], km: 5 },
+    { q: "Zakopane", expect: { label: "Zakopane" }, near: [19.9496, 49.2992], km: 4 },
+    { q: "Kazimierz Dolny", expect: { label: "Kazimierz Dolny" }, near: [21.9466, 51.3222], km: 3 },
+    { q: "00-545", expect: { label: "00-545", kind: "postcode" }, near: [21.015, 52.225], km: 3 },
+    { q: "31-008 Kraków", expect: (r) => r.kind === "postcode", any: true, near: [19.94, 50.06], km: 2 },
+    // addresses the Polish way: the kind of street first and short, a flat after a slash or "m."
+    { q: "ul. Marszałkowska 10/12, 00-590 Warszawa", expect: { kind: "address" }, near: [21.0207, 52.2157], km: 0.3 },
+    { q: "Floriańska 1, Kraków", expect: { kind: "address" }, near: [19.9393, 50.0624], km: 0.3 },
+    { q: "ul. Piotrkowska 100 m. 5, Łódź", expect: { kind: "address" }, near: [19.4573, 51.7646], km: 0.4 },
+    { q: "al. Jerozolimskie 44, Warszawa", expect: { kind: "address" }, near: [21.0129, 52.2306], km: 0.4 },
+    { q: "Rynek Główny 1, Kraków", expect: { kind: "address" }, near: [19.9373, 50.0617], km: 0.3 },
   ],
   ee: [
     { q: "Tallinn", expect: { label: "Tallinn", kind: "city" }, near: [24.745, 59.437], km: 5 },
@@ -400,6 +434,21 @@ const CASES: Record<string, Case[]> = {
     { q: "Calle Morelos 100, Centro, Monterrey, N.L.", expect: (r) => /Morelos/.test(r.label), any: true, near: [-100.3134, 25.6677], km: 0.5 },
     { q: "Av. Chapultepec 480, Col. Americana, 44160 Guadalajara, Jal.", expect: { kind: "address" }, near: [-103.373, 20.672], km: 0.8 },
   ],
+  cl: [
+    { q: "Santiago", expect: { label: "Santiago", kind: "city" }, near: [-70.65, -33.44], km: 6 },
+    { q: "Valparaíso", expect: (r) => /^Valparaíso/.test(r.label), near: [-71.62, -33.045], km: 4 },
+    { q: "Vina del Mar", expect: (r) => /^Viña del Mar/.test(r.label), near: [-71.55, -33.02], km: 4 },
+    { q: "Concepcion", expect: (r) => /^Concepción/.test(r.label), near: [-73.05, -36.827], km: 4 },
+    { q: "Pucón", expect: (r) => /^Pucón/.test(r.label), near: [-71.977, -39.272], km: 3 },
+    { q: "Punta Arenas", expect: (r) => /^Punta Arenas/.test(r.label), near: [-70.91, -53.16], km: 5 },
+    // addresses the Chilean way: the number after the street, the commune, sometimes the city and region
+    { q: "Av. Providencia 1234, Providencia, Santiago", expect: { kind: "address" }, near: [-70.6209, -33.4289], km: 0.3 },
+    { q: "Avda. Libertador B. O'Higgins 1058, Santiago, Región Metropolitana", expect: { kind: "address" }, near: [-70.651, -33.4443], km: 0.3 },
+    { q: "Av. Apoquindo 3000, Of. 301, Las Condes", expect: { kind: "address" }, near: [-70.5989, -33.4169], km: 0.3 },
+    { q: "Pje. Golda Meir 1210, Puerto Montt", expect: { kind: "address" }, near: [-72.9766, -41.4741], km: 0.3 },
+    { q: "Valparaíso 1367, Viña del Mar, V Región", expect: { kind: "address" }, near: [-71.5429, -33.0263], km: 0.3 },
+    { q: "Barros Arana 1010, Concepción", expect: { kind: "address" }, near: [-73.0458, -36.8248], km: 0.3 },
+  ],
   br: [
     { q: "São Paulo", expect: { label: "São Paulo", kind: "city" }, near: [-46.633, -23.55], km: 8 },
     { q: "Sao Paulo", expect: { label: "São Paulo" }, near: [-46.633, -23.55], km: 8 },
@@ -426,6 +475,21 @@ const CASES: Record<string, Case[]> = {
     // the town's last word is also a word of the street
     { q: "88 o king road tseung kwan o", expect: { label: "88 O King Road", kind: "address" }, near: [114.2535, 22.3055], km: 0.6 },
     { q: "The University of Hong Kong", expect: { label: "The University of Hong Kong" }, near: [114.1374, 22.2832], km: 1 },
+  ],
+  sg: [
+    { q: "Tampines", expect: (r) => /^Tampines/.test(r.label), near: [103.945, 1.353], km: 3 },
+    { q: "Jurong East", expect: { label: "Jurong East" }, near: [103.742, 1.333], km: 3 },
+    { q: "Changi Village", expect: (r) => /Changi Village/.test(r.label), near: [103.988, 1.389], km: 2 },
+    // six-digit postal codes, one a building, as people write them
+    { q: "018956", expect: { label: "018956", kind: "postcode" }, near: [103.8584, 1.2824], km: 0.5 },
+    { q: "Singapore 238801", expect: { label: "238801", kind: "postcode" }, near: [103.8318, 1.3042], km: 0.5 },
+    { q: "S(529510)", expect: { label: "529510", kind: "postcode" }, near: [103.944, 1.354], km: 1 },
+    // "Blk", the unit and short street words left out or spelled out; the number before the street
+    { q: "Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123", expect: { label: "123 Ang Mo Kio Avenue 6", kind: "address" }, near: [103.8448, 1.3705], km: 0.3 },
+    { q: "Block 338B Yishun Ave 6", expect: { kind: "address" }, near: [103.8451, 1.4337], km: 0.3 },
+    { q: "blk 105 jln bt merah", expect: { label: "105 Jalan Bukit Merah", kind: "address" }, near: [103.8249, 1.2806], km: 0.3 },
+    { q: "10 Bayfront Avenue", expect: { kind: "address" }, near: [103.8584, 1.2824], km: 0.5 },
+    { q: "National University of Singapore", expect: (r) => /National University of Singapore/.test(r.label), near: [103.7764, 1.2966], km: 2 },
   ],
   dk: [
     { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },

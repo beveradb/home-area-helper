@@ -325,3 +325,40 @@ def test_a_word_still_too_heavy_is_split_by_town(tmp_path):
     assert sum(len(json.dumps(r, separators=(",", ":"), ensure_ascii=False)) + 1 for r in kept) <= 6_000
     # a light word is untouched
     assert any(r[0] == "Rue de la Paix" for k in keys if k.startswith("pai") and keys[k] > 0 for r in rows_of(k))
+
+
+def test_polish_streets_from_the_register_and_osm_are_one_with_osms_name():
+    from hah.find import LANGUAGE_GENERIC, street_group_key as k
+
+    for a, b in [("al. Jerozolimskie", "Aleje Jerozolimskie"), ("Aleja Niepodległości", "al. Niepodległości"),
+                 ("pl. Defilad", "Plac Defilad"), ("os. Tysiąclecia", "Osiedle Tysiąclecia"),
+                 ("ul. Marszałkowska", "Marszałkowska"), ("ulica Długa", "Długa")]:
+        assert k(a, "pl") == k(b, "pl"), (a, b)
+    # the kind is kept: a square and the street off it are two
+    assert k("Plac Wolności", "pl") != k("Wolności", "pl")
+    assert k("al. Jerozolimskie") != k("Aleje Jerozolimskie")  # only for Polish
+    points = [("al. Jerozolimskie", "44", "Warszawa", "00-024", 21.0101, 52.2318)]
+    osm = [("Aleje Jerozolimskie", "46", "Warszawa", "", 21.0098, 52.2317)]
+    rows = group_streets(osm, [], points=points, language="pl")
+    assert len(rows) == 1 and rows[0][0] == "Aleje Jerozolimskie" and [n[0] for n in rows[0][2]] == ["44", "46"]
+    # filed under the name, never the kind; a street called "Rynek" alone under "rynek"
+    g = LANGUAGE_GENERIC["pl"]
+    assert street_key_words("Aleje Jerozolimskie", g) == ["jerozolimskie"]
+    assert street_key_words("pl. Defilad", g) == ["defilad"]
+    assert street_key_words("Rynek Główny", g) == ["glowny"]
+    assert street_key_words("Rynek", g) == ["rynek"]
+    assert street_key_words("Żółkiewskiego", g) == ["zolkiewskiego"]
+
+
+def test_polish_street_words_match_the_app():
+    from pathlib import Path
+
+    from hah.find import LANGUAGE_GENERIC
+
+    ts = (Path(__file__).parents[2] / "app/src/geocode.ts").read_text(encoding="utf-8")
+    kinds = ts[ts.index("const POLISH_KINDS"):]
+    kinds = kinds[:kinds.index("]);")]
+    block = ts[ts.index("  pl: {"):]
+    block = block[:block.index("  },")]
+    for word in LANGUAGE_GENERIC["pl"]:
+        assert f'"{word}"' in kinds or word in block, word

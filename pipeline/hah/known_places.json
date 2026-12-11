@@ -489,6 +489,17 @@
   {"index": "names", "name": "Technische Universität München", "kind": "university"},
   {"index": "addr", "name": "Kurfürstendamm", "town": "Berlin"}
  ],
+ "it": [
+  {"index": "names", "name": "Roma", "kind": "city"},
+  {"index": "names", "name": "Milano", "kind": "city"},
+  {"index": "names", "name": "Napoli"},
+  {"index": "names", "name": "Orvieto"},
+  {"index": "pc", "code": "00118"},
+  {"index": "pc", "code": "20121"},
+  {"index": "addr", "name": "Via del Corso", "town": "Roma"},
+  {"index": "addr", "name": "Via Zamboni", "town": "Bologna"},
+  {"index": "addr", "name": "Corso Buenos Aires", "town": "Milano"}
+ ],
  "at": [
   {"index": "names", "name": "Wien", "kind": "city"},
   {"index": "names", "name": "Graz"},
@@ -499,6 +510,17 @@
   {"index": "addr", "name": "Stephansplatz", "town": "Wien"},
   {"index": "addr", "name": "Innrain", "town": "Innsbruck"},
   {"index": "addr", "name": "Neubaugasse", "town": "Wien"}
+ ],
+ "pl": [
+  {"index": "names", "name": "Warszawa", "kind": "city"},
+  {"index": "names", "name": "Kraków"},
+  {"index": "names", "name": "Gdańsk"},
+  {"index": "names", "name": "Kazimierz Dolny"},
+  {"index": "pc", "code": "00-545"},
+  {"index": "pc", "code": "31-008"},
+  {"index": "addr", "name": "Marszałkowska", "town": "Warszawa"},
+  {"index": "addr", "name": "Floriańska", "town": "Kraków"},
+  {"index": "addr", "name": "Piotrkowska", "town": "Łódź"}
  ],
  "ch": [
   {"index": "names", "name": "Zürich", "kind": "city"},
@@ -518,6 +540,14 @@
   {"index": "names", "name": "Mérida"},
   {"index": "pc", "code": "06700"},
   {"index": "pc", "code": "44100"}
+ ],
+ "cl": [
+  {"index": "names", "name": "Santiago", "kind": "city"},
+  {"index": "names", "name": "Valparaíso", "kind": "city"},
+  {"index": "names", "name": "Concepción", "kind": "city"},
+  {"index": "names", "name": "Pucón"},
+  {"index": "names", "name": "Punta Arenas"},
+  {"index": "addr", "name": "Avenida Providencia", "town": "Providencia"}
  ],
  "br": [
   {"index": "names", "name": "São Paulo", "kind": "city"},
@@ -599,5 +629,16 @@
   {"index": "find", "name": "Taikoo Shing"},
   {"index": "find", "name": "Mei Foo Sun Chuen"},
   {"index": "addr", "name": "King's Road", "town": "North Point"}
+ ],
+ "sg": [
+  {"index": "names", "name": "Singapore", "kind": "city"},
+  {"index": "names", "name": "Tampines"},
+  {"index": "names", "name": "Woodlands"},
+  {"index": "names", "name": "Bedok"},
+  {"index": "pc", "code": "018956"},
+  {"index": "pc", "code": "238801"},
+  {"index": "pc", "code": "560123"},
+  {"index": "addr", "name": "Ang Mo Kio Avenue 6", "town": "Ang Mo Kio"},
+  {"index": "addr", "name": "Tampines Street 81", "town": "Tampines"}
  ]
 }

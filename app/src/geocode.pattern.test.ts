@@ -5,7 +5,7 @@
  * areas, Ireland's Eircode routing keys, France's five digits before the town.
  */
 import { describe, expect, test } from "vitest";
-import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, type PostcodeFormat } from "./geocode";
+import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, tidyPolish, tidyItalian, tidySingapore, normalise, type PostcodeFormat } from "./geocode";
 
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
@@ -215,6 +215,29 @@ describe("other languages' addresses (geocode.language)", () => {
     expect(tidyAustrian("Stock-im-Eisen-Platz 3")).toBe("Stock-im-Eisen-Platz 3");
     expect(tidyAustrian("A-6020 Innsbruck")).toBe("6020 Innsbruck");
   });
+  test("tidySingapore", () => {
+    expect(tidySingapore("Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123")).toBe("123 Ang Mo Kio Ave 6, 560123");
+    expect(tidySingapore("Block 338B Yishun Avenue 6")).toBe("338B Yishun Avenue 6");
+    expect(tidySingapore("blk 18 jln bt merah #10-235")).toBe("18 jln bt merah");
+    expect(tidySingapore("S(529510)")).toBe("529510");
+    expect(tidySingapore("Singapore 018956")).toBe("018956");
+    expect(tidySingapore("10 Bayfront Avenue, Singapore")).toBe("10 Bayfront Avenue");
+    expect(tidySingapore("Tampines")).toBe("Tampines");
+  });
+  test("Singapore: Blk, units, short street words and postal codes", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/m.json": { mer: 1 },
+      "geocode/addr/mer.json": [["Jalan Bukit Merah", "Bukit Merah, 160018", [["18", 103.8272, 1.2862]], [], 0]],
+      "geocode/addr/keys/a.json": { ang: 1 },
+      "geocode/addr/ang.json": [["Ang Mo Kio Avenue 6", "Ang Mo Kio, 560123", [["123", 103.8448, 1.3705]], [], 0]],
+      "geocode/pc/56.json": { "560123": [103.8448, 1.3705] },
+    };
+    const sg = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{6}", shard: 2, position: "end", label: "Postal code" }, language: "sg", countryNames: ["Singapore", "SG"] });
+    expect((await sg.search("Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123"))[0]).toMatchObject({ kind: "address", label: "123 Ang Mo Kio Avenue 6" });
+    expect((await sg.search("blk 18 jln bt merah"))[0]).toMatchObject({ kind: "address", label: "18 Jalan Bukit Merah" });
+    expect((await sg.search("Singapore 560123"))[0]).toMatchObject({ kind: "postcode", label: "560123" });
+    expect((await sg.search("S(560123)"))[0]).toMatchObject({ kind: "postcode", label: "560123" });
+  });
   test("Austria: \"g.\" is Gasse only before a number", async () => {
     const files: Record<string, unknown> = {
       "geocode/addr/keys/n.json": { neu: 1 },
@@ -226,6 +249,32 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await at.search("Neubaug. 12, 1070 Wien"))[0]).toMatchObject({ kind: "address", label: "Neubaugasse 12" });
     expect((await at.search("Getreidegasse 9, 5020 Salzburg."))[0]).toMatchObject({ kind: "address", label: "Getreidegasse 9" });
     expect(tidyAustrian("Innrain 52, Stiege 1, Top 12, 6020 Innsbruck")).toBe("Innrain 52, 6020 Innsbruck");
+  });
+  test("tidyItalian", () => {
+    expect(tidyItalian("Via Roma, 12, 20121 Milano MI")).toBe("Via Roma 12, 20121 Milano");
+    expect(tidyItalian("V.le Monza 140, Milano (MI)")).toBe("Viale Monza 140, Milano");
+    expect(tidyItalian("P.zza del Duomo n. 1, Milano")).toBe("Piazza del Duomo 1, Milano");
+    expect(tidyItalian("C.so Buenos Aires civico 33")).toBe("Corso Buenos Aires 33");
+    expect(tidyItalian("Via Garibaldi 12 rosso, Genova")).toBe("Via Garibaldi 12r, Genova");
+    expect(tidyItalian("Via Garibaldi 12/r, 16124 Genova GE")).toBe("Via Garibaldi 12r, 16124 Genova");
+    expect(tidyItalian("Via dei Mille 5 scala B int. 4, Napoli")).toBe("Via dei Mille 5, Napoli");
+    expect(tidyItalian("Località Pian di Sco snc, 52020 Castelfranco Piandiscò AR")).toBe("Località Pian di Sco, 52020 Castelfranco Piandiscò");
+    expect(tidyItalian("Via XX Settembre 4, Roma")).toBe("Via XX Settembre 4, Roma");
+    // two letters that aren't a province stay ("Bari", "Lo")
+    expect(tidyItalian("Via Napoli 3, Sant'Angelo Lodigiano LO")).toBe("Via Napoli 3, Sant'Angelo Lodigiano");
+    expect(tidyItalian("Corso Italia 1, Pisa")).toBe("Corso Italia 1, Pisa");
+  });
+  test("Italy: the number after the street, the province's letters and \"n.\" dropped", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/r.json": { rom: 1 },
+      "geocode/addr/rom.json": [["Via Roma", "Milano, 20121", [["12", 9.19, 45.466]], [], 0]],
+      "geocode/addr/keys/m.json": { mon: 1 },
+      "geocode/addr/mon.json": [["Viale Monza", "Milano, 20127", [["140", 9.226, 45.5]], [], 0]],
+    };
+    const it = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{5}", shard: 2, position: "before-town", label: "Postcode" }, language: "it", countryNames: ["Italy", "Italia", "IT"] });
+    expect((await it.search("Via Roma, 12, 20121 Milano MI"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
+    expect((await it.search("via roma n. 12 milano"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
+    expect((await it.search("V.le Monza 140, Milano (MI), Italia"))[0]).toMatchObject({ kind: "address", label: "Viale Monza 140" });
   });
   test("Mexico: Spanish streets, \"No.\" or \"#\" before the number, the colonia and the postcode before the town", async () => {
     const files: Record<string, unknown> = {
@@ -283,6 +332,119 @@ describe("other languages' addresses (geocode.language)", () => {
     expect(tidySpanish("Av. Álvaro Obregón No. 123 Depto. 302, Roma Norte")).not.toMatch(/302/);
     expect(tidySpanish("Calle 5 de Mayo 12 Int. 3")).not.toMatch(/Int/i);
     expect(tidySpanish("Calle 5 de Mayo 12 Torre B")).not.toMatch(/Torre/);
+  });
+  describe("Poland: the kind of street first and short, the number after, the flat after a slash or \"m.\"", () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/m.json": { mar: 1, maj: 1 },
+      // the register leaves "ul." off
+      "geocode/addr/mar.json": [["Marszałkowska", "Warszawa, 00-001", [["10", 21.0122, 52.2297], ["12", 21.0123, 52.2299]], [], 0]],
+      // a street named after a date ("ul. 3 Maja")
+      "geocode/addr/maj.json": [["3 Maja", "Rzeszów, 35-030", [["12", 22.0047, 50.0375]], [], 0]],
+      "geocode/addr/keys/j.json": { jer: 1 },
+      "geocode/addr/jer.json": [["Aleje Jerozolimskie", "Warszawa, 00-024", [["44", 21.0101, 52.2318]], [], 0]],
+      "geocode/addr/keys/d.json": { def: 1, dlu: 1 },
+      "geocode/addr/def.json": [["Plac Defilad", "Warszawa, 00-901", [["1", 21.0067, 52.2319]], [], 0]],
+      "geocode/addr/dlu.json": [["Długa", "Gdańsk, 80-827", [["5", 18.6522, 54.3489]], [], 0]],
+      "geocode/addr/keys/t.json": { tys: 1 },
+      "geocode/addr/tys.json": [["Osiedle Tysiąclecia", "Katowice, 40-871", [["12", 18.9758, 50.2741]], [], 0]],
+      "geocode/addr/keys/g.json": { glo: 1 },
+      "geocode/addr/glo.json": [["Rynek Główny", "Kraków, 31-042", [["1", 19.9373, 50.0619]], [], 0]],
+      "geocode/addr/keys/r.json": { ryn: 1 },
+      "geocode/addr/ryn.json": [["Rynek", "Wrocław, 50-106", [["5", 17.0326, 51.1098]], [], 0]],
+      "geocode/addr/keys/z.json": { zol: 1 },
+      "geocode/addr/zol.json": [["Żółkiewskiego", "Łódź, 90-001", [["7", 19.4559, 51.7592]], [], 0]],
+      "geocode/addr/keys/n.json": { nie: 1 },
+      // two streets of one name in one town, of two kinds
+      "geocode/addr/nie.json": [
+        ["Aleja Niepodległości", "Warszawa, 02-653", [["5", 21.0111, 52.2001]], [], 0],
+        ["Niepodległości", "Warszawa, 02-653", [["5", 21.0505, 52.1502]], [], 0],
+      ],
+      "geocode/pc/00.json": { "00001": [21.012, 52.23] },
+    };
+    const pl = () =>
+      geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{2}-?\\d{3}", shard: 2, position: "before-town", label: "Postcode" }, language: "pl", countryNames: ["Polska", "Poland", "PL"] });
+    const first = async (q: string) => (await pl().search(q))[0];
+    test("\"ul.\" or \"ulica\", which the index leaves off", async () => {
+      expect(await first("ul. Marszałkowska 10, 00-001 Warszawa")).toMatchObject({ kind: "address", label: "Marszałkowska 10", at: [21.0122, 52.2297] });
+      expect(await first("ulica Marszałkowska 12, Warszawa")).toMatchObject({ kind: "address", label: "Marszałkowska 12" });
+      expect(await first("ul Marszałkowska 12")).toMatchObject({ kind: "address", label: "Marszałkowska 12" });
+      expect(await first("Marszałkowska 10, Warszawa, Polska")).toMatchObject({ kind: "address", label: "Marszałkowska 10" });
+      expect(await first("ul. Marszałkowska")).toMatchObject({ kind: "street", label: "Marszałkowska" });
+    });
+    test("the flat after the house number: \"10/12\", \"10 m. 12\", \"10 m 12\", \"10 lok. 3\"", async () => {
+      for (const q of ["Marszałkowska 10/12, Warszawa", "ul. Marszałkowska 10 m. 12", "Marszałkowska 10 m 12, 00-001 Warszawa", "ul. Marszałkowska 10 lok. 3, Warszawa", "ul. Marszałkowska 10/3, 00-001 Warszawa, Poland"])
+        expect(await first(q), q).toMatchObject({ kind: "address", label: "Marszałkowska 10", at: [21.0122, 52.2297] });
+    });
+    test("\"al.\", \"pl.\", \"os.\": the index's name in full, or typed in full, or left off", async () => {
+      expect(await first("al. Jerozolimskie 44, Warszawa")).toMatchObject({ kind: "address", label: "Aleje Jerozolimskie 44" });
+      expect(await first("Aleje Jerozolimskie 44, 00-024 Warszawa")).toMatchObject({ kind: "address", label: "Aleje Jerozolimskie 44" });
+      expect(await first("Jerozolimskie 44, Warszawa")).toMatchObject({ kind: "address", label: "Aleje Jerozolimskie 44" });
+      expect(await first("aleja jerozolimskie 44")).toMatchObject({ kind: "address", label: "Aleje Jerozolimskie 44" });
+      expect(await first("pl. Defilad 1, Warszawa")).toMatchObject({ kind: "address", label: "Plac Defilad 1" });
+      expect(await first("plac defilad 1")).toMatchObject({ kind: "address", label: "Plac Defilad 1" });
+      expect(await first("os. Tysiąclecia 12, Katowice")).toMatchObject({ kind: "address", label: "Osiedle Tysiąclecia 12" });
+      expect(await first("osiedle tysiaclecia 12")).toMatchObject({ kind: "address", label: "Osiedle Tysiąclecia 12" });
+      expect(await first("al. jerozolimskie")).toMatchObject({ kind: "street", label: "Aleje Jerozolimskie" });
+    });
+    test("the kind typed picks between two streets of one name", async () => {
+      expect(await first("al. Niepodległości 5, Warszawa")).toMatchObject({ label: "Aleja Niepodległości 5", at: [21.0111, 52.2001] });
+      expect(await first("ul. Niepodległości 5, Warszawa")).toMatchObject({ label: "Niepodległości 5", at: [21.0505, 52.1502] });
+      expect(await first("Niepodległości 5, Warszawa")).toMatchObject({ label: "Niepodległości 5", at: [21.0505, 52.1502] });
+    });
+    test("\"Rynek\" is part of a street's name, and a name on its own", async () => {
+      expect(await first("Rynek Główny 1, 31-042 Kraków")).toMatchObject({ kind: "address", label: "Rynek Główny 1" });
+      expect(await first("rynek glowny 1 krakow")).toMatchObject({ kind: "address", label: "Rynek Główny 1" });
+      expect(await first("Rynek 5, Wrocław")).toMatchObject({ kind: "address", label: "Rynek 5" });
+    });
+    test("a street named after a date: the last number is the house's", async () => {
+      expect(await first("ul. 3 Maja 12, Rzeszów")).toMatchObject({ kind: "address", label: "3 Maja 12" });
+      expect(await first("3 Maja 12/4, 35-030 Rzeszów")).toMatchObject({ kind: "address", label: "3 Maja 12" });
+    });
+    test("as the register writes them (2026-12-10): bare streets, other kinds written out", async () => {
+      const files: Record<string, unknown> = {
+        "geocode/addr/keys/m.json": { maj: 1, mlo: 1 },
+        "geocode/addr/maj.json": [["Aleja 3 Maja", "Kraków, 30-062", [["5", 19.9139, 50.0577]], [], 0]],
+        "geocode/addr/keys/w.json": { wol: 1 },
+        "geocode/addr/wol.json": [["Plac Wolności", "Poznań, 61-738", [["1", 16.9286, 52.4081]], [], 0]],
+        "geocode/addr/keys/r.json": { rod: 1 },
+        "geocode/addr/rod.json": [["Rodzinna", "Lublin, 20-001", [["4", 22.56, 51.24]], [], 0]],
+        "geocode/addr/mlo.json": [["Osiedle Młodych", "Ostrów, 63-400", [["3", 17.81, 51.65]], [], 0]],
+        "geocode/addr/keys/p.json": { paw: 1 },
+        "geocode/addr/paw.json": [["aleja Jana Pawła II", "Kraków, 31-864", [["41", 20.0, 50.07]], [], 0]],
+      };
+      const g = geocoder(files, { ...base, postcode: "none", language: "pl", countryNames: ["Polska", "Poland", "PL"] });
+      const one = async (q: string) => (await g.search(q))[0];
+      expect(await one("al. 3 Maja 5, Kraków")).toMatchObject({ kind: "address", label: "Aleja 3 Maja 5" });
+      expect(await one("aleja 3 Maja 5")).toMatchObject({ kind: "address", label: "Aleja 3 Maja 5" });
+      expect(await one("pl. Wolności 1, Poznań")).toMatchObject({ kind: "address", label: "Plac Wolności 1" });
+      expect(await one("ul. Rodzinna 4")).toMatchObject({ kind: "address", label: "Rodzinna 4" });
+      expect(await one("ulica Rodzinna 4, Lublin")).toMatchObject({ kind: "address", label: "Rodzinna 4" });
+      expect(await one("os. Młodych 3")).toMatchObject({ kind: "address", label: "Osiedle Młodych 3" });
+      expect(await one("al. Jana Pawła II 41, Kraków")).toMatchObject({ kind: "address", label: "aleja Jana Pawła II 41" });
+      expect(await one("Jana Pawla II 41")).toMatchObject({ kind: "address", label: "aleja Jana Pawła II 41" });
+    });
+    test("letters typed without their marks", async () => {
+      expect(await first("ul. Zolkiewskiego 7, Lodz")).toMatchObject({ kind: "address", label: "Żółkiewskiego 7" });
+      expect(await first("Dluga 5, Gdansk")).toMatchObject({ kind: "address", label: "Długa 5" });
+      expect(await first("marszalkowska 10 warszawa")).toMatchObject({ kind: "address", label: "Marszałkowska 10" });
+      expect(normalise("Łódź Kraków Gdańsk Zażółć gęślą jaźń")).toBe("lodz krakow gdansk zazolc gesla jazn");
+    });
+    test("the postcode before the town", async () => {
+      expect((await pl().search("00-001 Warszawa"))[0]).toMatchObject({ kind: "postcode", label: "00-001" });
+      const r = await pl().search("ul. Marszałkowska 10, 00-001 Warszawa");
+      expect(r[1]).toMatchObject({ kind: "postcode" });
+      expect(dropCountry("Długa 5, Gdańsk, PL", ["Polska", "Poland", "PL"])).toBe("Długa 5, Gdańsk");
+    });
+  });
+  test("tidyPolish", () => {
+    expect(tidyPolish("ul. Marszałkowska 10/12, 00-001 Warszawa")).toBe("ul. Marszałkowska 10, 00-001 Warszawa");
+    expect(tidyPolish("ul. Długa 5 m. 3")).toBe("ul. Długa 5");
+    expect(tidyPolish("ul. Długa nr 5 lok. 2, Gdańsk")).toBe("ul. Długa 5, Gdańsk");
+    expect(tidyPolish("ul. 3 Maja 12, Rzeszów")).toBe("12 ul. 3 Maja, Rzeszów");
+    expect(tidyPolish("11 Listopada 5 m 2")).toBe("5 11 Listopada");
+    // a town starting with "M" stays; so does the postcode
+    expect(tidyPolish("ul. Płocka 5, 06-500 Mława")).toBe("ul. Płocka 5, 06-500 Mława");
+    expect(tidyPolish("Rynek 5 Mszana Dolna")).toBe("Rynek 5 Mszana Dolna");
   });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });

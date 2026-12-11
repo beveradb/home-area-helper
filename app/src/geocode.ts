@@ -191,6 +191,13 @@ interface Language {
   nameStop?: Set<string>;
   /** articles an address register leaves out of street names ("Rua das Flores" filed as "Rua Flores"): typed, they are not missing from the name */
   streetArticles?: Set<string>;
+  /**
+   * kinds of street that come first and that a name may carry or leave off ("ul. Marszałkowska" is
+   * "Marszałkowska", "al. Jerozolimskie" may be "Aleje Jerozolimskie"), each word to the kind it
+   * means ("" for the usual kind, which names leave off): typed, never missing from a name; a name
+   * of the kind typed is the better answer
+   */
+  streetKinds?: Map<string, string>;
   /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
   tidy?: (text: string) => string;
 }
@@ -224,11 +231,17 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
   [/(?<![\p{L}\d])(?:cdmx|c\.d\.m\.x\.?|d\.f\.|ciudad de méxico, cdmx)(?![\p{L}\d])/giu, "Ciudad de México"], // Mexico City, as written
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
+  // Chile's ("Gral. Bustamante", "Pdte. Riesco", "Libertador B. O'Higgins")
+  [/(?<![\p{L}\d])gral\.?(?=\s)/giu, "General"],
+  [/(?<![\p{L}\d])pdte\.?(?=\s)/giu, "Presidente"],
+  [/(?<![\p{L}\d])libertador\s+b\.\s*(?=o.higgins)/giu, "Libertador Bernardo "],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
 /** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5").
  * The word ends at a full stop or a space: "Calle Mayor 12, Torrevieja" keeps its town. */
-const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|dto|departamento|depa|local|loc|piso|edif|edificio|torre|of|oficina|block|blk)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+/** Chile's regions as written at the end of an address ("Santiago, Región Metropolitana", "Viña del Mar, V Región", "RM"): not a town. */
+const CHILEAN_REGION_PART = /^(?:regi[oó]n\s+(?:metropolitana|de\s+\p{L}.*|del\s+\p{L}.*|\p{L}+)|(?:[ivx]{1,4}|\d{1,2})(?:ª|a)?\s+regi[oó]n|r\.?\s?m\.?)$/iu;
 /** Mexico's states as written at the end of an address ("Monterrey, N.L.", "León, Gto."), letters only, lower case. */
 const MEXICAN_STATES: Record<string, string> = {
   ags: "Aguascalientes", bc: "Baja California", bcs: "Baja California Sur", camp: "Campeche", chis: "Chiapas", chih: "Chihuahua",
@@ -260,7 +273,11 @@ export function tidySpanish(text: string): string {
     .replace(/(?<![\p{L}\d])#\s*(?=\d)/gu, "") // "#12" (Mexico)
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
-  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "");
+  // twice: a Chilean flat is often two parts ("Block 3 Depto. 21")
+  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "").replace(MEXICAN_UNIT, "");
+  // a Chilean region as the last part ("…, Santiago, Región Metropolitana"): the town before it is the place
+  const lastPart = t.slice(t.lastIndexOf(",") + 1).trim();
+  if (t.split(",").length > 2 && CHILEAN_REGION_PART.test(lastPart)) t = t.slice(0, t.lastIndexOf(","));
   // a Mexican address names its colonia between the street and the town ("…, Col. Roma Norte, 06700
   // Ciudad de México"): not a town, and a part that is no town near the street sinks it, so a part
   // marked as a colonia or a district, or the town's "Centro", is left out when a town follows it
@@ -426,6 +443,124 @@ export function tidyAustrian(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/** What follows the number in a Polish address and isn't the street's: the flat ("10/12", "10 m. 12", "10 lok. 3"). */
+const POLISH_FLAT = /(?<=\d[a-z]?)(?:\s*\/\s*\d{1,4}[a-z]?|\s*,?\s*(?:m|lok|lokal|mieszk|mieszkanie)\.?\s*\d{1,4}[a-z]?)(?![\p{L}\d])/giu;
+const POLISH_MONTHS = "stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|wrzesnia|października|pazdziernika|listopada|grudnia";
+const POLISH_DATED_STREET = new RegExp(`^(\\s*(?:\\p{L}[^,\\d]*\\s)?\\d{1,2}\\s+(?:${POLISH_MONTHS}))\\s+(\\d{1,4}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
+/**
+ * A Polish address as the index has it: "nr" dropped, the flat after the house number left out
+ * ("Marszałkowska 10/12", "Długa 5 m. 3", "lok. 4"), and a street named after a date ("ul. 3 Maja
+ * 12", "11 Listopada 5") with its number put first, so that the date stays the street's.
+ */
+export function tidyPolish(text: string): string {
+  return text
+    .replace(/\s+/g, " ")
+    .replace(/(?<![\p{L}\d])nr\.?\s*(?=\d)/giu, "") // "ul. Długa nr 5"
+    .replace(POLISH_FLAT, "")
+    .split(",")
+    .map((part) => part.replace(POLISH_DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+/**
+ * Polish kinds of street, as folded, and the kind each means ("" for "ulica", which names leave
+ * off). The address register files "ul. Marszałkowska" as "Marszałkowska" and OpenStreetMap writes
+ * "Aleje Jerozolimskie" in full: either may be typed for either. ("pl" is "place" once read.)
+ */
+const POLISH_KINDS = new Map<string, string>([
+  ...["ulica", "ul"].map((w): [string, string] => [w, ""]),
+  ...["aleja", "aleje", "al"].map((w): [string, string] => [w, "aleja"]),
+  ...["plac", "pl", "place"].map((w): [string, string] => [w, "plac"]),
+  ...["osiedle", "os"].map((w): [string, string] => [w, "osiedle"]),
+  ...["bulwar", "bulw"].map((w): [string, string] => [w, "bulwar"]),
+  ...["wybrzeze", "wyb"].map((w): [string, string] => [w, "wybrzeze"]),
+  ["rondo", "rondo"],
+  ["skwer", "skwer"],
+]);
+/** Italian kinds of street as people shorten them ("V.le Monza", "P.zza Duomo", "C.so Buenos Aires", "L.go Augusto"). */
+const ITALIAN_ABBREVIATIONS: [RegExp, string][] = [
+  [/(?<![\p{L}\d])v\.\s?le(?=[\s.])\.?/giu, "Viale"],
+  [/(?<![\p{L}\d])(?:p\.\s?zz?a|pzz?a|p\.\s?za)\.?(?=\s)/giu, "Piazza"],
+  [/(?<![\p{L}\d])p\.\s?le\.?(?=\s)/giu, "Piazzale"],
+  [/(?<![\p{L}\d])p\.\s?tta\.?(?=\s)/giu, "Piazzetta"],
+  [/(?<![\p{L}\d])l\.\s?go\.?(?=\s)/giu, "Largo"],
+  [/(?<![\p{L}\d])c\.\s?so\.?(?=\s)/giu, "Corso"],
+  [/(?<![\p{L}\d])c\.\s?da\.?(?=\s)/giu, "Contrada"],
+  [/(?<![\p{L}\d])circ\.\s?ne\.?(?=\s)/giu, "Circonvallazione"],
+  [/(?<![\p{L}\d])vic\.(?=\s)/giu, "Vicolo"],
+  [/(?<![\p{L}\d])trav\.(?=\s)/giu, "Traversa"],
+  [/(?<![\p{L}\d])loc\.(?=\s)/giu, "Località"],
+  [/(?<![\p{L}\d])fraz\.(?=\s)/giu, "Frazione"],
+  [/(?<![\p{L}\d])str\.(?=\s)/giu, "Strada"],
+  // "V. Roma" only where a part starts with it: "V." is also a first name's initial
+  [/(?:^|(?<=,\s*))v\.\s*(?=\p{L}{2})/giu, "Via "],
+];
+/** Italy's provinces as written after the town ("20121 Milano MI", "Rho (MI)"): their two letters, lower case. */
+const ITALIAN_PROVINCES = new Set(
+  ("ag al an ao ap aq ar at av ba bg bi bl bn bo br bs bt bz ca cb ce ch cl cn co cr cs ct cz en fc fe fg fi fm fr ge go gr im is kr lc le li lo lt lu mb mc me mi mn mo ms mt na no nu or pa pc pd pe pg pi pn po pr pt pu pv pz ra rc re rg ri rm rn ro sa si so sp sr ss su sv ta te tn to tp tr ts tv ud va vb vc ve vi vr vt vv").split(" "),
+);
+/** What follows the number in an Italian address and isn't the street's: stair, floor, flat ("scala B", "int. 4", "piano 2"). */
+const ITALIAN_FLAT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:(?:scala|interno|piano|palazzina|edificio|lotto)\s*|(?:sc|int|p|pal|ed|apt)\.\s*)[a-z\d]{1,4}(?![\p{L}\d])\s*)+(?=\s*(?:,|$))/giu;
+/**
+ * An Italian address as the index has it: short forms spelled out ("V.le", "P.zza", "C.so"), "n."
+ * and "civico" dropped, "snc" (no number) dropped, the number moved up when a comma divides it from
+ * its street ("Via Roma, 12"), a red number ("12 rosso", "12/r") as "12r", the stair and flat after
+ * it left out, and the province's letters after the town ("20121 Milano MI", "Rho (MI)") dropped.
+ */
+export function tidyItalian(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  for (const [re, word] of ITALIAN_ABBREVIATIONS) t = t.replace(re, word);
+  t = t
+    .replace(/(?<![\p{L}\d])(?:n\.?\s?°|n°|nr|num|numero|civico|civ|n)\.?\s*(?=\d)/giu, "") // "n. 12", "civico 12"
+    .replace(/(?<![\p{L}\d])s\.?\s?n\.?\s?c\.?(?![\p{L}\d])/giu, "") // "snc": senza numero civico
+    .replace(/(?<=\d)\s*(?:\/\s*r|r\.|\s+rosso)(?![\p{L}\d])/giu, "r") // "12/r", "12 rosso": a red number
+    .replace(/(?<=[\p{L}.'’])\s*,\s*(\d{1,4}(?:\s?[a-z](?![\p{L}]))?r?)(?=\s*(?:,|$|\s+(?:scala|int|interno|piano)\b))/iu, " $1"); // "Via Roma, 12"
+  t = t.replace(ITALIAN_FLAT, "");
+  // the province: "Milano MI", "Milano (MI)", "Milano - MI" at the end of a part with a town in it
+  t = t
+    .split(",")
+    .map((part) =>
+      part.replace(/(\p{L}{2,}[^,]*?)\s*(?:\(\s*([A-Za-z]{2})\s*\)|-\s*([A-Za-z]{2})|\s([A-Z]{2}))\s*$/u, (m, town: string, a?: string, b?: string, c?: string) =>
+        ITALIAN_PROVINCES.has((a ?? b ?? c ?? "").toLowerCase()) ? town : m,
+      ),
+    )
+    .join(",");
+  return t
+    .replace(/\s+,/g, ",")
+    .replace(/\s*,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+/**
+ * A Singapore address as the index has it (2026-12-10): "Blk"/"Block" before the number left out
+ * ("Blk 123 Ang Mo Kio Ave 3"), the unit ("#05-67", "#05-67A") left out, and the postal code
+ * however it is written ("Singapore 560123", "S(560123)", "S560123") as the six digits alone after a
+ * comma, so the address is looked up near it. "Singapore" at the end with no code is the country.
+ */
+export function tidySingapore(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  t = t
+    .replace(/(?<![\p{L}\d])#\s?\d{1,3}\s?-\s?\d{1,5}[a-z]?(?![\p{L}\d])/giu, " ") // "#05-67"
+    .replace(/(?<![\p{L}\d])(?:blk|block|bk)\.?\s*(?=\d)/giu, "") // "Blk 123", "Block 123A"
+    .replace(/(?<![\p{L}\d])(?:singapore|spore|s'pore|sg|s)\s*\(?\s*(\d{6})\s*\)?(?!\d)/giu, ", $1") // "Singapore 560123", "S(560123)"
+    .replace(/[\s,]+(?:singapore|republic of singapore)$/i, ""); // "…Ave 3 Singapore"
+  return t
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+/** Singapore's short forms of street words ("Bt Batok St 21", "Jln Bukit Merah", "Lor 1 Toa Payoh", "Upp Thomson Rd"). */
+const SINGAPORE_SHORT: [RegExp, string][] = (
+  [
+    ["bt", "Bukit"], ["jln", "Jalan"], ["lor", "Lorong"], ["upp", "Upper"], ["ctrl", "Central"], ["ctr", "Centre"], ["nth", "North"],
+    ["sth", "South"], ["kg", "Kampong"], ["tg", "Tanjong"], ["hts", "Heights"], ["pk", "Park"], ["c'wealth", "Commonwealth"],
+    ["cwealth", "Commonwealth"], ["ind", "Industrial"],
+  ] as [string, string][]
+).map(([short, full]) => [new RegExp(String.raw`(?<![\p{L}\p{N}'])${short}\.?(?=[\s,]|$)`, "giu"), full]);
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -455,7 +590,18 @@ export const LANGUAGES: Record<string, Language> = {
     ordinal: DUTCH_ORDINAL,
   },
   es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados privada cerrada boulevard bulevar calzada circuito andador prolongacion retorno periferico eje viaducto diagonal libramiento") },
-  it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
+  // Italian: the number after the street ("Via Roma 12"), the kind of street first; Venice's calle, campo and
+  // fondamenta; a hamlet written as the street ("Località Pian di Sco 4"). (Keep streetStart in step with
+  // LANGUAGE_GENERIC["it"] in pipeline/hah/find.py.)
+  it: {
+    numberAfter: true,
+    tidy: (t) => tidyItalian(t),
+    placeStart: words("localita frazione"),
+    nameStop: words("il lo la i gli le l"),
+    streetStart: words(
+      "via viale piazza corso vicolo largo piazzale strada lungomare contrada salita vico piazzetta stradone discesa lungotevere lungarno lungadige calle campo fondamenta borgo rione traversa circonvallazione galleria passeggiata rampa vicoletto localita frazione",
+    ),
+  },
   // (keep streetStart in step with LANGUAGE_GENERIC["pt"] in pipeline/hah/find.py; "das", "dos" are articles, never the word to look up by)
   pt: {
     numberAfter: true,
@@ -501,6 +647,23 @@ export const LANGUAGES: Record<string, Language> = {
       [/(\p{L}{2})g\.(?=\s*\d)/giu, "$1gasse"], // "Neubaug. 12"; only before a number: "Salzburg." and "Ing." stay
     ],
     tidy: (t) => tidyAustrian(t),
+  },
+  // Polish: the kind of street first, mostly short ("ul. Marszałkowska 10", "al. Jerozolimskie 44",
+  // "pl. Defilad 1"), the number after; the flat after a slash or "m." (2026-12-10). "Rynek", "Szosa",
+  // "Droga", "Trakt" are part of a street's name ("Rynek Główny"), never left off. (LANGUAGE_GENERIC["pl"]
+  // in pipeline/hah/find.py: the kinds of street never looked up by.)
+  pl: {
+    numberAfter: true,
+    tidy: (t) => tidyPolish(t),
+    streetKinds: POLISH_KINDS,
+    streetStart: new Set([...POLISH_KINDS.keys(), ...words("rynek szosa droga trakt")]),
+  },
+  // Singapore: English, the number first ("123 Ang Mo Kio Avenue 3"); Malay kinds of street come first
+  // ("Jalan Bukit Merah", "Lorong 1 Toa Payoh"): never the word to look one up by (pipeline/hah/find.py)
+  sg: {
+    tidy: (t) => tidySingapore(t),
+    streetStart: words("jalan lorong lengkok persiaran taman"),
+    shortForms: SINGAPORE_SHORT,
   },
   ch: {
     numberAfter: true,
@@ -1319,7 +1482,17 @@ export class Geocoder {
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     // articles a register leaves out of a street's name ("Rua das Flores" is "Rua Flores" in Portugal's): not missing when typed
     const articles = this.lang?.streetArticles;
-    const stop = (w: string) => STOP.has(w) || !!articles?.has(w);
+    const kinds = this.lang?.streetKinds;
+    const stop = (w: string) => STOP.has(w) || !!articles?.has(w) || !!kinds?.has(w);
+    // (a name's fit without its kind of street, and 1 off when it is of another kind than typed:
+    // "al. Niepodległości" is Aleja Niepodległości before a street of that name, "Niepodległości" the other way)
+    const kindOf = (ws: string[]) => (kinds ? (ws.map((w) => kinds.get(w)).find((k) => k !== undefined) ?? "") : "");
+    const fitOf = (named: string[], name: string) => {
+      if (!kinds) return nameFit(named, name) * 100 - extraWords(named, name);
+      const plain = streetWords(name).filter((w) => !kinds.has(w)).join(" ");
+      const q = named.filter((w) => !kinds.has(w));
+      return nameFit(q, plain) * 100 - extraWords(q, plain) - (kindOf(street) === kindOf(streetWords(name)) ? 0 : 1);
+    };
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !stop(w));
     const core = usable.filter((w) => !this.generic(w));
     // "185 park cir branchville": with commas missing, the only core word may be the town, so
@@ -1422,7 +1595,7 @@ export class Geocoder {
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
         // with commas, words in the street's part that its name lacks count against it
         const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !stop(t) && !DIRECTIONS.has(t)).length : 0;
-        return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
+        return { r, at, fit: fitOf(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away, adminNear, zipOff };
       }),
     );
     const found = scored.filter((s): s is NonNullable<typeof s> => !!s);

@@ -32,9 +32,13 @@ import madrid from "./assets/example-es.jpg";
 import bern from "./assets/example-ch.jpg";
 import porto from "./assets/example-pt.jpg";
 import vienna from "./assets/example-at.jpg";
+import krakow from "./assets/example-pl.jpg";
+import rome from "./assets/example-it.jpg";
 import mexicoCity from "./assets/example-mx.jpg";
+import santiago from "./assets/example-cl.jpg";
 import tartu from "./assets/example-ee.jpg";
 import saoPaulo from "./assets/example-br.jpg";
+import singapore from "./assets/example-sg.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -221,11 +225,44 @@ export const EXAMPLES: Record<string, Example> = {
       prefs: { ...DEFAULT_PREFS },
     },
   },
+  pl: {
+    caption: "Within 30 minutes of Kraków Główny by public transport, in the lower half for hardship",
+    image: krakow,
+    search: {
+      targets: [newTarget({ id: "example", label: "Kraków Główny", at: [19.9476, 50.0677], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
   at: {
     caption: "Within 30 minutes of Wien Hauptbahnhof by public transport, in the lower half for hardship",
     image: vienna,
     search: {
       targets: [newTarget({ id: "example", label: "Wien Hauptbahnhof", at: [16.3752, 48.1852], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  cl: {
+    caption: "Within 30 minutes of the Universidad de Chile by public transport, in the lower half for hardship",
+    image: santiago,
+    search: {
+      targets: [newTarget({ id: "example", label: "Universidad de Chile, Casa Central", at: [-70.6505, -33.4438], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  it: {
+    caption: "Within 30 minutes of Roma Termini by public transport, in the lower half for hardship",
+    image: rome,
+    search: {
+      targets: [newTarget({ id: "example", label: "Roma Termini", at: [12.5016, 41.9009], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,
@@ -270,6 +307,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: hongKong,
     search: {
       targets: [newTarget({ id: "example", label: "Central", at: [114.1582, 22.2819], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  sg: {
+    caption: "Within 30 minutes of Raffles Place by public transport, in the upper half for type of home",
+    image: singapore,
+    search: {
+      targets: [newTarget({ id: "example", label: "Raffles Place", at: [103.8514, 1.284], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

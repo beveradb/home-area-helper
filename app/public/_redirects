@@ -2,6 +2,7 @@
 /gb / 200
 /nl / 200
 /at / 200
+/pl / 200
 /au / 200
 /be / 200
 /br / 200
@@ -9,6 +10,7 @@
 # Ontario was its own region until Canada was built whole (2026-12-08)
 /ca/on /ca 301
 /ch / 200
+/cl / 200
 /cz / 200
 /de / 200
 /dk / 200
@@ -18,6 +20,7 @@
 /fr / 200
 /hk / 200
 /ie / 200
+/it / 200
 /is / 200
 /lu / 200
 /mx / 200
@@ -26,6 +29,7 @@
 /nz / 200
 /pt / 200
 /se / 200
+/sg / 200
 /us/al / 200
 /us/ar / 200
 /us/az / 200
