@@ -331,3 +331,11 @@ def test_build_manifest(tmp_path):
     texts = " ".join(a["text"] for a in m["attribution"])
     for word in ("IBGE", "CNEFE", "SPTrans", "OpenStreetMap"):
         assert word in texts, word
+
+
+def test_a_withheld_mean_income_is_unknown_not_one_real():
+    from hah.zones import br as zbr
+    rows = ["CD_SETOR;V06001;V06004", "1;X;X", "2;10;2500,5"]
+    t = zbr.parse_table(rows, {"heads": "V06001", "mean_income": "V06004"})
+    assert t["1"] == {"heads": 1.0}
+    assert t["2"] == {"heads": 10.0, "mean_income": 2500.5}

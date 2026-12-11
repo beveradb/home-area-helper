@@ -53,6 +53,9 @@ describe("tidyPortuguese", () => {
 describe("Brazilian addresses (tidyPortuguese)", () => {
   test("parts after a hyphen, the state's letters and the bairro", () => {
     expect(tidyPortuguese("Rua Augusta, 123 - Consolação, São Paulo - SP, 01305-000")).toBe("Rua Augusta 123, São Paulo, 01305-000");
+    // a street named after a date keeps its door, put first as Portugal's are ("7 de Setembro", "9 de Julho")
+    expect(tidyPortuguese("Rua 7 de Setembro, 200 - Centro, Porto Alegre - RS")).toBe("200 Rua 7 de Setembro, Porto Alegre");
+    expect(tidyPortuguese("Avenida 9 de Julho, 1000 - Bela Vista, São Paulo - SP")).toBe("1000 Avenida 9 de Julho, São Paulo");
     expect(tidyPortuguese("R. Cel. Oscar Porto 800 - Paraíso, São Paulo/SP")).toBe("Rua Coronel Oscar Porto 800, São Paulo");
     expect(tidyPortuguese("Av. Atlântica, 1702 - Copacabana, Rio de Janeiro - RJ, 22021-001, Brasil")).toBe(
       "Avenida Atlântica 1702, Rio de Janeiro, 22021-001, Brasil",

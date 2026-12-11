@@ -386,8 +386,9 @@ export function tidyBrazilian(text: string): string {
   }
   // the country at the end stays at the end (the search drops it)
   const country = parts.length > 1 && /^\s*(?:brasil|brazil)\s*$/iu.test(parts[parts.length - 1]) ? parts.pop() : undefined;
-  // "Rua Augusta, 123, Consolação, São Paulo": the number joins its street, then the bairro goes
-  if (parts.length > 1 && /^\s*\d{1,5}[a-z]?\s*$/iu.test(parts[1]) && /\p{L}/u.test(parts[0]) && !/\d/.test(parts[0])) {
+  // "Rua Augusta, 123, Consolação, São Paulo": the number joins its street (one named with a number too,
+  // "Rua 7 de Setembro, 200"; not one that already ends in its number), then the bairro goes
+  if (parts.length > 1 && /^\s*\d{1,5}[a-z]?\s*$/iu.test(parts[1]) && /\p{L}/u.test(parts[0]) && !/\d[a-z]?\s*$/iu.test(parts[0])) {
     parts = [`${parts[0].trim()} ${parts[1].trim()}`, ...parts.slice(2)];
   }
   // the flat, block or house after the number ("…, apto 42"), in its own part or not

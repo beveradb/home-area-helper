@@ -180,7 +180,9 @@ def parse_table(lines: Iterable[str], wanted: dict[str, str]) -> dict[str, dict[
         code = row[0].strip()
         rec = {}
         for name, i in idx.items():
-            v = count(row[i]) if i < len(row) else None
+            cell = row[i] if i < len(row) else ""
+            # a withheld mean ("X") is unknown, not 1: only a withheld count is one or two
+            v = None if name.startswith("mean_") and cell.strip().upper() == "X" else count(cell)
             if v is not None:
                 rec[name] = v
         if code and rec:
