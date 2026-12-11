@@ -77,7 +77,7 @@ def test_home_links_are_99co_circles_round_the_area():
 def test_attribution_credits_every_source():
     text = " ".join(a["text"] for a in sg.ATTRIBUTION)
     for name in ("OpenStreetMap", "General Household Survey 2025", "Master Plan 2019", "OneMap", "Housing & Development Board",
-                 "GeoNames", "busrouter.sg", "RushOwl"):
+                 "GeoNames", "busrouter.sg", "RushOwl", "LTA DataMall", "December 2026"):
         assert name in text, name
 
 

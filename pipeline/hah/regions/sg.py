@@ -10,16 +10,18 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Singapore") and the research,
   The southern islands of Sudong and Semakau (no residents) are outside.
 - Places are written with their planning area (OSM level 6: "Tampines West, Tampines"); level 7 is
   the subzones, level 2 the country ("Singapore", the home area). OSM's names are English.
-- Addresses: OneMap's buildings as gathered in 2017-2020 (141,726 records, community copy of the
-  register: ``ONEMAP``) and HDB's own blocks for those built since (block number, postal code,
-  footprint; the street from the code's other buildings or GeoNames). Every address is written as
+- Addresses: OneMap's register as of December 2026, read one postal code at a time through its
+  search (``sg_onemap``: every code in the 2020 community copy ``ONEMAP``, HDB's blocks, GeoNames
+  and OSM; the harvest is kept in the S3 cache) and HDB's own blocks for any it lacks (block
+  number, postal code, footprint; the street from the code's other buildings or GeoNames). Every address is written as
   block (or house) number and street, with its planning area as the town. The register's building
   and estate names are named things in search (``named_rows``): people give a condominium's name
   where others give a street. Two planning areas are held out for the search corpus (``HOLD_OUT``).
 - Postal codes: six digits, one per building; from the register, HDB's blocks and GeoNames.
-- Timetables: homearea.info's own estimate (``sg_transit.py``): buses from busrouter.sg, MRT and LRT
-  from OpenStreetMap, headways from the 2021 community feed. LTA publishes no GTFS, and its
-  DataMall key and OneMap's token both need a sign-up with a captcha.
+- Timetables: a feed made here (``sg_transit.py``): buses from LTA DataMall's BusRoutes (stops in
+  order, road distances, first and last buses), headways from DataMall's BusServices with an
+  AccountKey, else the 2021 community feed; MRT and LRT from OpenStreetMap, run times estimated.
+  LTA publishes no GTFS.
 - Homes: 99.co on the map (the listings service) and 99.co links round the area (``HOME_LINKS``).
 """
 
@@ -262,11 +264,12 @@ ATTRIBUTION = [
     {"text": "Type of home: Department of Statistics, General Household Survey 2025 (Singapore Open Data Licence)",
      "url": zones_sg.DATASET_PAGE},
     {"text": "Subzones: Urban Redevelopment Authority, Master Plan 2019 (Singapore Open Data Licence)", "url": zones_sg.BOUNDARIES_PAGE},
-    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (as of 2020); HDB blocks: Housing & Development Board",
+    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (December 2026); HDB blocks: Housing & Development Board",
      "url": "https://www.onemap.gov.sg"},
     GEONAMES_ATTRIBUTION,
-    {"text": "Timetables: estimated by homearea.info from busrouter.sg (LTA DataMall data), OpenStreetMap and RushOwl's 2021 feed",
-     "url": "https://busrouter.sg"},
+    {"text": "Bus routes and first and last buses: LTA DataMall, via busrouter.sg; bus headways: RushOwl's 2021 feed; "
+             "MRT and LRT: OpenStreetMap; run times estimated by homearea.info",
+     "url": "https://datamall.lta.gov.sg"},
     WALKABILITY_ATTRIBUTION,
 ]
 
