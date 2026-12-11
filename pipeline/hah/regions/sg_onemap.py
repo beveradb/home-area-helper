@@ -30,7 +30,9 @@ import json
 import logging
 import os
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
@@ -70,13 +72,17 @@ class Client:
         self.sleep, self.clock = sleep, clock
         self.last = -1e9
         self.calls = 0
+        self.lock = threading.Lock()
 
     def _get(self, params: dict) -> requests.Response:
-        wait = self.last + self.gap - self.clock()
+        # the pace is shared by every worker: each call takes the next free slot
+        with self.lock:
+            slot = max(self.last + self.gap, self.clock())
+            self.last = slot
+            self.calls += 1
+        wait = slot - self.clock()
         if wait > 0:
             self.sleep(wait)
-        self.last = self.clock()
-        self.calls += 1
         return self.s.get(SEARCH, params=params, timeout=60,
                           headers={"Authorization": self.token, "User-Agent": USER_AGENT})
 
@@ -140,19 +146,21 @@ def done_codes(path: Path) -> set[str]:
     return out
 
 
-def harvest(codes: Iterable[str], partial: Path, client: Client, *, progress_every: int = 2000) -> int:
-    """Ask for every code not yet in ``partial`` (JSON lines), appending each answer. Returns how many were asked."""
+def harvest(codes: Iterable[str], partial: Path, client: Client, *, workers: int = 1, progress_every: int = 2000) -> int:
+    """Ask for every code not yet in ``partial`` (JSON lines), appending each answer. Returns how
+    many were asked. ``workers`` calls can be in flight at once (OneMap answers in about half a
+    second); the pace stays the client's."""
     done = done_codes(partial)
     todo = sorted({c for c in codes if valid_code(c)} - done)
     log.info("%d codes to ask for (%d already done)", len(todo), len(done))
     partial.parent.mkdir(parents=True, exist_ok=True)
     # a harvest stopped mid-line: start on a new line, or the first answer is lost with the cut one
     cut = partial.exists() and partial.stat().st_size > 0 and partial.read_bytes()[-1:] != b"\n"
-    with partial.open("a", encoding="utf-8") as f:
+    with partial.open("a", encoding="utf-8") as f, ThreadPoolExecutor(max(1, workers)) as pool:
         if cut:
             f.write("\n")
-        for i, code in enumerate(todo, 1):
-            f.write(json.dumps(client.code(code), separators=(",", ":")) + "\n")
+        for i, rec in enumerate(pool.map(client.code, todo), 1):
+            f.write(json.dumps(rec, separators=(",", ":")) + "\n")
             if i % 100 == 0:
                 f.flush()
             if i % progress_every == 0:
@@ -234,6 +242,7 @@ def main(argv: list[str] | None = None) -> None:
     h.add_argument("--osm-codes", type=Path, help="a file of extra postal codes, one a line (e.g. from OSM)")
     h.add_argument("--limit", type=int, help="ask for at most this many codes (a trial)")
     h.add_argument("--finish", action="store_true", help="when done, gzip into the cache place")
+    h.add_argument("--workers", type=int, default=3, help="calls in flight at once (the pace stays RATE_PER_MIN)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     client = client_from_env()
@@ -242,7 +251,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.limit:
         codes = codes[: args.limit]
     partial = cache_dir() / (HARVEST.key.removesuffix(".gz") + ".partial")
-    harvest(codes, partial, client)
+    harvest(codes, partial, client, workers=args.workers)
     if args.finish:
         log.info("written %s", finish(partial, cache_dir() / HARVEST.key))
 
