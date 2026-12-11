@@ -132,6 +132,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Vatican": "it",
   "Europe/San_Marino": "it",
   "Europe/Tallinn": "ee",
+  "Europe/Warsaw": "pl",
   "Asia/Hong_Kong": "hk",
   // Mexico's clocks (a zone named here wins over "the Americas mean the USA": Tijuana's is Mexico's)
   "America/Mexico_City": "mx",
@@ -146,6 +147,10 @@ const ZONE_REGIONS: Record<string, string> = {
   "America/Bahia_Banderas": "mx",
   "America/Hermosillo": "mx",
   "America/Tijuana": "mx",
+  // Chile's clocks (Magallanes and Aysén keep summer time all year; Aysén's zone is new in 2025)
+  "America/Santiago": "cl",
+  "America/Punta_Arenas": "cl",
+  "America/Coyhaique": "cl",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

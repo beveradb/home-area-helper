@@ -184,3 +184,18 @@ def test_nl_profile_drive_defaults_and_implied_limits():
     # a road with a cycle path beside it is no place to cycle ("use_sidepath"): the path is mapped on its own
     assert rule("cycle", {"highway": "secondary", "bicycle": "use_sidepath"}, "nl") is None
     assert rule("cycle", {"highway": "cycleway"}, "nl") is not None
+
+
+def test_pl_profile_drive_defaults_and_implied_limits():
+    """Poland: 140 on motorways, 120 on expressways, 90 on open roads, 50 built-up (OSM wiki "Default speed limits", PL)."""
+    expected = {"motorway": 140, "trunk": 110, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50,
+                "residential": 40, "living_street": 15}
+    for hw, kmh in expected.items():
+        assert rule("drive", {"highway": hw}, "pl").speed_ms == pytest.approx(kmh / 3.6), hw
+    assert parse_maxspeed("PL:urban", "residential", "pl") == 50
+    assert parse_maxspeed("PL:rural", "secondary", "pl") == 90
+    assert parse_maxspeed("PL:expressway", "trunk", "pl") == 120
+    assert parse_maxspeed("PL:motorway", "motorway", "pl") == 140
+    assert parse_maxspeed("PL:living_street", "living_street", "pl") == 20
+    assert parse_maxspeed("PL:zone30", "residential", "pl") == 30
+    assert parse_maxspeed("PL:urban", "residential", "cz") is None

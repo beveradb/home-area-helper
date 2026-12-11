@@ -160,12 +160,13 @@ def cell_key(grd_id: str) -> tuple[int, int] | None:
     return (int(m.group(2)) // 1000, int(m.group(1)) // 1000) if m else None
 
 
-def read_grid(rows: Iterable[dict]) -> dict[tuple[int, int], tuple[float, float]]:
-    """``{square: (employed, aged 15 to 64)}`` for Estonia's squares with people (the grid's
-    negative codes, -8888 confidential and -9999 not available, are left out)."""
+def read_grid(rows: Iterable[dict], country: str = "EE") -> dict[tuple[int, int], tuple[float, float]]:
+    """``{square: (employed, aged 15 to 64)}`` for a country's squares with people (Estonia's
+    unless ``country`` says; the grid's negative codes, -8888 confidential and -9999 not
+    available, are left out). Poland's index reads it too (``zones/pl.py``)."""
     out: dict[tuple[int, int], tuple[float, float]] = {}
     for r in rows:
-        if "EE" not in (r.get("CNTR_ID") or "").split("-"):
+        if country not in (r.get("CNTR_ID") or "").split("-"):
             continue
         key = cell_key(r.get("GRD_ID", ""))
         try:
@@ -176,7 +177,7 @@ def read_grid(rows: Iterable[dict]) -> dict[tuple[int, int], tuple[float, float]
             continue
         out[key] = (emp, work)
     if not out:
-        raise RuntimeError("the Eurostat grid has no Estonian squares")
+        raise RuntimeError(f"the Eurostat grid has no squares for {country}")
     return out
 
 

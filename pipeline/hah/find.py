@@ -82,6 +82,12 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     # word a street is filed under. (OpenStreetMap leaves "tänav" off: "Pikk", not "Pikk tänav".)
     "et": frozenset("tee mnt maantee pst puiestee tn tanav poik plats valjak allee aiandusuhistu".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
+    # Polish: the kind of street first ("ul. Marszałkowska", "al. Jerozolimskie", "pl. Defilad"), as folded
+    # ("pl" reads as "place"); "Rynek", "Szosa", "Droga", "Trakt" are part of a name ("Rynek Główny"),
+    # and a street called "Rynek" alone is still filed under it (2026-12-10)
+    "pl": frozenset("ulica ul aleja aleje al plac pl place osiedle os rondo skwer bulwar bulw wybrzeze wyb "
+                    "rynek szosa droga trakt".split()),
+    "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     # Italian: the kind of street first ("Via Roma", "Lungotevere dei Mercanti"); Venice's calle, campo and
     # fondamenta; a hamlet written as the street ("Località Pian di Sco", "Frazione Bisous")
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita vico piazzetta stradone discesa lungotevere lungarno lungadige calle campo fondamenta borgo rione traversa circonvallazione galleria passeggiata rampa vicoletto localita frazione".split()),
@@ -103,14 +109,23 @@ PT_KEY_DROP = frozenset(
     "padre pe frei fr infante inf senhor sr presidente pres brigadeiro brig major maj".split())
 PT_KEY_WORDS = {"sao": "s", "south": "s", "santo": "sto", "santa": "sta", "senhora": "sra", "nossa": "n", "nsa": "n",
                 "avenue": "avenida"}
+# Polish kinds of street in one form, so that a register's "al. Jerozolimskie" and OpenStreetMap's
+# "Aleje Jerozolimskie" are one street, shown with OSM's name; "ul." ("ulica"), which OSM leaves off,
+# dropped. The kind is kept: "Plac Wolności" and "Wolności" are often two streets side by side.
+PL_KEY_WORDS = {"aleje": "aleja", "al": "aleja", "pl": "plac", "place": "plac", "os": "osiedle",
+                "bulw": "bulwar", "wyb": "wybrzeze"}
+PL_KEY_DROP = frozenset(("ulica", "ul"))
 
 
 def street_group_key(street: str, language: str | None = None) -> str:
     """What pieces of one street share: its words with abbreviations spelled out ("Main St" and
-    "Main Street" are one); for Portuguese, without articles or titles, and with saints in one form."""
+    "Main Street" are one); for Portuguese, without articles or titles, and with saints in one form;
+    for Polish, without "ul." and with its other kinds of street in one form."""
     words = street_words(street)
     if language == "pt":
         words = [PT_KEY_WORDS.get(w, w) for w in words if w not in PT_KEY_DROP]
+    elif language == "pl":
+        words = [PL_KEY_WORDS.get(w, w) for w in words if w not in PL_KEY_DROP]
     return " ".join(words)
 
 

@@ -237,6 +237,9 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
     "subito"
    ],
    "tag": "types",
@@ -284,6 +287,8 @@
     "fotocasa",
     "inmuebles24",
     "casasyterrenos",
+    "goplaceit",
+    "portalinmobiliario",
     "subito"
    ],
    "field": "baths",
@@ -486,6 +491,9 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
     "subito"
    ],
    "field": "m2",
@@ -567,6 +575,9 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
     "subito"
    ],
    "field": "m2",
@@ -688,7 +699,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -742,7 +754,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -890,6 +903,7 @@
     "redfin",
     "rightmove",
     "boligportal",
+    "otodom",
     "subito"
    ],
    "tag": "parking",
@@ -1034,6 +1048,7 @@
    ],
    "sources": [
     "redfin",
+    "otodom",
     "subito"
    ],
    "tag": "ac",
@@ -1058,7 +1073,8 @@
     "rent"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "dishwasher",
    "complete": false,
@@ -1144,7 +1160,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "basement",
    "complete": false,
@@ -1430,6 +1447,7 @@
     "daft",
     "propertypal",
     "fotocasa",
+    "otodom",
     "subito"
    ],
    "tag": "newHome",
@@ -1698,6 +1716,7 @@
     "flatfox",
     "city24",
     "willhaben",
+    "otodom",
     "subito"
    ],
    "field": "daysOnMarket",
