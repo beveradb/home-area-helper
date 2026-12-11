@@ -327,7 +327,18 @@ def busone(slug: str, name: str) -> Feed:
                 max_age_days=FEED_MAX_AGE_DAYS)
 
 
+#: feeds whose service starts after the day read (2026-12-10: Cagliari's CTM and Valle d'Aosta's buses
+#: have nothing on it): read on the nearest same weekday inside their dates (``Feed.same_weekday``)
+SAME_WEEKDAY = frozenset({"tld-576", "busone-aosta"})
+
+
 def feeds() -> list[Feed]:
+    from dataclasses import replace
+
+    return [replace(f, same_weekday=True) if f.id in SAME_WEEKDAY else f for f in _feeds()]
+
+
+def _feeds() -> list[Feed]:
     return [
         *mobility_feeds(BBOX, ("IT",), prefix="it", skip=SKIP_PROVIDERS, skip_ids=SKIP_IDS),
         *(busone(slug, name) for slug, name in BUSONE.items()),

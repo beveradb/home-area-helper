@@ -95,6 +95,7 @@ def test_feeds_leave_out_duplicates_and_add_busone_palermo_and_flixbus(cache, mo
     assert dict(tper.headers)["X-BusOne-Use"] in ("personal", "nonprofit", "commercial") and dict(tper.headers)["X-BusOne-Client"]
     assert feeds["flix-eu"].coach and not feeds["busone-tper"].coach
     assert feeds["busone-tper"].max_age_days and feeds["amat-palermo"].max_age_days
+    assert feeds["busone-aosta"].same_weekday and not feeds["busone-tper"].same_weekday
 
 
 def test_transit_is_read_on_the_pinned_day_unless_told_otherwise(monkeypatch, tmp_path):
