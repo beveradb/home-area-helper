@@ -135,7 +135,11 @@ through the area's portal link.
   index of unemployment and education per commune, Vienna by district, from Statistik Austria;
   every address in the national address register; Vienna's city network and ÖBB's trains, no
   regional buses; homes to rent and buy on the site's map from willhaben, and willhaben links
-  nearest the drawn area first). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  nearest the drawn area first). **Italy** (`/it`: the site's own index of employment and schooling
+  for areas of about 1,500 to 3,000 people, from ISTAT's census sections, with income per commune
+  beside it; every address in ANNCSU, the national archive of house numbers; Trenitalia, Italo and
+  sixty city and regional networks; homes to rent and buy on the site's map from Subito, and
+  Idealista links that carry the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per

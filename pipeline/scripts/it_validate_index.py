@@ -49,7 +49,9 @@ def idise() -> dict[str, dict[str, float]]:
                 for row in rows:
                     if row[h["COD_ASC"]] is None or row[h["IDISE"]] is None:
                         continue
-                    out[z._code(row[h["PRO_COM"]])][str(row[h["COD_ASC"]]).strip()] = float(row[h["IDISE"]])
+                    if "fittizia" in str(row[h["ASC"]] or "").lower():
+                        continue  # a placeholder section, not an area
+                    out[z._code(row[h["PRO_COM"]])][z._code(row[h["COD_ASC"]])] = float(row[h["IDISE"]])
     return out
 
 
@@ -67,8 +69,8 @@ def main() -> None:
             for r in secs:
                 code = z._code(r.get(level))
                 if code != "0":
-                    keys[z._code(r["SEZ21_ID"])] = str(int(code) % 1000)  # 58091001 -> "1"
-            if len(set(keys.values())) == len(by_asc):
+                    keys[z._code(r["SEZ21_ID"])] = code  # the full code, as IDISE writes it ("7003001")
+            if keys and len(set(keys.values()) & set(by_asc)) >= 0.8 * len(by_asc):
                 best = keys
                 break
         if best is None:
