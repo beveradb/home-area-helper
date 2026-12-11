@@ -4436,22 +4436,39 @@ income levels' words; the help text says it is not income and not an official in
 **Boundaries:** URA Master Plan 2019 subzones, no sea (`d_8594ae9ff96d0c708bc2af633048edfb`, 332
 polygons, WGS84), joined by name (all match).
 
-**Addresses: OneMap's buildings as of 2020** (the community copy
-`github.com/xkjyeah/singapore-postal-codes`, `buildings.json`, 141,726 records gathered 2017-2020;
-the copy says OneMap's Open Data Licence and has none of its own: used under Andrew's
-include-all rule, credited to SLA's OneMap) plus **HDB's blocks built since**
-(`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks with postal codes; 498 codes not in the copy;
-297 added, their street from the other blocks with HDB's street code, else GeoNames). Every
-address is block (or house) number and street, its planning area as the town. **The register's
-building and estate names** are named things in search (15,329: a name on three buildings or
-more, or ending "Estate" or "Conservation Area", is an Estate at their middle; otherwise a
-Building with its address). Held out for the answer key: Clementi and Serangoon planning areas
-(15,231 points). OneMap's own API needs a token from an account whose sign-up has a reCAPTCHA:
-not done.
+**Addresses: OneMap's register, the 2020 copy topped up with OneMap's current answers**
+(2026-12-11). The base is the community copy `github.com/xkjyeah/singapore-postal-codes`,
+`buildings.json` (141,726 records gathered 2017-2020; the copy says OneMap's Open Data Licence and
+has none of its own: used under Andrew's include-all rule, credited to SLA's OneMap). **OneMap's
+own search** (`/api/common/elastic/search`, token from Andrew's free account, registered
+2026-12-11; `hah/regions/sg_onemap.py`) answers a six-digit postal code with every building that
+has it; there is no bulk download, and a shorter prefix is fuzzy (bus stops, house numbers) and
+stops at 100 results, so it is read one code at a time at 220 calls a minute (OneMap allows 250),
+every raw answer kept (`sg/onemap-search-2026-12.jsonl.gz` in the S3 cache; a build never calls
+OneMap). A full pass over every known code (about 124,000) would take nine to ten hours: it was
+stopped (Andrew, 2026-12-11: too long for one region) after **40,432 codes** (every known code
+from 009901 to 418413, in order: postal sectors 00 to 41, the centre and the inner ring), then **gap-filled** with the 1,804 codes HDB's blocks, GeoNames
+and OpenStreetMap (`addr:postcode`, 28,410 codes from Overpass) have that neither the copy nor the
+pass had asked: **42,236 codes asked, 40,980 answered, 51,639 buildings**. For a code asked,
+OneMap's answer replaces the copy's (47,670 of the copy's rows were asked: 46,424 unchanged, 704
+codes no longer answered and left out); every other code keeps the 2020 copy's rows. **New
+since 2020: 1,950 codes** that only HDB, GeoNames or OSM knew of. Then **HDB's blocks** for any
+code still missing (`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks; their street from the
+other blocks with HDB's street code, else GeoNames). Terms (read 2026-12-11): OneMap's Terms of
+Use; its data under the Singapore Open Data Licence; credit "OneMap, Singapore Land Authority".
+The token lasts three days: the harvest logs in with `SINGAPORE_ONEMAP_EMAIL` and
+`SINGAPORE_ONEMAP_PASSWORD` (`/api/auth/post/getToken`) for a fresh one. To finish the pass later:
+`uv run python -m hah.regions.sg_onemap harvest --finish` carries on where it stopped (about 80,000
+codes, six hours). Every address is block (or house) number and street, its planning area as the
+town. **The register's building and estate names** are named things in search (a name on three
+buildings or more, or ending "Estate" or "Conservation Area", is an Estate at their middle;
+otherwise a Building with its address). Held out for the answer key: Clementi and Serangoon
+planning areas.
 
 **Postal codes:** six digits, one per building (`PostcodeFormat(r"\d{6}", shard 2)`, "Postal
 code", areas by the first two digits, "Postal sector"): the register's, HDB's blocks, then
-GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **122,098 codes**. Typed as "560123",
+GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **123,547 codes** (122,098 before the
+2026-12-11 top-up). Typed as "560123",
 "Singapore 560123" or "S(560123)" (`tidySingapore` in `app/src/geocode.ts`).
 
 **Language (`language: "sg"`):** English, the number first. "Blk"/"Block" before the number and
@@ -4460,23 +4477,40 @@ Nth, Sth, Kg, Tg, Hts, Pk, C'wealth, Ind; Ave, St, Rd, Dr, Cres were already); M
 street that come first (Jalan, Lorong, Lengkok, Persiaran, Taman) are never the word a street is
 filed under (`LANGUAGE_GENERIC["sg"]`). OSM's `name` is English (no `english_names`).
 
-**Timetables: homearea.info's own estimate** (`hah/regions/sg_transit.py`): no official GTFS.
-**LTA DataMall's AccountKey could not be had** (its sign-up form, `request-for-api.html`, has a
-picture captcha: a human step). So: **buses** from **busrouter.sg** (`data.busrouter.sg/v1/
-{stops,services,firstlast}.min.json`, MIT, rebuilt from LTA's data; 5,210 stops, 605 services
-with their stops in order, first and last bus at each stop), **headways** from the 2021 RushOwl
-feed (`mdb-1076`, no licence stated: peak and off-peak bands per service and direction; 148 of
-765 service directions are new since 2021 and run every 12 minutes), **times between stops
-estimated** at 0.29 s a metre as the crow flies (the 2021 feed's own rate; at least 30 s);
+**Timetables: a feed made here** (`hah/regions/sg_transit.py`): no official GTFS.
+**Buses since 2026-12-11: LTA DataMall's BusRoutes** (every service and direction, its stops in
+order, the road distance to each and the weekday first and last bus; 26,972 rows, 605 services,
+802 directions). **DataMall itself is not yet read:** the key Andrew registered on 2026-12-11
+(`SINGAPORE_DATAMALL_KEY`) is an **Extended OBU Library SDK** key (LTA's email: "Your SDK Account
+Key"), which DataMall's API answers with 401. The API's own AccountKey comes from a different form,
+`datamall.lta.gov.sg/content/datamall/en/request-for-api.html` (picture captcha). Until then the
+same rows come from **busrouter.sg's raw copy** (`github.com/cheeaun/sgbusdata`,
+`data/v1/raw/bus-routes.datamall.json`, MIT, refreshed 2026-12-01 by its scheduled job; cached as
+`transit/sg/sgbusdata-raw-bus-routes-datamall.json`). With a working key the code reads DataMall's
+BusRoutes and **BusServices** itself (500 rows a call, a second apart, cached raw once a month as
+`transit/sg/datamall-<dataset>-<YYYYMM>.json`) and takes **headways from BusServices** (AM peak
+06:30-08:30, AM off-peak to 17:00 and before 06:30, PM peak to 19:00, PM off-peak after; the
+middle of each range of minutes; the build refuses the feed if under 90% of bus trips get them).
+**Headways today:** the 2021 RushOwl feed (`mdb-1076`, no licence stated) for 638 of 780 service
+directions, every 12 minutes for the other 142 (new since 2021). **Times between stops** from
+DataMall's road distances at **16 km/h**, stops included, at least 30 s (DataMall's first and last
+buses imply a median 18 km/h end to end, 17.6 for the last bus, in empty early-morning and
+late-evening roads; daytime is slower. The per-stop first-bus times are whole minutes and go
+backwards on 40% of routes, so they are not used as run times). Licence: DataMall's data is under
+the Singapore Open Data Licence (DataMall's API terms). Stops' names and places: busrouter.sg
+(`stops.min.json`, 5,210 stops). Before 2026-12-11 the buses were busrouter.sg's stop lists timed
+at 0.29 s a metre as the crow flies.
 **MRT and LRT** from OpenStreetMap's route relations (stations in order; Thomson-East Coast to
 Bayshore, Punggol Coast and Circle Line stage 6 as OSM has them; the Jurong Region Line, tagged
 `construction`, and stations tagged under construction left out; the airport's Skytrain left
 out), run times **estimated** (50 s a stop plus 0.052 s a metre: East-West end to end about 70
 minutes, North East 31, Thomson-East Coast 52), headways from the 2021 feed per line (Sentosa
-Express every 5 minutes, estimated). One weekday service, 2026-01-01 to 2027-12-31: no pinned
-date. **280,775 connections** on 2027-01-12 (bus 266,312, MRT and LRT 14,463). From Raffles
-Place, transit 30 reaches 110.7 km² against 12.3 walking (`hah plausible`). Cached as
-`transit/sg/sg-network-v1.zip`: bump the version when the module changes.
+Express every 5 minutes, estimated). **DataMall has nothing to time trains by** (checked
+2026-12-11: train service alerts, station crowd density and forecasts, station lists, no
+timetables or frequencies), so rail stays estimated. One weekday service, 2026-01-01 to
+2027-12-31: no pinned date. **286,035 connections** on 2027-01-12 (bus 271,572, MRT and LRT
+14,463; 280,775 before). From Raffles Place, transit 30 reaches 113.3 km² against 12.3 walking (bus 30 48.0, 37.8 before; train 30 94.8) (`hah plausible`). Cached as `transit/sg/sg-network-v2.zip`: bump the
+version when the module changes.
 
 **Roads:** Geofabrik's `asia/malaysia-singapore-brunei` extract, clipped; profile `sg`: 50
 wherever unsigned, expressways 90, trunk 70, residential 40; `maxspeed` is numeric. Untuned.

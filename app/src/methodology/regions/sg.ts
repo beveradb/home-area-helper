@@ -64,7 +64,6 @@ export const methodology: Methodology = {
       },
     ],
   },
-  // TODO(sg upgrade): the bus timetable is moving to LTA DataMall; rewrite this text when that ships.
   travel: {
     roads:
       "Roads and paths come from OpenStreetMap. Where a road's speed limit is mapped, driving uses it (up to a quarter above " +
@@ -73,17 +72,19 @@ export const methodology: Methodology = {
       "free-flowing speeds, with no allowance for traffic or parking, and driving times here have not been measured " +
       "against another route planner. Walking is about 4.8 km/h and cycling about 16 km/h.",
     publicTransport:
-      "Singapore publishes no open timetable feed, so this one is homearea.info's own estimate. Bus routes, stops and " +
-      "first and last buses come from busrouter.sg (built from the Land Transport Authority's data); how often each " +
-      "service runs comes from a 2021 timetable feed, and services new since then are assumed to run every 12 " +
-      "minutes. Times between bus stops are estimated from the distance between them. MRT and LRT lines and stations " +
-      "come from OpenStreetMap, with running times estimated from distance; they match the published end-to-end " +
-      "times of the long lines. Times are for arriving by 9:00 on an ordinary weekday, using services that run " +
-      "between 7:00 and 9:00. Because the times are estimated, treat public transport areas here as approximate.",
+      "Singapore publishes no open timetable feed with times, so this one is homearea.info's own estimate. Bus " +
+      "routes, the order of their stops, the distances along the road between them and each service's first and " +
+      "last bus come from the Land Transport Authority's DataMall (through busrouter.sg's copy, refreshed in " +
+      "December 2026). Buses are timed at about 16 km/h along those distances. How often each service runs comes " +
+      "from a 2021 timetable feed, and services new since then are assumed to run every 12 minutes. MRT and LRT " +
+      "lines and stations come from OpenStreetMap, with running times estimated from distance; they match the " +
+      "published end-to-end times of the long lines. Times are for arriving by 9:00 on an ordinary weekday, using " +
+      "services that run between 7:00 and 9:00. Because the times are estimated, treat public transport areas here " +
+      "as approximate.",
   },
-  // TODO(sg upgrade): addresses are moving to current OneMap data; rewrite this text when that ships.
   search:
-    "Addresses come from OneMap's buildings as they were in 2020, with HDB's own list for blocks built since. " +
+    "Addresses come from OneMap, the Singapore Land Authority's map: its current answers for about 41,000 postal " +
+    "codes looked up in December 2026, its 2020 list for the rest, and HDB's own list for blocks built since. " +
     "Condominium, building and estate names can be searched. Postal codes are six digits, one for each building. The " +
     "register's addresses in Clementi and Serangoon are held back to test the search, so addresses there come from " +
     "OpenStreetMap and may be less exact.",

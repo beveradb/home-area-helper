@@ -10,16 +10,19 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Singapore") and the research,
   The southern islands of Sudong and Semakau (no residents) are outside.
 - Places are written with their planning area (OSM level 6: "Tampines West, Tampines"); level 7 is
   the subzones, level 2 the country ("Singapore", the home area). OSM's names are English.
-- Addresses: OneMap's buildings as gathered in 2017-2020 (141,726 records, community copy of the
-  register: ``ONEMAP``) and HDB's own blocks for those built since (block number, postal code,
-  footprint; the street from the code's other buildings or GeoNames). Every address is written as
+- Addresses: OneMap's register: the 2020 community copy (``ONEMAP``) topped up with OneMap's
+  current answers (December 2026, ``sg_onemap``: read one postal code at a time, for a third of
+  the copy's codes and every code HDB, GeoNames and OSM have that the copy lacks; kept in the S3
+  cache), and HDB's own blocks for any it lacks (block
+  number, postal code, footprint; the street from the code's other buildings or GeoNames). Every address is written as
   block (or house) number and street, with its planning area as the town. The register's building
   and estate names are named things in search (``named_rows``): people give a condominium's name
   where others give a street. Two planning areas are held out for the search corpus (``HOLD_OUT``).
 - Postal codes: six digits, one per building; from the register, HDB's blocks and GeoNames.
-- Timetables: homearea.info's own estimate (``sg_transit.py``): buses from busrouter.sg, MRT and LRT
-  from OpenStreetMap, headways from the 2021 community feed. LTA publishes no GTFS, and its
-  DataMall key and OneMap's token both need a sign-up with a captcha.
+- Timetables: a feed made here (``sg_transit.py``): buses from LTA DataMall's BusRoutes (stops in
+  order, road distances, first and last buses), headways from DataMall's BusServices with an
+  AccountKey, else the 2021 community feed; MRT and LRT from OpenStreetMap, run times estimated.
+  LTA publishes no GTFS.
 - Homes: 99.co on the map (the listings service) and 99.co links round the area (``HOME_LINKS``).
 """
 
@@ -32,10 +35,10 @@ from collections.abc import Iterator
 
 from ..address_points import AddressPoints, title
 from ..datagov_sg import dataset, fetch_dataset
-from ..sources import Source, fetch
+from ..sources import ManualDownloadRequired, Source, cache_dir, fetch
 from ..transit import Feed
 from ..zones import sg as zones_sg
-from . import sg_transit
+from . import sg_onemap, sg_transit
 from .country import (GEONAMES_ATTRIBUTION, OSM_ATTRIBUTION, PROTOMAPS_ATTRIBUTION, WALKABILITY_ATTRIBUTION, Country,
                       PostcodeFormat, geofabrik, geonames_postcodes, read_geonames_postcodes)
 
@@ -93,7 +96,22 @@ def planning_area_of():
 
 
 def onemap_records() -> list[dict]:
+    """The 2020 copy of OneMap's register (the codes the harvest asks for; no longer the addresses)."""
     return json.loads(fetch(ONEMAP).read_text(encoding="utf-8"))
+
+
+@functools.lru_cache(maxsize=1)
+def register_records() -> tuple[dict, ...]:
+    """OneMap's register: its current answers (December 2026, ``sg_onemap``) for every postal code
+    asked, and the 2020 copy for the codes not asked. A code asked that OneMap no longer answers
+    (a building gone) is left out. The harvest is made on a machine with a OneMap account and kept
+    in the S3 cache: a build never calls OneMap."""
+    path = cache_dir() / sg_onemap.HARVEST.key
+    if not (path.exists() and path.stat().st_size > 0):
+        raise ManualDownloadRequired(f"{sg_onemap.HARVEST.key} is not in the cache. {sg_onemap.HARVEST.manual}")
+    current = list(sg_onemap.records(path))
+    asked = sg_onemap.asked(path)
+    return tuple(current + [r for r in onemap_records() if str(r.get("POSTAL") or "").strip() not in asked])
 
 
 def hdb_blocks() -> Iterator[tuple[str, str, str, float, float]]:
@@ -126,7 +144,7 @@ def address_rows() -> tuple[dict, ...]:
     2020). HDB names a block's street by a code ("YIA06H"): its name is the register's road for the
     other blocks with that code, else GeoNames' street for the block's postal code."""
     out, codes, roads = [], set(), {}
-    for r in onemap_records():
+    for r in register_records():
         number, street = (r.get("BLK_NO") or "").strip(), (r.get("ROAD_NAME") or "").strip()
         code = (r.get("POSTAL") or "").strip()
         try:
@@ -140,7 +158,7 @@ def address_rows() -> tuple[dict, ...]:
         building = (r.get("BUILDING") or "").strip()
         out.append(_row(number, street, code, lon, lat, "" if building == "NIL" else building))
     if len(out) < MIN_REGISTER_ROWS:
-        raise RuntimeError(f"{ONEMAP.key}: only {len(out)} addresses read (141,701 in the 2020 copy)")
+        raise RuntimeError(f"{sg_onemap.HARVEST.key}: only {len(out)} addresses read (141,701 in the 2020 copy)")
     blocks = list(hdb_blocks())
     by_street_code = {st: roads[code] for _b, code, st, _x, _y in blocks if st and roads.get(code) not in (None, "", "NIL")}
     streets = dict(geonames_streets())
@@ -168,7 +186,7 @@ def geonames_streets() -> Iterator[tuple[str, str]]:
 
 
 ADDRESS_POINTS = AddressPoints(
-    source=ONEMAP, schema="rows", rows=address_rows, hold_out=HOLD_OUT,
+    source=sg_onemap.HARVEST, schema="rows", rows=address_rows, hold_out=HOLD_OUT,
     columns={"street": "STREET", "number": "NUMBER", "city": "CITY", "postcode": "POSTCODE", "lon": "LON", "lat": "LAT"})
 
 
@@ -176,7 +194,7 @@ def postcode_rows() -> Iterator[tuple[str, float, float]]:
     """Every building's postal code: the register's (held-out areas too), HDB's blocks and GeoNames
     for codes neither has (build_pattern_postcodes puts a code at the middle of its rows)."""
     seen = set()
-    for r in onemap_records():
+    for r in register_records():
         code = (r.get("POSTAL") or "").strip()
         try:
             lon, lat = float(r["LONGITUDE"]), float(r["LATITUDE"])
@@ -223,7 +241,12 @@ def named_rows(rows: tuple[dict, ...] | None = None) -> Iterator[list]:
 
 
 def feeds() -> list[Feed]:
-    """The one feed made here (``sg_transit``), from the region's own extract for the MRT and LRT."""
+    """The feed made here (``sg_transit``): buses from DataMall's rows; the MRT and LRT from
+    DataMall's own train GTFS when the AccountKey works, else from the region's OSM extract."""
+    train = sg_transit.train_feed()
+    if train is not None:
+        sg_transit.build_network(COUNTRY.osm_pbf(), rail=False)
+        return [Feed("sg-network", sg_transit.NETWORK_BUSES), Feed("sg-train", train)]
     sg_transit.build_network(COUNTRY.osm_pbf())
     return [Feed("sg-network", sg_transit.NETWORK)]
 
@@ -250,11 +273,12 @@ ATTRIBUTION = [
     {"text": "Type of home: Department of Statistics, General Household Survey 2025 (Singapore Open Data Licence)",
      "url": zones_sg.DATASET_PAGE},
     {"text": "Subzones: Urban Redevelopment Authority, Master Plan 2019 (Singapore Open Data Licence)", "url": zones_sg.BOUNDARIES_PAGE},
-    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (as of 2020); HDB blocks: Housing & Development Board",
+    {"text": "Addresses and postal codes: OneMap, Singapore Land Authority (2020, part December 2026); HDB blocks: Housing & Development Board",
      "url": "https://www.onemap.gov.sg"},
     GEONAMES_ATTRIBUTION,
-    {"text": "Timetables: estimated by homearea.info from busrouter.sg (LTA DataMall data), OpenStreetMap and RushOwl's 2021 feed",
-     "url": "https://busrouter.sg", "feeds": ["sg-network"]},
+    {"text": "Bus routes and first and last buses: LTA DataMall, via busrouter.sg; bus headways: RushOwl's 2021 feed; "
+             "MRT and LRT: OpenStreetMap; run times estimated by homearea.info",
+     "url": "https://datamall.lta.gov.sg", "feeds": ["sg-network"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

@@ -487,6 +487,8 @@ def test_each_timetable_is_credited_once(region, tmp_path, monkeypatch):
     mod = importlib.import_module(f"hah.regions.{region}")
     if region == "sg":  # its feed is made from the OSM extract: no download in a test
         monkeypatch.setattr(mod.sg_transit, "build_network", lambda *a, **k: tmp_path / "network.zip")
+        monkeypatch.setattr(mod.sg_transit, "train_feed", lambda *a, **k: None)
+        monkeypatch.setattr(mod.COUNTRY, "osm_pbf", lambda *a, **k: tmp_path / "sg.osm.pbf", raising=False)
     own = {fid for a in mod.ATTRIBUTION for fid in a.get("feeds", ())}
     assert own, f"{region}: its own timetable line should say which feeds it credits"
     if region not in ("lu", "es", "cz", "pt"):  # (those read a catalogue or an API for their list)

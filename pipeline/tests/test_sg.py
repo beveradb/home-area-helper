@@ -1,17 +1,19 @@
 """The Singapore adapter. No network and no GDAL: every source is stubbed (CI has none)."""
 
 import csv
+import gzip
 import io
 import json
+from collections import defaultdict
 import zipfile
 from pathlib import Path
 
 import pytest
 
 from hah import datagov_sg
-from hah.regions import sg, sg_transit
+from hah.regions import sg, sg_onemap, sg_transit
 from hah.roads.profiles import parse_maxspeed
-from hah.sources import Source
+from hah.sources import ManualDownloadRequired, Source
 from hah.zones import sg as zones_sg
 from hah.zones.index import INCOME_LEVELS
 
@@ -22,9 +24,11 @@ def cache(tmp_path, monkeypatch):
     monkeypatch.setenv("HAH_CACHE", str(c))
     sg.address_rows.cache_clear()
     sg.planning_area_of.cache_clear()
+    sg.register_records.cache_clear()
     yield c
     sg.address_rows.cache_clear()
     sg.planning_area_of.cache_clear()
+    sg.register_records.cache_clear()
 
 
 def put(cache: Path, key: str, text: str | bytes) -> Path:
@@ -73,7 +77,7 @@ def test_home_links_are_99co_circles_round_the_area():
 def test_attribution_credits_every_source():
     text = " ".join(a["text"] for a in sg.ATTRIBUTION)
     for name in ("OpenStreetMap", "General Household Survey 2025", "Master Plan 2019", "OneMap", "Housing & Development Board",
-                 "GeoNames", "busrouter.sg", "RushOwl"):
+                 "GeoNames", "busrouter.sg", "RushOwl", "LTA DataMall", "part December 2026"):
         assert name in text, name
 
 
@@ -210,9 +214,21 @@ def hdb(blocks) -> str:
                                     for b, st, pc, x, y in blocks]})
 
 
+def harvest_gz(rows) -> bytes:
+    """OneMap's answers, one line per postal code asked for, with a fuzzy match (a bus stop) the
+    reader must drop."""
+    by_code = defaultdict(list)
+    for r in rows:
+        by_code[r["POSTAL"]].append(r)
+    lines = [{"code": c, "found": len(rs), "results": rs + [{"POSTAL": "NIL", "BLK_NO": "", "ROAD_NAME": "X", "BUILDING": f"{c[:5]} (BUS STOP)"}]}
+             for c, rs in by_code.items()]
+    return gzip.compress("".join(json.dumps(x) + "\n" for x in lines).encode())
+
+
 def stub_sources(cache, monkeypatch, n_amk=3, blocks=()):
     put(cache, zones_sg.BOUNDARIES.key, json.dumps(SUBZONES))
     put(cache, sg.ONEMAP.key, json.dumps(onemap(n_amk)))
+    put(cache, sg_onemap.HARVEST.key, harvest_gz(onemap(n_amk)))
     put(cache, sg.HDB_BUILDINGS.key, hdb(blocks))
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -262,12 +278,24 @@ def test_named_rows_estates_and_buildings(cache, monkeypatch):
 
 
 # ---- timetables ------------------------------------------------------------------------------------
-def test_first_and_last_bus_from_the_first_entry_after_midnight_too():
-    fl = sg_transit.first_last({"75009": ["10 0500 2300 = = = =", "10 0708 0120 0730 = 0739 0115", "N1 2330 0200 - - - -", "bad"],
-                                "16009": ["10 - - 0600 2400 0615 ="]})
-    assert fl[("75009", "10")] == (5 * 3600, 23 * 3600)
-    assert fl[("75009", "N1")] == (23 * 3600 + 1800, 26 * 3600)  # the last bus after midnight
-    assert ("16009", "10") not in fl  # no weekday service
+def test_first_and_last_bus_after_midnight_too():
+    assert sg_transit.window({"WD_FirstBus": "0500", "WD_LastBus": "2300"}) == (5 * 3600, 23 * 3600)
+    assert sg_transit.window({"WD_FirstBus": "2330", "WD_LastBus": "0200"}) == (23 * 3600 + 1800, 26 * 3600)
+    assert sg_transit.window({"WD_FirstBus": "-", "WD_LastBus": "-"}) is None  # no weekday service
+
+
+def test_datamall_frequencies_in_minutes_and_bands():
+    assert [sg_transit.minutes(x) for x in ("08-12", "10", "8 - 13", "-", "", "00-00", None)] == [10, 10, 10.5, None, None, None, None]
+    bands = sg_transit.datamall_bands([
+        {"ServiceNo": "10", "Direction": 1, "AM_Peak_Freq": "06-09", "AM_Offpeak_Freq": "09-12", "PM_Peak_Freq": "08-11", "PM_Offpeak_Freq": "12-15"},
+        {"ServiceNo": "10e", "Direction": 1, "AM_Peak_Freq": "15-20", "AM_Offpeak_Freq": "-", "PM_Peak_Freq": "-", "PM_Offpeak_Freq": "-"},
+        {"ServiceNo": "NR1", "Direction": 1, "AM_Peak_Freq": "-", "AM_Offpeak_Freq": "-", "PM_Peak_Freq": "-", "PM_Offpeak_Freq": "-"},
+    ])
+    h = 3600
+    assert bands[("10", 1)] == [(0, 6 * h + 1800, 630), (6 * h + 1800, 8 * h + 1800, 450), (8 * h + 1800, 17 * h, 630),
+                                (17 * h, 19 * h, 570), (19 * h, 30 * h, 810)]
+    assert bands[("10e", 1)] == [(6 * h + 1800, 8 * h + 1800, 1050)]  # peak only
+    assert ("NR1", 1) not in bands
 
 
 def test_headway_bands_clipped_to_the_service():
@@ -275,19 +303,87 @@ def test_headway_bands_clipped_to_the_service():
         (6 * 3600, 7 * 3600, 600), (7 * 3600, 9 * 3600, 300), (20 * 3600, 22 * 3600 + 1, 900)]
 
 
-def test_bus_trips_estimate_times_and_take_2021_headways():
-    stops = {"A": [103.80, 1.30, "A"], "B": [103.81, 1.30, "B"], "C": [103.81, 1.3005, "C"]}
-    services = {"10": {"name": "A ⇄ C", "routes": [["A", "B", "C"], ["C", "B", "A"]]}, "99": {"name": "new", "routes": [["A", "C"]]}}
-    fl = {("A", "10"): (6 * 3600, 23 * 3600), ("C", "10"): (6 * 3600, 23 * 3600), ("A", "99"): (7 * 3600, 9 * 3600)}
-    old = {"bands": {"10:WD:0": [(5 * 3600, 9 * 3600, 540), (9 * 3600, 23 * 3600, 720)]}}
-    routes, trips, freqs = sg_transit.bus_trips(stops, services, fl, old)
-    assert [r["route_id"] for r in routes] == ["bus-10", "bus-99"] and all(r["route_type"] == "3" for r in routes)
+def route_rows(svc, direction, stops, km, first="0600", last="2300"):
+    return [{"ServiceNo": svc, "Direction": direction, "StopSequence": i + 1, "BusStopCode": c, "Distance": d,
+             "WD_FirstBus": first, "WD_LastBus": last} for i, (c, d) in enumerate(zip(stops, km))]
+
+
+BUS_STOPS = {"A": [103.80, 1.30, "A"], "B": [103.81, 1.30, "B"], "C": [103.81, 1.3005, "C"]}
+
+
+def test_bus_trips_time_road_distances_and_take_datamall_then_2021_headways():
+    rows = (route_rows("10", 2, ["C", "B", "A"], [0, 0.1, 1.6]) + route_rows("10", 1, ["A", "B", "C"], [0, 1.5, 1.55])
+            + route_rows("99", 1, ["A", "C"], [0, 2.0], "0700", "0900") + route_rows("7", 1, ["A", "B"], [0, 1], "-", "-")
+            + route_rows("5", 1, ["A", "Z"], [0, 1]))  # an unknown stop: one stop left, no trip
+    services = [{"ServiceNo": "10", "Direction": 1, "AM_Peak_Freq": "06-08", "AM_Offpeak_Freq": "10", "PM_Peak_Freq": "08", "PM_Offpeak_Freq": "12-15"}]
+    old = {"bands": {"10:WD:1": [(5 * 3600, 23 * 3600, 540)]}}
+    routes, trips, freqs, counts = sg_transit.bus_trips(BUS_STOPS, {"10": "A ⇄ C"}, rows, services, old)
+    assert [r["route_id"] for r in routes] == ["bus-10", "bus-99"] and routes[0]["route_long_name"] == "A ⇄ C"
     times = dict(((t["trip_id"], s), x) for t, ts in trips for s, x in ts)
-    # 1.1 km at 0.29 s a metre; 55 m is the 30 s floor
-    assert times[("bus-10-0", "B")] == round(0.29 * sg_transit.metres((103.80, 1.30), (103.81, 1.30))) and times[("bus-10-0", "C")] - times[("bus-10-0", "B")] == 30
+    # 1.5 km along the road at 16 km/h; 50 m is the 30 s floor
+    assert times[("bus-10-0", "B")] == round(1.5 * 3600 / sg_transit.BUS_KMH) and times[("bus-10-0", "C")] - times[("bus-10-0", "B")] == 30
+    assert times[("bus-10-1", "A")] == 30 + round(1.5 * 3600 / sg_transit.BUS_KMH)
     f = {(x["trip_id"], x["start_time"]): x["headway_secs"] for x in freqs}
-    assert f[("bus-10-0", "06:00:00")] == "540" and f[("bus-10-1", "06:00:00")] == "540"  # the other direction's bands
-    assert f[("bus-99-0", "07:00:00")] == str(sg_transit.DEFAULT_BUS_HEADWAY)  # new since 2021
+    assert f[("bus-10-0", "06:00:00")] == "600" and f[("bus-10-0", "06:30:00")] == "420"  # DataMall's bands, from the first bus
+    assert f[("bus-10-1", "06:00:00")] == "540"  # direction 2 is not in BusServices: the 2021 feed's
+    assert f[("bus-99-0", "07:00:00")] == str(sg_transit.DEFAULT_BUS_HEADWAY)  # in neither
+    assert counts == {"datamall": 1, "2021": 1, "default": 1, "no weekday service": 1}
+
+
+def test_bus_checks_refuse_too_few_services_or_datamall_headways():
+    trip = lambda i: ({"route_id": f"bus-{i}"}, [])  # noqa: E731
+    trips = [trip(i) for i in range(sg_transit.MIN_BUS_SERVICES)]
+    sg_transit.check_buses(trips, [{}], {"datamall": 0}, False, "x")
+    sg_transit.check_buses(trips, [{}], {"datamall": len(trips)}, True, "x")
+    with pytest.raises(RuntimeError, match="bus services with trips"):
+        sg_transit.check_buses(trips[:10], [{}], {"datamall": 10}, True, "x")
+    with pytest.raises(RuntimeError, match="DataMall's headways"):
+        sg_transit.check_buses(trips, [{}], {"datamall": 3}, True, "x")
+
+
+class DMResponse:
+    def __init__(self, status, rows=()):
+        self.status_code, self.rows = status, list(rows)
+
+    def json(self):
+        return {"value": self.rows}
+
+
+class DMSession:
+    def __init__(self, *responses):
+        self.responses, self.skips = list(responses), []
+
+    def get(self, url, params, timeout, headers):
+        assert headers["AccountKey"] == "k" and url.endswith("/BusRoutes")
+        self.skips.append(params["$skip"])
+        return self.responses.pop(0)
+
+
+def test_datamall_pages_by_500_and_says_when_the_key_is_refused():
+    s = DMSession(DMResponse(200, [{"n": i} for i in range(500)]), DMResponse(500), DMResponse(200, [{"n": 500}]))
+    rows = sg_transit.datamall_rows("BusRoutes", "k", session=s, sleep=lambda x: None)
+    assert len(rows) == 501 and s.skips == [0, 500, 500]
+    with pytest.raises(sg_transit.DataMallRefused):
+        sg_transit.datamall_rows("BusRoutes", "k", session=DMSession(DMResponse(401)), sleep=lambda x: None)
+
+
+def test_bus_sources_fall_back_to_the_copy_without_a_working_key(cache, monkeypatch):
+    put(cache, sg_transit.BUS_ROUTES_COPY.key, json.dumps(route_rows("10", 1, ["A", "B"], [0, 1])))
+    monkeypatch.delenv("SINGAPORE_DATAMALL_KEY", raising=False)
+    rows, services, source = sg_transit.bus_sources()
+    assert len(rows) == 2 and services is None and "busrouter" in source
+    monkeypatch.setenv("SINGAPORE_DATAMALL_KEY", "k")
+
+    def refused(dataset, key, month=None):
+        raise sg_transit.DataMallRefused("401")
+    cached = sg_transit.datamall_cached
+    monkeypatch.setattr(sg_transit, "datamall_cached", refused)
+    assert sg_transit.bus_sources()[1] is None
+    put(cache, "transit/sg/datamall-BusRoutes-202612.json", json.dumps(route_rows("10", 1, ["A", "B"], [0, 1])))
+    put(cache, "transit/sg/datamall-BusServices-202612.json", json.dumps([{"ServiceNo": "10", "Direction": 1}]))
+    monkeypatch.setattr(sg_transit, "datamall_cached", lambda dataset, key: cached(dataset, key, "202612"))
+    rows, services, source = sg_transit.bus_sources()  # read once a month, from the cache after that
+    assert services == [{"ServiceNo": "10", "Direction": 1}] and source == "LTA DataMall"
 
 
 def test_rail_from_osm_relations_with_2021_headways():
@@ -341,13 +437,150 @@ def test_a_built_network_is_not_made_again(tmp_path):
 
 
 def test_a_bus_network_with_no_trips_is_refused(tmp_path, monkeypatch):
-    # services with stop lists but no first/last times (a changed busrouter file): no buses, so no feed
+    # services with stop lists but no first/last times (a changed file): no buses, so no feed
     stub = tmp_path / "stub.json"
     stub.write_text("{}", encoding="utf-8")
     monkeypatch.setattr(sg_transit, "read_2021", lambda path: {})
     monkeypatch.setattr(sg_transit, "fetch", lambda src: stub)
-    monkeypatch.setattr(sg_transit, "first_last", lambda data: {})
+    monkeypatch.setattr(sg_transit, "bus_sources", lambda: ([], None, "x"))
     routes = [{"route_id": f"bus-{i}"} for i in range(600)]
-    monkeypatch.setattr(sg_transit, "bus_trips", lambda *a: (routes, [], []))
+    monkeypatch.setattr(sg_transit, "bus_trips", lambda *a: (routes, [], [], {"datamall": 0}))
     with pytest.raises(RuntimeError, match="bus services with trips"):
         sg_transit.build_network(tmp_path / "missing.pbf", tmp_path / "feed.zip")
+
+
+# ---- OneMap's register by postal code ---------------------------------------------------------------
+class OMResponse:
+    def __init__(self, status, body=None):
+        self.status_code, self.body, self.ok = status, body or {}, status == 200
+
+    def json(self):
+        return self.body
+
+    def raise_for_status(self):
+        if not self.ok:
+            raise RuntimeError(self.status_code)
+
+
+class OMSession:
+    def __init__(self, *responses):
+        self.responses, self.asked, self.tokens = list(responses), [], []
+
+    def get(self, url, params, timeout, headers):
+        self.asked.append((params["searchVal"], params["pageNum"]))
+        self.tokens.append(headers["Authorization"])
+        return self.responses.pop(0)
+
+    def post(self, url, json, timeout, headers):
+        assert json == {"email": "a@b", "password": "pw"}
+        return OMResponse(200, {"access_token": "new", "expiry_timestamp": "1"})
+
+
+def om_client(session, **kw):
+    clock = iter(range(0, 10_000, 1))
+    return sg_onemap.Client("old", session=session, sleep=lambda s: None, clock=lambda: next(clock), **kw)
+
+
+def test_onemap_reads_every_page_and_asks_for_a_new_token_when_refused():
+    page = lambda n, pages, code="560123": OMResponse(200, {"found": 11, "totalNumPages": pages, "results": [{"POSTAL": code, "BLK_NO": str(n)}]})  # noqa: E731
+    s = OMSession(OMResponse(401), page(1, 2), OMResponse(429), page(2, 2))
+    rec = om_client(s, email="a@b", password="pw").code("560123")
+    assert [r["BLK_NO"] for r in rec["results"]] == ["1", "2"] and rec["code"] == "560123"
+    assert s.asked == [("560123", 1), ("560123", 1), ("560123", 2), ("560123", 2)] and s.tokens == ["old", "new", "new", "new"]
+    with pytest.raises(PermissionError, match="SINGAPORE_ONEMAP_EMAIL"):
+        om_client(OMSession(OMResponse(401))).code("560123")  # no login to ask with
+
+
+def test_onemap_harvest_carries_on_where_it_stopped(tmp_path):
+    partial = tmp_path / "h.jsonl"
+    partial.write_text(json.dumps({"code": "560100", "results": []}) + "\n" + '{"code": "5601', encoding="utf-8")  # cut short
+    s = OMSession(*[OMResponse(200, {"found": 0, "totalNumPages": 0, "results": []}) for _ in range(3)])
+    assert sg_onemap.harvest(["560100", "560101", "560102", "bad", "12345"], partial, om_client(s)) == 2
+    assert [a for a, _ in s.asked] == ["560101", "560102"]
+    assert sg_onemap.done_codes(partial) == {"560100", "560101", "560102"}
+    dest = sg_onemap.finish(partial, tmp_path / "h.jsonl.gz")
+    assert gzip.decompress(dest.read_bytes()).decode().count("\n") == 4  # the cut line stays; the reader skips it
+
+
+def test_onemap_harvest_rows_keep_only_the_code_asked_for_once(tmp_path):
+    rows = onemap(2)
+    p = tmp_path / "h.jsonl.gz"
+    p.write_bytes(harvest_gz(rows + rows[:1]))  # a building twice in one answer
+    got = list(sg_onemap.records(p))
+    assert len(got) == len(rows) and all(r["POSTAL"] != "NIL" for r in got)
+
+
+def test_without_the_harvest_the_build_says_how_to_make_it(cache):
+    with pytest.raises(ManualDownloadRequired, match="sg_onemap harvest"):
+        sg.register_records()
+
+
+# ---- DataMall's own train GTFS ------------------------------------------------------------------------
+class LinkSession:
+    def __init__(self, status, body=None):
+        self.status, self.body = status, body or {}
+
+    def get(self, url, params, timeout, headers):
+        assert url.endswith("/GTFSScheduleTrain") and headers["AccountKey"] == "k"
+        return type("R", (), {"status_code": self.status, "json": lambda _s: self.body})()
+
+
+def test_datamall_train_link_and_refusal():
+    link = "https://dmprod-datasets.s3.example/train-gtfs-schedule/gtfs_schedule.zip?X-Amz=1"
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": [{"Link": link}]})) == link
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": {"Link": link}})) == link
+    with pytest.raises(sg_transit.DataMallRefused):
+        sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(401))
+    with pytest.raises(RuntimeError, match="no Link"):
+        sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": []}))
+
+
+def train_zip(n: int) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("stops.txt", "stop_id\n")
+        z.writestr("trips.txt", "trip_id\n")
+        z.writestr("stop_times.txt", "trip_id,stop_id\n" + "t,s\n" * n)
+    return buf.getvalue()
+
+
+def test_train_gtfs_is_checked_and_read_from_the_cache(cache, monkeypatch, tmp_path):
+    monkeypatch.setattr(sg_transit.time, "strftime", lambda fmt: "202612")
+    assert sg_transit.train_feed(key="") is None  # no key: OSM's rail
+    refused = lambda *a, **k: (_ for _ in ()).throw(sg_transit.DataMallRefused("401"))  # noqa: E731
+    monkeypatch.setattr(sg_transit, "datamall_link", refused)
+    assert sg_transit.train_feed(key="k") is None  # the SDK key: OSM's rail
+    bad = tmp_path / "bad.zip"
+    bad.write_bytes(train_zip(3))
+    with pytest.raises(RuntimeError, match="only 3 stop times"):
+        sg_transit.check_train_gtfs(bad)
+    put(cache, "transit/sg/datamall-GTFSScheduleTrain-202612.zip", train_zip(sg_transit.MIN_TRAIN_STOP_TIMES))
+    src = sg_transit.train_feed(key="")  # cached this month: no call
+    assert src.key == "transit/sg/datamall-GTFSScheduleTrain-202612.zip"
+    sg_transit.check_train_gtfs(cache / src.key)
+
+
+def test_feeds_take_datamall_trains_when_there_are_some(monkeypatch):
+    made = []
+    monkeypatch.setattr(sg.COUNTRY, "osm_pbf", lambda: Path("x.pbf"))
+    monkeypatch.setattr(sg_transit, "build_network", lambda pbf, rail=True: made.append(rail))
+    monkeypatch.setattr(sg_transit, "train_feed", lambda: None)
+    assert [f.id for f in sg.feeds()] == ["sg-network"] and made == [True]
+    monkeypatch.setattr(sg_transit, "train_feed", lambda: sg_transit.train_source("202612"))
+    fs = sg.feeds()
+    assert [f.id for f in fs] == ["sg-network", "sg-train"] and made == [True, False]
+    assert fs[0].source.key == sg_transit.NETWORK_BUSES.key
+
+
+def test_register_is_onemaps_current_answers_then_the_2020_copy(cache, monkeypatch):
+    stub_sources(cache, monkeypatch)
+    old = onemap(3)  # 560100-560102 and the others, as in 2020
+    now = [dict(old[0], BLK_NO="100A")]  # 560100 asked: renumbered since
+    lines = [{"code": "560100", "results": now}, {"code": "560101", "results": []},  # 560101 asked: gone
+             {"code": "570001", "results": [{"POSTAL": "570001", "BLK_NO": "1", "ROAD_NAME": "NEW ROAD", "BUILDING": "NIL",
+                                             "LATITUDE": "1.37", "LONGITUDE": "103.845"}]}]  # new since 2020
+    put(cache, sg_onemap.HARVEST.key, gzip.compress("".join(json.dumps(x) + "\n" for x in lines).encode()))
+    got = {(r["POSTAL"], r["BLK_NO"]) for r in sg.register_records()}
+    assert ("560100", "100A") in got and ("560100", "100") not in got
+    assert not any(c == "560101" for c, _ in got)
+    assert ("570001", "1") in got and ("560102", "102") in got  # not asked: the 2020 copy's
