@@ -122,7 +122,7 @@ INDICATORS = [
                    "gminas by where their homes are."),
     Indicator("education", "Education & skills", "Education of adults (GUS, census 2021)",
               help="How many adults have higher education, and how few have primary education or less, from the 2021 "
-                   "census. One value per gmina, or per district in Warsaw, Kraków and Łódź."),
+                   "census. One value per gmina, or per district in Warsaw; Kraków's and Łódź's districts take their city's."),
     Indicator("income", "Income", "Personal income tax paid per person (GUS, gmina budgets)",
               help="The gmina's share of its residents' income tax, per person: it follows what people there earn. "
                    "One value per gmina: Warsaw, Kraków and Łódź each have one."),

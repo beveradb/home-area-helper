@@ -57,10 +57,38 @@ GB_ENGLAND_CAUTIONS = {
 }
 
 
+#: What each GB indicator measures, in the words of the explainer (app/src/methodology/regions/gb.ts):
+#: the three nations' official indices as published, each neighbourhood ranked only within its nation.
+GB_RANKED = "Each neighbourhood is ranked only against the rest of its own nation (England, Wales or Scotland)."
+GB_HELP = {
+    "overall": "The official index of deprivation of each nation: England's Indices of Deprivation 2025, the Welsh "
+               "Index of Multiple Deprivation 2025 and the Scottish Index of Multiple Deprivation 2020v2. Each "
+               "combines income, employment, education, health, access to services, crime, housing and surroundings "
+               f"into one score. {GB_RANKED}",
+    "income": f"People living on low incomes, counted from benefit and tax credit claims. From each nation's official index. {GB_RANKED}",
+    "employment": "Working-age people who want to work but can't: claiming unemployment benefits, or out of work because "
+                  f"of illness or disability. From each nation's official index. {GB_RANKED}",
+    "education": "School results, young people staying in education, and adults with few or no qualifications (in "
+                 f"England, also adults who can't speak English well). From each nation's official index. {GB_RANKED}",
+    "health": "Early deaths, illness and disability, mental health and emergency hospital stays among the people living "
+              f"there. From each nation's official index. {GB_RANKED}",
+    "crime": "Recorded crime for the number of people living there, in England and Scotland (Wales measures it within "
+             f"Community safety). From each nation's official index. {GB_RANKED}",
+    "access": "How long it takes to reach everyday services such as a GP, shops and schools. England's version also counts "
+              f"how hard it is to get a home. From each nation's official index. {GB_RANKED}",
+    "housing": "Wales and Scotland only: overcrowding, and homes in poor condition or hard to heat. From each nation's "
+               f"official index. {GB_RANKED}",
+    "environment": "England and Wales only: the quality of the surroundings, such as homes in poor condition, air "
+                   f"quality, noise and, in Wales, flood risk and green space. From each nation's official index. {GB_RANKED}",
+    "safety": "Wales only: recorded crime and other measures of how safe an area is, from the Welsh Index of Multiple "
+              f"Deprivation 2025's Community safety domain. {GB_RANKED}",
+}
+
+
 def gb_words(indicator: str, nations: Iterable[str] = ("eng", "wal", "sco")) -> dict:
     """The words the app shows for a GB indicator; chips call the overall one "Deprivation"."""
     caution = GB_CAUTIONS.get(indicator) or (GB_ENGLAND_CAUTIONS.get(indicator) if "eng" in nations else None)
-    return {"chip": "Deprivation" if indicator == "overall" else LABELS[indicator],
+    return {"chip": "Deprivation" if indicator == "overall" else LABELS[indicator], "help": GB_HELP[indicator],
             "levels": [dict(level) for level in GB_LEVELS], "ends": list(GB_ENDS), **({"caution": caution} if caution else {})}
 
 

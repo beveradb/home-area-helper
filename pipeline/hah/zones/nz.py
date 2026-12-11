@@ -20,9 +20,9 @@ overall, employment, income, crime, housing, health, education, access.
 - No domain of IMD23 measures race, ethnicity, immigration, religion, age, disability, family
   status or language, so none is left out. Health is deaths, hospital admissions and cancer
   registrations (standardised by age): health, not disability.
-- IMD23's Income domain counts people on income-tested benefits and families receiving
-  Working for Families tax credits. Those payments depend on having children, but what the
-  domain measures is low income: kept.
+- IMD23's Income domain counts the income-tested benefits the state (MSD) pays for each 1,000
+  people (corrected 2026-12-11: an earlier note said it counts Working for Families tax credits;
+  IMD23 uses MSD's benefits only). What the domain measures is low income: kept.
 - **NZDep2023** (University of Otago), the better-known index with smaller areas (SA1), is not
   used. One of its nine ingredients is people living in sole-parent families (family status),
   and only the combined figure is published, so the ingredient can't be taken out.
@@ -66,30 +66,38 @@ COLUMNS: dict[str, str] = {
     "access": "Decile_Access",
 }
 
+#: the ends of a deprivation domain's scale (the default, "Worst" and "Best", says nothing of what it measures)
+DEPRIVED = ("Most deprived", "Least deprived")
+LEAST_DEPRIVED = ("Anywhere", "Only the least deprived areas")
+
 INDICATORS = [
-    Indicator("overall", "Overall deprivation", "IMD23", featured=True, chip="Deprivation",
+    Indicator("overall", "Overall deprivation", "IMD23", featured=True, chip="Deprivation", scale=DEPRIVED, ends=LEAST_DEPRIVED,
               help="The University of Auckland's Index of Multiple Deprivation 2023: one measure made from work, "
                    "income, health, education, housing, crime and distance to services. Each neighbourhood is "
                    "compared with the rest of New Zealand."),
-    Indicator("crime", "Crime", "Crime", featured=True,
+    Indicator("crime", "Crime", "Crime", featured=True, scale=("Most crime", "Least crime"),
+              ends=("Anywhere", "Only the lowest-crime areas"),
               help="How often people there are victims of crime recorded by the police, such as assault, robbery, "
                    "burglary and theft. From the University of Auckland's index."),
-    Indicator("education", "Education", "Education", featured=True,
+    Indicator("education", "Education", "Education", featured=True, scale=DEPRIVED, ends=LEAST_DEPRIVED,
               help="School leavers without NCEA level 2, young people not in work or study, and adults without "
                    "qualifications. From the University of Auckland's index."),
-    Indicator("income", "Income", "Income",
-              help="How many people rely on income-tested benefits or tax credits for low earners. From the "
-                   "University of Auckland's index."),
-    Indicator("employment", "Employment", "Employment",
+    Indicator("income", "Income", "Income", scale=DEPRIVED, ends=LEAST_DEPRIVED,
+              help="How much the state pays out in income-tested benefits for each 1,000 people living there. From "
+                   "the University of Auckland's index."),
+    Indicator("employment", "Employment", "Employment", scale=("Most unemployment", "Least unemployment"),
+              ends=("Anywhere", "Only the lowest-unemployment areas"),
               help="How many people of working age are on a benefit because they are out of work. From the "
                    "University of Auckland's index."),
-    Indicator("health", "Health", "Health",
+    Indicator("health", "Health", "Health", scale=DEPRIVED, ends=LEAST_DEPRIVED,
               help="Early deaths, emergency hospital admissions and some serious illnesses, allowing for how old "
                    "people there are. From the University of Auckland's index."),
-    Indicator("housing", "Housing", "Housing",
+    Indicator("housing", "Housing", "Housing", scale=("Poorest housing", "Best housing"),
+              ends=("Anywhere", "Only the best-housed areas"),
               help="Overcrowded, damp or mouldy homes, and how many households rent. From the University of "
                    "Auckland's index."),
     Indicator("access", "Access to services", "Access", scale=("Furthest", "Nearest"),
+              ends=("Anywhere", "Only the areas nearest services"),
               help="How far it is to a GP, supermarket, petrol station, school and early childhood centre. Rural "
                    "areas rank lowest. From the University of Auckland's index."),
 ]

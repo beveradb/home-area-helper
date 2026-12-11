@@ -78,8 +78,9 @@ def _metric(motorway: int, rural: int, urban: int = 50, residential: int = 40) -
 
 # Countries added 2026-12-08, all untuned (docs/ACCURACY.md): general limits from each country's
 # road rules. Ireland: motorways 120, national roads 100, regional and local 80 (rural local roads
-# 60 since 2025), built-up 50. Australia: 110 on rural freeways (100 urban), 100 open road, 50
-# built-up. New Zealand: 100 open road and motorways, 50 urban. Canada: 100 on freeways (110 in
+# 60 since 2025), built-up 50. Australia: 110 on rural freeways (100 urban), 100 the open-road
+# limit, 50 built-up; stepped down by ``_metric``, untagged trunk roads default to 110 and primary
+# roads to 90 (no class defaults to 100). New Zealand: 100 open road and motorways, 50 urban. Canada: 100 on freeways (110 in
 # places), 80 rural, 50 urban.
 DRIVE_DEFAULTS_KMH = {
     "gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US, "nl": _DRIVE_DEFAULT_KMH_NL,
@@ -128,7 +129,7 @@ DRIVE_DEFAULTS_KMH = {
     "at": _metric(130, 100, 50, 30) | {"trunk": 95, "primary": 85, "secondary": 75, "tertiary": 65, "unclassified": 55},
     # Estonia: no motorways in law; open roads 90, built-up 50, living streets 20 (OSM wiki "Default
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
-    # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
+    # summer and 90 or 100 in winter: tagged where they are; untagged, a motorway defaults to 100 and a trunk road to 90.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # Brazil (2026-12-10, session; Código de Trânsito Brasileiro art. 61): rural dual carriageways 110,
     # single 100, unpaved 60; in town "trânsito rápido" 80, arterial 60, collector 40, local 30.

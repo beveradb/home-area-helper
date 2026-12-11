@@ -1548,7 +1548,7 @@ is the most deprived (flipped). Licence as read in the workbook's conditions of 
 "licensed by The University of Auckland for re-use under the Creative Commons Attribution 4.0
 New Zealand licence"; made in Stats NZ's IDI ("not official statistics"). 2,285 zones written
 (the Chatham Islands are outside the box). No domain measures a protected characteristic; the
-Income domain counts income-tested benefits and family tax credits (income: kept).
+Income domain counts MSD's income-tested benefits per 1,000 people, not tax credits (income: kept).
 
 **NZDep2023: rejected.** University of Otago, SA1 (32,523 areas of about 150 people), CC BY 4.0.
 One of its nine ingredients is people in sole-parent families (family status) and only the
@@ -2922,7 +2922,8 @@ and the newest zip among its resources taken (`gtfs-20261202-20270702.zip`, 20.5
 trains, Luxtram, the RGTR's national buses, the capital's AVL buses, TICE in the south and the
 cross-border lines (Trier, Saarburg, Bastogne) in one feed. Built for Tuesday 2026-12-15: 52,304
 connections arriving 07:00 to 09:00 (bus 50,126, tram 1,295, rail 883), 2,745 stops, 3,042
-trips. The rail count looked low and was checked against the feed: 992 rail trips that day,
+trips. (The published build, 2026-12-09, is read for Tuesday 2027-01-12: 48,053 connections, 2,696
+stops.) The rail count looked low and was checked against the feed: 992 rail trips that day,
 1,504 of their stop times arriving between 06:00 and 09:00, so 883 is right for five CFL lines.
 The feed's agencies say `Europe/Berlin`; the region says `Europe/Luxembourg`: the same clock.
 Modes: bus, "Train & tram", any public transport. The Mobility Database's two entries (`mdb-1108`,
@@ -3644,7 +3645,8 @@ dataset API (`https://transport.data.gouv.fr/api/datasets`, keyless) lists 568 G
 `fr_feeds` keeps 259 (SNCF national, IDFM, seven regional aggregates, the networks outside them,
 FlixBus's European file, BlaBlaCar Bus; `plan_feeds` says why each other one is left out).
 Licences per dataset: 182 Licence Ouverte 2.0, 61 ODbL, 2 Licence Mobilités, 14 not stated.
-Overnight build: 1,689,682 connections for Tuesday 2026-12-15; six feeds unreadable (two hosts
+Overnight build: 1,689,682 connections for Tuesday 2026-12-15; the published build (2026-12-09)
+was read for Tuesday 2026-12-08: 1,661,695 connections. Six feeds unreadable (two hosts
 timing out, one malformed). EPCI and département to région from `https://geo.api.gouv.fr`.
 
 **Homes: Bien'ici, on our map and in links that carry the drawn area.** The ladder, 2026-12-08:
@@ -4183,8 +4185,9 @@ province's two letters after the town dropped ("20121 Milano MI", "Rho (MI)"). P
 province (OSM level 6).
 
 **Timetables:** no national feed is open (the national access point, `cciss.it/nap`, needs a
-login). Read (`feeds()` in `regions/it.py`) on **Tuesday 2026-12-15** (pinned: Palermo's file
-ends on 2026-12-31; after the timetable change of 13 December):
+login). Read (`feeds()` in `regions/it.py`) on **Thursday 2026-12-10** (pinned, `TRANSIT_DATE`:
+before the timetable change of 13 December, as Trenitalia's file for the new timetable is
+provisional; Palermo's file ends on 2026-12-31):
 - **The Mobility Database's Italian feeds** (its mirrors, keyless): Trenitalia's national file
   (built by BusOne from the NAP's NeTEx), Italo, Trenord, ATM Milano, Roma Servizi per la
   Mobilità (ATAC and the others), GTT Torino, ANM Napoli, AMT Genova, Cotral, Autolinee Toscane

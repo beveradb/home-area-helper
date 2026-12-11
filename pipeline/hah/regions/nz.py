@@ -6,8 +6,8 @@ marked (lead) were made by the lead session on 2026-12-08 for the owner to check
 - Neighbourhoods (lead): the University of Auckland's Index of Multiple Deprivation 2023 per
   SA2 area, overall and its seven domains (``zones/nz.py``; CC BY 4.0 NZ). NZDep2023 is not
   used: one of its nine ingredients is sole-parent families and only the combined figure is
-  published. IMD23's Income domain counts income-tested benefits and family tax credits (a
-  measure of income, kept).
+  published. IMD23's Income domain counts the state's income-tested benefits per
+  person (MSD's payments; not tax credits): a measure of income, kept.
 - Box: the three main islands and the islands close to them (Great Barrier, Waiheke). The
   Chatham Islands (176.5° W, their own time zone), the Kermadecs and the subantarctic islands
   are outside it.

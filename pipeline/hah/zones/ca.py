@@ -133,8 +133,9 @@ CAUTIONS = {
                   "working age) among its measures. Use it to understand an area, not to rule people out.",
     "instability": "This score counts people living alone and people not married or living common-law among its "
                    "measures. Use it to understand an area, not to rule people out.",
-    "ethnocultural": "This score is made mostly from immigration, birthplace, visible minorities and language. Use it "
-                     "to understand an area, not to rule people out.",
+    # Ontario's and British Columbia's regional versions also count religion (the CIMD's user guide)
+    "ethnocultural": "This score is made mostly from immigration, birthplace, visible minorities and language, and in "
+                     "Ontario and British Columbia religion too. Use it to understand an area, not to rule people out.",
 }
 
 

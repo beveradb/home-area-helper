@@ -114,7 +114,7 @@ ATTRIBUTION = [
              "this site.", "url": zones_dk.LICENCE_PAGE},
     {"text": "Parish boundaries and addresses: Danmarks Meteorologiske Institut, Kort og Grunddata (DAGI, DAR; CC BY 4.0), "
              "via Datafordeleren", "url": "https://datafordeler.dk/"},
-    {"text": "Timetables: Rejseplanen (CC BY 4.0)", "url": "https://labs.rejseplanen.dk/"},
+    {"text": "Timetables: Rejseplanen (CC BY 4.0)", "url": "https://labs.rejseplanen.dk/", "feeds": ["rejseplanen"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

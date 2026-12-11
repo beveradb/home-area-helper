@@ -252,7 +252,8 @@ ATTRIBUTION = [
     {"text": "Income: Federal Tax Administration (ESTV), direct federal tax statistics, tax year 2022",
      "url": zones_ch.ESTV_PAGE},
     {"text": "Commune boundaries, addresses and postcodes: ©swisstopo", "url": SWISSTOPO_TERMS},
-    {"text": "Timetables: opentransportdata.swiss; FlixBus", "url": "https://opentransportdata.swiss"},
+    {"text": "Timetables: opentransportdata.swiss; FlixBus", "url": "https://opentransportdata.swiss",
+     "feeds": ["ch-national", "flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

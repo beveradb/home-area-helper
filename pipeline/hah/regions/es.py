@@ -19,8 +19,9 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
   Ceuta. Portugal's border strip, Andorra, Gibraltar and a strip of France are inside, as for
   every country's margin.
 - Roads, places, walkability: Geofabrik's Spain extract (it has Ceuta and Melilla and no
-  Canaries; the ring cuts the first two off). No drive profile for Spain yet (lead): the Dutch
-  one stands in. Spain's general limits: 50 in town (30 on streets with one lane each way, 20 on
+  Canaries; the ring cuts the first two off). Drive profile ``es`` (``roads/profiles.py``;
+  untuned): where no limit is tagged, motorways 120, trunk roads 100, primary to tertiary 80 to
+  60, minor roads 50, residential streets 30. Spain's general limits: 50 in town (30 on streets with one lane each way, 20 on
   single-level streets, since 2021), 90 outside, 120 on motorways (autopistas and autovías).
 - Places are written with their province ("Alcalá de Henares, Madrid"): OpenStreetMap level 6,
   with the comunidad autónoma (4) above and the municipality (8) below.
@@ -250,7 +251,7 @@ ATTRIBUTION = [
     {"text": "Timetables: Renfe (CC BY 4.0), Consorcio Regional de Transportes de Madrid, EMT Madrid, FGC, EMT València, "
              "Metrovalencia, Generalitat Valenciana, Bizkaibus, Metro Bilbao, EMT Málaga, TIB Mallorca, Vitrasa, and the "
              "operators in the Mobility Database", "url": "https://data.renfe.com"},
-    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech"},
+    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech", "feeds": ["flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
@@ -261,8 +262,7 @@ COUNTRY = Country(
     area=AREA,
     default_view={"center": [-3.2, 40.1], "zoom": 5.2},
     osm=[OSM_ES],
-    # no Spanish profile yet: the Dutch one is the closest (50 urban; Spain is 90 rural, 120 motorway)
-    profile="es",
+    profile="es",  # Spain's own defaults (roads/profiles.py)
     # 4: comunidad autónoma; 6: provincia; 8: municipio
     admin_levels=(4, 6, 8),
     show_level=6,

@@ -199,6 +199,11 @@ and bus, coach, train and "any public transport" wherever there are timetables. 
      `Feed(..., coach=True)`, they file routes as buses; their times are in UTC, which the step handles).
    Licences: the address rule applies (any publicly reachable feed; record its terms; credit it;
    no logins or getting round blocks). Record each in `DATA-SOURCES.md`.
+   Credits: the manifest step adds a "Timetables:" line per feed (`manifest._feed_credits`; past
+   eight, one line saying where the rest came from, by host: `FEED_HUBS`). Where the region's
+   own attribution already has a line for a feed, give that line `"feeds": ["<feed id>", …]` so
+   the feed isn't credited twice (a build-only key; it isn't published). A new hub that
+   republishes other people's files goes in `FEED_HUBS`.
 2. **Add the step** to the region module:
    ```python
    def build_transit(out_dir):

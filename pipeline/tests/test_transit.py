@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import struct
 import zipfile
 from pathlib import Path
@@ -189,7 +190,8 @@ def test_validate_checks_the_timetables(tmp_path, monkeypatch):
 def test_feed_credits_stay_short():
     from hah.manifest import _feed_credits
 
-    feeds = [{"name": f"Agency {i}", "url": f"https://a{i}", "licence": "not stated", "connections": 100 - i} for i in range(20)]
+    feeds = [{"name": f"Agency {i}", "url": f"https://files.mobilitydatabase.org/mdb-{i}/latest.zip", "licence": "not stated",
+              "connections": 100 - i} for i in range(20)]
     feeds.append({"name": "Flix", "url": "https://flix", "licence": "ODbL 1.0", "connections": 3})
     feeds.append({"name": "Broken", "url": "https://b", "licence": "x", "connections": 0, "error": "no stops.txt"})
     credits = _feed_credits(feeds)
@@ -430,3 +432,78 @@ def test_a_feed_read_by_its_calendar_dates_skips_days_only_calendar_dates_adds(t
     by_calendar = transit.Feed("z", src, same_weekday=True, weekday_by_calendar=True)
     assert transit._weekday_range(by_all, feed) == (dt.date(2027, 1, 1), dt.date(2027, 12, 28))
     assert transit._weekday_range(by_calendar, feed) == (dt.date(2027, 1, 1), dt.date(2027, 1, 31))
+
+
+def _feed(name, url, n, **kw):
+    return {"id": name.lower().replace(" ", "-"), "name": name, "url": url, "licence": "not stated", "connections": n, **kw}
+
+
+def test_folded_feeds_are_credited_to_where_they_came_from():
+    from hah.manifest import _feed_credits
+
+    big = [_feed(f"Big {i}", f"https://big{i}.example/gtfs.zip", 1000 - i) for i in range(8)]
+    # France: every folded feed from transport.data.gouv.fr (its two hosts), none from the Mobility Database
+    fr = big + [_feed(f"Réseau {i}", f"https://www.data.gouv.fr/api/1/datasets/r/{i}", 10) for i in range(3)]
+    fr.append(_feed("Réseau T", "https://transport.data.gouv.fr/resources/1/download", 5))
+    last = _feed_credits(fr)[-1]
+    assert last == {"text": "Timetables: 4 more transit agencies' published GTFS, from transport.data.gouv.fr",
+                    "url": "https://transport.data.gouv.fr"}
+    # Mexico: Codeando México's hub
+    mx = big + [_feed(f"Ciudad {i}", f"https://hdtp.codeandomexico.org/gtfs/{i}.zip", 10) for i in range(5)]
+    assert _feed_credits(mx)[-1]["text"] == "Timetables: 5 more transit agencies' published GTFS, via Codeando México's transport data hub"
+    # Chile: the publisher's own files, no hub
+    cl = big + [_feed(f"City {i}", f"https://city{i}.example/gtfs.zip", 10) for i in range(3)]
+    last = _feed_credits(cl)[-1]
+    assert last == {"text": "Timetables: 3 more transit agencies' published GTFS, from their own sites"}
+    # Poland: several hubs and own sites, the hubs first, the biggest first; never the Mobility Database
+    pl = big + [_feed(f"M {i}", f"https://mkuran.pl/gtfs/m{i}.zip", 10) for i in range(3)]
+    pl += [_feed("O 1", "https://data.odt.org.pl/gtfs/o.zip", 10), _feed("Own 1", "https://ztm.example.pl/gtfs.zip", 10)]
+    last = _feed_credits(pl)[-1]
+    assert last == {"text": "Timetables: 5 more transit agencies' published GTFS: 3 via mkuran.pl, 1 via ODT, 1 from their own sites",
+                    "url": "https://mkuran.pl/gtfs/"}
+    assert not any("Mobility Database" in c["text"] for c in _feed_credits(pl))
+    # Brazil: the Mobility Database's mirror and a publisher's own file
+    br = big + [_feed("Mirror", "https://files.mobilitydatabase.org/mdb-7/latest.zip", 10),
+                _feed("Own", "https://www.example.com.br/gtfs.zip", 9)]
+    assert _feed_credits(br)[-1]["text"] == ("Timetables: 2 more transit agencies' published GTFS: 1 via the Mobility Database, "
+                                             "1 from their own sites")
+
+
+def test_a_feed_the_region_already_credits_gets_no_second_line():
+    from hah.manifest import _feed_credits
+
+    feeds = [_feed("Samtrafiken, GTFS Sverige 2", "https://api.resrobot.se/gtfs/sweden.zip", 500) | {"id": "sverige"},
+             _feed("FlixBus timetables (Flix)", "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip", 5, licence="ODbL 1.0") | {"id": "flix-eu"}]
+    assert [c["text"] for c in _feed_credits(feeds, {"sverige"})] == ["Timetables: FlixBus timetables (Flix)"]
+    assert _feed_credits(feeds, {"sverige", "flix-eu"}) == []
+
+
+@pytest.mark.parametrize("region", ["se", "fi", "dk", "isl", "be", "lu", "de", "ch", "ee", "hk", "sg", "es", "cz", "pt"])
+def test_each_timetable_is_credited_once(region, tmp_path, monkeypatch):
+    """Sweden, Finland, Denmark and Iceland credited their national feed twice until 2026-12-11:
+    the region's own line and the feed's. The region's line now says which feeds it credits."""
+    import importlib
+
+    mod = importlib.import_module(f"hah.regions.{region}")
+    if region == "sg":  # its feed is made from the OSM extract: no download in a test
+        monkeypatch.setattr(mod.sg_transit, "build_network", lambda *a, **k: tmp_path / "network.zip")
+    own = {fid for a in mod.ATTRIBUTION for fid in a.get("feeds", ())}
+    assert own, f"{region}: its own timetable line should say which feeds it credits"
+    if region not in ("lu", "es", "cz", "pt"):  # (those read a catalogue or an API for their list)
+        assert own <= {f.id for f in mod.COUNTRY.feeds()}
+    feeds = [{"id": fid, "name": f"Feed {fid}", "url": f"https://{fid}.example/gtfs.zip", "licence": "", "connections": 100}
+             for fid in sorted(own)]
+    feeds.append({"id": "other", "name": "Another network", "url": "https://other.example/gtfs.zip", "licence": "", "connections": 5})
+    (tmp_path / "roads").mkdir()
+    (tmp_path / "basemap").mkdir()
+    (tmp_path / "zones-meta.json").write_text(json.dumps({"layer": "zones", "minzoom": 8, "maxzoom": 12, "indicators": [],
+                                                          "nations": {}, "decileNote": "n"}))
+    (tmp_path / "roads/roads-meta.json").write_text(json.dumps({m: {"z": 10, "maxSpeedMs": 30.0} for m in ("walk", "cycle", "drive")}))
+    (tmp_path / "basemap/basemap-meta.json").write_text(json.dumps(
+        {"file": "basemap/x.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13}))
+    (tmp_path / "transit-meta.json").write_text(json.dumps({"date": "2026-12-15", "windowStartS": 25200, "windowS": 7200, "trips": 1,
+                                                            "layers": [], "modes": {"bus": [1]}, "feeds": feeds}))
+    m = mod.build_manifest(tmp_path)
+    assert all("feeds" not in a for a in m["attribution"])  # build-only: never published
+    generated = [a["text"] for a in m["attribution"] if a.get("url", "").endswith(".example/gtfs.zip")]
+    assert generated == ["Timetables: Another network"]

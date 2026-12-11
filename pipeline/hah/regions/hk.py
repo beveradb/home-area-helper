@@ -289,7 +289,8 @@ ATTRIBUTION = [
      "url": "https://portal.csdi.gov.hk"},
     {"text": "Addresses: Address Lookup Service, Digital Policy Office (DATA.GOV.HK)", "url": "https://www.als.gov.hk"},
     {"text": "Timetables: Hong Kong Community GTFS (ODbL), from DATA.GOV.HK and OpenStreetMap; trams: Transport Department (DATA.GOV.HK)",
-     "url": "https://github.com/wheelstransit/hongkong-community-gtfs"},
+     "url": "https://github.com/wheelstransit/hongkong-community-gtfs",
+     "feeds": ["hk-community", "td-trams"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
