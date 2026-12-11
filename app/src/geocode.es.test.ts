@@ -54,6 +54,20 @@ describe("tidySpanish", () => {
     expect(tidySpanish("Calle Mayor 5, Sin")).toBe("Calle Mayor 5, Sin"); // not a short form: no dot, not capitals
     expect(tidySpanish("Regina 32, 06090 Ciudad de México, CDMX")).toBe("Regina 32, 06090 Ciudad de México");
   });
+  test("Chile's forms: Pje., Depto., Of., Block, the region at the end", () => {
+    expect(tidySpanish("Av. Providencia 1234, Providencia, Santiago")).toBe("Avenida Providencia 1234, Providencia, Santiago");
+    expect(tidySpanish("Av. Providencia 1234 Depto. 502, Providencia, Región Metropolitana")).toBe("Avenida Providencia 1234, Providencia");
+    expect(tidySpanish("Pje. Los Aromos 321, Maipú, Santiago, RM")).toBe("Pasaje Los Aromos 321, Maipú, Santiago");
+    expect(tidySpanish("Psje. Los Aromos 321, Maipú")).toBe("Pasaje Los Aromos 321, Maipú");
+    expect(tidySpanish("Avenida Apoquindo 3000, Of. 301, Las Condes")).toBe("Avenida Apoquindo 3000, Las Condes");
+    expect(tidySpanish("Los Jazmines 1500 Block 3 Depto 21, La Florida")).toBe("Los Jazmines 1500, La Florida");
+    expect(tidySpanish("Avda. Libertador B. O'Higgins 1234, Santiago")).toBe("Avenida Libertador Bernardo O'Higgins 1234, Santiago");
+    expect(tidySpanish("Gral. Bustamante 24, Providencia")).toBe("General Bustamante 24, Providencia");
+    expect(tidySpanish("Calle Valparaíso 50, Viña del Mar, V Región")).toBe("Calle Valparaíso 50, Viña del Mar");
+    expect(tidySpanish("Prat 100, Concepción, Región del Biobío")).toBe("Prat 100, Concepción");
+    // a region alone after the street is the place asked for
+    expect(tidySpanish("Calle Mayor 5, Región de Murcia")).toBe("Calle Mayor 5, Región de Murcia");
+  });
   test("nº and s/n", () => {
     expect(tidySpanish("Calle Mayor nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");
     expect(tidySpanish("Calle Mayor, nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");

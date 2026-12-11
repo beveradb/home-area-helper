@@ -1,0 +1,450 @@
+{"q": "juan enrique concha 345 ñuñoa", "cat": "address-typed", "at": [-70.59618, -33.45824], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Curanipe 4436, Ñuñoa", "cat": "address", "at": [-70.58427, -33.44775], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Puchuncaví 1964, Ñuñoa, Chile", "cat": "address-full", "at": [-70.59424, -33.47285], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "brown sur 611 ñuñoa", "cat": "address-typed", "at": [-70.59226, -33.46123], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "aristófanes 8110 vitacura", "cat": "address-typed", "at": [-70.55524, -33.38572], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Román Díaz 2363, Ñuñoa, Chile", "cat": "address-full", "at": [-70.6168, -33.45269], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "lo beltrán 2501 vitacura", "cat": "address-typed", "at": [-70.56184, -33.38217], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "conscripto arredondo 70 ñuñoa", "cat": "address-typed", "at": [-70.60992, -33.45272], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Los Avellanos 2442, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60683, -33.47324], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Simón Bolívar 4795, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58091, -33.44844], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Francisco de Ginebra 5012, Vitacura", "cat": "address", "at": [-70.59276, -33.38863], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Dragones 10219, Vitacura", "cat": "address", "at": [-70.5381, -33.38102], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "guillermo mann 1300 ñuñoa", "cat": "address-typed", "at": [-70.61791, -33.47065], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Montenegro 1107, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58439, -33.44517], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "General Francisco Miranda 2165, Ñuñoa", "cat": "address", "at": [-70.60881, -33.45963], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Grecia 816, Ñuñoa", "cat": "address", "at": [-70.62258, -33.45926], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 8 1431, Ñuñoa", "cat": "address", "at": [-70.58386, -33.46832], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Las Hualtatas 10651, Vitacura", "cat": "address", "at": [-70.53296, -33.38052], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "chaca 4195 ñuñoa", "cat": "address-typed", "at": [-70.58789, -33.46885], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "los almendros 5525 ñuñoa", "cat": "address-typed", "at": [-70.57325, -33.44507], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "ramón puelma 2371 ñuñoa", "cat": "address-typed", "at": [-70.60743, -33.44776], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Montenegro 2119, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58202, -33.43758], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Recife 1964, Vitacura, Chile", "cat": "address-full", "at": [-70.57432, -33.38644], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Alto Palena 6124, Vitacura", "cat": "address", "at": [-70.57105, -33.39561], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Miguel de Cervantes 3264, Ñuñoa", "cat": "address", "at": [-70.59661, -33.45344], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Arthur Rimbaud 6645, Vitacura", "cat": "address", "at": [-70.56668, -33.39153], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Romilio Burgos 2569, Vitacura", "cat": "address", "at": [-70.5594, -33.38347], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Suecia 3186, Ñuñoa", "cat": "address", "at": [-70.60035, -33.44932], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Juan Agustín Alcalde 2869, Vitacura", "cat": "address", "at": [-70.59608, -33.39335], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Exequiel Fernández 3010, Ñuñoa", "cat": "address", "at": [-70.6, -33.4634], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Alonso de Córdova 4236, Vitacura", "cat": "address", "at": [-70.58904, -33.40301], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "mayas oriente 6655 vitacura", "cat": "address-typed", "at": [-70.56963, -33.38222], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pasaje el manantial 10027 vitacura", "cat": "address-typed", "at": [-70.54083, -33.37943], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "General Pedro Pablo Dartnell 1689, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61454, -33.461], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Las Catalpas 1226, Vitacura", "cat": "address", "at": [-70.5982, -33.4071], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Virginia 7916, Vitacura, Chile", "cat": "address-full", "at": [-70.55481, -33.38869], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "alejandro rengifo 4839 ñuñoa", "cat": "address-typed", "at": [-70.57966, -33.45777], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Los Agustinos 5540, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57334, -33.4425], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Dublé Almeyda 2280, Ñuñoa", "cat": "address", "at": [-70.60749, -33.45528], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida italia 1693 ñuñoa", "cat": "address-typed", "at": [-70.62414, -33.45002], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Blaise Cendrars 7354, Vitacura, Chile", "cat": "address-full", "at": [-70.56139, -33.38904], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Padre Rafael Roman 4882, Vitacura, Chile", "cat": "address-full", "at": [-70.59386, -33.38874], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida josé pedro alessandri 19 ñuñoa", "cat": "address-typed", "at": [-70.59844, -33.45512], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pedro de Arbolancha 6720, Vitacura, Chile", "cat": "address-full", "at": [-70.56486, -33.39315], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Bremen 982, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57898, -33.44567], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "matta oriente 680 ñuñoa", "cat": "address-typed", "at": [-70.62389, -33.45379], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "calle 1 1786 ñuñoa", "cat": "address-typed", "at": [-70.62122, -33.468], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje Las Marejadas 1060, Ñuñoa", "cat": "address", "at": [-70.58182, -33.46484], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Salvador 1851, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62174, -33.45015], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Campoamor 3140, Ñuñoa, Chile", "cat": "address-full", "at": [-70.59693, -33.45059], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Fernando de Argüello 7273, Vitacura, Chile", "cat": "address-full", "at": [-70.55925, -33.39295], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Luis Pereira 1535, Ñuñoa", "cat": "address", "at": [-70.58594, -33.44136], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Alonso de Córdova 4330, Vitacura", "cat": "address", "at": [-70.58754, -33.40334], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Vía Naranja 4480, Vitacura", "cat": "address", "at": [-70.56415, -33.36787], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "sotto il monte 1780 vitacura", "cat": "address-typed", "at": [-70.57488, -33.38983], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Pedro de Valdivia 2995, Ñuñoa", "cat": "address", "at": [-70.6057, -33.45007], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Pedro de Valdivia 3103, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60552, -33.45095], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Morelos 5747, Vitacura, Chile", "cat": "address-full", "at": [-70.57707, -33.39052], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "diagonal suárez mujica 2750 ñuñoa", "cat": "address-typed", "at": [-70.60304, -33.45959], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Tegualda 1774, Ñuñoa", "cat": "address", "at": [-70.62246, -33.45032], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pasaje lo arcaya 1821 vitacura", "cat": "address-typed", "at": [-70.57649, -33.38928], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "galletue 1060 vitacura", "cat": "address-typed", "at": [-70.5466, -33.38769], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Las Hualtatas 5010, Vitacura, Chile", "cat": "address-full", "at": [-70.58293, -33.39996], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Teniente Compton 350, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62356, -33.45568], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Candelaria Goyenechea 5506, Vitacura", "cat": "address", "at": [-70.58567, -33.38937], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Simón Bolívar 5298, Ñuñoa, Chile", "cat": "address-full", "at": [-70.5755, -33.44798], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "nuncio laghi 5647 ñuñoa", "cat": "address-typed", "at": [-70.57248, -33.45691], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida dag hammarskjöld 3081 vitacura", "cat": "address-typed", "at": [-70.60062, -33.40705], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Senegal Sur 2519, Vitacura", "cat": "address", "at": [-70.5619, -33.38319], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "guarquén 794 ñuñoa", "cat": "address-typed", "at": [-70.58241, -33.46261], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "josé maría narbona 4925 ñuñoa", "cat": "address-typed", "at": [-70.57954, -33.46364], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 8 1912, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61793, -33.46886], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje Romeral 9476, Vitacura, Chile", "cat": "address-full", "at": [-70.54439, -33.3823], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pedro torres 947 ñuñoa", "cat": "address-typed", "at": [-70.58785, -33.44646], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "alcalde eduardo castillo velasco 2994 ñuñoa", "cat": "address-typed", "at": [-70.60025, -33.45887], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Las Encinas 6297, Vitacura", "cat": "address", "at": [-70.57926, -33.38296], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "la huerta 8389 vitacura", "cat": "address-typed", "at": [-70.55593, -33.38138], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pasaje 37 1461 ñuñoa", "cat": "address-typed", "at": [-70.5812, -33.46857], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Ascencio de Zavala 2770, Vitacura", "cat": "address", "at": [-70.59393, -33.39078], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "la cortada 2265 vitacura", "cat": "address-typed", "at": [-70.55556, -33.37955], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "alonso de ercilla 2983 ñuñoa", "cat": "address-typed", "at": [-70.5987, -33.4519], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida pedro de valdivia 3345 ñuñoa", "cat": "address-typed", "at": [-70.60505, -33.45314], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "espoz 4353 vitacura", "cat": "address-typed", "at": [-70.5896, -33.39746], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Carlos Aguirre Luco 1043, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58543, -33.4458], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 12 1685, Ñuñoa", "cat": "address", "at": [-70.61664, -33.46677], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Alcalde Eduardo Castillo Velasco 4649, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58201, -33.46062], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Presidente Kennedy 7190, Vitacura, Chile", "cat": "address-full", "at": [-70.55988, -33.39345], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Arquitecto Jaime Sanfuentes 1561, Vitacura", "cat": "address", "at": [-70.5676, -33.39056], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Carlos Silva Figueroa 4823, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57973, -33.45737], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "samotracia 1946 vitacura", "cat": "address-typed", "at": [-70.55789, -33.38354], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Campo de Deportes 225, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60952, -33.45571], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Juan Agustín Alcalde 2362, Vitacura", "cat": "address", "at": [-70.59343, -33.39542], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Luis Pereira 822, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58928, -33.44755], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 3 1/2 1904, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62018, -33.46889], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Sancho de la Hoz 3406, Vitacura, Chile", "cat": "address-full", "at": [-70.59769, -33.40498], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Fernando de Argüello 6658, Vitacura", "cat": "address", "at": [-70.56497, -33.39443], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Espoz 4271, Vitacura, Chile", "cat": "address-full", "at": [-70.59002, -33.39783], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Altamira 1604, Vitacura, Chile", "cat": "address-full", "at": [-70.55409, -33.38555], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "salvador sur 1237 ñuñoa", "cat": "address-typed", "at": [-70.6214, -33.46299], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "La Querencia 2204, Vitacura, Chile", "cat": "address-full", "at": [-70.55393, -33.37913], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida ricardo lyon 3097 ñuñoa", "cat": "address-typed", "at": [-70.6025, -33.44973], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pedro Torres 477, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58882, -33.45083], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Suárez Mujica 1341, Ñuñoa", "cat": "address", "at": [-70.61829, -33.45953], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida josé domingo cañas 560 ñuñoa", "cat": "address-typed", "at": [-70.62475, -33.45499], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Los Estucadores B 1464, Ñuñoa", "cat": "address", "at": [-70.61654, -33.46857], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Isabel Montt 2867, Vitacura, Chile", "cat": "address-full", "at": [-70.59615, -33.39423], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "calle 3 2030 ñuñoa", "cat": "address-typed", "at": [-70.62028, -33.4701], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Raoul Duffy 7312, Vitacura, Chile", "cat": "address-full", "at": [-70.56222, -33.38782], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "capri 5196 vitacura", "cat": "address-typed", "at": [-70.58685, -33.39182], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Alcalde Eduardo Castillo Velasco 2912, Ñuñoa", "cat": "address", "at": [-70.60111, -33.45863], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida alcalde jorge monckeberg 1823 ñuñoa", "cat": "address-typed", "at": [-70.58714, -33.4715], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje El Vigía 956, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57898, -33.4642], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Seminario 886, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62671, -33.45311], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Geronimo de Molina 5300, Vitacura, Chile", "cat": "address-full", "at": [-70.59083, -33.38887], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida ossa 658 ñuñoa", "cat": "address-typed", "at": [-70.57204, -33.44746], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Tomás de Figueroa 2323, Vitacura", "cat": "address", "at": [-70.59334, -33.39629], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Aliaga 5531, Ñuñoa", "cat": "address", "at": [-70.57434, -33.45772], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Fernando de Argüello 7050, Vitacura", "cat": "address", "at": [-70.56168, -33.39338], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida simón bolívar 2455 ñuñoa", "cat": "address-typed", "at": [-70.60606, -33.45058], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Eliecer Parada 835, Ñuñoa", "cat": "address", "at": [-70.59225, -33.4476], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "andrés de vera 5080 vitacura", "cat": "address-typed", "at": [-70.58202, -33.40031], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "joaquín cerda 6464 vitacura", "cat": "address-typed", "at": [-70.57098, -33.38529], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida General Bustamante 90, Ñuñoa, Chile", "cat": "address-full", "at": [-70.6276, -33.45429], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "san felipe 3809 ñuñoa", "cat": "address-typed", "at": [-70.59178, -33.47336], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje La Aurora 1849, Vitacura", "cat": "address", "at": [-70.54295, -33.37865], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Estrella Solitaria 5231, Ñuñoa", "cat": "address", "at": [-70.57588, -33.45073], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "García Moreno 1536, Ñuñoa", "cat": "address", "at": [-70.58755, -33.44143], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Nueva 1 1668, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61552, -33.47038], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pasaje arrebol 2091 vitacura", "cat": "address-typed", "at": [-70.54362, -33.37751], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Mujica 70, Ñuñoa", "cat": "address", "at": [-70.62998, -33.45065], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Rodrigo de Araya 1722, Ñuñoa", "cat": "address", "at": [-70.58414, -33.47134], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Rengo 1007, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62169, -33.44911], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "los coligües 1521 vitacura", "cat": "address-typed", "at": [-70.58814, -33.40044], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida nueva costanera 3972 vitacura", "cat": "address-typed", "at": [-70.59811, -33.39745], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "agustín del castillo 2359 vitacura", "cat": "address-typed", "at": [-70.59262, -33.39429], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Tamaya 4279, Ñuñoa", "cat": "address", "at": [-70.58679, -33.46805], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pedro Canisio 1565, Vitacura", "cat": "address", "at": [-70.58113, -33.39739], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pasaje b 1341 ñuñoa", "cat": "address-typed", "at": [-70.57702, -33.44196], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pucará 4894, Ñuñoa", "cat": "address", "at": [-70.57982, -33.44447], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pasaje alejandra 1262 vitacura", "cat": "address-typed", "at": [-70.5347, -33.38105], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Candelaria Goyenechea 4626, Vitacura", "cat": "address", "at": [-70.58889, -33.39326], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Irarrázaval 1317, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61723, -33.45322], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida nueva costanera 4391 vitacura", "cat": "address-typed", "at": [-70.59632, -33.39099], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida rodrigo de araya 3278 ñuñoa", "cat": "address-typed", "at": [-70.59742, -33.47348], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "diagonal oriente 5656 ñuñoa", "cat": "address-typed", "at": [-70.57364, -33.45842], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Tunga 4298, Ñuñoa", "cat": "address", "at": [-70.58714, -33.47071], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Natalio Stein 5275, Ñuñoa", "cat": "address", "at": [-70.57655, -33.44382], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje El Grumete 938, Ñuñoa", "cat": "address", "at": [-70.58043, -33.46388], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Augusto Villanueva 20, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58861, -33.4552], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "exequiel fernández 317 ñuñoa", "cat": "address-typed", "at": [-70.59998, -33.45739], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Rafael Maluenda 1271, Vitacura", "cat": "address", "at": [-70.56982, -33.39439], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Mayas Poniente 6682, Vitacura, Chile", "cat": "address-full", "at": [-70.57025, -33.38086], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Panulcillo 3509, Ñuñoa, Chile", "cat": "address-full", "at": [-70.59548, -33.47114], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pasaje el mercante 996 ñuñoa", "cat": "address-typed", "at": [-70.57962, -33.4645], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Lo Beltrán 2520, Vitacura", "cat": "address", "at": [-70.56103, -33.38197], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pasaje lo matta 1343 vitacura", "cat": "address-typed", "at": [-70.54484, -33.38446], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "lo encalada 775 ñuñoa", "cat": "address-typed", "at": [-70.62406, -33.45901], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Fernando de Argüello 7821, Vitacura", "cat": "address", "at": [-70.55423, -33.39122], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Las Fresas 4944, Vitacura, Chile", "cat": "address-full", "at": [-70.58368, -33.39943], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "avenida irarrázaval 2861 ñuñoa", "cat": "address-typed", "at": [-70.6013, -33.45468], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida simón bolívar 4651 ñuñoa", "cat": "address-typed", "at": [-70.58205, -33.44855], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "hannover 198 ñuñoa", "cat": "address-typed", "at": [-70.57483, -33.45137], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje Los Salvavidas 1122, Ñuñoa", "cat": "address", "at": [-70.57708, -33.46605], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 12 1661, Ñuñoa", "cat": "address", "at": [-70.61667, -33.46657], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Los 3 Antonios 1598, Ñuñoa", "cat": "address", "at": [-70.60444, -33.46931], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Irarrázaval 3309, Ñuñoa, Chile", "cat": "address-full", "at": [-70.5965, -33.45557], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "vía celeste 9950 vitacura", "cat": "address-typed", "at": [-70.5487, -33.36908], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Los Aliaga 671, Ñuñoa", "cat": "address", "at": [-70.57737, -33.46231], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida ortúzar 1253 ñuñoa", "cat": "address-typed", "at": [-70.58289, -33.44344], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Lo Arcaya 1893, Vitacura", "cat": "address", "at": [-70.57893, -33.38816], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "General Artigas 2869, Ñuñoa", "cat": "address", "at": [-70.59942, -33.44521], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Las Hualtatas 9707, Vitacura", "cat": "address", "at": [-70.54049, -33.3838], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Ática 4357, Ñuñoa", "cat": "address", "at": [-70.60572, -33.46342], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Emilia Téllez 5498, Ñuñoa", "cat": "address", "at": [-70.57403, -33.44163], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "El Oidor 1887, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61174, -33.45192], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "arquímedes 7906 vitacura", "cat": "address-typed", "at": [-70.55546, -33.38776], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Almendros 5405, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57451, -33.44552], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Zañartu 2403, Ñuñoa", "cat": "address", "at": [-70.60788, -33.47264], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Corinto 1772, Vitacura", "cat": "address", "at": [-70.55773, -33.38506], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Peatones 29 1671, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58493, -33.47073], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Lauca 1285, Vitacura, Chile", "cat": "address-full", "at": [-70.57063, -33.39454], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Wisconsin 1371, Vitacura", "cat": "address", "at": [-70.55778, -33.38881], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Lo Beltrán 1757, Vitacura", "cat": "address", "at": [-70.56632, -33.38702], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "rafael correa muñoz 1267 vitacura", "cat": "address-typed", "at": [-70.57381, -33.3959], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Sucre 2016, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61111, -33.44846], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "General Gorostiaga 1077, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58191, -33.44506], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Presidente Kennedy 9688, Vitacura", "cat": "address", "at": [-70.5397, -33.38592], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Wisconsin 1661, Vitacura, Chile", "cat": "address-full", "at": [-70.55788, -33.38619], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "dardo regules 2514 vitacura", "cat": "address-typed", "at": [-70.57558, -33.38244], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Calle 1 2041, Ñuñoa", "cat": "address", "at": [-70.62125, -33.47023], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Bremen 1730, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57928, -33.43867], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Pedro de Valdivia 3601, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60539, -33.45578], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida General Bustamante 787, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62932, -33.45206], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Crescente Errázuriz 2112, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60936, -33.45839], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "campoamor 2963 ñuñoa", "cat": "address-typed", "at": [-70.5989, -33.45065], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Fernández Concha 350, Ñuñoa, Chile", "cat": "address-full", "at": [-70.62187, -33.45713], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida luis pasteur 6504 vitacura", "cat": "address-typed", "at": [-70.57225, -33.38209], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Holanda 3853, Ñuñoa, Chile", "cat": "address-full", "at": [-70.59672, -33.45405], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Sucre 1521, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61582, -33.44945], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Augusto Villanueva 235, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58756, -33.45334], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Echeñique 4152, Ñuñoa", "cat": "address", "at": [-70.58793, -33.44557], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Eliecer Parada 2223, Ñuñoa", "cat": "address", "at": [-70.58397, -33.43602], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "walter scott 1533 vitacura", "cat": "address-typed", "at": [-70.56649, -33.38902], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "calle la quilla 735 ñuñoa", "cat": "address-typed", "at": [-70.57672, -33.46303], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Raimapu 6749, Vitacura", "cat": "address", "at": [-70.57358, -33.36979], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Pasaje Montenegro 206, Ñuñoa", "cat": "address", "at": [-70.58583, -33.45353], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Irarrázaval 2542, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60458, -33.45398], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Atahualpa 2105, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61757, -33.4505], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Kentucky 1135, Vitacura", "cat": "address", "at": [-70.5573, -33.39135], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Alcalde Jorge Monckeberg 1166, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58524, -33.46531], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pedro torres 545 ñuñoa", "cat": "address-typed", "at": [-70.58839, -33.45033], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "los pozos 3567 ñuñoa", "cat": "address-typed", "at": [-70.59452, -33.4714], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Arturo Medina 4130, Ñuñoa", "cat": "address", "at": [-70.5845, -33.43877], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Williams Rebolledo 1870, Ñuñoa, Chile", "cat": "address-full", "at": [-70.6198, -33.47286], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Arturo Medina 4638, Ñuñoa, Chile", "cat": "address-full", "at": [-70.5817, -33.44036], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "ortúzar 855 ñuñoa", "cat": "address-typed", "at": [-70.58325, -33.4473], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "exequiel fernández 1016 ñuñoa", "cat": "address-typed", "at": [-70.60008, -33.46405], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "arturo medina 4006 ñuñoa", "cat": "address-typed", "at": [-70.58563, -33.43817], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "El Magnolio 1522, Vitacura, Chile", "cat": "address-full", "at": [-70.53991, -33.38128], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "blaise cendrars 6736 vitacura", "cat": "address-typed", "at": [-70.56562, -33.39003], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "lo encalada 444 ñuñoa", "cat": "address-typed", "at": [-70.62439, -33.45603], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Marathon 1718, Ñuñoa", "cat": "address", "at": [-70.61343, -33.47091], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Tobago 1508, Vitacura", "cat": "address", "at": [-70.55898, -33.38794], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "general artigas 3025 ñuñoa", "cat": "address-typed", "at": [-70.59923, -33.44675], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "bartolomé de las casas 2250 vitacura", "cat": "address-typed", "at": [-70.58893, -33.39259], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Totorales 4603, Ñuñoa", "cat": "address", "at": [-70.5829, -33.46207], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Juan XXIII 6580, Vitacura, Chile", "cat": "address-full", "at": [-70.57012, -33.38423], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Coventry 235, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58018, -33.45213], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Sucre 411, Ñuñoa", "cat": "address", "at": [-70.62345, -33.45065], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Itata 4643, Ñuñoa", "cat": "address", "at": [-70.58177, -33.45281], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Tegualda 1840, Ñuñoa", "cat": "address", "at": [-70.6222, -33.45098], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Senegal Norte 2567, Vitacura", "cat": "address", "at": [-70.56, -33.38363], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "raoul duffy 7235 vitacura", "cat": "address-typed", "at": [-70.56283, -33.38815], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Hamburgo 263, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57617, -33.45201], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "dublé almeyda 2031 ñuñoa", "cat": "address-typed", "at": [-70.60994, -33.45533], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "las vegas 8737 vitacura", "cat": "address-typed", "at": [-70.55524, -33.38018], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Román Díaz 2161, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61683, -33.4508], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "doctora fresia rozas de behm 1591 vitacura", "cat": "address-typed", "at": [-70.58361, -33.39843], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Guillermo Mann 2579, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60555, -33.47031], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "santo toribio 651 ñuñoa", "cat": "address-typed", "at": [-70.62892, -33.44995], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Vasco de Gama 5367, Ñuñoa", "cat": "address", "at": [-70.57657, -33.46066], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Dublé Almeyda 1228, Ñuñoa", "cat": "address", "at": [-70.61806, -33.45428], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Lo Beltrán 1929, Vitacura, Chile", "cat": "address-full", "at": [-70.56573, -33.38578], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "las encinas 5966 vitacura", "cat": "address-typed", "at": [-70.58366, -33.38353], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "pedro hemrick ling 916 ñuñoa", "cat": "address-typed", "at": [-70.59303, -33.46421], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje Rinconada 9090, Vitacura, Chile", "cat": "address-full", "at": [-70.54878, -33.38458], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Estucadores B 1484, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61652, -33.46871], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Teniente Montt 1997, Ñuñoa", "cat": "address", "at": [-70.61105, -33.44974], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje Los Cerezos 848, Ñuñoa", "cat": "address", "at": [-70.58622, -33.46277], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "la tirana 3616 ñuñoa", "cat": "address-typed", "at": [-70.59388, -33.47105], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Bernarda Vallejos 1340, Vitacura", "cat": "address", "at": [-70.58433, -33.40071], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Francisco de Ginebra 5067, Vitacura, Chile", "cat": "address-full", "at": [-70.59231, -33.3887], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "general francisco miranda 2181 ñuñoa", "cat": "address-typed", "at": [-70.60841, -33.45964], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "corte de apelaciones 1116 vitacura", "cat": "address-typed", "at": [-70.53795, -33.38428], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Juan Enrique Concha 151, Ñuñoa", "cat": "address", "at": [-70.59606, -33.45658], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Cauquenes 99, Ñuñoa, Chile", "cat": "address-full", "at": [-70.57657, -33.45531], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida ricardo lyon 3055 ñuñoa", "cat": "address-typed", "at": [-70.60285, -33.44932], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Peatones 12 4398, Ñuñoa", "cat": "address", "at": [-70.58474, -33.46787], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Fidias 1222, Ñuñoa, Chile", "cat": "address-full", "at": [-70.6191, -33.46468], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Arkansas 1210, Vitacura", "cat": "address", "at": [-70.56204, -33.39223], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "miguel gallo 4098 vitacura", "cat": "address-typed", "at": [-70.59613, -33.39593], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Guillermo Mann 2307, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60865, -33.4705], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pasaje 35 1741, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58086, -33.47129], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Pedro de Valdivia 5175, Ñuñoa", "cat": "address", "at": [-70.60666, -33.47082], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Américo Vespucio Norte 2637, Vitacura, Chile", "cat": "address-full", "at": [-70.59345, -33.39166], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Zañartu 2665, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60452, -33.47268], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "via 12 1270 ñuñoa", "cat": "address-typed", "at": [-70.61826, -33.46941], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "La Querencia 2180, Vitacura, Chile", "cat": "address-full", "at": [-70.55348, -33.37941], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Portones de Lo Matta 1142, Vitacura, Chile", "cat": "address-full", "at": [-70.54324, -33.38535], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Manuel de Salas 516, Ñuñoa", "cat": "address", "at": [-70.59324, -33.45039], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Las Palmeras 3131, Ñuñoa, Chile", "cat": "address-full", "at": [-70.59934, -33.46688], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Francisco de Aguirre 3661, Vitacura", "cat": "address", "at": [-70.59588, -33.40258], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "República de Israel 1353, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61787, -33.4564], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Suárez Mujica 1847, Ñuñoa", "cat": "address", "at": [-70.61272, -33.46003], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Alcalde Eduardo Castillo Velasco 2660, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60413, -33.45829], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "brown 4451 vitacura", "cat": "address-typed", "at": [-70.59028, -33.3936], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Via 10 885, Ñuñoa", "cat": "address", "at": [-70.62147, -33.46906], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "eduardo acevedo diaz 2515 vitacura", "cat": "address-typed", "at": [-70.57109, -33.38184], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Los Alerces 2513, Ñuñoa, Chile", "cat": "address-full", "at": [-70.60623, -33.47141], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida manquehue norte 1234 vitacura", "cat": "address-typed", "at": [-70.5728, -33.39574], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "los rododendros 9845 vitacura", "cat": "address-typed", "at": [-70.53936, -33.384], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "calle 6 2004 ñuñoa", "cat": "address-typed", "at": [-70.61882, -33.4698], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Pedro Torres 1044, Ñuñoa", "cat": "address", "at": [-70.58769, -33.44555], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Ramón Cruz Montt 1433, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58205, -33.46827], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "pasaje juan moya morales 373 ñuñoa", "cat": "address-typed", "at": [-70.58752, -33.45878], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Avenida Alcalde Jorge Monckeberg 104, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58326, -33.45586], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "monte olimpo 1573 vitacura", "cat": "address-typed", "at": [-70.5542, -33.38602], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Candelaria Goyenechea 5155, Vitacura, Chile", "cat": "address-full", "at": [-70.58714, -33.39149], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "via 13 1041 ñuñoa", "cat": "address-typed", "at": [-70.61996, -33.47024], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "fernando de argüello 8120 vitacura", "cat": "address-typed", "at": [-70.55241, -33.39023], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "san fernando 4498 ñuñoa", "cat": "address-typed", "at": [-70.58284, -33.45164], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Calle 14 1661, Ñuñoa, Chile", "cat": "address-full", "at": [-70.61563, -33.46642], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "avenida irarrázaval 1634 ñuñoa", "cat": "address-typed", "at": [-70.61365, -33.45283], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "General Eugenio Garzón 6522, Vitacura, Chile", "cat": "address-full", "at": [-70.57339, -33.38209], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "paseo lo matta 1321 vitacura", "cat": "address-typed", "at": [-70.54414, -33.38431], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "las hualtatas 7440 vitacura", "cat": "address-typed", "at": [-70.55913, -33.38985], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Rayén 6668, Vitacura", "cat": "address", "at": [-70.57539, -33.36851], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Calle 8 1633, Ñuñoa, Chile", "cat": "address-full", "at": [-70.58439, -33.47034], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Ingeniero Álvarez Albornoz 6253, Vitacura, Chile", "cat": "address-full", "at": [-70.5724, -33.38818], "km": 0.3, "src": "register-held-out", "county": "Vitacura"}
+{"q": "Avenida Sucre 430, Ñuñoa", "cat": "address", "at": [-70.62331, -33.45029], "km": 0.3, "src": "register-held-out", "county": "Ñuñoa"}
+{"q": "Palmilla", "cat": "village-bare", "at": [-71.36368, -34.59258], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lebu", "cat": "town-bare", "at": [-73.65356, -37.60825], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Purranque", "cat": "town-bare", "at": [-73.15913, -40.91305], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villa Alemana", "cat": "town-bare", "at": [-71.3729, -33.04823], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Talcahuano", "cat": "town-bare", "at": [-73.11684, -36.72494], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Diego de Almagro", "cat": "town-bare", "at": [-70.04556, -26.39022], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chonchi", "cat": "town-bare", "at": [-73.775, -42.62387], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Illapel", "cat": "town-bare", "at": [-71.16967, -31.63349], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Combarbalá", "cat": "town-bare", "at": [-71.00304, -31.17863], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lo Prado", "cat": "town-bare", "at": [-70.72552, -33.4443], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Quilpué", "cat": "town-bare", "at": [-71.44249, -33.04752], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Ignacio", "cat": "village-bare", "at": [-72.03153, -36.79971], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Quinta de Tilcoco", "cat": "town-bare", "at": [-70.96527, -34.3555], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Calama", "cat": "town-bare", "at": [-68.92371, -22.45667], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Florida", "cat": "town-bare", "at": [-72.66097, -36.82399], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Santiago", "cat": "town-bare", "at": [-70.64827, -33.45694], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Isla de Maipo", "cat": "town-bare", "at": [-70.8977, -33.74681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paine", "cat": "town-bare", "at": [-70.74109, -33.80796], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Puerto Cisnes", "cat": "town-bare", "at": [-72.69695, -44.74736], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Arauco", "cat": "town-bare", "at": [-73.31752, -37.2463], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pozo Almonte", "cat": "town-bare", "at": [-69.7863, -20.25585], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Requínoa", "cat": "town-bare", "at": [-70.81683, -34.28557], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cuya", "cat": "village-bare", "at": [-70.17953, -19.16062], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Algarrobo", "cat": "town-bare", "at": [-71.67654, -33.36952], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cabildo", "cat": "town-bare", "at": [-71.07167, -32.43134], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mejillones", "cat": "town-bare", "at": [-70.44703, -23.10003], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Los Laureles", "cat": "village-bare", "at": [-73.0594, -38.25818], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tomé", "cat": "town-bare", "at": [-72.95593, -36.61756], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Freire", "cat": "town-bare", "at": [-72.62653, -38.95252], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saavedra", "cat": "town-bare", "at": [-73.39713, -38.78702], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "El Quisco", "cat": "town-bare", "at": [-71.69388, -33.39772], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Santa Bárbara", "cat": "town-bare", "at": [-72.02252, -37.66824], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Peñaflor", "cat": "town-bare", "at": [-70.87649, -33.60627], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cabrero", "cat": "town-bare", "at": [-72.40468, -37.03394], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Quintero", "cat": "town-bare", "at": [-71.53222, -32.78588], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Coelemu", "cat": "town-bare", "at": [-72.7032, -36.48741], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Antuco", "cat": "village-bare", "at": [-71.67467, -37.33007], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los Álamos", "cat": "town-bare", "at": [-73.46008, -37.62797], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Freirina", "cat": "town-bare", "at": [-71.08124, -28.50917], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Javier", "cat": "town-bare", "at": [-71.72924, -35.5952], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Renaico", "cat": "town-bare", "at": [-72.58412, -37.67141], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Higuera", "cat": "village-bare", "at": [-71.2019, -29.51195], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hualpén", "cat": "town-bare", "at": [-73.10165, -36.78908], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Puente Alto", "cat": "town-bare", "at": [-70.57577, -33.61169], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Romeral", "cat": "town-bare", "at": [-71.1235, -34.96127], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Coya", "cat": "village-bare", "at": [-70.53138, -34.20557], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cauquenes", "cat": "town-bare", "at": [-72.32248, -35.9671], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Salamanca", "cat": "town-bare", "at": [-70.96389, -31.77922], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San José de Maipo", "cat": "town-bare", "at": [-70.35318, -33.63912], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Petorca", "cat": "village-bare", "at": [-70.93478, -32.25231], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Catemu", "cat": "town-bare", "at": [-71.03333, -32.63333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pichilemu", "cat": "town-bare", "at": [-72.0, -34.38333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paredones", "cat": "village-bare", "at": [-71.89922, -34.64808], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Curanilahue", "cat": "town-bare", "at": [-73.34495, -37.47793], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Pedro de la Paz", "cat": "town-bare", "at": [-73.10028, -36.83897], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pucón", "cat": "town-bare", "at": [-71.95427, -39.28223], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Retiro", "cat": "town-bare", "at": [-71.75771, -36.05172], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Talca", "cat": "town-bare", "at": [-71.64974, -35.4232], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Negrete", "cat": "town-bare", "at": [-72.52833, -37.58668], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paillaco", "cat": "town-bare", "at": [-72.87935, -40.06822], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Coyhaique", "cat": "town-bare", "at": [-72.06619, -45.57524], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cañete", "cat": "town-bare", "at": [-73.38333, -37.8], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Padre Las Casas", "cat": "town-bare", "at": [-72.5982, -38.76081], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Renca", "cat": "town-bare", "at": [-70.70619, -33.4019], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Bernardo", "cat": "town-bare", "at": [-70.6996, -33.59217], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Melipeuco", "cat": "village-bare", "at": [-71.69334, -38.85243], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Panquehue", "cat": "town-bare", "at": [-70.83614, -32.77143], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Valparaíso", "cat": "town-bare", "at": [-71.62963, -33.036], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Puchuncaví", "cat": "town-bare", "at": [-71.41514, -32.72575], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Traiguén", "cat": "town-bare", "at": [-72.67027, -38.2496], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Linares", "cat": "town-bare", "at": [-71.59308, -35.84667], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chañaral", "cat": "village-bare", "at": [-70.61648, -26.34298], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Matilla", "cat": "village-bare", "at": [-69.3618, -20.51379], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Taltal", "cat": "town-bare", "at": [-70.48554, -25.40713], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rauco", "cat": "town-bare", "at": [-71.31722, -34.92546], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Castro", "cat": "town-bare", "at": [-73.77319, -42.4721], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Providencia", "cat": "village-bare", "at": [-70.60454, -33.43107], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Tirana", "cat": "village-bare", "at": [-69.65671, -20.33552], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Felipe", "cat": "town-bare", "at": [-70.72584, -32.74976], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "El Carmen", "cat": "town-bare", "at": [-72.0261, -36.89834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Longaví", "cat": "town-bare", "at": [-71.6836, -35.96496], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Laja", "cat": "town-bare", "at": [-72.71105, -37.28415], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alto Hospicio", "cat": "town-bare", "at": [-70.1049, -20.26871], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Santa Cruz", "cat": "town-bare", "at": [-71.36576, -34.63881], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Peumo", "cat": "town-bare", "at": [-71.17559, -34.38689], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Quellón", "cat": "town-bare", "at": [-73.61661, -43.11819], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Puerto Montt", "cat": "town-bare", "at": [-72.94237, -41.4693], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chiguayante", "cat": "town-bare", "at": [-73.02841, -36.9256], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Baquedano", "cat": "village-bare", "at": [-69.84055, -23.33374], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Coquimbo", "cat": "town-bare", "at": [-71.33947, -29.95332], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Dalcahue", "cat": "town-bare", "at": [-73.65011, -42.37845], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Peñalolén", "cat": "town-bare", "at": [-70.53411, -33.46836], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "La Calera", "cat": "town-bare", "at": [-71.19795, -32.78676], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Camiña", "cat": "village-bare", "at": [-69.4261, -19.31286], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Doñihue", "cat": "town-bare", "at": [-70.96479, -34.22631], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Putaendo", "cat": "town-bare", "at": [-70.7184, -32.62642], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Futrono", "cat": "town-bare", "at": [-72.38536, -40.1295], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chillán Viejo", "cat": "town-bare", "at": [-72.13194, -36.62297], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Yumbel", "cat": "town-bare", "at": [-72.56084, -37.0982], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sierra Gorda", "cat": "village-bare", "at": [-69.31959, -22.89061], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Pintana", "cat": "town-bare", "at": [-70.63419, -33.58331], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Quillón", "cat": "town-bare", "at": [-72.47481, -36.74553], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Concón", "cat": "town-bare", "at": [-71.51619, -32.92203], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Labranza", "cat": "town-bare", "at": [-72.75296, -38.76523], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nacimiento", "cat": "town-bare", "at": [-72.67307, -37.50253], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ninhue", "cat": "town-bare", "at": [-72.3987, -36.39418], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Llanquihue", "cat": "town-bare", "at": [-73.00649, -41.25603], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rengo", "cat": "town-bare", "at": [-70.85834, -34.40639], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Graneros", "cat": "town-bare", "at": [-70.72747, -34.06863], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Machalí", "cat": "town-bare", "at": [-70.64933, -34.18082], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pinto", "cat": "town-bare", "at": [-71.89226, -36.70356], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Cruz", "cat": "town-bare", "at": [-71.22634, -32.82748], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chépica", "cat": "town-bare", "at": [-71.27292, -34.72731], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Andacollo", "cat": "town-bare", "at": [-71.08534, -30.23449], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Baquedano", "cat": "village-bare", "at": [-69.75367, -20.13852], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Chaitén", "cat": "village-bare", "at": [-72.70632, -42.91596], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tiltil", "cat": "town-bare", "at": [-70.92924, -33.0831], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lampa", "cat": "town-bare", "at": [-70.87561, -33.2863], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Calle Larga", "cat": "town-bare", "at": [-70.62595, -32.85473], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Quillota", "cat": "town-bare", "at": [-71.24882, -32.88341], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cochrane", "cat": "village-bare", "at": [-72.5695, -47.2557], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cunco", "cat": "town-bare", "at": [-72.03151, -38.93181], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Casablanca", "cat": "town-bare", "at": [-71.40311, -33.31712], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Olivar", "cat": "village-bare", "at": [-70.81944, -34.20968], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paiguano", "cat": "village-bare", "at": [-70.51708, -30.02884], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Los Andes", "cat": "town-bare", "at": [-70.59827, -32.83369], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Victoria", "cat": "town-bare", "at": [-72.33292, -38.23291], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Las Cabras", "cat": "town-bare", "at": [-71.30616, -34.29027], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villa Mercedes", "cat": "town-bare", "at": [-71.97949, -37.40421], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lumaco", "cat": "town-bare", "at": [-72.90551, -38.16485], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hualqui", "cat": "town-bare", "at": [-72.93559, -36.97266], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Padre Hurtado", "cat": "town-bare", "at": [-70.80584, -33.56839], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Angol", "cat": "town-bare", "at": [-72.71636, -37.79519], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "El Tabo", "cat": "town-bare", "at": [-71.66683, -33.45548], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sagrada Familia", "cat": "town-bare", "at": [-71.38424, -34.99919], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cartagena", "cat": "town-bare", "at": [-71.60761, -33.55384], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Santo Domingo", "cat": "town-bare", "at": [-71.62723, -33.63615], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pemuco", "cat": "town-bare", "at": [-72.09611, -36.97792], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Los Vilos", "cat": "town-bare", "at": [-71.50045, -31.91292], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Fabián de Alico", "cat": "village-bare", "at": [-71.58608, -36.51952], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Nicolás", "cat": "village-bare", "at": [-72.21555, -36.50122], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nancagua", "cat": "town-bare", "at": [-71.19724, -34.65187], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nueva Imperial", "cat": "town-bare", "at": [-72.95025, -38.74451], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Valdivia", "cat": "town-bare", "at": [-73.24589, -39.81422], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "General Lagos", "cat": "village-bare", "at": [-69.63465, -17.65363], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rancagua", "cat": "town-bare", "at": [-70.74053, -34.1691], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Contulmo", "cat": "town-bare", "at": [-73.22991, -38.01556], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Quilleco", "cat": "village-bare", "at": [-71.98157, -37.47023], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perquenco", "cat": "village-bare", "at": [-72.3773, -38.42178], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Esteban", "cat": "town-bare", "at": [-70.5807, -32.79871], "km": 4.0, "src": "geonames", "top": 5}

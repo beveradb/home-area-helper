@@ -1924,6 +1924,51 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
 
+## Poland (`pl`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[13.83, 48.79, 24.43, 55.05]`;
+`pipeline/hah/regions/pl.py`). Kilometres. Built on `hah cloud` (large builders, one step a run),
+2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Poland (`pl`)"; the build report:
+`docs/research/2026-12-08-countries/pl-impl.md`.
+
+- **Zones:** PRG's cadastral units (gminas, the town and rural parts of mixed gminas, Warsaw's
+  districts, Kraków's and Łódź's delegatury), the bigger towns as 1 km squares cut to the unit.
+  Indicators `overall` (homearea.info's own hardship index: half the area's employment rate on
+  Eurostat's 2021 grid, half its unit's registered unemployment, census education and PIT per
+  head from GUS's Local Data Bank), `employment`, `education`, `income`, in tenths of people
+  aged 15 to 64 (10 the least hardship). No caution.
+- **Roads, places, walkability:** Geofabrik `europe/poland`, speed profile `pl` (50 in town, 90
+  outside, 120 on expressways, 140 on motorways; untuned). Admin levels 2, 4, 6 and 7: the
+  voivodeship is shown after a place. Language `pl`: the kind of street first and often short
+  ("ul.", "al.", "pl.", "os."), the number after, a flat after "/" or "m." left out.
+- **Addresses:** PRG's address points (GUGiK), projected from EPSG:2180 on the builder
+  (`pl/pl-addresses.csv`). Held out for the answer key: Piotrków Trybunalski and Konstantynów Łódzki.
+- **Postcodes:** `NN-NNN` before the town ("00-950 Warszawa"), each at the middle of its addresses.
+- **Timetables:** every train (mkuran.pl's file from PKP PLK), WKD, 33 city networks and FlixBus,
+  read on Tuesday 2026-12-15 (`regions/pl.py`, `TRANSIT_DATE`). The rail and Warsaw files end in
+  early January: rebuild then with a new date.
+- **Basemap:** cut to Poland's outline.
+- **Homes:** Otodom on the site's map (rent and buy; listings `otodom`) and Otodom links that carry
+  the drawn area.
+
+### Outputs (`pipeline/out/pl`, built 2026-12-10/11 on `hah cloud`, one step a run; validated in run `20261211-024748-6aa6`)
+
+- Zones 21.5 MB (15,036 areas); walkability 33 MB; basemap context to z7 38 MB, z8–13 in two
+  stripes (largest 392 MB); 2.17 GB served (38,083 files).
+- Geocode: 139,255 place names; 2,250,678 find rows; 482,559 street rows filed; 8,592,574 register
+  points read; 20,553 postcodes.
+- Transit: 535,681 connections on Tuesday 2026-12-15 (07:00–09:00): bus 413,938, tram 104,217,
+  rail 14,235, metro 3,226, coach 65; 48,658 stops, 29,265 trips; no feed at zero, every stop served.
+- Step times on the builder: zones 5 min (33 min with BDL and the register fetched), roads 20 min,
+  geocode 63 min, basemap 34 s, walkability 10 min, transit 1 min.
+
+### Search (2026-12-11)
+
+`app/corpus/search/pl.jsonl`, 660 cases: 96.7% first right on the build (addresses in full 97%,
+with the town 95%, typed 99%; towns 100%, villages 90% (shared names), postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "ul. Marszałkowska 10/12, 00-590
+Warszawa", "ul. Piotrkowska 100 m. 5, Łódź", "al. Jerozolimskie 44, Warszawa", "Krakow" and "Lodz".
+
 ## Austria (`at`)
 
 The whole country, clipped to a ring of the country plus 15 km (`[9.29, 46.18, 17.42, 49.21]`;
@@ -2027,6 +2072,65 @@ low because a bare name is shared by dozens of places in Mexico ("San José", "G
 held-out numbers OpenStreetMap lacks (the answer is then the street). Named searches
 (`search.data.test.ts`) include "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad
 de México, CDMX" and "Calle Morelos 100, Centro, Monterrey, N.L.".
+
+## Chile (`cl`)
+
+Continental Chile with Chiloé and the southern islands, clipped to a ring of the country plus 15 km
+(`[-76.12, -56.28, -65.82, -17.15]`; `pipeline/hah/regions/cl.py`); Easter Island and Juan Fernández
+are out. Kilometres. The default view opens on Santiago. Built on `hah cloud`, 2026-12-10. Sources
+and licences: `DATA-SOURCES.md`, "Chile (`cl`)"; the build report:
+`docs/research/2026-12-08-countries/cl-impl.md`.
+
+- **Zones:** 4,835 urban census zones (INE's Censo 2024, zones of 100 people or more), four
+  indicators: `overall` ("Economic hardship", homearea.info's own index of adults' schooling, skilled
+  occupations and unemployment; tenths, 10 the least hardship; no caution), `education`
+  (schooling), `employment` (unemployment) and `housing` (overcrowding, homes beyond repair,
+  allegados). The countryside (rural localities) is unshaded. Each zone is named after the nearest
+  OSM neighbourhood or suburb and its commune. Derived from CC BY-SA 4.0 data: share-alike.
+- **Roads, places, walkability:** Geofabrik `south-america/chile` (353 MB), speed profile `cl`
+  (120 / 100 / 50, city avenues 60–70, residential 40; untuned). Admin levels 2 (Chile, home), 4
+  (regions, shown after a place name), 6 (provinces) and 8 (communes). Language `es` with Chile's
+  forms ("Pje.", "Gral.", "Pdte.", "Depto.", "Of.", "Block", a region at the end).
+- **Addresses:** INE's census addresses via OpenAddresses (`scripts/make_cl_addresses_csv.py`,
+  `cl/ine-addresses.csv.gz`, made by the build when missing): 3,610,324 doors in the ring after
+  39,915 held out (Ñuñoa and Vitacura), each street spelled as OSM spells it nearby; and
+  OpenStreetMap's 571,435 numbered addresses.
+- **Postcodes:** none.
+- **Timetables:** 21 feeds, 1,026,322 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`TRANSIT_DATE`), 24,259 stops: Santiago's DTPM feed 459,055 (bus 448,945, Metro 9,798, EFE's
+  suburban trains 312, filed as trams); the regions' city buses (DTPR, read on Tuesday 2025-12-30,
+  inside their files): Concepción 241,594, Valparaíso 82,123, Buin–Paine 79,507, Antofagasta 43,383,
+  Temuco 38,102, Chillán 14,814, Valdivia 12,724, Iquique 11,718, Osorno 9,529, Puerto Montt 9,079,
+  Punta Arenas 7,470, Calama 7,337, Tomé 3,625, Quintero 1,781, Linares 1,221, Villarrica 1,143,
+  Castro 740, Tocopilla 719, Quellón 527; FlixBus 131 coach. No feed at 0. Modes: bus, "Metro &
+  train" and any public transport. None for Rancagua, Talca, La Serena–Coquimbo, Arica, or any
+  regional train.
+- **Basemap:** cut to Chile's outline, z0–7 context (6.7 MB) and z8–13 (183 MB).
+- **Homes:** Goplaceit on the site's map (rent and buy, listings `goplaceit`), Portal Inmobiliario
+  after it (Chilean proxy); Portal Inmobiliario box links.
+
+### Outputs (`pipeline/out/cl`, built on `hah cloud`, validated in run `20261210-233106-fa07`, published as `cl/2026-12-10` by run `20261210-234844-455f`)
+
+- 640 MB in 28,362 files (basemap included): roads 173 MB, geocode 290 MB (31,216 place names;
+  147,130 named things; 217,641 streets in 6,760 shards, the largest 2.0 MB), zones 2.7 MB, transit
+  17 MB, walkability 4.3 MB, basemap 190 MB.
+- Step times (small builder, on demand): zones 3 min (the 765 MB GeoPackage), roads 70 s, geocode
+  15 min (the address converter 1 min, OSM's spelling for INE's streets), basemap 23 s; walkability
+  ran out of memory on the small builder (32 GB) and was built on a large one with transit (1 min).
+- `hah validate`: 22 checks, 0 failed. `hah plausible`: 0 blocking, 0 warnings (Santiago, Puente
+  Alto, Antofagasta, Viña del Mar, Puerto Montt).
+- 30 minutes from the centre: Santiago walk 14.0 km², cycle (20 min) 62.8, bus 48.8, Metro and
+  train 99.3, any public transport 146.7; Puente Alto 11.6 / 51.3 by public transport; Antofagasta
+  8.3 / 33.5; Viña del Mar 11.3 / 48.0; Puerto Montt 12.2 / 28.2.
+
+### Search (2026-12-10)
+
+`app/corpus/search/cl.jsonl`, 450 cases: 90% first right (addresses in full 84%, with the commune
+86%, typed 88%; towns 99%, villages 93%); floors a few points under. Most address misses are
+held-out doors in Ñuñoa and Vitacura that OpenStreetMap doesn't number, or whose street OSM names
+otherwise ("Campoamor" for INE, another name in OSM): the answer is then a same-named street
+elsewhere. Named searches (`search.data.test.ts`) include "Avda. Libertador B. O'Higgins 1058,
+Santiago, Región Metropolitana" and "Av. Apoquindo 3000, Of. 301, Las Condes".
 
 ## Estonia (`ee`)
 

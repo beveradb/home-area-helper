@@ -237,6 +237,9 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom",
     "ninetynine"
    ],
    "tag": "types",
@@ -283,7 +286,9 @@
     "boligsiden",
     "fotocasa",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "field": "baths",
    "complete": true,
@@ -486,7 +491,10 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom"
    ],
    "field": "m2",
    "complete": true,
@@ -566,7 +574,10 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
+    "otodom"
    ],
    "field": "m2",
    "complete": true,
@@ -687,7 +698,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -741,7 +753,8 @@
     "redfin",
     "oikotie",
     "bienici",
-    "boligsiden"
+    "boligsiden",
+    "otodom"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -888,7 +901,8 @@
    "sources": [
     "redfin",
     "rightmove",
-    "boligportal"
+    "boligportal",
+    "otodom"
    ],
    "tag": "parking",
    "complete": false,
@@ -1030,7 +1044,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "ac",
    "complete": false,
@@ -1054,7 +1069,8 @@
     "rent"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "dishwasher",
    "complete": false,
@@ -1140,7 +1156,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "otodom"
    ],
    "tag": "basement",
    "complete": false,
@@ -1426,7 +1443,8 @@
     "bienici",
     "daft",
     "propertypal",
-    "fotocasa"
+    "fotocasa",
+    "otodom"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1694,6 +1712,7 @@
     "flatfox",
     "city24",
     "willhaben",
+    "otodom",
     "ninetynine"
    ],
    "field": "daysOnMarket",

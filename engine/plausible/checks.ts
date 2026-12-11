@@ -181,6 +181,16 @@ const CENTRE_CELL_M = 500;
  * The point itself when no stop is near.
  */
 export function busiestSpot(lon: ArrayLike<number>, lat: ArrayLike<number>, at: [number, number], radiusM = CENTRE_RADIUS_M): [number, number] {
+  return busiestSpots(lon, lat, at, 1, radiusM)[0];
+}
+
+/**
+ * The `k` 500 m cells with the most stops within 3 km of the point, most first (the point itself
+ * when no stop is near). The most stops isn't always the most service: Christchurch's busiest
+ * cell has 19 stops and 101 departures 07:00-09:00, its bus interchange 13 stops and 390
+ * (2026-12-11), so a town that falls short is tried from the next ones too (scripts/plausible.ts).
+ */
+export function busiestSpots(lon: ArrayLike<number>, lat: ArrayLike<number>, at: [number, number], k: number, radiusM = CENTRE_RADIUS_M): [number, number][] {
   const r = Math.PI / 180;
   const kx = Math.cos(at[1] * r) * r * 6_371_000;
   const ky = r * 6_371_000;
@@ -196,9 +206,8 @@ export function busiestSpot(lon: ArrayLike<number>, lat: ArrayLike<number>, at: 
     c.sy += lat[i];
     cells.set(key, c);
   }
-  let best: { n: number; sx: number; sy: number } | null = null;
-  for (const c of cells.values()) if (!best || c.n > best.n) best = c;
-  return best ? [best.sx / best.n, best.sy / best.n] : at;
+  const ranked = [...cells.values()].sort((a, b) => b.n - a.n).slice(0, k);
+  return ranked.length ? ranked.map((c) => [c.sx / c.n, c.sy / c.n] as [number, number]) : [at];
 }
 
 const fmt = (x: number | null | undefined) => (x == null ? "none" : `${x.toFixed(1)} km²`);

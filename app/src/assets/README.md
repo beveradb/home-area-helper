@@ -35,6 +35,14 @@
 - `example-at.jpg`: Austria (30 minutes from Wien Hauptbahnhof by public transport, in the lower
   half for hardship), taken 2026-12-09 headless with `scripts/capture-example.mjs` from the
   build of run `20261209-215556-2f4d`. Map data © OpenStreetMap contributors; basemap by Protomaps.
+- `example-pl.jpg`: Poland (30 minutes from Kraków Główny by public transport, in the lower half
+  for hardship), taken 2026-12-11 headless with `scripts/capture-example.mjs` against the published
+  `pl/2026-12-11`. Map data © OpenStreetMap contributors; basemap by Protomaps.
+
+- `example-cl.jpg`: Chile (30 minutes from the Universidad de Chile's Casa Central by public
+  transport, in the lower half for hardship), taken 2026-12-10 headless with
+  `scripts/capture-example.mjs` from the build of runs `20261210-225419-e024` and
+  `20261210-232359-8f87`. Map data © OpenStreetMap contributors; basemap by Protomaps.
 
 - `example-sg.jpg`: Singapore (30 minutes from Raffles Place by public transport, in the upper
   half for type of home), taken 2026-12-10 headless with `scripts/capture-example.mjs` from the
