@@ -34,9 +34,9 @@ session that added it, for the owner to check.
   file (every Trenitalia train, from the NAP's NeTEx, by BusOne), Italo, Trenord, the cities'
   own networks and regional buses from the Mobility Database's mirrors, BusOne's files for the
   networks the Mobility Database lacks (Bologna's TPER, Catania's AMTS, Verona, Brescia, Messina…),
-  Palermo's AMAT from the city's open data, and FlixBus as coaches. Duplicates are left out
-  (``SKIP_IDS``). Palermo's file ends on 2026-12-31: the day is pinned to Tuesday 2026-12-15
-  (``TRANSIT_DATE``).
+  Palermo's AMAT from the city's open data, and FlixBus's European feed as coaches. Duplicates are
+  left out (``SKIP_IDS``). The day is pinned to Thursday 2026-12-10 (``TRANSIT_DATE``): Trenitalia's
+  file for the timetable from 13 December is provisional.
 - Homes: Subito on the map (``listings/hah_listings/adapters/subito.py``), Idealista's search with
   the drawn area in links, Subito's radius search in links.
 """
@@ -272,8 +272,10 @@ def postcodes() -> Iterator[tuple[str, float, float]]:
 
 
 # ---- timetables ------------------------------------------------------------------------------------
-#: a Tuesday after the timetable change of 13 December, inside Palermo's file (it ends 2026-12-31)
-TRANSIT_DATE = "2026-12-15"
+#: a Thursday before the timetable change of 13 December 2026: Trenitalia's file for the new
+#: timetable is provisional (BusOne's "busone-provisional-20261211": 2,180 trips on Tuesday 15 December
+#: against 8,472 on Thursday 10 December), and Palermo's file ends on 2026-12-31. Rebuild in January.
+TRANSIT_DATE = "2026-12-10"
 #: the Mobility Database's Italian feeds left out: duplicates of a feed that is read
 SKIP_IDS = (
     "mdb-1052", "mdb-1319", "mdb-3718", "tld-47",  # Trenitalia in parts: the national file (mdb-3569) is read
@@ -315,7 +317,8 @@ AMAT_PALERMO = Source(
     licence="Comune di Palermo open data (licence not stated on the file)",
     attribution="AMAT Palermo timetables (Comune di Palermo open data)",
 )
-FLIX_IT = flix("it")
+#: FlixBus has no Italian feed of its own (gtfs_generic_it.zip: HTTP 403 on 2026-12-10): its European one
+FLIX_EU = flix("eu")
 
 
 def busone(slug: str, name: str) -> Feed:
@@ -329,7 +332,7 @@ def feeds() -> list[Feed]:
         *mobility_feeds(BBOX, ("IT",), prefix="it", skip=SKIP_PROVIDERS, skip_ids=SKIP_IDS),
         *(busone(slug, name) for slug, name in BUSONE.items()),
         Feed("amat-palermo", AMAT_PALERMO, max_age_days=FEED_MAX_AGE_DAYS),
-        Feed("flix-it", FLIX_IT, coach=True, max_age_days=FEED_MAX_AGE_DAYS),
+        Feed("flix-eu", FLIX_EU, coach=True, max_age_days=FEED_MAX_AGE_DAYS),
     ]
 
 
