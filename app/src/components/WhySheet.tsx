@@ -1,6 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
 import type { CSSProperties } from "react";
 import { scaleWords } from "../criteria";
+import { rankingLine } from "../methodology/ranking";
 import { hasOutline } from "../map/regionOutline";
 import { howItsMade, reachLayers } from "../map/whyLayers";
 import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
@@ -96,6 +97,8 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
           <span>{ends[1]}</span>
         </div>
       )}
+      {/* a measure's key says whom its areas are compared with, as where the score is chosen */}
+      {choropleth && choropleth !== WALK_SHADE && rankingLine(manifest) && <p className="hint">{rankingLine(manifest)}</p>}
     </Sheet>
   );
 }

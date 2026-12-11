@@ -2,7 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { describe, expect, test } from "vitest";
 import { type AreaInfo } from "@homearea/engine";
 import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames";
-import { activeCriteria, buildCriteria, chipText, getLevel, indicatorsNote, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
+import { activeCriteria, buildCriteria, chipText, getLevel, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
 import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
@@ -133,7 +133,6 @@ describe("criteria wording comes from the manifest", () => {
     expect(published).toEqual(old);
     expect(old.find((c) => c.id === "overall")).toMatchObject({ chip: "Deprivation", ends: ["Anywhere", "Only the best areas"], levels: GB_LEVELS, scale: ["Worst", "Best"] });
     expect(old.find((c) => c.id === "overall")!.help).toBeUndefined();
-    expect(indicatorsNote(manifest)).toBe("“Best” and “worst” compare neighbourhoods on official deprivation measures, within each nation (England, Wales) separately.");
     expect(scaleWords(manifest, "crime")).toEqual(["Worst", "Best"]);
   });
 
@@ -147,7 +146,6 @@ describe("criteria wording comes from the manifest", () => {
     expect(h.levels.map((l) => l.label)).toEqual(["Any", "Avoid the highest 30%", "Lower half", "Lowest 30%", "Lowest 10%"]);
     expect(chipText(h, 6)).toBe("Hardship: lower half");
     expect(neighbourhoodChip({ walkability: 70, deprivation: { overall: 6 } }, criteria, "en-US")).toBe("Very walkable, Hardship: lower half");
-    expect(indicatorsNote(us)).toBeNull(); // the indicator explains itself
     expect(zonesCredit(us)).toBe("homearea.info index"); // the map's corner credits this region's data
     expect(zonesCredit(manifest)).toBe("IoD2025 · WIMD 2025 · SIMD 2020v2 (OGL)");
     expect(scaleWords(us, "overall")).toEqual(["Most hardship", "Least hardship"]);

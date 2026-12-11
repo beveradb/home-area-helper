@@ -191,7 +191,7 @@ describe("NeighbourhoodEditor", () => {
     const more = screen.getByText("More detail").closest("details")!;
     expect(more).not.toHaveAttribute("open");
     expect(within(more).getByRole("group", { name: "Living environment", hidden: true })).toBeInTheDocument();
-    expect(screen.getByText(/within each nation \(England, Scotland\) separately/)).toBeInTheDocument();
+    expect(screen.getByText(/compared only with others in the same nation \(England or Scotland\), so a 7 in England and a 7 in Scotland aren’t the same level/)).toBeInTheDocument();
   });
 
   test("a set detail opens More detail, shows an off-scale value, and warns about missing nations", () => {

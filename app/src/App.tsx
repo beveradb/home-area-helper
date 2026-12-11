@@ -8,6 +8,7 @@ import { CheckSheet } from "./components/CheckSheet";
 import { Flag } from "./components/Flag";
 import { Icon } from "./components/Icon";
 import { AboutSheet, InfoSheet } from "./components/InfoSheet";
+import { MethodSheetFrom } from "./components/MethodSheet";
 import { NeighbourhoodEditor } from "./components/NeighbourhoodEditor";
 import { SavedView } from "./components/SavedView";
 import { SearchSummary } from "./components/SearchSummary";
@@ -45,6 +46,8 @@ function Sheets() {
     );
   if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
+  // closing the explainer returns to where it was opened from
+  if (sheet.kind === "method") return <MethodSheetFrom sheet={sheet} manifest={manifest} />;
   if (sheet.kind === "check") return <CheckSheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "neighbourhood")
     return (

@@ -119,6 +119,17 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   the manifest become a criterion with levels in words. The steps, chips and empty-result
   helpers all read that list, so a region with different indicators needs no UI change.
   `FEATURED_INDICATORS` picks which show before "More detail".
+- **How the scores are made** (`components/MethodSheet.tsx`, `methodology/`): a sheet for the
+  curious, opened from How this works and from where the neighbourhood score is chosen. Each
+  region's own account of its measure, roads, public transport and place search is a module,
+  `methodology/regions/<id>.ts` (every US state shares `us.ts`, given the state's name), loaded
+  by `loadMethodology` (`methodology/index.ts`) through `import.meta.glob`, so each is its own
+  chunk and none is in the main bundle. What every region shares (our own index, the 1 to 10
+  scale, walkability, travel times) is in `methodology/shared.ts`. Whom areas are compared with
+  (`rankingLine`, `methodology/ranking.ts`) is synchronous, from the manifest and a small table of
+  regions ranked within parts (GB by nation, Canada by province, Brazil by state), so the line
+  under the score needs no content loaded. `methodology.test.ts` fails when a region in
+  `REGIONS` has no module.
 - **Place search** (`PlaceSearch.tsx`, `geocode.ts`, `coords.ts`): one box takes what people
   copy from a map app: an address, a business or building, a postcode or ZIP code, a town,
   coordinates, a map link or a Plus Code, an OS grid reference, or a Zillow, Redfin or
@@ -310,5 +321,6 @@ The 2019 app took 9.6 s and 32 s for comparable queries (see legacy/LEGACY-APP.m
 | Per-area facts (size, journey, walkability) | `engine/src/areas.ts` |
 | UI state, URLs, legacy import | `app/src/state/` |
 | Criteria list, area names, phrases | `app/src/criteria.ts`, `areaNames.ts`, `words.ts` |
+| "How the scores are made" content, per region | `app/src/methodology/regions/<id>.ts`; loader and shared words in `app/src/methodology/` |
 | Screens | `app/src/components/` |
 | Map rendering | `app/src/map/` |
