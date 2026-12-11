@@ -1971,6 +1971,56 @@ with the town 97%, typed 99%; towns 98%, villages 96%, postcodes 100%). Floors i
 Johann im Pongau", "Neubaugasse 12/3/14, 1070 Wien" and "Mariahilfer Str. 45, Wien". "1070 Wien"
 puts Vienna first and the postcode second.
 
+## Italy (`it`)
+
+The whole country: the mainland, Sicily, Sardinia and the small islands, clipped to one ring of
+the country plus 15 km (`[6.39, 35.33, 18.71, 47.25]`; `pipeline/hah/regions/it.py`). Kilometres.
+Built on `hah cloud` step by step (large builders, on demand after a spot reclaim), 2026-12-10/11.
+Sources and licences: `DATA-SOURCES.md`, "Italy (`it`)"; the build report:
+`docs/research/2026-12-08-countries/it-impl.md`.
+
+- **Zones:** 33,946 areas of at least 1,500 people, merged from ISTAT's 2021 census sections
+  (whole communes under 3,000 people; elsewhere runs of sections in Hilbert order within each
+  sub-communal area). Indicators `overall` (homearea.info's own hardship index: schooling, degrees
+  and employment, each indirectly standardised for age with Eurostat's national rates; ISTAT 2021),
+  `education`, `employment`, and `income` (MEF's mean income per taxpayer per commune, 2024),
+  ranked into tenths (10 the least hardship, or the highest income). No caution.
+- **Roads, places, walkability:** Geofabrik `europe/italy`, speed profile `it` (50 in town, 90
+  outside, 110 on main dual carriageways, 130 on autostrade; untuned). Admin levels 2, 4, 6 and 8:
+  the province is shown after a place. Language `it` (`tidyItalian`).
+- **Addresses:** ANNCSU's national file of 1 December 2026 (numbered rows with coordinates),
+  title-cased with accents put back on the builder (`it/it-addresses.csv`). Held out for the answer
+  key: Verona and Bergamo.
+- **Postcodes:** five digits before the town, each at the median of OpenStreetMap's addresses with
+  it (at least three), else GeoNames' point.
+- **Timetables:** the Mobility Database's Italian feeds (Trenitalia's national file, Italo,
+  Trenord, the city networks and regional buses; duplicates left out), BusOne's files for the
+  networks it lacks, AMAT Palermo, EAV and FlixBus's European feed, read on Thursday 2026-12-10
+  (`TRANSIT_DATE`: Trenitalia's file for the timetable from 13 December is provisional).
+- **Basemap:** cut to Italy's outline (`ITA`).
+- **Homes:** Subito on the site's map (rent and buy; listings `subito`), Idealista links that
+  carry the drawn area, Subito radius links.
+
+### Outputs (`pipeline/out/it`, 2026-12-11)
+
+- Zones 63 MB (33,946); walkability 46 MB; geocode 1.3 GB; basemap 709 MB (z0-7, and z8-13 in
+  two files split by area).
+- Geocode: 200,898 place names; 946,232 find rows; 1,191,630 street rows filed; 20,440,734
+  ANNCSU points read (74,781 held out); 4,849 postcodes.
+- Transit (run `20261211-033405-59e2`, the publish): 980,949 connections on Thursday 2026-12-10
+  (07:00–09:00): bus 919,447, tram 24,066, metro 17,440, rail 17,300, ferry 1,644, coach 229;
+  150,970 stops, 55,300 trips; one small feed idle (Valle d'Aosta's buses).
+- Step times on the builder: zones 7 min (the census workbooks, then dissolving 756,376 sections),
+  roads 14 min, geocode 36 min, basemap 30 s, walkability 13 min, transit 20 s.
+
+### Search (2026-12-11)
+
+`app/corpus/search/it.jsonl`, 660 cases: **96% first right** on the build (addresses in full 97%,
+with the town 95%, typed 98%; towns 99%, villages 90%, postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "Via Zamboni, 33, 40126 Bologna BO",
+"Corso Buenos Aires 33, Milano (MI)", "P.zza del Duomo 1, Milano" and "La Spezia". The held-out
+addresses carry no postcode (ANNCSU has none).
+
 ## Mexico (`mx`)
 
 The whole country, clipped to a ring of Mexico plus 15 km (`[-118.55, 14.38, -86.54, 32.88]`;

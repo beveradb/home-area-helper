@@ -36,6 +36,10 @@
   half for hardship), taken 2026-12-09 headless with `scripts/capture-example.mjs` from the
   build of run `20261209-215556-2f4d`. Map data © OpenStreetMap contributors; basemap by Protomaps.
 
+- `example-it.jpg`: Italy (30 minutes from Roma Termini by public transport, in the lower half for
+  hardship), taken 2026-12-11 headless with `scripts/capture-example.mjs` against the published
+  data (`it/2026-12-11`). Map data © OpenStreetMap contributors; basemap by Protomaps.
+
 - `example-us-<st>.jpg` for the states added from 2026-12-08: the same for each (20 minute bike
   ride to the university named in `STATE_EXAMPLES` in `../examples.ts`, very walkable), taken
   headless with `scripts/capture-example.mjs` from that day's build of the state, fitted to the

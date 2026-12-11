@@ -4029,10 +4029,12 @@ census sections, counts. Three measures, **each indirectly standardised for age*
 left school earlier; students and the retired aren't in work): the share with lower secondary
 schooling or less (`P86`+`P87`+`P88`), the share with a degree (`P90`) and the number in work aged
 15 to 64 (`P101`), each as observed over expected, the expected count from the area's six broad
-age bands times national rates per band. The rates are estimated from all the sections at once
-(least squares), each held within a plausible range (`RATE_BOUNDS` in `zones/it.py`): free least
-squares can't tell the bands apart, since the sections' age structures are too alike (on the
-first build it gave employment at 25-34 a rate of 0). Ratios are shrunk towards 1 by 10 expected
+age bands times Italy's national rates per band (Eurostat's Labour Force Survey for 2021,
+`edat_lfse_03` and `lfsa_ergan`, read 2026-12-10; 75+ estimated, as the survey stops at 74),
+scaled together to the census's national totals (`NATIONAL_RATES`, `calibrated` in `zones/it.py`).
+Estimating the rates from the sections themselves failed three ways (free, bounded and
+shape-constrained least squares): their age structures are too alike, and too tied to what each
+area is like. Ratios are shrunk towards 1 by 10 expected
 people. The three are standardised and averaged with equal weights (`index.combine`) and ranked
 into tenths, 10 the least hardship. Indicators: `overall`, `education` (low schooling),
 `employment`. Left out: citizenship (`IT*`, `ST*`), household size (`PF*`), empty dwellings
@@ -4051,7 +4053,12 @@ neighbours). **33,947 areas** from 756,376 section polygons (ISTAT's `R01_21.zip
 WGS 84 / UTM 32N, CC BY 4.0), dissolved with shapely on the builder (20 minutes). Names: the
 commune, and its sub-communal area where it has them ("Roma, Municipio I").
 
-**Validation** (`scripts/it_validate_index.py`, on the builder): VALIDATION_TBD
+**Validation** (`scripts/it_validate_index.py`, on the builder): 62 of the 161 IDISE communes could be joined (their IDISE areas are ISTAT's sub-communal areas; the others
+use areas the census file doesn't name). Spearman's rho between our score summed over each IDISE area and
+IDISE (turned so both rise with less hardship): **median 0.64**, above 0.5 in 40, below 0 in 3. Rome
+0.61 (146 areas), Milan 0.72, Naples 0.87, Turin 0.79, Palermo 0.92, Genoa 0.86, Bologna 0.48,
+Florence 0.26. IDISE has income, work intensity and housing in it, which ours can't. Against MEF's
+mean income per commune (our score summed per commune): **rho 0.73** over 7,890 communes.
 
 **Addresses: ANNCSU** (Archivio Nazionale dei Numeri Civici delle Strade Urbane, Agenzia delle
 Entrate and ISTAT; the national file `anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_ITA`,
@@ -4062,7 +4069,7 @@ name and no postcode: the commune's Italian name comes from ISTAT's list of comm
 (`Elenco-comuni-italiani.csv`, CC BY 4.0). Street names are in capitals without accents ("VIA SAN
 NICOLO'"): written in Italian title case with the accent put back ("Via San Nicolò"; `title_it`),
 and OpenStreetMap's spelling wins wherever it has the street. The number keeps its letter
-("12a", "12bis") and Florence's and Genoa's red numbers their "r" ("12r"). ADDRESS_COUNT_TBD.
+("12a", "12bis") and Florence's and Genoa's red numbers their "r" ("12r"). **20,440,757 addresses** kept (numbered, with coordinates)
 **Held out** for the search corpus: Verona (023091) and Bergamo (016024), two of the
 best-numbered cities in OpenStreetMap (`scripts/it_osm_address_coverage.py`, 2026-12-10: 97% and
 93% of ANNCSU's numbers found within 60 m in OSM; for comparison Milan 62%, Rome 13%, Naples 4%:
@@ -4070,7 +4077,7 @@ OSM alone would not do).
 
 **Postcodes (CAP):** five digits before the town ("20121 Milano"). ANNCSU has none and Poste
 Italiane's are not open: each code at the median of OpenStreetMap's addresses that carry it
-(at least three; 2.7 million tagged), else GeoNames' point (CC BY 4.0). POSTCODES_TBD.
+(at least three; 2.7 million tagged), else GeoNames' point (CC BY 4.0). 4,849 codes in the build.
 
 **Language:** `language="it"` (LANGUAGES in `app/src/geocode.ts`, `tidyItalian`; LANGUAGE_GENERIC
 in `find.py`; LANGUAGE_NAME_STOP in `geocode.py`): the number after the street, the kinds of
@@ -4104,7 +4111,14 @@ ends on 2026-12-31; after the timetable change of 13 December):
   2026-12-31; the Mobility Database lists it inactive).
 - FlixBus's Italian feed as coaches.
 
-TRANSIT_TBD
+**980,949 connections** on Thursday 2026-12-10, 07:00-09:00 (run `20261211-033405-59e2`): bus
+919,447, tram 24,066, metro 17,440, rail 17,300, ferry 1,644, coach 229; 150,970 stops, 55,300
+trips. Biggest: Autolinee Toscane 123,666, Rome 120,683, ATM Milano 62,400 (metro 9,851, tram
+13,418), TPER Bologna 44,378, STA 43,350, Cotral 41,867, TPL FVG 41,006, GTT 28,839, AMT Genova
+26,829, ANM Napoli 21,266, AMAT Palermo 18,622, Trenitalia 10,439 (rail 9,695), Trenord 3,984.
+At zero: Valle d'Aosta's buses (no weekday service inside its dates). Not read on the day itself:
+CTM Cagliari (its file starts 2026-12-11: read on Thursday 2026-12-17). EAV's trains 321 (its
+buses' timetable ended 2025-10-31). FlixBus 229.
 
 **Roads:** Geofabrik's Italy extract (2.3 GB); profile `it`: 50 in town, 90 outside, main dual
 carriageways (mostly `trunk`) 110, autostrade 130; `IT:urban`, `IT:rural`, `IT:trunk`,
