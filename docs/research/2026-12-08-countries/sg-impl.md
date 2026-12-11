@@ -44,3 +44,9 @@ warnings (transit 30 from the centre 9× walking); corpus 95.4% first right of 5
   captcha sign-up) would give current ones.
 - 99.co's terms not read; the standing yes on blocks applies; 150 lookups a day, 4 s pace.
 - Circle Line stage 6 (Keppel, Cantonment, Prince Edward Road) is in as OSM maps it open.
+
+## Published
+`sg/2026-12-10`, run `20261211-030709-c1f5` (validate 25 checks against live, 0 failed; plausible
+0 blocking). Against the published data: corpus 95.4% first right of 525 (postal codes 100%), and
+the 11 named Singapore searches pass. data.homearea.info's `regions.json` was still cached without
+`sg` a few minutes after the publish (a cache-busting query showed it).
