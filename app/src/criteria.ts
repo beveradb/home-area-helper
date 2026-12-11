@@ -103,16 +103,6 @@ export function scaleWords(m: RegionManifest, indicator?: string): [string, stri
   return ind?.words?.scale ?? DECILE_SCALE;
 }
 
-/**
- * A closing line under the criteria for indicators that don't explain themselves: manifests
- * whose indicators carry no help text use the GB deprivation wording. Null otherwise.
- */
-export function indicatorsNote(m: RegionManifest): string | null {
-  if (!m.zones.indicators.length || m.zones.indicators.some((i) => i.words?.help)) return null;
-  const nations = Object.values(m.zones.nations ?? {}).map((n) => n.name);
-  return `“Best” and “worst” compare neighbourhoods on official deprivation measures${nations.length > 1 ? `, within each nation (${nations.join(", ")}) separately` : ""}.`;
-}
-
 export function getLevel(f: NeighbourhoodFilters, c: Criterion): number {
   const v = c.kind === "walkability" ? f.walkability : (f.deprivation[c.id] ?? 0);
   // decile 1 lets every area through, so it means "off"

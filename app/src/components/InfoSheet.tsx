@@ -105,6 +105,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
   const regions = useApp((s) => s.regions);
   const askRegion = useApp((s) => s.askRegion);
   const showing = regions?.find((r) => r.id === manifest.id)?.name ?? manifest.name;
+  const openSheet = useApp((s) => s.openSheet);
   return (
     <Sheet title="How this works" onClose={onClose}>
       {(regions?.length ?? 0) > 1 && (
@@ -131,6 +132,13 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           {c.caution ? ` ${c.caution}` : ""}
         </p>
       ))}
+      {(manifest.zones.indicators.length > 0 || manifest.walkability) && (
+        <p>
+          <button className="link" onClick={() => openSheet({ kind: "method", back: { kind: "info" } })}>
+            How the scores are made
+          </button>
+        </p>
+      )}
       <p>
         Everything is calculated in your browser from open data. {manifest.listings ? "Nothing you search for is sent anywhere unless you ask to see homes." : "Nothing you search for is sent anywhere."} Travel
         times are estimates without live traffic.

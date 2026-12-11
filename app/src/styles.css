@@ -413,6 +413,15 @@ dialog.sheet.short { max-height: 55dvh; }
 .checks { display: flex; flex-direction: column; }
 .sources { display: flex; flex-direction: column; gap: 0.35rem; }
 .sources a { display: inline-flex; align-items: center; min-height: 44px; }
+/* "How the scores are made" (MethodSheet.tsx): t3 sections, t2/700 sub-headings, plain paragraphs */
+.method section { display: flex; flex-direction: column; gap: 0.6rem; }
+.method h4 { font-size: var(--t2); font-weight: 700; margin: 0.4rem 0 0; }
+.method p { margin: 0; }
+.method .method-list { margin: 0; padding-left: 1.25rem; list-style: disc; display: flex; flex-direction: column; gap: 0.35rem; max-width: 65ch; }
+.method .method-list b { font-weight: 700; }
+.method .sources li { max-width: 65ch; }
+/* whom areas are compared with, and the way to how the score is made (NeighbourhoodEditor.tsx) */
+.ranking { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 /* "On this device" at the foot of "How this works": what's kept here, and clearing it (InfoSheet.tsx) */
 .start-again, .start-again [role="group"] { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
 .start-again h3, .start-again p { margin: 0; }
