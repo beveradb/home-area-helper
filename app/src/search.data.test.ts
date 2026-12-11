@@ -424,7 +424,7 @@ const CASES: Record<string, Case[]> = {
     // "Blk", the unit and short street words left out or spelled out; the number before the street
     { q: "Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123", expect: { label: "123 Ang Mo Kio Avenue 6", kind: "address" }, near: [103.8448, 1.3705], km: 0.3 },
     { q: "Block 338B Yishun Ave 6", expect: { kind: "address" }, near: [103.8451, 1.4337], km: 0.3 },
-    { q: "blk 18 jln bt merah", expect: { kind: "address" }, near: [103.8272, 1.2862], km: 1, any: true },
+    { q: "blk 105 jln bt merah", expect: { label: "105 Jalan Bukit Merah", kind: "address" }, near: [103.8249, 1.2806], km: 0.3 },
     { q: "10 Bayfront Avenue", expect: { kind: "address" }, near: [103.8584, 1.2824], km: 0.5 },
     { q: "National University of Singapore", expect: (r) => /National University of Singapore/.test(r.label), near: [103.7764, 1.2966], km: 2 },
   ],

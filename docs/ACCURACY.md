@@ -358,6 +358,18 @@ walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in
 feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
 last are timed by distance.
 
+## Singapore (unmeasured)
+
+Built 2026-12-10. **Driving and public transport are unmeasured:** no TravelTime references (the
+key's month is spent; ask first). Singapore (`sg`) uses the `sg` road profile: 50 wherever
+unsigned, expressways 90, trunk 70; no tuning file. **Its timetable is itself an estimate**
+(`hah/regions/sg_transit.py`): bus times between stops at 0.29 s a metre as the crow flies, MRT
+and LRT runs at 50 s a stop plus 0.052 s a metre, headways from the 2021 community feed (new
+services every 12 minutes). Checked only by end-to-end times of the long lines against published
+ones (East-West about 70 minutes, North East 31) and by `hah plausible` (from Raffles Place, 30
+minutes of public transport reach 9 times what walking does). A DataMall key (LTA's sign-up has a
+captcha) would give real first and last buses and headways.
+
 ## Mexico (unmeasured)
 
 Built 2026-12-09/10. **Driving and public transport are unmeasured:** no TravelTime references (the

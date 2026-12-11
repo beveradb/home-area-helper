@@ -34,6 +34,7 @@ import porto from "./assets/example-pt.jpg";
 import vienna from "./assets/example-at.jpg";
 import mexicoCity from "./assets/example-mx.jpg";
 import tartu from "./assets/example-ee.jpg";
+import singapore from "./assets/example-sg.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -258,6 +259,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: hongKong,
     search: {
       targets: [newTarget({ id: "example", label: "Central", at: [114.1582, 22.2819], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  sg: {
+    caption: "Within 30 minutes of Raffles Place by public transport, in the upper half for type of home",
+    image: singapore,
+    search: {
+      targets: [newTarget({ id: "example", label: "Raffles Place", at: [103.8514, 1.284], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

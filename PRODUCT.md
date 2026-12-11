@@ -142,7 +142,12 @@ through the area's portal link.
   census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
   City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
   networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
-  the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  the box round the drawn area). **Singapore** (`/sg`: the site's own score of the type of home
+  people live in per URA subzone, from the General Household Survey 2025 (no income figures are
+  published for areas this small); OneMap's buildings and HDB's blocks, with condominium and estate
+  names and six-digit postal codes; buses, MRT and LRT on a timetable the site estimates from open
+  data (no official one is published); homes to rent and buy on the site's map from 99.co, and
+  99.co links round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

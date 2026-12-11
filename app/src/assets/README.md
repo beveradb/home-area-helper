@@ -36,6 +36,10 @@
   half for hardship), taken 2026-12-09 headless with `scripts/capture-example.mjs` from the
   build of run `20261209-215556-2f4d`. Map data © OpenStreetMap contributors; basemap by Protomaps.
 
+- `example-sg.jpg`: Singapore (30 minutes from Raffles Place by public transport, in the upper
+  half for type of home), taken 2026-12-10 headless with `scripts/capture-example.mjs` from the
+  build of run `20261211-030021-3204`. Map data © OpenStreetMap contributors; basemap by Protomaps.
+
 - `example-us-<st>.jpg` for the states added from 2026-12-08: the same for each (20 minute bike
   ride to the university named in `STATE_EXAMPLES` in `../examples.ts`, very walkable), taken
   headless with `scripts/capture-example.mjs` from that day's build of the state, fitted to the

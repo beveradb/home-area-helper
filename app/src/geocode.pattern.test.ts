@@ -5,7 +5,7 @@
  * areas, Ireland's Eircode routing keys, France's five digits before the town.
  */
 import { describe, expect, test } from "vitest";
-import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, type PostcodeFormat } from "./geocode";
+import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, tidySingapore, type PostcodeFormat } from "./geocode";
 
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
@@ -214,6 +214,29 @@ describe("other languages' addresses (geocode.language)", () => {
     expect(tidyAustrian("Hauptstraße 5/2/7")).toBe("Hauptstraße 5");
     expect(tidyAustrian("Stock-im-Eisen-Platz 3")).toBe("Stock-im-Eisen-Platz 3");
     expect(tidyAustrian("A-6020 Innsbruck")).toBe("6020 Innsbruck");
+  });
+  test("tidySingapore", () => {
+    expect(tidySingapore("Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123")).toBe("123 Ang Mo Kio Ave 6, 560123");
+    expect(tidySingapore("Block 338B Yishun Avenue 6")).toBe("338B Yishun Avenue 6");
+    expect(tidySingapore("blk 18 jln bt merah #10-235")).toBe("18 jln bt merah");
+    expect(tidySingapore("S(529510)")).toBe("529510");
+    expect(tidySingapore("Singapore 018956")).toBe("018956");
+    expect(tidySingapore("10 Bayfront Avenue, Singapore")).toBe("10 Bayfront Avenue");
+    expect(tidySingapore("Tampines")).toBe("Tampines");
+  });
+  test("Singapore: Blk, units, short street words and postal codes", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/m.json": { mer: 1 },
+      "geocode/addr/mer.json": [["Jalan Bukit Merah", "Bukit Merah, 160018", [["18", 103.8272, 1.2862]], [], 0]],
+      "geocode/addr/keys/a.json": { ang: 1 },
+      "geocode/addr/ang.json": [["Ang Mo Kio Avenue 6", "Ang Mo Kio, 560123", [["123", 103.8448, 1.3705]], [], 0]],
+      "geocode/pc/56.json": { "560123": [103.8448, 1.3705] },
+    };
+    const sg = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{6}", shard: 2, position: "end", label: "Postal code" }, language: "sg", countryNames: ["Singapore", "SG"] });
+    expect((await sg.search("Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123"))[0]).toMatchObject({ kind: "address", label: "123 Ang Mo Kio Avenue 6" });
+    expect((await sg.search("blk 18 jln bt merah"))[0]).toMatchObject({ kind: "address", label: "18 Jalan Bukit Merah" });
+    expect((await sg.search("Singapore 560123"))[0]).toMatchObject({ kind: "postcode", label: "560123" });
+    expect((await sg.search("S(560123)"))[0]).toMatchObject({ kind: "postcode", label: "560123" });
   });
   test("Austria: \"g.\" is Gasse only before a number", async () => {
     const files: Record<string, unknown> = {
