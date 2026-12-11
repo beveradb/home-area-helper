@@ -37,5 +37,9 @@
  },
  "us-al": {
   "transit-beats-walk@Huntsville": "Orbit's feed (mdb-2081) is current (to 2027-12-31) and read, its untimed stops timed since #125: 33 trips citywide 07:00-09:00, routes about hourly (202 departures within 1.5 km of downtown). A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "br": {
+  "no-timetable@Salvador": "no open timetable is published for Salvador (the Mobility Database, transit.land, Salvador's and Bahia's portals have none; the only files are an unofficial 2024 copy in a university's repository, 2026-12-10): no stop within 5 km, so public transport there is walking only. Checked 2026-12-10",
+  "peer-transitRatio@Salvador": "the same gap: Salvador has no open timetable (see no-timetable@Salvador)"
  }
 }

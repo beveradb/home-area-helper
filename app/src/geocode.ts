@@ -1132,7 +1132,10 @@ export class Geocoder {
       // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
       // as good as a name typed from its start
       if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
-      const rank = area?.away ? this.awayRank(e[4]) : e[4];
+      const rank0 = area?.away ? this.awayRank(e[4]) : e[4];
+      // a place under its own name a little before one that only had it once (Araquari was "Paraty"
+      // until 1943; Paraty, Rio de Janeiro, is 40 people smaller): a tenth more of its rank
+      const rank = fit > 0 && e[6] && nameFit(all, e[0]) >= fit ? rank0 * 1.1 : rank0;
       out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
@@ -1196,18 +1199,26 @@ export class Geocoder {
     const unique = [...new Set(words)];
     const leaves = await Promise.all(unique.map((w) => this.leavesOf(keysPath, w)));
     const seenKeys = new Set<string>();
-    const found = leaves
+    const ranked = leaves
+      .map((l, i) => (l ? { ...l, word: unique[i] } : null))
       // a "<word>-<town>" key (find.py TOWN_SPLIT) counts only where it exists: in a region
       // without it, the lookup lands on the word's own shard, which the word brings anyway
-      .filter((l, i): l is { keys: string[]; count: number } => !!l && (!unique[i].includes("-") || l.keys.every((k) => k.includes("-"))))
+      .filter((l): l is { keys: string[]; count: number; word: string } => !!l && (!l.word.includes("-") || l.keys.every((k) => k.includes("-"))))
       .filter((l) => {
         const id = l.keys.join(",");
         if (seenKeys.has(id)) return false;
         seenKeys.add(id);
         return true;
       })
-      .sort((a, b) => a.count - b.count)
-      .slice(0, tries);
+      .sort((a, b) => a.count - b.count);
+    const found = ranked.slice(0, tries);
+    // "<word>-<town>" keys are small, so they can fill every try with streets named after the common
+    // word ("Gomes" in towns called "Cruz…"): the rarest word typed on its own ("Procópio") comes too
+    // (Brazil, 2026-12-10: "Rua Procópio Gomes 211, Cruz Alta")
+    if (found.length && found.every((l) => l.word.includes("-"))) {
+      const plain = ranked.find((l) => !l.word.includes("-"));
+      if (plain) found.push(plain);
+    }
     // at most MAX_SHARDS files for one search (a word under a split key can mean several)
     const shards = await Promise.all(
       found
