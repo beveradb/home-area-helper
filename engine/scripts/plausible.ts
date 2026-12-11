@@ -24,7 +24,8 @@ import { PMTiles } from "pmtiles";
 import {
   applyAccepted,
   blocking,
-  busiestSpot,
+  busiestSpots,
+  CITY_POP,
   stopsNear,
   markKnown,
   type Finding,
@@ -123,7 +124,7 @@ async function areaOf(engine: QueryEngine, q: Query): Promise<number> {
   return (await engine.run(q)).areaKm2;
 }
 
-async function measureTown(engine: QueryEngine, town: Town, transitModes: string[], biggest: boolean): Promise<TownMeasure> {
+async function measureTown(engine: QueryEngine, town: Town, transitModes: string[], biggest: boolean, roadModes?: string[]): Promise<TownMeasure> {
   const m: TownMeasure = { town, areas: {}, errors: {} };
   const one = async (mode: string, minutes: number) => {
     const key = `${mode}${minutes}`;
@@ -142,7 +143,7 @@ async function measureTown(engine: QueryEngine, town: Town, transitModes: string
       }
     }
   };
-  for (const [mode, minutes] of ROAD_QUERIES) await one(mode, minutes);
+  for (const [mode, minutes] of ROAD_QUERIES) if (!roadModes || roadModes.includes(mode)) await one(mode, minutes);
   for (const mode of transitModes) await one(mode, TRANSIT_MINUTES);
   if (biggest) {
     const extent = { kind: "circle" as const, at: town.at, radiusM: FILTER_RADIUS_M, label: town.name };
@@ -177,6 +178,28 @@ async function regionsIndex(host: string): Promise<RegionsIndex> {
   return (await r.json()) as RegionsIndex;
 }
 
+/** The cells with the most stops a town's transit is measured from: the first, then the others while it falls short. */
+const SPOTS_TRIED = 5;
+
+/**
+ * A town whose transit doesn't beat walking from the cell with the most stops is measured from
+ * the next cells too (walking and transit only), and keeps the best: its hub may have fewer
+ * stops than a suburb's grid (Christchurch, 2026-12-11). Only short towns pay for it.
+ */
+async function tryOtherSpots(engine: QueryEngine, m: TownMeasure, others: [number, number][], transitModes: string[]): Promise<void> {
+  if (!transitModes.includes("transit")) return;
+  const bar = m.town.pop >= CITY_POP ? 1.5 : 1;
+  const ratio = (a: TownMeasure["areas"]) => (a.transit30 != null && a.walk30 ? a.transit30 / a.walk30 : 0);
+  for (const at of others) {
+    if (ratio(m.areas) >= bar) return;
+    const t = await measureTown(engine, { ...m.town, at }, transitModes, false, ["walk"]);
+    if (ratio(t.areas) > ratio(m.areas)) {
+      for (const k of Object.keys(t.areas)) if (k.startsWith("walk") || transitModes.some((mode) => k.startsWith(mode))) m.areas[k] = t.areas[k];
+      m.town = { ...m.town, at };
+    }
+  }
+}
+
 /** Measure one region (no peers yet). */
 export async function measureRegion(region: string, data: string, nTowns: number, index?: RegionsIndex): Promise<RegionResult> {
   const manifest = await loadManifest(data);
@@ -186,19 +209,24 @@ export async function measureRegion(region: string, data: string, nTowns: number
   const transitModes = TRANSIT_MODES.filter((m) => engine.usable(m));
   let towns = pickTowns(TOWNS, region, manifest.bbox, area, nTowns);
   const near = new Map<string, number>();
+  const spots = new Map<string, [number, number][]>();
   if (transitModes.length && manifest.transit) {
-    // searched from where the stops are, not where GeoNames put the name (busiestSpot)
+    // searched from where the stops are, not where GeoNames put the name (busiestSpots)
     const bytes = await dataSource(data).getBytes(manifest.transit.stops);
     if (bytes) {
       const s = parseStops(bytes);
-      for (const t of towns) near.set(t.name, stopsNear(s.lon, s.lat, t.at));
-      towns = towns.map((t) => ({ ...t, at: busiestSpot(s.lon, s.lat, t.at) }));
+      for (const t of towns) {
+        near.set(t.name, stopsNear(s.lon, s.lat, t.at));
+        spots.set(t.name, busiestSpots(s.lon, s.lat, t.at, SPOTS_TRIED));
+      }
+      towns = towns.map((t) => ({ ...t, at: spots.get(t.name)![0] }));
     }
   }
   const measured: TownMeasure[] = [];
   for (const [i, t] of towns.entries()) {
     const m = await measureTown(engine, t, transitModes, i === 0);
     if (near.has(t.name)) m.stopsNear = near.get(t.name);
+    await tryOtherSpots(engine, m, spots.get(t.name)?.slice(1) ?? [], transitModes);
     measured.push(m);
   }
   return {
