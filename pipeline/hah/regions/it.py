@@ -44,7 +44,6 @@ session that added it, for the owner to check.
 from __future__ import annotations
 
 import csv
-import datetime as dt
 import io
 import os
 import re
@@ -321,9 +320,9 @@ AMAT_PALERMO = Source(
 )
 #: FlixBus has no Italian feed of its own (gtfs_generic_it.zip: HTTP 403 on 2026-12-10): its European one
 FLIX_EU = flix("eu")
-EAV_TRAINS = (dt.date(2025, 9, 15), dt.date(2025, 10, 31))
-#: EAV (Campania): the Circumvesuviana, Cumana, Circumflegrea and Benevento lines, and its buses,
-#: from its own site (current to 2030; the Mobility Database's copy is a test file)
+#: EAV (Campania): the Circumvesuviana, Cumana, Circumflegrea and Benevento lines from its own site
+#: (current to 2030; the Mobility Database lists only a test copy). Its buses in the same file stop
+#: on 2025-10-31: not read (they have no service on the day)
 EAV = Source(
     key="transit/it/eav.zip",
     url="https://www.wimob.it/cfile/download.php?file=google-transit.zip",
@@ -354,9 +353,8 @@ def _feeds() -> list[Feed]:
         *mobility_feeds(BBOX, ("IT",), prefix="it", skip=SKIP_PROVIDERS, skip_ids=SKIP_IDS),
         *(busone(slug, name) for slug, name in BUSONE.items()),
         Feed("amat-palermo", AMAT_PALERMO, max_age_days=FEED_MAX_AGE_DAYS),
-        # its trains' timetable (6,698 of its 7,540 trips) runs from 2025-09-15 to 2025-10-31 only: read on the
-        # same weekday inside it, as the lines' timetable hardly changes (its few buses fall away that day)
-        Feed("eav", EAV, max_age_days=FEED_MAX_AGE_DAYS, same_weekday=True, within=EAV_TRAINS),
+        # its trains are current (to 2030); its buses' timetable (6,698 of 7,540 trips) ended on 2025-10-31
+        Feed("eav", EAV, max_age_days=FEED_MAX_AGE_DAYS),
         Feed("flix-eu", FLIX_EU, coach=True, max_age_days=FEED_MAX_AGE_DAYS),
     ]
 
