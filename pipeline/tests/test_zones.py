@@ -110,7 +110,8 @@ def test_gb_zones_meta_carries_featured_and_words():
     for ind in by_id.values():
         assert ind["words"]["levels"] == GB_LEVELS
         assert ind["words"]["ends"] == ["Anywhere", "Only the best areas"]
-        assert "help" not in ind["words"]
+        # since 2026-12-11 GB's measures describe themselves, and say whom an area is ranked against
+        assert ind["words"]["help"].endswith("ranked only against the rest of its own nation (England, Wales or Scotland).")
         assert ind["words"]["chip"] == ("Deprivation" if ind["id"] == "overall" else ind["label"])
     # nothing that was there before has changed
     assert by_id["overall"]["label"] == "Overall deprivation"
