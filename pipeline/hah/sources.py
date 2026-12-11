@@ -39,6 +39,8 @@ class Source:
     licence: str
     attribution: str
     manual: str | None = None  # instructions when scripted download is blocked
+    #: extra request headers a publisher asks for (BusOne's client and use declaration), as pairs
+    headers: tuple[tuple[str, str], ...] = ()
 
 
 class ManualDownloadRequired(RuntimeError):
@@ -72,7 +74,7 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
         # asked again after a page came in place of a zip: with a query the cache in front of the
         # server hasn't seen (census.gov kept serving its rejection page for one county's file)
         url = src.url if not _attempt else f"{src.url}{'&' if '?' in src.url else '?'}again={_attempt}"
-        with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT}) as r:
+        with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT, **dict(src.headers)}) as r:
             if r.status_code != 200 or not int(r.headers.get("content-length", "1") or "1"):
                 raise requests.HTTPError(f"HTTP {r.status_code}")
             r.raw.decode_content = True  # undo transport gzip, keep the file as published

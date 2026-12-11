@@ -44,5 +44,9 @@
  },
  "pl": {
   "measure-varies@Warsaw": "not flat: Warsaw is Poland's best-off city on every figure (registered unemployment 1.7% against a national median near 4%, PIT per head the highest of any city, half of adults in its central districts with a degree), so all of its centre is in the country's upper half; inside it the 1 km squares and districts still differ (Praga-Północ below Mokotów)"
+ },
+ "it": {
+  "transit-beats-walk@Naples": "the test's spot for Naples (its densest stops, 40.868, 14.265: Capodimonte and Sanità) is on the hill above the metro, 1.6 km from Museo; from there only ANM's buses help, and its timetable runs them seldom and slowly (19,765 departures 07:00-09:00 for 909,000 people; Rome's 115,729 for 2.3 million). Line 1, Line 2, the funiculars and EAV's lines are in the build",
+  "peer-transitRatio@Naples": "the test's spot for Naples (its densest stops, 40.868, 14.265: Capodimonte and Sanità) is on the hill above the metro, 1.6 km from Museo; from there only ANM's buses help, and its timetable runs them seldom and slowly (19,765 departures 07:00-09:00 for 909,000 people; Rome's 115,729 for 2.3 million). Line 1, Line 2, the funiculars and EAV's lines are in the build"
  }
 }

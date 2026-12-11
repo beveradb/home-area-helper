@@ -33,6 +33,7 @@ import bern from "./assets/example-ch.jpg";
 import porto from "./assets/example-pt.jpg";
 import vienna from "./assets/example-at.jpg";
 import krakow from "./assets/example-pl.jpg";
+import rome from "./assets/example-it.jpg";
 import mexicoCity from "./assets/example-mx.jpg";
 import santiago from "./assets/example-cl.jpg";
 import tartu from "./assets/example-ee.jpg";
@@ -249,6 +250,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: santiago,
     search: {
       targets: [newTarget({ id: "example", label: "Universidad de Chile, Casa Central", at: [-70.6505, -33.4438], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  it: {
+    caption: "Within 30 minutes of Roma Termini by public transport, in the lower half for hardship",
+    image: rome,
+    search: {
+      targets: [newTarget({ id: "example", label: "Roma Termini", at: [12.5016, 41.9009], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

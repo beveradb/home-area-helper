@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "immoscout" | "bienici" | "imovirtual" | "otodom";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "immoscout" | "bienici" | "imovirtual" | "otodom" | "idealista";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,12 +36,12 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, immoscout: 1500, bienici: 1450, imovirtual: 1500, otodom: 1500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, immoscout: 1500, bienici: 1450, imovirtual: 1500, otodom: 1500 , idealista: 1250};
 /** Portals that list only one channel (Boligsiden: homes for sale). Others take both. */
 export const ONLY_CHANNEL: Partial<Record<PortalId, PropertyPrefs["channel"]>> = { boligsiden: "buy" };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, immoscout: false, bienici: false, imovirtual: false, otodom: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, immoscout: false, bienici: false, imovirtual: false, otodom: false , idealista: false};
 
 export interface PortalLink {
   portal: PortalId;
@@ -213,6 +213,19 @@ export function bieniciUrl(enc: string, p: PropertyPrefs, ring: Position[]): str
   return `https://www.bienici.com/recherche/${p.channel === "buy" ? "achat" : "location"}/zone-recherchee?limite=${encodeURIComponent(enc)}&camera=${camera}`;
 }
 
+/**
+ * Idealista (Italy): `shape` is `((…))` round a Google encoded polyline, latitude first, the ring
+ * closed, on the drawn-area path (`/aree/affitto-case/`, `/aree/vendita-case/`), as the site's own
+ * "Disegna la tua zona" writes it. Fetched 2026-12-10 through Firecrawl: a 2 by 1 km box in central
+ * Milan gave "607 case in affitto nella tua zona disegnata", every address on the page inside it; a
+ * 251-point ring (1,272 characters escaped) gave "2.327 case in vendita nella tua zona disegnata" and
+ * came back whole in the page's canonical link, so the budget stays under that. Homes of every kind
+ * (`case`): the flats-only and price paths were not checked, so not passed. Holes: not relied on.
+ */
+export function idealistaUrl(enc: string, p: PropertyPrefs): string {
+  return `https://www.idealista.it/aree/${p.channel === "buy" ? "vendita" : "affitto"}-case/?shape=%28%28${encodeURIComponent(enc)}%29%29`;
+}
+
 const FOTOCASA_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
 
 /**
@@ -355,6 +368,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   bienici: bieniciUrl,
   imovirtual: imovirtualUrl,
   otodom: otodomUrl,
+  idealista: idealistaUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

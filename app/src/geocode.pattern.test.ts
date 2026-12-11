@@ -5,7 +5,7 @@
  * areas, Ireland's Eircode routing keys, France's five digits before the town.
  */
 import { describe, expect, test } from "vitest";
-import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, tidyPolish, normalise, type PostcodeFormat } from "./geocode";
+import { tidySpanish, Geocoder, dropCountry, postcodeInText, tidyAustrian, tidyPolish, tidyItalian, normalise, type PostcodeFormat } from "./geocode";
 
 const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
 
@@ -226,6 +226,32 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await at.search("Neubaug. 12, 1070 Wien"))[0]).toMatchObject({ kind: "address", label: "Neubaugasse 12" });
     expect((await at.search("Getreidegasse 9, 5020 Salzburg."))[0]).toMatchObject({ kind: "address", label: "Getreidegasse 9" });
     expect(tidyAustrian("Innrain 52, Stiege 1, Top 12, 6020 Innsbruck")).toBe("Innrain 52, 6020 Innsbruck");
+  });
+  test("tidyItalian", () => {
+    expect(tidyItalian("Via Roma, 12, 20121 Milano MI")).toBe("Via Roma 12, 20121 Milano");
+    expect(tidyItalian("V.le Monza 140, Milano (MI)")).toBe("Viale Monza 140, Milano");
+    expect(tidyItalian("P.zza del Duomo n. 1, Milano")).toBe("Piazza del Duomo 1, Milano");
+    expect(tidyItalian("C.so Buenos Aires civico 33")).toBe("Corso Buenos Aires 33");
+    expect(tidyItalian("Via Garibaldi 12 rosso, Genova")).toBe("Via Garibaldi 12r, Genova");
+    expect(tidyItalian("Via Garibaldi 12/r, 16124 Genova GE")).toBe("Via Garibaldi 12r, 16124 Genova");
+    expect(tidyItalian("Via dei Mille 5 scala B int. 4, Napoli")).toBe("Via dei Mille 5, Napoli");
+    expect(tidyItalian("Località Pian di Sco snc, 52020 Castelfranco Piandiscò AR")).toBe("Località Pian di Sco, 52020 Castelfranco Piandiscò");
+    expect(tidyItalian("Via XX Settembre 4, Roma")).toBe("Via XX Settembre 4, Roma");
+    // two letters that aren't a province stay ("Bari", "Lo")
+    expect(tidyItalian("Via Napoli 3, Sant'Angelo Lodigiano LO")).toBe("Via Napoli 3, Sant'Angelo Lodigiano");
+    expect(tidyItalian("Corso Italia 1, Pisa")).toBe("Corso Italia 1, Pisa");
+  });
+  test("Italy: the number after the street, the province's letters and \"n.\" dropped", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/r.json": { rom: 1 },
+      "geocode/addr/rom.json": [["Via Roma", "Milano, 20121", [["12", 9.19, 45.466]], [], 0]],
+      "geocode/addr/keys/m.json": { mon: 1 },
+      "geocode/addr/mon.json": [["Viale Monza", "Milano, 20127", [["140", 9.226, 45.5]], [], 0]],
+    };
+    const it = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{5}", shard: 2, position: "before-town", label: "Postcode" }, language: "it", countryNames: ["Italy", "Italia", "IT"] });
+    expect((await it.search("Via Roma, 12, 20121 Milano MI"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
+    expect((await it.search("via roma n. 12 milano"))[0]).toMatchObject({ kind: "address", label: "Via Roma 12" });
+    expect((await it.search("V.le Monza 140, Milano (MI), Italia"))[0]).toMatchObject({ kind: "address", label: "Viale Monza 140" });
   });
   test("Mexico: Spanish streets, \"No.\" or \"#\" before the number, the colonia and the postcode before the town", async () => {
     const files: Record<string, unknown> = {

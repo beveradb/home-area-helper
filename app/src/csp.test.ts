@@ -50,6 +50,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://goplaceit.s3.amazonaws.com", "https://gpi-resized-img.s3.amazonaws.com", "https://http2.mlstatic.com",
       // Otodom's (Poland: OLX Group's image service, its files only)
       "https://ireland.apollo.olxcdn.com/v1/files/",
+      // Subito's (Italy: its listing photos under the ads' images path)
+      "https://images.sbito.it/api/v1/sbt-ads-images-pro/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

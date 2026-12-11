@@ -8,7 +8,7 @@ import { HomesFallback } from "./HomesFallback";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
 
-const PORTAL_NAMES: Record<PortalId, string> = { zoopla: "Zoopla", rightmove: "Rightmove", onthemarket: "OnTheMarket", funda: "Funda", finn: "FINN", immoweb: "Immoweb", fotocasa: "Fotocasa", athome: "athome.lu", boligsiden: "Boligsiden", immoscout: "ImmoScout24", bienici: "Bien'ici", imovirtual: "Imovirtual", otodom: "Otodom" };
+const PORTAL_NAMES: Record<PortalId, string> = { zoopla: "Zoopla", rightmove: "Rightmove", onthemarket: "OnTheMarket", funda: "Funda", finn: "FINN", immoweb: "Immoweb", fotocasa: "Fotocasa", athome: "athome.lu", boligsiden: "Boligsiden", immoscout: "ImmoScout24", bienici: "Bien'ici", imovirtual: "Imovirtual", otodom: "Otodom" , idealista: "idealista"};
 /** "Zoopla and OnTheMarket", "Funda" */
 const names = (ids: PortalId[]) => ids.map((p) => PORTAL_NAMES[p]).join(ids.length > 2 ? ", " : " and ").replace(/, ([^,]*)$/, " and $1");
 

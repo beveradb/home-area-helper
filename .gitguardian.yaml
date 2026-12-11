@@ -1,0 +1,6 @@
+version: 2
+secret:
+  # Recorded Otodom answers: their "JSON Web Tokens" are OLX CDN image paths (a photo's file name and
+  # watermark, signed by OLX, on every public Otodom page), not credentials (PR #135).
+  ignored_paths:
+    - listings/tests/fixtures/otodom_*.json
