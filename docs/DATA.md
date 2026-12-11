@@ -2028,6 +2028,47 @@ held-out numbers OpenStreetMap lacks (the answer is then the street). Named sear
 (`search.data.test.ts`) include "Av. Insurgentes Sur 1602, Col. Crédito Constructor, 03940 Ciudad
 de México, CDMX" and "Calle Morelos 100, Centro, Monterrey, N.L.".
 
+## Brazil (`br`)
+
+The whole country as one region, clipped to a ring of Brazil plus 15 km (`[-74.72, -34.48, -34.05,
+6.01]`; `pipeline/hah/regions/br.py`). Kilometres. Built on `hah cloud` (2026-12-10), one or two
+steps a run. Sources and licences: `DATA-SOURCES.md`, "Brazil (`br`)".
+
+- **Zones:** 146,104 areas: IBGE's 2022 census sectors, those under 1,000 people merged with their
+  neighbours within a municipality (never across a favela's edge or between town and countryside),
+  four indicators: `overall` ("Economic hardship", homearea.info's own index of the heads of
+  household's income, literacy and basic services; hardship words; no caution), `income`,
+  `education` (literacy) and `housing` (basic services), **each ranked within its state**. Each
+  area is named after its biggest sector's favela, bairro or district and the municipality.
+  `zones.pmtiles` 183 MB (z8–12); its largest tile, central São Paulo at z8, about 700 kB (Paris's
+  280 kB).
+- **Roads, places, walkability:** Geofabrik `south-america/brazil` (2.1 GB), speed profile `br`
+  (110 / 100 / 60 in town, local streets 30; untuned). Admin levels 2 (Brasil, home), 4 (states,
+  shown after a place name) and 8 (municipalities). Language `pt` with Brazil's forms.
+- **Addresses:** IBGE's CNEFE 2022 (`scripts/make_br_addresses_csv.py`, `br/cnefe-addresses.csv.gz`,
+  1.3 GB): 51,769,747 doors with a number, ADDRESSES_TBD; Cruz Alta and Mucuri held out.
+- **Postcodes:** CEPS_TBD CEPs, written "01310-100", last; each at the middle of its addresses; the
+  first five digits an area of their own.
+- **Timetables:** 12 feeds, 2,232,578 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`TRANSIT_DATE`), 90,995 stops: bus 2,204,877, coach 10,170 (Rio's executive buses), metro 11,550
+  (São Paulo 11,036, Recife 514), rail 4,782 (CPTM), tram 1,199 (Fortaleza's METROFOR lines,
+  Recife's VLT, ARTESP's Santos feeders filed as trams). By feed: SPTrans 871,801; Rio (SMTR)
+  348,523; ARTESP 278,210; Grande Recife 173,781; BHTRANS 173,244 and supplementary 18,550;
+  Curitiba 118,084; EPTC (Porto Alegre, read on 2025-12-09) 116,612; ETUFOR (Fortaleza, read on
+  2023-02-28) 100,653; ARCE 32,676; METROFOR 444. No feed at 0. None for Brasília, Salvador,
+  Campinas' city buses, Goiânia, Manaus or Belém. Modes: bus, "Train & metro", coach and any public
+  transport.
+- **Basemap:** cut to Brazil's outline; z0–11, z12 (320 MB) and z13 in three stripes (89, 282 and
+  212 MB): 1,134 MB in all.
+- **Homes:** QuintoAndar on the site's map (rent and buy, listings `quintoandar`), ZAP Imóveis after
+  it (through a Brazilian proxy); ZAP Imóveis and VivaReal box links.
+
+### Outputs (`pipeline/out/br`, built on `hah cloud`)
+
+- OUTPUTS_TBD
+- Step times: addresses (the converter, on a large builder) 30 min, zones 11 min, roads 34 min,
+  walkability 15 min, GEOCODE_TBD, basemap 2 min, transit 30 s.
+
 ## Estonia (`ee`)
 
 The whole country, clipped to a ring of the country plus 15 km (`[21.55, 57.36, 28.48, 59.83]`;
