@@ -260,15 +260,19 @@ def test_assign_keeps_small_communes_whole_and_splits_by_sub_communal_area():
 
 
 def test_age_standardised_ratios_and_index():
-    # two bands; the rate per band is recovered, and an area with more than expected scores high
-    rows = []
-    for i in range(50):
-        young, old = 100 + i, 200 - i
-        rows.append({"SEZ21_ID": str(i), "P17": young, "P18": 0, "P101": 0.6 * young + (5 if i % 2 else -5)})
-        rows[-1].update({b: 0 for b in ("P19", "P20", "P21", "P22", "P23", "P24", "P25", "P26")})
-        rows[-1]["P25"] = old
-    rates = zones_it.band_rates(rows, zones_it.employed, zones_it.WORK_BANDS)
-    assert abs(rates["15-24"] - 0.6) < 0.05 and rates["55-64"] < 0.05
+    rows = [{"SEZ21_ID": "1", "P17": 100, "P18": 0, "P19": 100, "P20": 0, "P101": 80},
+            {"SEZ21_ID": "2", "P17": 0, "P18": 0, "P19": 100, "P20": 100, "P101": 120}]
+    rates = {"15-24": 0.2, "25-34": 0.6, "35-54": 0.7, "55-64": 0.5}
+    got = zones_it.calibrated(rows, zones_it.employed, zones_it.WORK_BANDS, rates)
+    # scaled together so the national total comes out: 200 in work against 100 x 0.2 + 300 x 0.6 = 200
+    assert abs(got["25-34"] - 0.6) < 1e-9 and abs(got["15-24"] - 0.2) < 1e-9
+    rows[1]["P101"] = 20  # 100 in work against 200 expected: every rate halved
+    halved = zones_it.calibrated(rows, zones_it.employed, zones_it.WORK_BANDS, rates)
+    assert abs(halved["25-34"] - 0.3) < 1e-9 and abs(halved["55-64"] - 0.25) < 1e-9
+    # a rate of 1 (a child's schooling) is a definition and stays; the others are scaled
+    edu_rows = [{"SEZ21_ID": "1", "P16": 10, "P29": 100, "P86": 0, "P87": 60, "P88": 20}]
+    filled = zones_it.calibrated(edu_rows, zones_it.low_education, zones_it.AGE_BANDS, zones_it.NATIONAL_RATES["low_education"])
+    assert abs(filled["75+"] - 0.7) < 1e-9 and filled["9-14"] == 1.0
     assert zones_it.ratio(110, 100) > 1 > zones_it.ratio(90, 100)
     assert zones_it.ratio(0, 0) == 1.0
 

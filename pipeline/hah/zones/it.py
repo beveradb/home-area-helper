@@ -19,9 +19,8 @@ workbook per region, one row per populated census section (503,909), counts. Rea
 
 **Age.** Older Italians left school earlier, and students and the retired aren't in work, so the
 three raw shares would mostly measure how old an area is. Each is **indirectly standardised for
-age**: the national rate of each of six broad age bands is estimated from all the sections at
-once (least squares of the count on the bands' people, each rate held within a plausible range:
-``RATE_BOUNDS``), each area's expected count is
+age**: Italy's national rate for each of six broad age bands (Eurostat's Labour Force Survey for
+2021, tied to the census's national totals: ``NATIONAL_RATES``), each area's expected count is
 its own age bands times those rates, and the measure is observed over expected (an SMR), shrunk
 a little towards 1 for areas with small expected counts (``SHRINK``). Age is used only for that.
 
@@ -194,37 +193,39 @@ def band_people(r: dict, bands: dict[str, dict[str, float]]) -> list[float]:
     return [sum(_count(r.get(c)) * w for c, w in parts.items()) for parts in bands.values()]
 
 
-#: each band's national rate is estimated from the data, but only within a plausible range: the age
-#: structures of 500,000 sections are too alike for free least squares to tell the bands apart (on
-#: 2026-12-10 it gave employment at 25-34 a rate of 0 and at 35-54 0.96). The ranges are wide
-#: (Italy's own figures for 2021 lie inside them: a fifth of 15-24s in work, about 27% of 30-34s
-#: with a degree); the data picks within them.
-RATE_BOUNDS: dict[str, dict[str, tuple[float, float]]] = {
-    "low_education": {"9-14": (0.95, 1.0), "15-24": (0.3, 0.7), "25-44": (0.2, 0.5), "45-64": (0.3, 0.6),
-                      "65-74": (0.45, 0.8), "75+": (0.6, 0.95)},
-    "degree": {"9-14": (0.0, 0.0), "15-24": (0.0, 0.1), "25-44": (0.15, 0.35), "45-64": (0.1, 0.25),
-               "65-74": (0.05, 0.2), "75+": (0.02, 0.12)},
-    "employment": {"15-24": (0.1, 0.35), "25-34": (0.5, 0.8), "35-54": (0.6, 0.85), "55-64": (0.4, 0.7)},
+#: Italy's national rates per age band (Eurostat's Labour Force Survey for 2021, read 2026-12-10:
+#: ``edat_lfse_03``, the shares with ISCED 0-2 and 5-8 by age; ``lfsa_ergan``, employment rates by
+#: age). The census can't give them itself: the age structures of 500,000 sections are too alike,
+#: and too tied to what each area is like, for least squares to tell the bands apart (tried on
+#: 2026-12-10: free, it gave employment at 25-34 a rate of 0; bounded, rates sat on their bounds in
+#: the wrong order; in a fixed shape, every adult band the same schooling). 25-44 and 45-64 are the
+#: survey's ten-year bands averaged; 65-74 is its 25-74 figure less its 25-64 bands, weighted by
+#: Italy's people; 75+ (beyond the survey, which stops at 74) is the session's estimate, carrying
+#: on the trend. Children of 9 to 14 have at most lower secondary schooling and no degree. The
+#: survey's shape is kept and its level tied to the census's national total (``calibrated``).
+NATIONAL_RATES: dict[str, dict[str, float]] = {
+    "low_education": {"9-14": 1.0, "15-24": 0.500, "25-44": 0.273, "45-64": 0.450, "65-74": 0.641, "75+": 0.80},
+    "degree": {"9-14": 0.0, "15-24": 0.060, "25-44": 0.264, "45-64": 0.150, "65-74": 0.099, "75+": 0.05},
+    # 25-34: the survey's 25-29 (56.8%) and 30-34 (68.1%); 35-54 from its 25-54 (70.2%) less 25-34
+    "employment": {"15-24": 0.175, "25-34": 0.625, "35-54": 0.730, "55-64": 0.534},
 }
 
 
-def band_people(r: dict, bands: dict[str, dict[str, float]]) -> list[float]:
-    return [sum(_count(r.get(c)) * w for c, w in parts.items()) for parts in bands.values()]
-
-
-def band_rates(rows: list[dict], target, bands: dict[str, dict[str, float]],
-               bounds: dict[str, tuple[float, float]] | None = None) -> dict[str, float]:
-    """National rates per age band for the count ``target(row)``: least squares of the count on the
-    bands' people over every section, each rate within ``bounds`` (else 0 to 1)."""
-    import numpy as np
-    from scipy.optimize import lsq_linear
-
-    a = np.array([band_people(r, bands) for r in rows], dtype=float)
-    y = np.array([target(r) for r in rows], dtype=float)
-    lo = [(bounds or {}).get(b, (0.0, 1.0))[0] for b in bands]
-    hi = [max((bounds or {}).get(b, (0.0, 1.0))[1], lo_ + 1e-9) for b, lo_ in zip(bands, lo, strict=True)]
-    rates = lsq_linear(a, y, bounds=(lo, hi)).x
-    return dict(zip(bands, rates.tolist(), strict=True))
+def calibrated(rows: list[dict], target, bands: dict[str, dict[str, float]], rates: dict[str, float]) -> dict[str, float]:
+    """``rates`` scaled together so that they give the census's national total of ``target`` (the
+    survey and the census count a little differently); a rate of 0 or 1 is a definition and stays."""
+    names = list(bands)
+    people = [0.0] * len(names)
+    observed = 0.0
+    for r in rows:
+        for i, p in enumerate(band_people(r, bands)):
+            people[i] += p
+        observed += target(r)
+    fixed = {b for b in names if rates[b] in (0.0, 1.0)}
+    held = sum(people[i] * rates[b] for i, b in enumerate(names) if b in fixed)
+    rest = sum(people[i] * rates[b] for i, b in enumerate(names) if b not in fixed)
+    scale = (observed - held) / rest if rest else 1.0
+    return {b: (float(rates[b]) if b in fixed else min(1.0, max(0.0, rates[b] * scale))) for b in names}
 
 
 def low_education(r: dict) -> float:
@@ -445,7 +446,7 @@ def build_zones(out_dir: Path) -> dict:
     rows = list(census_rows(fetch(CENSUS)))
     log.info("census: %d sections", len(rows))
     names = {_code(r["PROCOM"]): str(r.get("COMUNE") or "").strip() for r in rows}
-    rates = {m: band_rates(rows, fn, bands, RATE_BOUNDS[m]) for m, (fn, bands) in TARGETS.items()}
+    rates = {m: calibrated(rows, fn, bands, NATIONAL_RATES[m]) for m, (fn, bands) in TARGETS.items()}
     log.info("rates per age band: %s", json.dumps({m: {b: round(v, 3) for b, v in r.items()} for m, r in rates.items()}))
     counts = section_counts(rows, rates)
     del rows
