@@ -340,7 +340,8 @@ const CASES: Record<string, Case[]> = {
     { q: "Orvieto", expect: { label: "Orvieto" }, near: [12.11, 42.718], km: 3 },
     // a name starting with an article
     { q: "La Spezia", expect: (r) => /Spezia/.test(r.label), near: [9.824, 44.102], km: 4 },
-    { q: "00118", expect: { label: "00118", kind: "postcode" }, near: [12.51, 41.89], km: 4 },
+    // 00118 is on the south-east edge of Rome (Morena), not at the centre where GeoNames puts it
+    { q: "00118", expect: { label: "00118", kind: "postcode" }, near: [12.617, 41.811], km: 2 },
     { q: "20121 Milano", expect: (r) => r.kind === "postcode", any: true, near: [9.19, 45.472], km: 2 },
     // addresses the Italian way: the number after the street, often after a comma, the province's letters at the end
     { q: "Via del Corso 12, Roma", expect: { kind: "address" }, near: [12.4766, 41.9075], km: 0.4 },

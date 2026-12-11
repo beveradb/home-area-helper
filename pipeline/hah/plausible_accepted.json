@@ -37,5 +37,9 @@
  },
  "us-al": {
   "transit-beats-walk@Huntsville": "Orbit's feed (mdb-2081) is current (to 2027-12-31) and read, its untimed stops timed since #125: 33 trips citywide 07:00-09:00, routes about hourly (202 departures within 1.5 km of downtown). A thin network, not a missing one. Checked 2026-12-10"
+ },
+ "it": {
+  "transit-beats-walk@Naples": "the test's spot for Naples (its densest stops, 40.868, 14.265: Capodimonte and Sanità) is on the hill above the metro, 1.6 km from Museo; from there only ANM's buses help, and its timetable runs them seldom and slowly (19,765 departures 07:00-09:00 for 909,000 people; Rome's 115,729 for 2.3 million). Line 1, Line 2, the funiculars and EAV's lines are in the build",
+  "peer-transitRatio@Naples": "the test's spot for Naples (its densest stops, 40.868, 14.265: Capodimonte and Sanità) is on the hill above the metro, 1.6 km from Museo; from there only ANM's buses help, and its timetable runs them seldom and slowly (19,765 departures 07:00-09:00 for 909,000 people; Rome's 115,729 for 2.3 million). Line 1, Line 2, the funiculars and EAV's lines are in the build"
  }
 }
