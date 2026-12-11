@@ -1,6 +1,6 @@
 [project]
 name = "hah-listings"
-version = "0.21.0"
+version = "0.22.0"
 description = "homearea.info listings service: homes for sale or to rent inside a polygon"
 requires-python = ">=3.12,<3.14"
 dependencies = [

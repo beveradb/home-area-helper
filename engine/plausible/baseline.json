@@ -1,29 +1,7 @@
 {
- "made": "2026-12-10",
+ "made": "2026-12-11",
  "towns": 2,
  "regions": {
-  "us-sc": [
-   "transit-towns"
-  ],
-  "nz": [
-   "transit-region",
-   "transit-beats-walk@Christchurch"
-  ],
-  "isl": [
-   "transit-towns"
-  ],
-  "fi": [
-   "transit-region",
-   "transit-beats-walk@Espoo"
-  ],
-  "us-va": [
-   "transit-region",
-   "transit-beats-walk@Virginia Beach",
-   "transit-beats-walk@Norfolk"
-  ],
-  "us-nd": [
-   "transit-towns"
-  ],
   "us-wv": [
    "transit-towns"
   ],
@@ -37,31 +15,8 @@
   "us-nh": [
    "transit-towns"
   ],
-  "us-id": [
-   "transit-region",
-   "transit-beats-walk@Boise"
-  ],
-  "us-mt": [
-   "transit-towns"
-  ],
   "us-ok": [
    "peer-transitRatio@Oklahoma City"
-  ],
-  "us-la": [
-   "transit-region",
-   "transit-beats-walk@Baton Rouge"
-  ],
-  "us-ky": [
-   "transit-region",
-   "transit-beats-walk@Lexington"
-  ],
-  "us-wa": [
-   "transit-region",
-   "transit-beats-walk@Tri-Cities"
-  ],
-  "us-ak": [
-   "transit-region",
-   "transit-beats-walk@Anchorage"
   ]
  }
 }

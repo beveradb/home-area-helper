@@ -130,6 +130,9 @@ DRIVE_DEFAULTS_KMH = {
     # speed limits", 2026-12-09). Dual carriageways (Tallinn-Tartu, Tallinn-Pärnu) are signed 110 in
     # summer and 90 or 100 in winter: tagged where they are, 100 the default for a motorway or trunk.
     "ee": _metric(100, 90, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Chile (2026-12-10, session; Ley de Tránsito): autopistas 120, open roads 100, built-up 50 (since
+    # 2018); urban arterials and residential streets a step below (most primaries here are city avenues)
+    "cl": _metric(120, 100, 50, 40) | {"trunk": 100, "primary": 70, "secondary": 60, "tertiary": 50, "unclassified": 50},
     # Poland: motorways 140, expressways (S roads, mostly trunk) 120 on two carriageways and 100 on one,
     # open roads 90 (100 on two carriageways), built-up 50, living streets 20 (OSM wiki "Default speed
     # limits", 2026-12-10). Trunk is S roads and the busiest national roads (90 to 100): 110 between.
@@ -169,6 +172,7 @@ IMPLIED_KMH = {
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
     "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
     "ee": {"ee:urban": 50, "ee:rural": 90, "ee:living_street": 20},
+    "cl": {"cl:urban": 50, "cl:rural": 100, "cl:motorway": 120, "cl:trunk": 100},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

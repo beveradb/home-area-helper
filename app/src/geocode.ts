@@ -231,11 +231,17 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
   [/(?<![\p{L}\d])(?:cdmx|c\.d\.m\.x\.?|d\.f\.|ciudad de méxico, cdmx)(?![\p{L}\d])/giu, "Ciudad de México"], // Mexico City, as written
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
+  // Chile's ("Gral. Bustamante", "Pdte. Riesco", "Libertador B. O'Higgins")
+  [/(?<![\p{L}\d])gral\.?(?=\s)/giu, "General"],
+  [/(?<![\p{L}\d])pdte\.?(?=\s)/giu, "Presidente"],
+  [/(?<![\p{L}\d])libertador\s+b\.\s*(?=o.higgins)/giu, "Libertador Bernardo "],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
 /** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5").
  * The word ends at a full stop or a space: "Calle Mayor 12, Torrevieja" keeps its town. */
-const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|dto|departamento|depa|local|loc|piso|edif|edificio|torre|of|oficina|block|blk)(?:\.\s*|\s+)[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+/** Chile's regions as written at the end of an address ("Santiago, Región Metropolitana", "Viña del Mar, V Región", "RM"): not a town. */
+const CHILEAN_REGION_PART = /^(?:regi[oó]n\s+(?:metropolitana|de\s+\p{L}.*|del\s+\p{L}.*|\p{L}+)|(?:[ivx]{1,4}|\d{1,2})(?:ª|a)?\s+regi[oó]n|r\.?\s?m\.?)$/iu;
 /** Mexico's states as written at the end of an address ("Monterrey, N.L.", "León, Gto."), letters only, lower case. */
 const MEXICAN_STATES: Record<string, string> = {
   ags: "Aguascalientes", bc: "Baja California", bcs: "Baja California Sur", camp: "Campeche", chis: "Chiapas", chih: "Chihuahua",
@@ -267,7 +273,11 @@ export function tidySpanish(text: string): string {
     .replace(/(?<![\p{L}\d])#\s*(?=\d)/gu, "") // "#12" (Mexico)
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
-  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "");
+  // twice: a Chilean flat is often two parts ("Block 3 Depto. 21")
+  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "").replace(MEXICAN_UNIT, "");
+  // a Chilean region as the last part ("…, Santiago, Región Metropolitana"): the town before it is the place
+  const lastPart = t.slice(t.lastIndexOf(",") + 1).trim();
+  if (t.split(",").length > 2 && CHILEAN_REGION_PART.test(lastPart)) t = t.slice(0, t.lastIndexOf(","));
   // a Mexican address names its colonia between the street and the town ("…, Col. Roma Norte, 06700
   // Ciudad de México"): not a town, and a part that is no town near the street sinks it, so a part
   // marked as a colonia or a district, or the town's "Centro", is left out when a town follows it

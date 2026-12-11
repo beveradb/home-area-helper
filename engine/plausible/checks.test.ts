@@ -3,6 +3,7 @@ import {
   applyAccepted,
   blocking,
   busiestSpot,
+  busiestSpots,
   stopsNear,
   markKnown,
   type Finding,
@@ -49,6 +50,19 @@ describe("targets", () => {
 });
 
 describe("centre for transit", () => {
+  test("the cells with the most stops, most first: a short town is tried from the next ones too", () => {
+    const at: [number, number] = [0, 0];
+    // three stops at 0.0045° east (500 m-ish), two at 0.0145° east (1.6 km), one at the point
+    const lon = [0.0045, 0.0046, 0.0047, 0.0145, 0.0146, 0.0001];
+    const lat = [0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001];
+    const spots = busiestSpots(lon, lat, at, 5);
+    expect(spots.length).toBe(3);
+    expect(spots[0][0]).toBeCloseTo(0.0046, 4);
+    expect(spots[1][0]).toBeCloseTo(0.01455, 4);
+    expect(busiestSpot(lon, lat, at)).toEqual(spots[0]);
+    expect(busiestSpots([], [], at, 3)).toEqual([at]);
+  });
+
   test("the busiest 500 m of stops near the town's point, not a park GeoNames put it on", () => {
     const at: [number, number] = [-73.59, 45.51]; // Mount Royal
     const lon = [-73.567, -73.5672, -73.5668, -73.5671, -73.6, -73.7];

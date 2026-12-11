@@ -813,6 +813,14 @@
     "village-bare": 0.55,
     "postcode": 0.98
   },
+  "cl": {
+    "all": 0.87,
+    "address-full": 0.8,
+    "address": 0.82,
+    "address-typed": 0.84,
+    "town-bare": 0.96,
+    "village-bare": 0.85
+  },
   "pl": {
     "all": 0.93,
     "address-full": 0.94,

@@ -237,6 +237,8 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
     "otodom"
    ],
    "tag": "types",
@@ -283,7 +285,9 @@
     "boligsiden",
     "fotocasa",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "field": "baths",
    "complete": true,
@@ -485,6 +489,8 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
     "otodom"
    ],
    "field": "m2",
@@ -566,6 +572,8 @@
     "inmuebles24",
     "casasyterrenos",
     "willhaben",
+    "goplaceit",
+    "portalinmobiliario",
     "otodom"
    ],
    "field": "m2",

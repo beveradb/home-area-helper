@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal|fotocasa|immoscout|centaline|casasapo|flatfox|city24|inmuebles24|casasyterrenos|willhaben|otodom [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal|fotocasa|immoscout|centaline|casasapo|flatfox|city24|inmuebles24|casasyterrenos|willhaben|goplaceit|portalinmobiliario|otodom [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
@@ -31,17 +31,20 @@ DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
 # central Lyon, for Bien'ici; central Brno, for Sreality; central Dublin, for Daft; central Belfast, for
 # PropertyPal; inner Copenhagen, for Boligsiden and BoligPortal; central Madrid, for Fotocasa; central Berlin, for ImmoScout24;
 # central Lisbon, for Casa Sapo; Quarry Bay and Taikoo Shing, for Centaline; central Zürich, for Flatfox; Tallinn's old town, for City24;
-# Roma, Condesa and Juárez in Mexico City, for Inmuebles24 and Casas y Terrenos; central Vienna, for willhaben; central Warsaw, for Otodom);
+# Roma, Condesa and Juárez in Mexico City, for Inmuebles24 and Casas y Terrenos; central Vienna, for willhaben;
+# Providencia and Ñuñoa in Santiago, for Goplaceit and Portal Inmobiliario; central Warsaw, for Otodom);
 # the US sources use the defaults above.
 DEFAULT_REGION = {"funda": "nl", "homesnz": "nz", "viewau": "au", "oikotie": "fi", "homeq": "se", "bienici": "fr", "sreality": "cz",
                   "daft": "ie", "propertypal": "nir", "boligsiden": "dk", "boligportal": "dk", "fotocasa": "es", "immoscout": "de",
                   "centaline": "hk", "casasapo": "pt", "flatfox": "ch", "city24": "ee", "inmuebles24": "mx", "casasyterrenos": "mx", "willhaben": "at",
+                  "goplaceit": "cl", "portalinmobiliario": "cl",
                   "otodom": "pl"}
 REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25", "au": "151.15,-33.90,151.20,-33.85", "fi": "24.90,60.15,24.95,60.20", "se": "11.95,57.70,12.00,57.75", "fr": "4.80,45.75,4.85,45.80", "cz": "16.60,49.15,16.65,49.20",
                "ie": "-6.30,53.30,-6.25,53.35", "nir": "-5.95,54.55,-5.90,54.60", "dk": "12.55,55.65,12.60,55.70",
                "es": "-3.70,40.40,-3.65,40.45", "de": "13.40,52.50,13.45,52.55",
                "pt": "-9.15,38.70,-9.10,38.75", "hk": "114.20,22.25,114.25,22.30", "ch": "8.50,47.35,8.55,47.40", "ee": "24.73,59.43,24.76,59.445",
-               "mx": "-99.20,19.40,-99.15,19.45", "at": "16.35,48.19,16.40,48.22", "pl": "20.99,52.225,21.03,52.245"}
+               "mx": "-99.20,19.40,-99.15,19.45", "at": "16.35,48.19,16.40,48.22",
+               "cl": "-70.65,-33.45,-70.60,-33.40", "pl": "20.99,52.225,21.03,52.245"}
 # what a Funda page says it read from the URL: shows whether a parameter took
 CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 
@@ -57,7 +60,7 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")
     probe.add_argument(
         "--transport", action="append", metavar="NAME",
-        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal, fotocasa, immoscout, centaline, casasapo, flatfox, city24, inmuebles24, casasyterrenos, willhaben, otodom; repeat for an order). Default: the settings' order"
+        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal, fotocasa, immoscout, centaline, casasapo, flatfox, city24, inmuebles24, casasyterrenos, willhaben, goplaceit, portalinmobiliario, otodom; repeat for an order). Default: the settings' order"
     )
     probe.add_argument("--save", metavar="DIR", help="write each raw response body here")
     probe.add_argument("--pause", type=float, default=5.0, help="seconds between requests")
