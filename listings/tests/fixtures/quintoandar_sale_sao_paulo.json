@@ -1,0 +1,341 @@
+{
+ "took": 38,
+ "hits": {
+  "total": {
+   "relation": "eq",
+   "value": 8646
+  },
+  "hits": [
+   {
+    "_id": "895925122",
+    "_source": {
+     "id": 895925122,
+     "type": "Apartamento",
+     "area": 37,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 0,
+     "totalCost": 625,
+     "rent": 0,
+     "iptuPlusCondominium": 625,
+     "salePrice": 800000,
+     "address": "Rua Bela Cintra",
+     "city": "São Paulo",
+     "neighbourhood": "Consolação",
+     "regionName": "Consolação",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5521825,
+      "lon": -46.6546819
+     },
+     "coverImage": "original895925122-177.647553845411210122026DSC09724.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": false,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895925410",
+    "_source": {
+     "id": 895925410,
+     "type": "Apartamento",
+     "area": 37,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 1,
+     "totalCost": 3330,
+     "rent": 2600,
+     "iptuPlusCondominium": 630,
+     "salePrice": 480000,
+     "address": "Rua Doutor Plínio Barreto",
+     "city": "São Paulo",
+     "neighbourhood": "Bela Vista",
+     "regionName": "Bela Vista",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5569777,
+      "lon": -46.6507343
+     },
+     "coverImage": "original895925410-794.645806719669510122026DSC09683.jpg",
+     "forRent": true,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": false,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "893728541",
+    "_source": {
+     "id": 893728541,
+     "type": "Apartamento",
+     "area": 190,
+     "bathrooms": 5,
+     "bedrooms": 3,
+     "parkingSpaces": 1,
+     "totalCost": 11415,
+     "rent": 9000,
+     "iptuPlusCondominium": 2067,
+     "salePrice": 1600000,
+     "address": "Rua Martiniano de Carvalho",
+     "city": "São Paulo",
+     "neighbourhood": "Bela Vista",
+     "regionName": "Bela Vista",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5600463,
+      "lon": -46.6410901
+     },
+     "coverImage": "original893728541-594.5369832313493image.jpg",
+     "forRent": true,
+     "forSale": false,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "894981665",
+    "_source": {
+     "id": 894981665,
+     "type": "StudioOuKitchenette",
+     "area": 19,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 0,
+     "totalCost": 2592,
+     "rent": 2075,
+     "iptuPlusCondominium": 437,
+     "salePrice": 252000,
+     "address": "Rua Rego Freitas",
+     "city": "São Paulo",
+     "neighbourhood": "República",
+     "regionName": "Santa Cecília",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5423816,
+      "lon": -46.6468449
+     },
+     "coverImage": "original894981665-11.312162718134733IMG0199.jpg",
+     "forRent": true,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895927982",
+    "_source": {
+     "id": 895927982,
+     "type": "Apartamento",
+     "area": 22,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 0,
+     "totalCost": 659,
+     "rent": 0,
+     "iptuPlusCondominium": 659,
+     "salePrice": 360000,
+     "address": "Rua da Consolação",
+     "city": "São Paulo",
+     "neighbourhood": "Consolação",
+     "regionName": "Consolação",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5478104,
+      "lon": -46.6442926
+     },
+     "coverImage": "original895927982-201.9167645208946873538b6-b69b-4bef-aa18-aa6ed78af030-LEAD3P-d90cc1c4-2f3c-4ceb-bfb2-6d787c896b30.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895908935",
+    "_source": {
+     "id": 895908935,
+     "type": "Apartamento",
+     "area": 147,
+     "bathrooms": 2,
+     "bedrooms": 3,
+     "parkingSpaces": 1,
+     "totalCost": 1715,
+     "rent": 0,
+     "iptuPlusCondominium": 1715,
+     "salePrice": 1070000,
+     "address": "Rua Augusta",
+     "city": "São Paulo",
+     "neighbourhood": "Consolação",
+     "regionName": "Consolação",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5541362,
+      "lon": -46.656113
+     },
+     "coverImage": "original895908935-478.5484451732871da9da482-6a8a-46b1-852b-6b61fb212061-LEAD3P-e788b2b7-394f-4c24-8419-caf27d919a0e.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895928538",
+    "_source": {
+     "id": 895928538,
+     "type": "Apartamento",
+     "area": 35,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 1,
+     "totalCost": 1391,
+     "rent": 0,
+     "iptuPlusCondominium": 1391,
+     "salePrice": 525000,
+     "address": "Alameda Lorena",
+     "city": "São Paulo",
+     "neighbourhood": "Jardim Paulista",
+     "regionName": "Jardim Paulista",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5680204,
+      "lon": -46.6608634
+     },
+     "coverImage": "original895928538-26.24596395973566c63cd290-26ce-459f-97be-dead7fce6d26-LEAD3P-9b9c365d-6312-406e-99d9-c2ad1c0a9e1f.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895907545",
+    "_source": {
+     "id": 895907545,
+     "type": "Casa",
+     "area": 380,
+     "bathrooms": 2,
+     "bedrooms": 3,
+     "parkingSpaces": 0,
+     "totalCost": 6217,
+     "rent": 5500,
+     "iptuPlusCondominium": 484,
+     "salePrice": 1700000,
+     "address": "Rua Pais de Andrade",
+     "city": "São Paulo",
+     "neighbourhood": "Aclimação",
+     "regionName": "Aclimação",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5697091,
+      "lon": -46.6304576
+     },
+     "coverImage": "original895907545-275.2194059043821Foto1.jpg",
+     "forRent": true,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": false,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895874273",
+    "_source": {
+     "id": 895874273,
+     "type": "CasaCondominio",
+     "area": 37,
+     "bathrooms": 1,
+     "bedrooms": 1,
+     "parkingSpaces": 0,
+     "totalCost": 1195,
+     "rent": 0,
+     "iptuPlusCondominium": 1195,
+     "salePrice": 550000,
+     "address": "Rua da Consolação",
+     "city": "São Paulo",
+     "neighbourhood": "Consolação",
+     "regionName": "Consolação",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5478104,
+      "lon": -46.6442926
+     },
+     "coverImage": "original895874273-449.685572910876DPQ9496.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   },
+   {
+    "_id": "895924891",
+    "_source": {
+     "id": 895924891,
+     "type": "StudioOuKitchenette",
+     "area": 53,
+     "bathrooms": 2,
+     "bedrooms": 1,
+     "parkingSpaces": 1,
+     "totalCost": 1284,
+     "rent": 0,
+     "iptuPlusCondominium": 1284,
+     "salePrice": 908000,
+     "address": "Rua Santo Antônio",
+     "city": "São Paulo",
+     "neighbourhood": "Bela Vista",
+     "regionName": "Bela Vista",
+     "isSecondaryHouse": false,
+     "location": {
+      "lat": -23.5514125,
+      "lon": -46.6454229
+     },
+     "coverImage": "original895924891-219.3397529545351311.jpg",
+     "forRent": false,
+     "forSale": true,
+     "isPrimaryMarket": false,
+     "isFurnished": true,
+     "listingOrigin": "TRANSACTIONAL"
+    },
+    "fields": {
+     "listingTags": []
+    }
+   }
+  ]
+ }
+}

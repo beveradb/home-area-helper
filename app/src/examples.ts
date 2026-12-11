@@ -37,6 +37,7 @@ import rome from "./assets/example-it.jpg";
 import mexicoCity from "./assets/example-mx.jpg";
 import santiago from "./assets/example-cl.jpg";
 import tartu from "./assets/example-ee.jpg";
+import saoPaulo from "./assets/example-br.jpg";
 import singapore from "./assets/example-sg.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
@@ -262,6 +263,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: rome,
     search: {
       targets: [newTarget({ id: "example", label: "Roma Termini", at: [12.5016, 41.9009], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  br: {
+    caption: "Within 30 minutes of the MASP on Avenida Paulista by public transport, in the lower half for hardship",
+    image: saoPaulo,
+    search: {
+      targets: [newTarget({ id: "example", label: "MASP, Avenida Paulista", at: [-46.6558, -23.5614], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

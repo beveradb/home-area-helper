@@ -434,6 +434,17 @@ is surely slower than these. The timetables are checked only by counts and reach
 2025-12-31); Rancagua, Talca, La Serena–Coquimbo and Arica have no timetable at all, and no
 regional train has one.
 
+## Brazil (unmeasured)
+
+Built 2026-12-10. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `br` road profile (`pipeline/hah/roads/profiles.py`): rural
+dual carriageways 110 (`motorway`), single 100 (`trunk`), primary 70, secondary 60, tertiary 50,
+local streets 30; implied limits `BR:urban` (60), `BR:rural`. No tuning file; São Paulo's and Rio's
+traffic is surely slower than these. The timetables are checked only by counts and reach
+(`DATA.md`, "Brazil"). SPTrans's and Rio's feeds are frequency-based; Fortaleza's buses are from
+the 2022-23 timetable and Porto Alegre's from late 2025. Brasília, Salvador, Campinas' city buses,
+Goiânia, Manaus and Belém have no timetable at all.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

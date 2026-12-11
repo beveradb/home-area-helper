@@ -241,7 +241,9 @@
     "portalinmobiliario",
     "otodom",
     "subito",
-    "ninetynine"
+    "ninetynine",
+    "quintoandar",
+    "zapimoveis"
    ],
    "tag": "types",
    "complete": true,
@@ -290,7 +292,9 @@
     "casasyterrenos",
     "goplaceit",
     "portalinmobiliario",
-    "subito"
+    "subito",
+    "quintoandar",
+    "zapimoveis"
    ],
    "field": "baths",
    "complete": true,
@@ -497,7 +501,9 @@
     "goplaceit",
     "portalinmobiliario",
     "otodom",
-    "subito"
+    "subito",
+    "quintoandar",
+    "zapimoveis"
    ],
    "field": "m2",
    "complete": true,
@@ -581,7 +587,9 @@
     "goplaceit",
     "portalinmobiliario",
     "otodom",
-    "subito"
+    "subito",
+    "quintoandar",
+    "zapimoveis"
    ],
    "field": "m2",
    "complete": true,
@@ -907,7 +915,9 @@
     "rightmove",
     "boligportal",
     "otodom",
-    "subito"
+    "subito",
+    "quintoandar",
+    "zapimoveis"
    ],
    "tag": "parking",
    "complete": false,
@@ -1452,7 +1462,8 @@
     "propertypal",
     "fotocasa",
     "otodom",
-    "subito"
+    "subito",
+    "quintoandar"
    ],
    "tag": "newHome",
    "complete": true,

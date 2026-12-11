@@ -191,6 +191,16 @@ const mexico = () => (
   </>
 );
 
+/** Green, a yellow rhombus, a blue globe crossed by a white band (its stars and motto are too small to show). */
+const brazil = () => (
+  <>
+    <rect width="300" height="200" fill="#009C3B" />
+    <polygon points="150,17 283,100 150,183 17,100" fill="#FFDF00" />
+    <circle cx="150" cy="100" r="52" fill="#002776" />
+    <path d="M99 92 Q150 78 200 112 L198 122 Q150 90 101 104 Z" fill="#fff" />
+  </>
+);
+
 export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   ie: () => bands(["#169B62", "#fff", "#FF883E"], true),
   fr: () => bands(["#0055A4", "#fff", "#EF4135"], true),
@@ -215,6 +225,7 @@ export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   ca: canada,
   hk: hongKong,
   mx: mexico,
+  br: brazil,
   cl: chile,
   sg: singapore,
 };

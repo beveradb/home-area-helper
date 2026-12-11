@@ -54,6 +54,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://images.sbito.it/api/v1/sbt-ads-images-pro/",
       // 99.co's (Singapore)
       "https://pic2.99.co",
+      // QuintoAndar's (Brazil: its listing photos under /img/)
+      "https://www.quintoandar.com.br/img/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

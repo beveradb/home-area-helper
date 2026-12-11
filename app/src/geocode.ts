@@ -329,9 +329,74 @@ const PORTUGUESE_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])cons\.(?=\s)/giu, "Conselheiro"],
   [/(?<![\p{L}\d])visc\.(?=\s)/giu, "Visconde"],
   [/(?<![\p{L}\d])pe\.(?=\s)/giu, "Padre"],
+  // Brazil's (2026-12-10): kinds of street and the titles in their names ("Rod. Anhanguera", "R. Cel. Oscar
+  // Porto", "Av. Mal. Floriano", "Pça. N. Sra. da Paz", "Jd. Paulista")
+  [/(?<![\p{L}\d])rod\.?(?=\s)/giu, "Rodovia"],
+  [/(?<![\p{L}\d])(?:cel|cor)\.(?=\s)/giu, "Coronel"],
+  [/(?<![\p{L}\d])mal\.(?=\s)/giu, "Marechal"],
+  [/(?<![\p{L}\d])(?:pres|presid)\.(?=\s)/giu, "Presidente"],
+  [/(?<![\p{L}\d])gov\.(?=\s)/giu, "Governador"],
+  [/(?<![\p{L}\d])dep\.(?=\s)/giu, "Deputado"],
+  [/(?<![\p{L}\d])sen\.(?=\s)/giu, "Senador"],
+  [/(?<![\p{L}\d])des\.(?=\s)/giu, "Desembargador"],
+  [/(?<![\p{L}\d])brig\.(?=\s)/giu, "Brigadeiro"],
+  [/(?<![\p{L}\d])alm\.(?=\s)/giu, "Almirante"],
+  [/(?<![\p{L}\d])cap\.(?=\s)/giu, "Capitão"],
+  [/(?<![\p{L}\d])ten\.(?=\s)/giu, "Tenente"],
+  [/(?<![\p{L}\d])maj\.(?=\s)/giu, "Major"],
+  [/(?<![\p{L}\d])sgt\.(?=\s)/giu, "Sargento"],
+  [/(?<![\p{L}\d])mons\.(?=\s)/giu, "Monsenhor"],
+  [/(?<![\p{L}\d])n\.\s?(?:sra|s)\.(?=\s)/giu, "Nossa Senhora"],
+  [/(?<![\p{L}\d])sra\.(?=\s)/giu, "Senhora"],
+  [/(?<![\p{L}\d])jd\.?(?=\s)/giu, "Jardim"],
+  [/(?<![\p{L}\d])vl\.(?=\s)/giu, "Vila"],
+  [/(?<![\p{L}\d])pq\.(?=\s)/giu, "Parque"],
   // "D." is Dom or Dona: left out, the rest of the name finds the street
   [/(?<![\p{L}\d])d\.\s*(?=\p{L})/giu, ""],
 ];
+/** What follows the number in a Brazilian address and isn't the street's: the flat, block, house or room
+ * ("apto 42", "ap. 12B", "bloco A", "bl. 3", "casa 2", "sala 501", "conj. 12", "lote 5", "fundos"). The part
+ * must hold a number or a single letter: "…, Casa Verde" is a bairro. */
+const BRAZILIAN_UNIT =
+  /(?<=\d[a-z]?)(?:(?:\s*,\s*|\s+)(?:(?:apto|apt|ap|apartamento|bloco|bl|casa|cs|sala|sl|conj|conjunto|cj|andar|loja|lj|lote|lt|quadra|qd|torre|box)(?:\.\s*|\s+|(?=\d))(?:\d[\da-z-]{0,5}|[a-z](?![\p{L}\d]))|fundos|t[ée]rreo|cobertura))+(?=\s*(?:,|$))/giu;
+/** Brazil's states as written after the town ("São Paulo - SP", "Niterói/RJ"). */
+const BRAZILIAN_STATES = "ac|al|ap|am|ba|ce|df|es|go|ma|mt|ms|mg|pa|pb|pr|pe|pi|rj|rn|rs|ro|rr|sc|sp|se|to";
+const BRAZILIAN_STATE_PART = new RegExp(`^\\s*(?:${BRAZILIAN_STATES})\\s*$`, "iu");
+const BRAZILIAN_CEP = /(?<![\d-])\d{2}\.?\d{3}-\d{3}(?![\d-])/u;
+/**
+ * A Brazilian address as the index has it (`tidyPortuguese` runs this first): parts divided by a
+ * hyphen written as parts ("Rua Augusta, 123 - Consolação, São Paulo - SP, 01305-000"), the state's
+ * two letters after the town left out, "CEP" before the code left out and the code put last
+ * ("01310-100 São Paulo"), and the bairro between the street and the town left out: an address with
+ * a number, then parts, then the town keeps the first and the last.
+ */
+export function tidyBrazilian(text: string): string {
+  let t = text
+    .replace(/\s+[-–—]\s+/gu, ", ") // "123 - Consolação", "São Paulo - SP"
+    .replace(new RegExp(`(?<=\\p{L})\\s*/\\s*(?:${BRAZILIAN_STATES})(?![\\p{L}\\d])`, "giu"), "") // "Niterói/RJ"
+    .replace(/(?<![\p{L}\d])cep\s*:?\s*(?=\d)/giu, ""); // "CEP 01310-100", "CEP: 01310-100"
+  const brazilian = BRAZILIAN_CEP.test(t) || t.split(",").slice(1).some((p) => BRAZILIAN_STATE_PART.test(p)) || t !== text;
+  if (!brazilian) return text;
+  // the state as a part of its own ("…, São Paulo, SP"): left out
+  let parts = t.split(",").filter((p, i) => i === 0 || !BRAZILIAN_STATE_PART.test(p));
+  // the CEP before the town ("01310-100 São Paulo"): its own part, last
+  const cep = parts.map((p) => BRAZILIAN_CEP.exec(p)?.[0]).find(Boolean);
+  if (cep) {
+    parts = parts.map((p) => p.replace(cep, "").trim()).filter((p, i) => i === 0 || p);
+  }
+  // the country at the end stays at the end (the search drops it)
+  const country = parts.length > 1 && /^\s*(?:brasil|brazil)\s*$/iu.test(parts[parts.length - 1]) ? parts.pop() : undefined;
+  // "Rua Augusta, 123, Consolação, São Paulo": the number joins its street (one named with a number too,
+  // "Rua 7 de Setembro, 200"; not one that already ends in its number), then the bairro goes
+  if (parts.length > 1 && /^\s*\d{1,5}[a-z]?\s*$/iu.test(parts[1]) && /\p{L}/u.test(parts[0]) && !/\d[a-z]?\s*$/iu.test(parts[0])) {
+    parts = [`${parts[0].trim()} ${parts[1].trim()}`, ...parts.slice(2)];
+  }
+  // the flat, block or house after the number ("…, apto 42"), in its own part or not
+  parts = parts.join(",").replace(BRAZILIAN_UNIT, "").split(",");
+  if (parts.length > 2 && /\d/.test(parts[0])) parts = [parts[0], parts[parts.length - 1]];
+  t = [...parts, ...(cep ? [cep] : []), ...(country ? [country] : [])].map((p) => p.trim()).filter(Boolean).join(", ");
+  return t;
+}
 /** What follows the number in a Portuguese address and isn't the street's: floor and side ("2.º Esq.", "r/c Dto", "1º A", "3 Fte"). */
 const PORTUGUESE_FLAT =
   /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?\.?\s?[ºª°]|\d{1,2}(?=\s*(?:esq|dto|dt|fte|frente|direito|esquerdo)\b)|r\s*\/\s*c|rc|cave|sub-?cave|loja)\.?(?:\s*(?:esq(?:uerdo)?|dto|dt|dir(?:eito)?|fte|frente|tras|[a-z](?![\p{L}]))\.?)*)(?=\s*(?:,|$))/giu;
@@ -344,7 +409,7 @@ const DATED_STREET = new RegExp(`^(\\s*\\p{L}[^,\\d]*\\b\\d{1,2}(?:\\.?\\s?[ºo�
  * 100"), and the floor and side after it left out ("…, 2.º Esq.").
  */
 export function tidyPortuguese(text: string): string {
-  let t = text.replace(/\s+/g, " ").trim();
+  let t = tidyBrazilian(text.replace(/\s+/g, " ").trim());
   for (const [re, word] of PORTUGUESE_ABBREVIATIONS) t = t.replace(re, word);
   t = t
     .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|nr|núm|num|número|numero)\.?\s*(?=\d)/giu, "") // "nº 5", "n.º 5"
@@ -547,9 +612,11 @@ export const LANGUAGES: Record<string, Language> = {
     // articles, and titles before a person's name, which the register and OpenStreetMap give or leave out
     // independently (pipeline/hah/find.py, PT_KEY_DROP)
     streetArticles: words(
-      "de da do das dos e d dom dona doutor doutora dr dra drive professor professora prof engenheiro eng general gen coronel capitao tenente comandante almirante conselheiro visconde marques duque padre frei infante senhor presidente brigadeiro major",
+      "de da do das dos e d dom dona doutor doutora dr dra drive professor professora prof engenheiro eng general gen coronel capitao tenente comandante almirante conselheiro visconde marques duque padre frei infante senhor presidente brigadeiro major marechal governador deputado vereador senador desembargador ministro sargento monsenhor cel",
     ),
-    streetStart: words("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"),
+    streetStart: words(
+      "rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos rodovia servidao passagem acesso quadra conjunto setor condominio loteamento",
+    ),
   },
   // Estonian: the kind of street after its name and the number after the street ("Narva mnt 5", "Uus tn 15",
   // "Kadaka tee 4-12"). The index writes streets as OpenStreetMap does: "tänav" (tn) left off ("Uus 15"),
@@ -1229,7 +1296,10 @@ export class Geocoder {
       // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
       // as good as a name typed from its start
       if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
-      const rank = area?.away ? this.awayRank(e[4]) : e[4];
+      const rank0 = area?.away ? this.awayRank(e[4]) : e[4];
+      // a place under its own name a little before one that only had it once (Araquari was "Paraty"
+      // until 1943; Paraty, Rio de Janeiro, is 40 people smaller): a tenth more of its rank
+      const rank = fit > 0 && e[6] && nameFit(all, e[0]) >= fit ? rank0 * 1.1 : rank0;
       out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
@@ -1293,18 +1363,26 @@ export class Geocoder {
     const unique = [...new Set(words)];
     const leaves = await Promise.all(unique.map((w) => this.leavesOf(keysPath, w)));
     const seenKeys = new Set<string>();
-    const found = leaves
+    const ranked = leaves
+      .map((l, i) => (l ? { ...l, word: unique[i] } : null))
       // a "<word>-<town>" key (find.py TOWN_SPLIT) counts only where it exists: in a region
       // without it, the lookup lands on the word's own shard, which the word brings anyway
-      .filter((l, i): l is { keys: string[]; count: number } => !!l && (!unique[i].includes("-") || l.keys.every((k) => k.includes("-"))))
+      .filter((l): l is { keys: string[]; count: number; word: string } => !!l && (!l.word.includes("-") || l.keys.every((k) => k.includes("-"))))
       .filter((l) => {
         const id = l.keys.join(",");
         if (seenKeys.has(id)) return false;
         seenKeys.add(id);
         return true;
       })
-      .sort((a, b) => a.count - b.count)
-      .slice(0, tries);
+      .sort((a, b) => a.count - b.count);
+    const found = ranked.slice(0, tries);
+    // "<word>-<town>" keys are small, so they can fill every try with streets named after the common
+    // word ("Gomes" in towns called "Cruz…"): the rarest word typed on its own ("Procópio") comes too
+    // (Brazil, 2026-12-10: "Rua Procópio Gomes 211, Cruz Alta")
+    if (found.length && found.every((l) => l.word.includes("-"))) {
+      const plain = ranked.find((l) => !l.word.includes("-"));
+      if (plain) found.push(plain);
+    }
     // at most MAX_SHARDS files for one search (a word under a split key can mean several)
     const shards = await Promise.all(
       found

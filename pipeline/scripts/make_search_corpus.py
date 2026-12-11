@@ -818,6 +818,9 @@ COUNTRIES = {
     # codes written "00-001"
     "pl": lambda: country_cases("pl", "PL", places=300, bbox=[14.1, 49.0, 24.15, 54.84], show=lambda k: f"{k[:2]}-{k[2:]}" if len(k) == 5 else k),
     "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
+    # the mainland (Fernando de Noronha is out of the ring); CEPs written "01310-100"
+    "br": lambda: country_cases("br", "BR", places=300, bbox=[-74.0, -33.8, -34.7, 5.3],
+                                show=lambda k: f"{k[:5]}-{k[5:]}" if len(k) == 8 else k),
     # no postcodes; continental Chile (GeoNames' Easter Island and Juan Fernández fall outside the box)
     "cl": lambda: country_cases("cl", "CL", places=300, bbox=[-76.0, -56.1, -66.3, -17.4]),
     # the mainland, Sicily, Sardinia and the small islands; ANNCSU has no postcodes, so held-out addresses carry none

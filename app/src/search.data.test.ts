@@ -449,6 +449,20 @@ const CASES: Record<string, Case[]> = {
     { q: "Valparaíso 1367, Viña del Mar, V Región", expect: { kind: "address" }, near: [-71.5429, -33.0263], km: 0.3 },
     { q: "Barros Arana 1010, Concepción", expect: { kind: "address" }, near: [-73.0458, -36.8248], km: 0.3 },
   ],
+  br: [
+    { q: "São Paulo", expect: { label: "São Paulo", kind: "city" }, near: [-46.633, -23.55], km: 8 },
+    { q: "Sao Paulo", expect: { label: "São Paulo" }, near: [-46.633, -23.55], km: 8 },
+    { q: "Rio de Janeiro", expect: { label: "Rio de Janeiro", kind: "city" }, near: [-43.196, -22.908], km: 8 },
+    { q: "Brasília", expect: (r) => /^Brasília/.test(r.label), near: [-47.88, -15.79], km: 10 },
+    { q: "Paraty", expect: (r) => /^Paraty/.test(r.label), near: [-44.713, -23.218], km: 4 },
+    { q: "Campinas - SP", expect: (r) => /^Campinas/.test(r.label), near: [-47.06, -22.905], km: 6 },
+    { q: "Copacabana", expect: (r) => /Copacabana/.test(r.label), any: true, near: [-43.187, -22.97], km: 3 },
+    { q: "01310-100", expect: { label: "01310-100", kind: "postcode" }, near: [-46.655, -23.563], km: 1.5 },
+    // as people write them: the bairro after a hyphen, the state's two letters, the CEP last; "Av.", "apto"
+    { q: "Av. Paulista, 1578 - Bela Vista, São Paulo - SP, 01310-200", expect: { kind: "address" }, near: [-46.6558, -23.5614], km: 0.4 },
+    { q: "Rua Augusta, 1500, apto 42 - Consolação, São Paulo - SP", expect: { kind: "address" }, near: [-46.6582, -23.5578], km: 0.6 },
+    { q: "Av. Atlântica, 1702 - Copacabana, Rio de Janeiro - RJ, 22021-001", expect: { kind: "address" }, near: [-43.1786, -22.9671], km: 0.5 },
+  ],
   hk: [
     { q: "Hong Kong", expect: { label: "Hong Kong", kind: "city" }, near: [114.158, 22.282], km: 3 },
     { q: "Sha Tin", expect: { label: "Sha Tin", kind: "town" }, near: [114.19, 22.382], km: 3 },
