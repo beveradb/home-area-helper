@@ -2113,6 +2113,15 @@ two steps a run), 2026-12-09/10. Sources and licences: `DATA-SOURCES.md`, "Mexic
   public transport 93.7; Guadalajara's cathedral 14.1 / 141 / 73.7 / 42.8 / 99.0; Mérida 13.9 /
   41.0 by bus; Querétaro 13.6 / 35.9; Oaxaca 13.8 / 35.3 (`engine/bench/reach-check.ts`).
 
+### Upgrade (2026-12-11, `sg/2026-12-11`, run `20261211-214134-efd8`)
+
+Buses from DataMall's BusRoutes (busrouter.sg's raw copy: the DataMall key on file is an SDK key,
+refused), run times from road distances at 16 km/h; the register topped up from OneMap. 286,035
+connections on 2027-01-12 (bus 271,572, metro 14,463); from Raffles Place transit 30 reaches 113.3
+km² against 12.3 walking (bus 30 48.0, 37.8 before). `hah validate` 26 checks, 0 failed; `hah
+plausible` 0 blocking, 0 warnings; corpus 95% first right of 525 (regenerated from the new
+register; postal codes 100%).
+
 ### Search (2026-12-10)
 
 `app/corpus/search/mx.jsonl`, 660 cases: 86% first right (addresses in full 93%, with the town
@@ -2172,6 +2181,15 @@ and licences: `DATA-SOURCES.md`, "Chile (`cl`)"; the build report:
 - 30 minutes from the centre: Santiago walk 14.0 km², cycle (20 min) 62.8, bus 48.8, Metro and
   train 99.3, any public transport 146.7; Puente Alto 11.6 / 51.3 by public transport; Antofagasta
   8.3 / 33.5; Viña del Mar 11.3 / 48.0; Puerto Montt 12.2 / 28.2.
+
+### Upgrade (2026-12-11, `sg/2026-12-11`, run `20261211-214134-efd8`)
+
+Buses from DataMall's BusRoutes (busrouter.sg's raw copy: the DataMall key on file is an SDK key,
+refused), run times from road distances at 16 km/h; the register topped up from OneMap. 286,035
+connections on 2027-01-12 (bus 271,572, metro 14,463); from Raffles Place transit 30 reaches 113.3
+km² against 12.3 walking (bus 30 48.0, 37.8 before). `hah validate` 26 checks, 0 failed; `hah
+plausible` 0 blocking, 0 warnings; corpus 95% first right of 525 (regenerated from the new
+register; postal codes 100%).
 
 ### Search (2026-12-10)
 
@@ -2352,9 +2370,11 @@ small), 2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Singapore (`sg`)".
   (50 unsigned, expressways 90; untuned). Admin levels 2 (Singapore, home), 6 (planning areas,
   shown after a place) and 7 (subzones). `language: "sg"`: the number first, "Blk" and units
   dropped, Bt/Jln/Lor/Upp/Ctrl… spelled out, Malay kinds of street never the filing word.
-- **Addresses:** OneMap's buildings as of 2020 (community copy) plus 297 HDB blocks built since:
-  126,754 points, 15,231 held out (Clementi, Serangoon); 15,329 building and estate names.
-- **Postcodes:** 122,098 six-digit codes (register, HDB, GeoNames), "Postal code".
+- **Addresses:** OneMap's register: the 2020 community copy topped up (2026-12-11) with OneMap's
+  current answers for 42,236 postal codes (51,639 buildings; 1,950 codes new since 2020, 704 gone),
+  plus HDB blocks still missing: 126,885 points (126,754 before), Clementi and Serangoon held out.
+- **Postcodes:** 123,540 six-digit codes in the region (122,098 before; register, HDB, GeoNames),
+  "Postal code".
 - **Timetables:** one feed made here (`sg_transit.py`): buses from LTA DataMall's BusRoutes (stops
   in order, road distances at 16 km/h, first and last buses; busrouter.sg's raw copy until a
   DataMall AccountKey works) with 2021 headways (DataMall's BusServices with the key); OSM's MRT
@@ -2376,6 +2396,15 @@ small), 2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Singapore (`sg`)".
   20.5, 39.7, 63.9). 0 blocking, 0 warnings.
 - Step times on the builder: zones under a second, roads 12 s, geocode 39 s, walkability 26 s,
   transit 2 s (the feed itself is made once, about 5 s, and cached).
+
+### Upgrade (2026-12-11, `sg/2026-12-11`, run `20261211-214134-efd8`)
+
+Buses from DataMall's BusRoutes (busrouter.sg's raw copy: the DataMall key on file is an SDK key,
+refused), run times from road distances at 16 km/h; the register topped up from OneMap. 286,035
+connections on 2027-01-12 (bus 271,572, metro 14,463); from Raffles Place transit 30 reaches 113.3
+km² against 12.3 walking (bus 30 48.0, 37.8 before). `hah validate` 26 checks, 0 failed; `hah
+plausible` 0 blocking, 0 warnings; corpus 95% first right of 525 (regenerated from the new
+register; postal codes 100%).
 
 ### Search (2026-12-10)
 
