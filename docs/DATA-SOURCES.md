@@ -4433,22 +4433,39 @@ income levels' words; the help text says it is not income and not an official in
 **Boundaries:** URA Master Plan 2019 subzones, no sea (`d_8594ae9ff96d0c708bc2af633048edfb`, 332
 polygons, WGS84), joined by name (all match).
 
-**Addresses: OneMap's buildings as of 2020** (the community copy
-`github.com/xkjyeah/singapore-postal-codes`, `buildings.json`, 141,726 records gathered 2017-2020;
-the copy says OneMap's Open Data Licence and has none of its own: used under Andrew's
-include-all rule, credited to SLA's OneMap) plus **HDB's blocks built since**
-(`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks with postal codes; 498 codes not in the copy;
-297 added, their street from the other blocks with HDB's street code, else GeoNames). Every
-address is block (or house) number and street, its planning area as the town. **The register's
-building and estate names** are named things in search (15,329: a name on three buildings or
-more, or ending "Estate" or "Conservation Area", is an Estate at their middle; otherwise a
-Building with its address). Held out for the answer key: Clementi and Serangoon planning areas
-(15,231 points). OneMap's own API needs a token from an account whose sign-up has a reCAPTCHA:
-not done.
+**Addresses: OneMap's register, the 2020 copy topped up with OneMap's current answers**
+(2026-12-11). The base is the community copy `github.com/xkjyeah/singapore-postal-codes`,
+`buildings.json` (141,726 records gathered 2017-2020; the copy says OneMap's Open Data Licence and
+has none of its own: used under Andrew's include-all rule, credited to SLA's OneMap). **OneMap's
+own search** (`/api/common/elastic/search`, token from Andrew's free account, registered
+2026-12-11; `hah/regions/sg_onemap.py`) answers a six-digit postal code with every building that
+has it; there is no bulk download, and a shorter prefix is fuzzy (bus stops, house numbers) and
+stops at 100 results, so it is read one code at a time at 220 calls a minute (OneMap allows 250),
+every raw answer kept (`sg/onemap-search-2026-12.jsonl.gz` in the S3 cache; a build never calls
+OneMap). A full pass over every known code (about 124,000) would take nine to ten hours: it was
+stopped (Andrew, 2026-12-11: too long for one region) after **40,432 codes** (every known code
+from 009901 to 418413, in order: postal sectors 00 to 41, the centre and the inner ring), then **gap-filled** with the 1,804 codes HDB's blocks, GeoNames
+and OpenStreetMap (`addr:postcode`, 28,410 codes from Overpass) have that neither the copy nor the
+pass had asked: **42,236 codes asked, 40,980 answered, 51,639 buildings**. For a code asked,
+OneMap's answer replaces the copy's (47,670 of the copy's rows were asked: 46,424 unchanged, 704
+codes no longer answered and left out); every other code keeps the 2020 copy's rows. **New
+since 2020: 1,950 codes** that only HDB, GeoNames or OSM knew of. Then **HDB's blocks** for any
+code still missing (`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks; their street from the
+other blocks with HDB's street code, else GeoNames). Terms (read 2026-12-11): OneMap's Terms of
+Use; its data under the Singapore Open Data Licence; credit "OneMap, Singapore Land Authority".
+The token lasts three days: the harvest logs in with `SINGAPORE_ONEMAP_EMAIL` and
+`SINGAPORE_ONEMAP_PASSWORD` (`/api/auth/post/getToken`) for a fresh one. To finish the pass later:
+`uv run python -m hah.regions.sg_onemap harvest --finish` carries on where it stopped (about 80,000
+codes, six hours). Every address is block (or house) number and street, its planning area as the
+town. **The register's building and estate names** are named things in search (a name on three
+buildings or more, or ending "Estate" or "Conservation Area", is an Estate at their middle;
+otherwise a Building with its address). Held out for the answer key: Clementi and Serangoon
+planning areas.
 
 **Postal codes:** six digits, one per building (`PostcodeFormat(r"\d{6}", shard 2)`, "Postal
 code", areas by the first two digits, "Postal sector"): the register's, HDB's blocks, then
-GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **122,098 codes**. Typed as "560123",
+GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **123,547 codes** (122,098 before the
+2026-12-11 top-up). Typed as "560123",
 "Singapore 560123" or "S(560123)" (`tidySingapore` in `app/src/geocode.ts`).
 
 **Language (`language: "sg"`):** English, the number first. "Blk"/"Block" before the number and
