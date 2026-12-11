@@ -302,7 +302,9 @@ def test_feeds(monkeypatch):
 
 
 def test_transit_is_read_on_the_pinned_day(monkeypatch, tmp_path):
-    monkeypatch.delenv("HAH_TRANSIT_DATE", raising=False)
+    # set, then delete: monkeypatch then removes what build_transit sets, so the day doesn't leak
+    monkeypatch.setenv("HAH_TRANSIT_DATE", "unset")
+    monkeypatch.delenv("HAH_TRANSIT_DATE")
     seen = {}
     monkeypatch.setattr(cl, "_build_transit", lambda out: seen.setdefault("date", __import__("os").environ["HAH_TRANSIT_DATE"]))
     cl.build_transit(tmp_path)
