@@ -22,11 +22,10 @@ researched on 2026-12-08 has shipped.
 | Poland `/pl` | own index: 3,227 gmina parts + 1 km squares in big towns; half grid employment rate, half unemployment/education/PIT | 8.59M PRG points, 20,553 postcodes | 36 feeds, 535,681 connections, pinned 2026-12-15 | Otodom (its GraphQL with the polygon); Otodom `?geometry=` links | 97% of 660 |
 | Italy `/it` | own index on 33,946 merged ISTAT 2021 sections (schooling, degrees, employment; age-standardised); MEF income per commune beside it | 20.4M ANNCSU | Trenitalia, Trenord, Italo, ~60 networks; read 2026-12-10 | Subito (point and radius); Idealista links carrying the area | 96% of 660 |
 | Singapore `/sg` | own "type of home" score per URA subzone (GHS 2025 dwelling type), 217 of 332 | 126,754 (2020 OneMap copy + new HDB blocks), 122,098 postal codes | **estimated** frequency feed (`sg_transit.py`: busrouter.sg + 2021 headways; MRT/LRT from OSM) | 99.co's own search API; 99.co circle links | 95% of 525 |
-| Brazil `/br` | own index per merged census sector (income, literacy, basic services), 146,104 areas, **ranked within each state** | 51.7M CNEFE doors, 862,840 CEPs | 2.23M connections (SPTrans, ARTESP, Rio, BH, Curitiba, Recife, Fortaleza, Porto Alegre); pinned 2026-12-15 | QuintoAndar, then ZAP Imóveis (Brazilian proxy); ZAP/VivaReal box links | see below |
+| Brazil `/br` | own index per merged census sector (income, literacy, basic services), 146,104 areas, **ranked within each state** | 51.7M CNEFE doors, 862,840 CEPs | 2.23M connections (SPTrans, ARTESP, Rio, BH, Curitiba, Recife, Fortaleza, Porto Alegre); pinned 2026-12-15 | QuintoAndar, then ZAP Imóveis (Brazilian proxy); ZAP/VivaReal box links | 91% of 660 |
 
-Brazil's live corpus: 91.4% of 660 on the build; the live run after the 2.50.0 deploy is in the
-"Afterwards" note at the end if it was added. Full live corpus with Brazil's search code: **all 80
-regions above their floors**.
+Each region's named searches pass on live data after its deploy (Brazil's 21). Full live corpus
+with Brazil's search code: **all 80 regions above their floors**.
 
 ## Decisions (check these)
 - **Brazil is one whole region** (Andrew's whole-countries rule), not the research's five IBGE
