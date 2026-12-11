@@ -1951,7 +1951,23 @@ The whole country, clipped to a ring of the country plus 15 km (`[13.83, 48.79, 
 - **Homes:** Otodom on the site's map (rent and buy; listings `otodom`) and Otodom links that carry
   the drawn area.
 
-{{OUTPUTS}}
+### Outputs (`pipeline/out/pl`, built 2026-12-10/11 on `hah cloud`, one step a run; validated in run `20261211-024748-6aa6`)
+
+- Zones 21.5 MB (15,036 areas); walkability 33 MB; basemap context to z7 38 MB, z8–13 in two
+  stripes (largest 392 MB); 2.17 GB served (38,083 files).
+- Geocode: 139,255 place names; 2,250,678 find rows; 482,559 street rows filed; 8,592,574 register
+  points read; 20,553 postcodes.
+- Transit: 535,681 connections on Tuesday 2026-12-15 (07:00–09:00): bus 413,938, tram 104,217,
+  rail 14,235, metro 3,226, coach 65; 48,658 stops, 29,265 trips; no feed at zero, every stop served.
+- Step times on the builder: zones 5 min (33 min with BDL and the register fetched), roads 20 min,
+  geocode 63 min, basemap 34 s, walkability 10 min, transit 1 min.
+
+### Search (2026-12-11)
+
+`app/corpus/search/pl.jsonl`, 660 cases: 96.7% first right on the build (addresses in full 97%,
+with the town 95%, typed 99%; towns 100%, villages 90% (shared names), postcodes 100%). Floors in
+`thresholds.json` a few points under. Named searches include "ul. Marszałkowska 10/12, 00-590
+Warszawa", "ul. Piotrkowska 100 m. 5, Łódź", "al. Jerozolimskie 44, Warszawa", "Krakow" and "Lodz".
 
 ## Austria (`at`)
 

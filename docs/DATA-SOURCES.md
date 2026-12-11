@@ -4044,7 +4044,9 @@ the 2011 census; GUS's own census grid is population by sex and age only). Built
   2026-12-10** (its variables list answered 429 to every anonymous client, the builder's too), so
   a free key was registered with `ANDREW_SIGNUP_EMAIL` (`BDL_API_KEY` in `~/Projects/beveradb/.envrc`
   and the builder's secrets; sent as `X-ClientId`).
-- *Numbers:* {{ZONES}}
+- *Numbers:* 15,036 areas written (units outside the bigger towns, 1 km squares in them); BDL level 6
+  gave unemployment for 3,899 units, education for 3,799, PIT for 2,477 gminas. Plausibility: Warsaw's
+  centre is all in the upper half (accepted, as Prague's).
 
 **Addresses: PRG address points** (GUGiK, `opendata.geoportal.gov.pl/prg/adresy/PunktyAdresowe/POLSKA.zip`,
 565 MB, Last-Modified 2026-12-10; "free for any use"). One shapefile, EPSG:2180, Deflate64 in the
@@ -4053,10 +4055,11 @@ zip (`7z` on the builder), fields `NUMER_PORZ, KOD_POCZT, NAZWA_ULC, NAZWA_MSC, 
 ("Plac Wolności", "Aleja 3 Maja", "Osiedle Młodych"); a village without streets has none (the
 village is then the street). A number written as two ("10/12", a building on two plots) is filed
 under its first. Held out: Piotrków Trybunalski (1062011) and Konstantynów Łódzki (1008011),
-14,003 and 4,758 numbers in OSM (Overpass, 2026-12-10). {{ADDR}}
+14,003 and 4,758 numbers in OSM (Overpass, 2026-12-10).
+8,592,574 numbered points read (all of the region's rows).
 
 **Postcodes:** `NN-NNN` before the town, from the register (each code at the middle of its
-points). {{PC}}
+points). 20,553 codes.
 
 **Timetables:** no national feed. Checked 2026-12-10 (each feed's trips on Tuesday 2026-12-15):
 - Rail: `mkuran.pl/gtfs/polish_trains.zip` (every operator, from PKP PLK; PKP PLK and Koleje
@@ -4076,7 +4079,8 @@ points). {{PC}}
 - Rolling files (Poznań, Wrocław, Gdańsk two weeks ahead; Warsaw and rail to early January) are
   downloaded again when a week old. Not found: Bielsko-Biała, Grudziądz; almost no regional buses
   (PKS). SKM Warszawa is in both the rail and Warsaw files.
-- {{TRANSIT}}
+- Build (2026-12-15): 535,681 connections (bus 413,938, tram 104,217, rail 14,235, metro 3,226,
+  coach 65), 48,658 stops, 29,265 trips; no feed at zero; Warsaw 124,075, GZM 66,756, Wrocław 39,270.
 
 **Roads:** Geofabrik's Poland extract (2.1 GB); profile `pl`: built-up 50, open roads 90,
 expressways 120 (`trunk` 110), motorways 140; `PL:urban`, `PL:rural`, `PL:expressway`,

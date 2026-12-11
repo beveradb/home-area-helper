@@ -49,8 +49,27 @@ this file.
 
 ## Numbers
 
-{{NUMBERS}}
+- Runs (one step a run, each `--from` the ones before): roads `20261210-224012-ccd3`, geocode
+  `20261210-230521-700e`, basemap `20261211-003036-6eab`, walkability `20261211-003650-7c96`, transit
+  `20261211-014456-711b`, zones `20261211-021848-3082`; validated with corpus and `hah plausible` in
+  `20261211-024748-6aa6`; **published `pl/2026-12-11`** in `20261211-031832-8ffb` (26 checks
+  passed, plausible 0 blocking, 1 warning accepted).
+- Zones: 15,036 areas. Addresses: 8,592,574 points; 20,553 postcodes.
+- Transit, Tuesday 2026-12-15: 535,681 connections (bus 413,938, tram 104,217, rail 14,235, metro
+  3,226, coach 65); 36 feeds, none at zero. Transit 30 from the centre against walk 30: Warsaw 6.7×,
+  Kraków 6.0×, Poznań 6.3×, Wrocław and Łódź 3.8×.
+- Search corpus: 660 cases, 96.7% first right (build and live).
 
 ## Left undone
 
-{{UNDONE}}
+- The example picture was taken against the published data (the local build's basemap files are
+  links into the builder's cache).
+- Transit: rebuild in early January (rail and Warsaw files end 2027-01-08/09; Poznań, Wrocław,
+  Gdańsk roll two weeks ahead). Bielsko-Biała and Grudziądz have no timetable; almost no PKS
+  regional buses. SKM Warszawa is in two files (counted twice).
+- The listings service needs a deploy (Otodom adapter); the direct route was probed from the
+  Mac only, the Polish proxy route not live.
+- No validation of the index against an outside figure (none at small-area level); TravelTime
+  references not taken.
+- The publish's Cloudflare cache purge failed ("Authentication error"): regions.json showed Poland
+  after its 5-minute cache.
