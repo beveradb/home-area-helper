@@ -742,6 +742,8 @@ COUNTRIES = {
     "ch": lambda: country_cases("ch", "CH", bbox=[5.9, 45.8, 10.5, 47.85]),
     "at": lambda: country_cases("at", "AT", bbox=[9.5, 46.37, 17.17, 49.02]),
     "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
+    # no postcodes; continental Chile (GeoNames' Easter Island and Juan Fernández fall outside the box)
+    "cl": lambda: country_cases("cl", "CL", places=300, bbox=[-76.0, -56.1, -66.3, -17.4]),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     # the islands too; the box stops at the borders (Valka and Ivangorod are in the ring, not the index's towns)
     "ee": lambda: country_cases("ee", "EE", bbox=[21.6, 57.5, 28.2, 59.75]),

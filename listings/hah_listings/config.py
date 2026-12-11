@@ -197,6 +197,21 @@ class Settings:
     willhaben_max_pages: int = 2
     pace_willhaben_s: float = 4.0
     transports_willhaben: tuple[str, ...] = ("direct", "proxyempire")
+    # Goplaceit (Chile, 2026-12-10): its website's map search (GET), the cell's box, up to goplaceit_page_size
+    # homes a request, houses and flats together; a fuller cell is asked for a second page. It answers plain
+    # requests (100 kB for 461 homes); the same strict limits as the sources above
+    budget_goplaceit: int = 150
+    goplaceit_page_size: int = 500
+    goplaceit_max_pages: int = 2
+    pace_goplaceit_s: float = 4.0
+    transports_goplaceit: tuple[str, ...] = ("direct", "proxyempire")
+    # Portal Inmobiliario (Chile, 2026-12-10): its map view of the cell's box, a 1.4 MB page of 100 homes, one
+    # page of flats and one of houses a lookup. Mercado Libre's wall turned away two of three tries (a Chilean
+    # residential IP once got through), so it is the fallback, on a Chilean IP only, with a low day budget
+    budget_portalinmobiliario: int = 40
+    portalinmobiliario_max_pages: int = 1
+    pace_portalinmobiliario_s: float = 4.0
+    transports_portalinmobiliario: tuple[str, ...] = ("proxyempire",)
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -546,6 +561,17 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["willhaben"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Chile (the bounds of the ring its data is clipped to: pipeline/hah/regions/cl.py). Goplaceit, to rent and
+    # for sale: the cell's box, cut to the ring by each home's own point (adapters/goplaceit.py); then Portal
+    # Inmobiliario's map of the box through a Chilean residential IP (adapters/portalinmobiliario.py). Prices in
+    # pesos (a price in UF or dollars turned into pesos), rents a month.
+    "cl": RegionConfig(
+        id="cl",
+        bbox=(-76.12, -56.28, -65.82, -17.15),
+        adapters=["goplaceit", "portalinmobiliario"],
+        redfin_market=None,
+        currency="CLP",
     ),
 }
 

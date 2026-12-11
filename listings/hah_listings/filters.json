@@ -236,7 +236,9 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "tag": "types",
    "complete": true,
@@ -282,7 +284,9 @@
     "boligsiden",
     "fotocasa",
     "inmuebles24",
-    "casasyterrenos"
+    "casasyterrenos",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "field": "baths",
    "complete": true,
@@ -483,7 +487,9 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "field": "m2",
    "complete": true,
@@ -563,7 +569,9 @@
     "city24",
     "inmuebles24",
     "casasyterrenos",
-    "willhaben"
+    "willhaben",
+    "goplaceit",
+    "portalinmobiliario"
    ],
    "field": "m2",
    "complete": true,
