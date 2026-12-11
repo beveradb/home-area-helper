@@ -101,18 +101,31 @@ I checked each of the 28 cities' feeds against the publisher. The causes:
 - The fallback of `feed_dates` to `calendar_dates.txt` was dropped in review, because it could
   move other regions' service days. WRTA's `same_weekday` does the job.
 
+## Follow-up, 2026-12-11
+- **The plausibility check's measuring point (#133).** It started a town's transit search from the
+  500 m cell with the most *stops*, which isn't always where the service is. Christchurch's chosen
+  cell had 19 stops and 101 departures 07:00-09:00; its bus interchange, 2 km away, has 13 stops
+  and 390. A town that falls short is now tried from its next four cells, and the winning cell is
+  measured again in every mode. This cleared **Christchurch, Espoo, Toledo, Baton Rouge and
+  Anchorage**, so their earlier "current feed, low ratio" notes were measuring artifacts.
+- **Virginia (#131):** Norfolk and Virginia Beach accepted (HRT's feed is current; 386 trips across
+  Hampton Roads 07:00-09:00). Published `us-va/2026-12-11`.
+- **New Zealand and Finland** republished through the fixed check: `nz/2026-12-11` and
+  `fi/2026-12-11`, each 0 warnings.
+- **Baseline** rewritten over all 77 live regions: 5 regions with known findings (from 17), none blocked: small-town states (wv, ri, ms, nh) and Oklahoma City's peer ratio.
+- **Zaragoza: waiting on Andrew.** Spain's NAP (`nap.transportes.gob.es`) has the city's buses
+  (dataset 1176) under an open licence (commercial use allowed, `/licencia-datos`). Its API
+  (`/api/index.html`, Swagger at `/api/swagger/v1/swagger.json`) takes an `ApiKey` header, from a
+  free account. Registration asks for email, name, organisation and role, with no Spanish ID, but
+  the form has a reCAPTCHA, so a person has to submit it. **Andrew:** register at
+  `https://nap.transportes.gob.es/Account/SignIn` and put the key in `~/Projects/beveradb/.envrc` as
+  `NAP_API_KEY`. Then a session adds header support to `sources.fetch` and the feed to `es.py`
+  (`/api/Fichero/download/{ficheroId}`), and runs `hah cloud secrets push NAP_API_KEY`.
+
 ## Open threads
-- Zaragoza's buses end 2026-10-05, and Spain's national portal (NAP 1176) needs a key.
-- Christchurch, Toledo, Baton Rouge and Anchorage: current feeds with plenty of service, yet a low
-  ratio. Check each build's `transit-meta.json`.
+- Zaragoza: waiting on Andrew's NAP key (above).
 - Other countries' feeds still never refresh (Spain's, Portugal's and New Zealand's publisher
   feeds; derived feeds need their parent refreshed and re-derived).
 - Ties in `stop_sequence` order hops arbitrarily in `conn` (this predates the session).
-- **Norfolk and Virginia Beach** (us-va) fail `transit-region`: HRT's feed is current and thin
-  (164 and 101 departures near the centres). Accept both cities, with that evidence, at Virginia's
-  next publish.
-- **Christchurch and Espoo** (nz, fi) fail `transit-region` too. Christchurch's feed is current with
-  plenty of service, so check the build. Espoo reaches 1.46×, a real result (trains add nothing
-  over buses there).
 - **The deploy-first window:** the listings contract now only warns, but a branch's service is
   live before its code is reviewed. Worth keeping sessions' listings deploys short.
