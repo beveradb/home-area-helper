@@ -141,6 +141,11 @@ through the area's portal link.
   address in the national register of address points; every train and the timetables of 33 city
   networks; homes to rent and buy on the site's map from Otodom, and Otodom links that carry the
   drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  nearest the drawn area first). **Italy** (`/it`: the site's own index of employment and schooling
+  for areas of about 1,500 to 3,000 people, from ISTAT's census sections, with income per commune
+  beside it; every address in ANNCSU, the national archive of house numbers; Trenitalia, Italo and
+  sixty city and regional networks; homes to rent and buy on the site's map from Subito, and
+  Idealista links that carry the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per

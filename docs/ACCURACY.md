@@ -273,6 +273,29 @@ TravelTime is not called without Andrew).
   | Wrocław | 14.0 | 56.7 | 472.3 | 27.3 | 40.9 | 52.9 |
   | Łódź | 13.9 | 51.8 | 498.2 | 23.5 | 36.3 | 52.0 |
   | Poznań | 12.3 | 48.9 | 526.9 | 20.2 | 64.6 | 78.2 |
+## Italy (unmeasured)
+
+Built 2026-12-10/11. **Driving and public transport are unmeasured** (no reference isochrones;
+TravelTime is not called without Andrew).
+
+- Italy (`it`) uses the `it` road profile: autostrade 130, main dual carriageways (mostly `trunk`)
+  105 by default and 110 where tagged `IT:trunk`, open roads 90, built-up 50, residential 40;
+  implied limits `it:urban`, `it:rural`, `it:trunk`, `it:motorway`, `it:zone30`. ZTL count only
+  where tagged. No tuning file.
+- Timetables on Thursday 2026-12-10 (before the timetable change). `hah plausible` on the published
+  build (km², from each town's busiest stops):
+
+  | Town | Walk 30 | Cycle 20 | Drive 20 | Bus 30 | Train 30 | Transit 30 |
+  |---|---|---|---|---|---|---|
+  | Rome | 13.5 | 49.4 | 484.5 | 23.6 | 56.7 | 70.8 |
+  | Milan | 14.6 | 58.1 | 806.1 | 9.6 | 75.3 | 80.0 |
+  | Naples | 9.6 | 34.0 | 630.5 | 8.9 | 2.5 | 8.9 |
+  | Turin | 13.5 | 55.8 | 682.3 | 17.7 | 34.5 | 37.8 |
+  | Palermo | 12.2 | 38.4 | 304.8 | 17.2 | 13.5 | 22.0 |
+
+  Naples' test spot is on the hill of Capodimonte, 1.6 km from the metro, where only ANM's slow,
+  infrequent buses help: accepted in `plausible_accepted.json`, with that reason.
+- Walking and cycling use the same speeds as GB.
 
 ## Austria (unmeasured)
 

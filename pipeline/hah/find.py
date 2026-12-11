@@ -89,7 +89,9 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     # and a street called "Rynek" alone is still filed under it (2026-12-10)
     "pl": frozenset("ulica ul aleja aleje al plac pl place osiedle os rondo skwer bulwar bulw wybrzeze wyb "
                     "rynek szosa droga trakt".split()),
-    "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
+    # Italian: the kind of street first ("Via Roma", "Lungotevere dei Mercanti"); Venice's calle, campo and
+    # fondamenta; a hamlet written as the street ("Località Pian di Sco", "Frazione Bisous")
+    "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita vico piazzetta stradone discesa lungotevere lungarno lungadige calle campo fondamenta borgo rione traversa circonvallazione galleria passeggiata rampa vicoletto localita frazione".split()),
     "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "
                     "escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos".split()),
 }

@@ -221,6 +221,12 @@ class Settings:
     otodom_max_pages: int = 2
     pace_otodom_s: float = 4.0
     transports_otodom: tuple[str, ...] = ("direct", "proxyempire")
+    # Subito (Italy): its search pages by point and radius (the circle round the cell's middle reaching its
+    # corners), flats then houses, the first page of 30 each (robots.txt disallows paging; GET). robots.txt
+    # forbids automated access in its preamble, so the same strict limits as every scraped portal
+    budget_subito: int = 150
+    pace_subito_s: float = 4.0
+    transports_subito: tuple[str, ...] = ("direct", "proxyempire")
     # 99.co (Singapore): the search API its website calls, the homes within a radius of the cell's middle,
     # nearest first (GET), up to ninetynine_max_pages pages; its pages sit behind Cloudflare, its API not.
     # The same strict limits as every scraped portal
@@ -599,6 +605,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["otodom"],
         redfin_market=None,
         currency="PLN",
+    ),
+    # Italy (the bounds of the ring its data is clipped to: pipeline/hah/regions/it.py). Subito, to rent and for
+    # sale: the newest homes within a circle round the cell's middle, cut to the ring by each home's own point
+    # (adapters/subito.py).
+    "it": RegionConfig(
+        id="it",
+        bbox=(6.39, 35.33, 18.71, 47.25),
+        adapters=["subito"],
+        redfin_market=None,
+        currency="EUR",
     ),
     # Singapore (the bounds of the ring its data is clipped to: pipeline/hah/regions/sg.py). 99.co, to rent and
     # for sale: the homes within a radius of the cell's middle, cut to the ring by each home's building; prices

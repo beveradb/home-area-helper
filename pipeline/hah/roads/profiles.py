@@ -137,6 +137,10 @@ DRIVE_DEFAULTS_KMH = {
     # open roads 90 (100 on two carriageways), built-up 50, living streets 20 (OSM wiki "Default speed
     # limits", 2026-12-10). Trunk is S roads and the busiest national roads (90 to 100): 110 between.
     "pl": _metric(140, 90, 50, 40) | {"trunk": 110},
+    # Italy: autostrade 130, strade extraurbane principali (dual carriageways, mostly trunk) 110,
+    # other open roads 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-10). Many town
+    # centres are ZTL (limited-traffic zones, access tags) and 30 zones, tagged where they are.
+    "it": _metric(130, 90, 50, 40) | {"trunk": 105, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # Singapore: 50 wherever unsigned, expressways 90 (70 to 90 signed; 80 and 90 common), 40 in
     # school and silver zones (tagged). maxspeed is tagged in km/h, no implied values (research, 2026-12-08).
     "sg": _metric(90, 50, 50, 40) | {"trunk": 70, "primary": 60, "secondary": 50, "tertiary": 50, "unclassified": 40},
@@ -163,6 +167,8 @@ IMPLIED_KMH = {
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
     "at": {"at:urban": 50, "at:rural": 100, "at:trunk": 100, "at:motorway": 130, "at:zone30": 30, "at:zone:30": 30,
            "at:zone20": 20, "at:zone:20": 20, "at:living_street": 7, "at:bicycle_road": 30, "at:shared_zone": 20},
+    "it": {"it:urban": 50, "it:rural": 90, "it:trunk": 110, "it:motorway": 130, "it:zone30": 30, "it:zone:30": 30,
+           "it:living_street": 10},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},

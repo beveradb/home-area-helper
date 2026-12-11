@@ -176,7 +176,7 @@ def zone_data(nation: str, names: dict[str, str], ranked: dict[str, dict[str, in
     return zones
 
 
-def geojson_features(path: Path, *, layer: str | None = None, select: Iterable[str] = (), s_srs: str | None = None,
+def geojson_features(path: Path | str, *, layer: str | None = None, select: Iterable[str] = (), s_srs: str | None = None,
                      where: str | None = None, cache: Path | None = None) -> Iterator[dict]:
     """A boundary file's features in WGS84, through ``ogr2ogr`` (any format GDAL reads: a
     shapefile in a zip as ``/vsizip/…``, a GeoPackage, GeoJSON), made once into GeoJSON lines
@@ -189,7 +189,8 @@ def geojson_features(path: Path, *, layer: str | None = None, select: Iterable[s
         cache = path.with_name(path.name + (f".{layer}" if layer else "") + f".{asked}.geojsonseq")
     out = cache
     if not (out.exists() and out.stat().st_size > 0):
-        src = f"/vsizip/{path}" if path.suffix.lower() == ".zip" and not str(path).startswith("/vsizip/") else str(path)
+        # a str is handed to ogr2ogr as it is ("/vsizip//abs/x.zip/SHP/a.shp": a Path folds the two slashes)
+        src = path if isinstance(path, str) else f"/vsizip/{path}" if path.suffix.lower() == ".zip" and not str(path).startswith("/vsizip/") else str(path)
         tmp = out.with_name(out.name + ".partial")
         tmp.unlink(missing_ok=True)  # a run that was stopped leaves one, and ogr2ogr won't write over it
         cmd = ["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), src, *([layer] if layer else []), "-t_srs", "EPSG:4326",

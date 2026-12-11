@@ -44,6 +44,9 @@
   `scripts/capture-example.mjs` from the build of runs `20261210-225419-e024` and
   `20261210-232359-8f87`. Map data © OpenStreetMap contributors; basemap by Protomaps.
 
+- `example-it.jpg`: Italy (30 minutes from Roma Termini by public transport, in the lower half for
+  hardship), taken 2026-12-11 headless with `scripts/capture-example.mjs` against the published
+  data (`it/2026-12-11`). Map data © OpenStreetMap contributors; basemap by Protomaps.
 - `example-sg.jpg`: Singapore (30 minutes from Raffles Place by public transport, in the upper
   half for type of home), taken 2026-12-10 headless with `scripts/capture-example.mjs` from the
   build of run `20261211-030021-3204`. Map data © OpenStreetMap contributors; basemap by Protomaps.

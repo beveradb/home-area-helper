@@ -240,6 +240,7 @@
     "goplaceit",
     "portalinmobiliario",
     "otodom",
+    "subito",
     "ninetynine"
    ],
    "tag": "types",
@@ -288,7 +289,8 @@
     "inmuebles24",
     "casasyterrenos",
     "goplaceit",
-    "portalinmobiliario"
+    "portalinmobiliario",
+    "subito"
    ],
    "field": "baths",
    "complete": true,
@@ -494,7 +496,8 @@
     "willhaben",
     "goplaceit",
     "portalinmobiliario",
-    "otodom"
+    "otodom",
+    "subito"
    ],
    "field": "m2",
    "complete": true,
@@ -577,7 +580,8 @@
     "willhaben",
     "goplaceit",
     "portalinmobiliario",
-    "otodom"
+    "otodom",
+    "subito"
    ],
    "field": "m2",
    "complete": true,
@@ -902,7 +906,8 @@
     "redfin",
     "rightmove",
     "boligportal",
-    "otodom"
+    "otodom",
+    "subito"
    ],
    "tag": "parking",
    "complete": false,
@@ -931,7 +936,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "subito"
    ],
    "tag": "garage",
    "complete": false,
@@ -1045,7 +1051,8 @@
    ],
    "sources": [
     "redfin",
-    "otodom"
+    "otodom",
+    "subito"
    ],
    "tag": "ac",
    "complete": false,
@@ -1444,7 +1451,8 @@
     "daft",
     "propertypal",
     "fotocasa",
-    "otodom"
+    "otodom",
+    "subito"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1713,6 +1721,7 @@
     "city24",
     "willhaben",
     "otodom",
+    "subito",
     "ninetynine"
    ],
    "field": "daysOnMarket",
