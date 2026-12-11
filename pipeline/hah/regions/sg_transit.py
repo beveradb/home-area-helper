@@ -15,11 +15,12 @@ A frequency-based GTFS feed (one weekday), put together here:
   service and direction, as a range of minutes: the middle is used), which needs the AccountKey;
   without it, the 2021 community feed's bands (RushOwl, from DataMall), and ``DEFAULT_BUS_HEADWAY``
   for a service that is in neither. Stops' names and places: busrouter.sg.
-- **MRT and LRT: OpenStreetMap's route relations** (stations in order for each line and
+- **MRT and LRT: LTA DataMall's GTFS Schedule (Train)** (launched August 2026: LTA's own
+  stops, trips and stop times) as a feed of its own when the AccountKey works (``train_feed``).
+  Without it, **OpenStreetMap's route relations** (stations in order for each line and
   direction), so lines and stations opened since 2021 are in (Thomson-East Coast stages 2 to 4,
   Punggol Coast, Circle Line stage 6 where OSM has it as open); a relation or stop that OSM marks
-  as under construction (the Jurong Region Line) is left out. DataMall has nothing to time trains
-  by (station lists, crowding and service alerts only), so **run times are estimated** from the
+  as under construction (the Jurong Region Line) is left out, and **run times are estimated** from the
   straight line between stations: ``RAIL_S`` for stopping plus ``RAIL_S_PER_M`` a metre (about 70
   km/h), which gives the published end-to-end times of the long lines (East-West about 70 minutes,
   North East 31, Thomson-East Coast 59). Headways per line come from the 2021 feed; lines it lacks
@@ -71,6 +72,16 @@ BUS_ROUTES_COPY = Source(
     licence=f"{DATAMALL_LICENCE}; copy by busrouter.sg (MIT)",
     attribution="LTA DataMall (BusRoutes), via busrouter.sg",
 )
+#: the bus part of the feed, when the MRT and LRT come from DataMall's own train GTFS
+NETWORK_BUSES = Source(
+    key="transit/sg/sg-network-buses-v2.zip",
+    url=BUS_ROUTES_COPY.url,
+    licence="made by homearea.info from LTA DataMall (Singapore Open Data Licence), busrouter.sg (MIT) and RushOwl's 2021 feed",
+    attribution="homearea.info's Singapore bus timetable (from LTA DataMall; see DATA-SOURCES.md)",
+)
+#: fewer stop times than this in DataMall's train GTFS is a broken file
+MIN_TRAIN_STOP_TIMES = 1_000
+
 #: the 2021 community feed: headways per bus service, MRT run times and headways
 RUSHOWL = Source(
     key="transit/sg/mdb-1076-rushowl-2021.zip",
@@ -189,6 +200,67 @@ def datamall_cached(dataset: str, key: str, month: str | None = None) -> Path:
     tmp.write_text(json.dumps(rows), encoding="utf-8")
     tmp.replace(dest)
     return dest
+
+
+def datamall_link(dataset: str, key: str, *, session=None) -> str:
+    """The signed link (15 minutes) to a DataMall file dataset (``GTFSScheduleTrain``)."""
+    s = session or requests
+    r = s.get(DATAMALL.format(dataset), params={}, timeout=60,
+              headers={"AccountKey": key, "accept": "application/json", "User-Agent": USER_AGENT})
+    if r.status_code in (401, 403):
+        raise DataMallRefused(f"DataMall answered {r.status_code} to {dataset}: the AccountKey is not a DataMall API key")
+    if r.status_code != 200:
+        raise RuntimeError(f"DataMall: HTTP {r.status_code} for {dataset}")
+    body = r.json()
+    value = body.get("value", body)
+    if isinstance(value, list):
+        value = value[0] if value else {}
+    link = value.get("Link") if isinstance(value, dict) else None
+    if not link:
+        raise RuntimeError(f"DataMall: no Link in the answer for {dataset}")
+    return link
+
+
+def train_source(month: str | None = None) -> Source:
+    month = month or time.strftime("%Y%m")
+    return Source(key=f"transit/sg/datamall-GTFSScheduleTrain-{month}.zip", url=DATAMALL.format("GTFSScheduleTrain"),
+                  licence=DATAMALL_LICENCE, attribution="LTA DataMall: GTFS Schedule (Train)")
+
+
+def check_train_gtfs(path: Path) -> None:
+    """Refuse a train GTFS that would ship no trains (a page in place of the zip, no stop times)."""
+    with zipfile.ZipFile(path) as z:
+        names = set(z.namelist())
+        if not {"stops.txt", "trips.txt", "stop_times.txt"} <= names:
+            raise RuntimeError(f"DataMall's train GTFS lacks files: {sorted(names)}")
+        with z.open("stop_times.txt") as f:
+            n = sum(1 for _ in f) - 1
+    if n < MIN_TRAIN_STOP_TIMES:
+        raise RuntimeError(f"DataMall's train GTFS has only {n} stop times")
+
+
+def train_feed(key: str | None = None) -> Source | None:
+    """DataMall's own train GTFS, read once a month into the cache, or None without a working key
+    (the MRT and LRT then come from OpenStreetMap, estimated)."""
+    key = datamall_key() if key is None else key
+    src = train_source()
+    dest = cache_dir() / src.key
+    if dest.exists() and dest.stat().st_size > 0:
+        return src
+    if not key:
+        return None
+    try:
+        link = datamall_link("GTFSScheduleTrain", key)
+    except DataMallRefused as e:
+        log.warning("%s; MRT and LRT from OpenStreetMap, estimated", e)
+        return None
+    fetch(Source(key=src.key, url=link, licence=src.licence, attribution=src.attribution))
+    try:
+        check_train_gtfs(dest)
+    except Exception:
+        dest.rename(dest.with_name(dest.name + ".refused"))  # kept to look at, never read as the feed
+        raise
+    return src
 
 
 def bus_sources() -> tuple[list[dict], list[dict] | None, str]:
@@ -417,9 +489,10 @@ def check_buses(trips: list, freqs: list, counts: dict, services_read: bool, sou
             raise RuntimeError(f"only {share:.0%} of bus trips have DataMall's headways ({counts})")
 
 
-def build_network(pbf: Path, dest: Path | None = None) -> Path:
-    """Make (once) and return the feed: buses from DataMall's rows, MRT and LRT from ``pbf``."""
-    dest = dest or cache_dir() / NETWORK.key
+def build_network(pbf: Path, dest: Path | None = None, *, rail: bool = True) -> Path:
+    """Make (once) and return the feed: buses from DataMall's rows, MRT and LRT from ``pbf``
+    (``rail=False``: buses only, when the trains come from DataMall's own GTFS)."""
+    dest = dest or cache_dir() / (NETWORK if rail else NETWORK_BUSES).key
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     old = read_2021(fetch(RUSHOWL))
@@ -429,11 +502,13 @@ def build_network(pbf: Path, dest: Path | None = None) -> Path:
     routes, trips, freqs, counts = bus_trips(stops, names, routes_rows, services, old)
     log.info("buses from %s: %d services, %d trips; headways: %s", source, len(routes), len(trips), counts)
     check_buses(trips, freqs, counts, services is not None, source)
+    bus_stops = {code: (v[0], v[1], v[2]) for code, v in stops.items()}
+    if not rail:
+        return write_feed(dest, bus_stops, routes, trips, freqs, {})
     rails = osm_rail(pbf)
     r_routes, r_trips, r_freqs, rail_stops = rail_trips(rails, old)
     if len(r_routes) < 12:
         raise RuntimeError(f"only {len(r_routes)} MRT/LRT routes in OpenStreetMap's relations")
     if not r_freqs or any(not times for _t, times in r_trips):
         raise RuntimeError("MRT/LRT routes with no timetabled trip")
-    bus_stops = {code: (v[0], v[1], v[2]) for code, v in stops.items()}
     return write_feed(dest, bus_stops, routes + r_routes, trips + r_trips, freqs + r_freqs, rail_stops)

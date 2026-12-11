@@ -513,3 +513,60 @@ def test_onemap_harvest_rows_keep_only_the_code_asked_for_once(tmp_path):
 def test_without_the_harvest_the_build_says_how_to_make_it(cache):
     with pytest.raises(ManualDownloadRequired, match="sg_onemap harvest"):
         sg.register_records()
+
+
+# ---- DataMall's own train GTFS ------------------------------------------------------------------------
+class LinkSession:
+    def __init__(self, status, body=None):
+        self.status, self.body = status, body or {}
+
+    def get(self, url, params, timeout, headers):
+        assert url.endswith("/GTFSScheduleTrain") and headers["AccountKey"] == "k"
+        return type("R", (), {"status_code": self.status, "json": lambda _s: self.body})()
+
+
+def test_datamall_train_link_and_refusal():
+    link = "https://dmprod-datasets.s3.example/train-gtfs-schedule/gtfs_schedule.zip?X-Amz=1"
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": [{"Link": link}]})) == link
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": {"Link": link}})) == link
+    with pytest.raises(sg_transit.DataMallRefused):
+        sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(401))
+    with pytest.raises(RuntimeError, match="no Link"):
+        sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": []}))
+
+
+def train_zip(n: int) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("stops.txt", "stop_id\n")
+        z.writestr("trips.txt", "trip_id\n")
+        z.writestr("stop_times.txt", "trip_id,stop_id\n" + "t,s\n" * n)
+    return buf.getvalue()
+
+
+def test_train_gtfs_is_checked_and_read_from_the_cache(cache, monkeypatch, tmp_path):
+    monkeypatch.setattr(sg_transit.time, "strftime", lambda fmt: "202612")
+    assert sg_transit.train_feed(key="") is None  # no key: OSM's rail
+    refused = lambda *a, **k: (_ for _ in ()).throw(sg_transit.DataMallRefused("401"))  # noqa: E731
+    monkeypatch.setattr(sg_transit, "datamall_link", refused)
+    assert sg_transit.train_feed(key="k") is None  # the SDK key: OSM's rail
+    bad = tmp_path / "bad.zip"
+    bad.write_bytes(train_zip(3))
+    with pytest.raises(RuntimeError, match="only 3 stop times"):
+        sg_transit.check_train_gtfs(bad)
+    put(cache, "transit/sg/datamall-GTFSScheduleTrain-202612.zip", train_zip(sg_transit.MIN_TRAIN_STOP_TIMES))
+    src = sg_transit.train_feed(key="")  # cached this month: no call
+    assert src.key == "transit/sg/datamall-GTFSScheduleTrain-202612.zip"
+    sg_transit.check_train_gtfs(cache / src.key)
+
+
+def test_feeds_take_datamall_trains_when_there_are_some(monkeypatch):
+    made = []
+    monkeypatch.setattr(sg.COUNTRY, "osm_pbf", lambda: Path("x.pbf"))
+    monkeypatch.setattr(sg_transit, "build_network", lambda pbf, rail=True: made.append(rail))
+    monkeypatch.setattr(sg_transit, "train_feed", lambda: None)
+    assert [f.id for f in sg.feeds()] == ["sg-network"] and made == [True]
+    monkeypatch.setattr(sg_transit, "train_feed", lambda: sg_transit.train_source("202612"))
+    fs = sg.feeds()
+    assert [f.id for f in fs] == ["sg-network", "sg-train"] and made == [True, False]
+    assert fs[0].source.key == sg_transit.NETWORK_BUSES.key

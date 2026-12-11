@@ -237,7 +237,12 @@ def named_rows(rows: tuple[dict, ...] | None = None) -> Iterator[list]:
 
 
 def feeds() -> list[Feed]:
-    """The one feed made here (``sg_transit``), from the region's own extract for the MRT and LRT."""
+    """The feed made here (``sg_transit``): buses from DataMall's rows; the MRT and LRT from
+    DataMall's own train GTFS when the AccountKey works, else from the region's OSM extract."""
+    train = sg_transit.train_feed()
+    if train is not None:
+        sg_transit.build_network(COUNTRY.osm_pbf(), rail=False)
+        return [Feed("sg-network", sg_transit.NETWORK_BUSES), Feed("sg-train", train)]
     sg_transit.build_network(COUNTRY.osm_pbf())
     return [Feed("sg-network", sg_transit.NETWORK)]
 

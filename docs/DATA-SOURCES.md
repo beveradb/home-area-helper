@@ -4457,23 +4457,40 @@ Nth, Sth, Kg, Tg, Hts, Pk, C'wealth, Ind; Ave, St, Rd, Dr, Cres were already); M
 street that come first (Jalan, Lorong, Lengkok, Persiaran, Taman) are never the word a street is
 filed under (`LANGUAGE_GENERIC["sg"]`). OSM's `name` is English (no `english_names`).
 
-**Timetables: homearea.info's own estimate** (`hah/regions/sg_transit.py`): no official GTFS.
-**LTA DataMall's AccountKey could not be had** (its sign-up form, `request-for-api.html`, has a
-picture captcha: a human step). So: **buses** from **busrouter.sg** (`data.busrouter.sg/v1/
-{stops,services,firstlast}.min.json`, MIT, rebuilt from LTA's data; 5,210 stops, 605 services
-with their stops in order, first and last bus at each stop), **headways** from the 2021 RushOwl
-feed (`mdb-1076`, no licence stated: peak and off-peak bands per service and direction; 148 of
-765 service directions are new since 2021 and run every 12 minutes), **times between stops
-estimated** at 0.29 s a metre as the crow flies (the 2021 feed's own rate; at least 30 s);
+**Timetables: a feed made here** (`hah/regions/sg_transit.py`): no official GTFS.
+**Buses since 2026-12-11: LTA DataMall's BusRoutes** (every service and direction, its stops in
+order, the road distance to each and the weekday first and last bus; 26,972 rows, 605 services,
+802 directions). **DataMall itself is not yet read:** the key Andrew registered on 2026-12-11
+(`SINGAPORE_DATAMALL_KEY`) is an **Extended OBU Library SDK** key (LTA's email: "Your SDK Account
+Key"), which DataMall's API answers with 401. The API's own AccountKey comes from a different form,
+`datamall.lta.gov.sg/content/datamall/en/request-for-api.html` (picture captcha). Until then the
+same rows come from **busrouter.sg's raw copy** (`github.com/cheeaun/sgbusdata`,
+`data/v1/raw/bus-routes.datamall.json`, MIT, refreshed 2026-12-01 by its scheduled job; cached as
+`transit/sg/sgbusdata-raw-bus-routes-datamall.json`). With a working key the code reads DataMall's
+BusRoutes and **BusServices** itself (500 rows a call, a second apart, cached raw once a month as
+`transit/sg/datamall-<dataset>-<YYYYMM>.json`) and takes **headways from BusServices** (AM peak
+06:30-08:30, AM off-peak to 17:00 and before 06:30, PM peak to 19:00, PM off-peak after; the
+middle of each range of minutes; the build refuses the feed if under 90% of bus trips get them).
+**Headways today:** the 2021 RushOwl feed (`mdb-1076`, no licence stated) for 638 of 780 service
+directions, every 12 minutes for the other 142 (new since 2021). **Times between stops** from
+DataMall's road distances at **16 km/h**, stops included, at least 30 s (DataMall's first and last
+buses imply a median 18 km/h end to end, 17.6 for the last bus, in empty early-morning and
+late-evening roads; daytime is slower. The per-stop first-bus times are whole minutes and go
+backwards on 40% of routes, so they are not used as run times). Licence: DataMall's data is under
+the Singapore Open Data Licence (DataMall's API terms). Stops' names and places: busrouter.sg
+(`stops.min.json`, 5,210 stops). Before 2026-12-11 the buses were busrouter.sg's stop lists timed
+at 0.29 s a metre as the crow flies.
 **MRT and LRT** from OpenStreetMap's route relations (stations in order; Thomson-East Coast to
 Bayshore, Punggol Coast and Circle Line stage 6 as OSM has them; the Jurong Region Line, tagged
 `construction`, and stations tagged under construction left out; the airport's Skytrain left
 out), run times **estimated** (50 s a stop plus 0.052 s a metre: East-West end to end about 70
 minutes, North East 31, Thomson-East Coast 52), headways from the 2021 feed per line (Sentosa
-Express every 5 minutes, estimated). One weekday service, 2026-01-01 to 2027-12-31: no pinned
-date. **280,775 connections** on 2027-01-12 (bus 266,312, MRT and LRT 14,463). From Raffles
-Place, transit 30 reaches 110.7 km² against 12.3 walking (`hah plausible`). Cached as
-`transit/sg/sg-network-v1.zip`: bump the version when the module changes.
+Express every 5 minutes, estimated). **DataMall has nothing to time trains by** (checked
+2026-12-11: train service alerts, station crowd density and forecasts, station lists, no
+timetables or frequencies), so rail stays estimated. One weekday service, 2026-01-01 to
+2027-12-31: no pinned date. **286,035 connections** on 2027-01-12 (bus 271,572, MRT and LRT
+14,463; 280,775 before). SG_PLAUSIBLE_PLACEHOLDER Cached as `transit/sg/sg-network-v2.zip`: bump the
+version when the module changes.
 
 **Roads:** Geofabrik's `asia/malaysia-singapore-brunei` extract, clipped; profile `sg`: 50
 wherever unsigned, expressways 90, trunk 70, residential 40; `maxspeed` is numeric. Untuned.
