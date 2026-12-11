@@ -1,12 +1,14 @@
-"""Sweden's neighbourhood measure: Statistics Sweden's socio-economic index, worked out per DeSO
-(2026-12-08).
+"""Sweden's neighbourhood measure: homearea.info's own score per DeSO, made from Statistics
+Sweden's figures with the formula of SCB's socio-economic index (2026-12-08). It is our score:
+never call it SCB's index in what the app shows (SCB publishes its index for RegSO areas only).
 
 **The official index.** SCB publishes a "Socioekonomiskt index" (table TAB6586, the measure
 behind the Segregationsbarometern) for the 3,363 RegSO areas. It is the plain mean of three
 percentages, and a higher figure means worse conditions:
 
 - V1: people in households with a low economic standard (under 60% of the national median);
-- V2: people aged 25 to 65 with pre-secondary education only (nine years of school or fewer);
+- V2: people with pre-secondary education only (nine years of school or fewer); SCB's description
+  of the index says aged 20 to 64, its DeSO table (TAB6534) has 25 to 65, which is what is read;
 - V3: people with social assistance for ten months or more, and/or unemployed for over six.
 
 **What is built here** (decision by the lead session, 2026-12-08, for the owner to check): the
@@ -111,25 +113,25 @@ PRE_SECONDARY = "21"
 NOT_READ = ("TAB6571", "TAB6572", "TAB6569", "TAB6574", "TAB6570", "TAB6568", "TAB5723", "TAB5741", "TAB5751")
 
 INDICATORS = [
-    Indicator("overall", "Socio-economic conditions", "Socioekonomiskt index (SCB's formula, per DeSO)", featured=True,
-              chip="Conditions", scale=("Greatest challenges", "Best conditions"),
-              help="Statistics Sweden's socio-economic index: the average of three shares, of people on a low income, "
-                   "of adults who have only compulsory schooling, and of adults out of work. Statistics Sweden "
-                   "publishes it for larger areas; homearea.info works it out for each neighbourhood from the "
-                   "same statistics."),
+    Indicator("overall", "Socio-economic conditions", "homearea.info's score on SCB's socio-economic index formula, per DeSO",
+              featured=True, chip="Conditions", scale=("Greatest challenges", "Best conditions"),
+              help="homearea.info's own score, worked out for each neighbourhood from Statistics Sweden's figures with "
+                   "the formula of its socio-economic index: the average of three shares, of people on a low income, of "
+                   "adults who have only compulsory schooling, and of adults out of work (a stand-in for Statistics "
+                   "Sweden's long-term measure). Statistics Sweden publishes its own index only for larger areas."),
     Indicator("income", "Income", "Låg ekonomisk standard", featured=True,
               help="The share of people who live in a household with less than 60% of Sweden's middle income, "
                    "allowing for the household's size. From Statistics Sweden."),
     Indicator("education", "Education", "Förgymnasial utbildning", featured=True,
               help="The share of people aged 25 to 65 who have only compulsory schooling (nine years or fewer). "
-                   "From Statistics Sweden."),
+                   "From Statistics Sweden, which publishes this age band for neighbourhoods (its index describes 20 to 64)."),
     Indicator("employment", "Employment", "Arbetslösa 20–65 år",
               help="The share of people aged 20 to 65 who are unemployed. From Statistics Sweden."),
 ]
 
-DECILE_NOTE = ("Ranked among Sweden's neighbourhoods (DeSO areas of about 1,700 people) on Statistics Sweden's "
-               "socio-economic index, which homearea.info works out for each of them: 1 is the tenth with the greatest "
-               "challenges, 10 the tenth with the best conditions.")
+DECILE_NOTE = ("Ranked among Sweden's neighbourhoods (DeSO areas of about 1,700 people) on homearea.info's own score, "
+               "made from Statistics Sweden's figures with the formula of its socio-economic index: 1 is the tenth with "
+               "the greatest challenges, 10 the tenth with the best conditions.")
 COVERAGE_NOTE = ("The measure covers the whole of Sweden and stops at its border: places in Norway, Finland and Denmark "
                  "have no figure.")
 

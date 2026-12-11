@@ -12,9 +12,10 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Finland".
   so the ring is ``scripts/make_country_area.py``'s for Finland and Åland together (FIN and ALD
   joined, ``--home 19,59.5,32,70.2``): Finland's rectangle holds a lot of Sweden, Russia and
   Estonia.
-- Roads, places, walkability: Geofabrik's Finland extract. No drive profile for Finland yet
-  (lead): Norway's stands in. Finland's general limits are 50 in built-up areas and 80 outside
-  them; motorways are signed, 120 in summer and 100 in winter.
+- Roads, places, walkability: Geofabrik's Finland extract. Drive profile ``fi``
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 100 (the winter limit;
+  120 in summer), trunk roads 90, primary to tertiary 80 to 60, minor roads 50, residential
+  streets 40 (Finland's general limits: 50 in built-up areas, 80 outside them).
 - Places are written with their municipality ("Kallio, Helsinki"): OpenStreetMap level 8, with
   the region (maakunta, level 4) above it. Level 2 is read as well because ``home`` has to name
   an area at one of the levels read: the country is "Suomi / Finland" there (checked on relation
@@ -84,7 +85,7 @@ ATTRIBUTION = [
              "Finland doesn't endorse this site.", "url": zones_fi.PAAVO_URL},
     {"text": "Postcode areas and postcode points: Statistics Finland, postal code area boundaries 2026 (CC BY 4.0)",
      "url": zones_fi.PAAVO_URL},
-    {"text": "Timetables: Fintraffic, national GTFS database (CC BY 4.0)", "url": "https://www.fintraffic.fi"},
+    {"text": "Timetables: Fintraffic, national GTFS database (CC BY 4.0)", "url": "https://www.fintraffic.fi", "feeds": ["fintraffic"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
@@ -95,8 +96,7 @@ COUNTRY = Country(
     area=AREA,
     default_view={"center": [25.5, 62.5], "zoom": 4.5},
     osm=[OSM_FI],
-    # no Finnish profile yet: Norway's is the closest (50 in town, 80 outside)
-    profile="fi",
+    profile="fi",  # Finland's own defaults (roads/profiles.py)
     # 2: the country (for ``home``); 4: maakunta (region); 8: kunta (municipality)
     admin_levels=(2, 4, 8),
     show_level=8,

@@ -11,9 +11,10 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "France". 
   --home=-5.5,41,10,51.5``). Corsica is beyond the script's island margin, so the ring is the hull
   round the mainland and the island: it takes in the sea between them, and the edges of Spain,
   Italy, Switzerland, Germany and Belgium, where the French extract has no data.
-- Roads, places, walkability: Geofabrik's France extract (metropolitan France with Corsica). No
-  drive profile for France yet: the Dutch one stands in (50 in town and 80 outside match;
-  French dual carriageways are 110 and motorways 130, against the Dutch 100).
+- Roads, places, walkability: Geofabrik's France extract (metropolitan France with Corsica). Drive
+  profile ``fr`` (``roads/profiles.py``; untuned): where no limit is tagged, motorways 130, trunk
+  roads (mostly dual carriageways) 110, primary 80, secondary 75, tertiary 65, minor roads 50,
+  residential streets 30.
 - Addresses (lead): the Base Adresse Nationale (DINUM, IGN and ANCT, from the communes' own
   address files; Licence Ouverte 2.0), read as published: one gzipped, semicolon-separated file,
   WGS84 degrees. ``rep`` ("bis", "ter") is the number's suffix. Colmar (68066) and
@@ -409,8 +410,7 @@ COUNTRY = Country(
     area=AREA,
     default_view={"center": [2.5, 46.6], "zoom": 5.3},
     osm=[OSM_FR],
-    # no French profile yet: the Dutch one is the closest (50 urban, 80 rural; France's 110 and 130 are above its 100)
-    profile="fr",
+    profile="fr",  # France's own defaults (roads/profiles.py)
     # 4: région; 6: département (written after a place: "Saint-Denis, Seine-Saint-Denis"); 8: commune.
     # In OSM the country is "France" at level 2 (relation 2202162, with the overseas territories) and
     # "France métropolitaine" at level 3 (relation 1403916). (lead) levels 4, 6, 8 and home "France":

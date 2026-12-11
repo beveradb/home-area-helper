@@ -254,7 +254,7 @@ ATTRIBUTION = [
      "url": "https://www.onemap.gov.sg"},
     GEONAMES_ATTRIBUTION,
     {"text": "Timetables: estimated by homearea.info from busrouter.sg (LTA DataMall data), OpenStreetMap and RushOwl's 2021 feed",
-     "url": "https://busrouter.sg"},
+     "url": "https://busrouter.sg", "feeds": ["sg-network"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

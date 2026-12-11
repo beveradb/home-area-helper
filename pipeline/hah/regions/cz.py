@@ -12,9 +12,11 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Czechia".
 - Area (lead): the country plus 25 km, as a ring (``scripts/make_country_area.py CZE --home
   12,48.4,19,51.2``): two thirds of its rectangle's 180,600 km² is Germany, Poland, Austria and
   Slovakia otherwise.
-- Roads, places, walkability: Geofabrik's Czech Republic extract. There is no Czech drive profile
-  yet: the Dutch one stands in (lead). Czechia's general limits: 50 in town, 90 outside, 130 on
-  motorways (110 on a motorway or expressway inside a town; 20 in a living street).
+- Roads, places, walkability: Geofabrik's Czech Republic extract. Drive profile ``cz``
+  (``roads/profiles.py``; untuned): where no limit is tagged, motorways 130, trunk roads 100,
+  primary to tertiary 80 to 60, minor roads 50, residential streets 40. Czechia's general limits:
+  50 in town, 90 outside, 130 on motorways (110 on a motorway or expressway inside a town; 20 in
+  a living street).
 - Admin areas: the country (2, so that places over the border rank after those at home),
   regions (kraje, 4), districts (okresy, 5) and municipalities (obce, 8); the district is shown,
   as Czechs write it ("Telč, okres Jihlava"): town names repeat a lot, and the district is the
@@ -167,7 +169,7 @@ ATTRIBUTION = [
     {"text": "Timetables: the national timetable register (CIS JŘ) as converted by the Oběhy project, Pražská "
              "integrovaná doprava (CC BY), IDS JMK (CC BY), IDZK, and the operators in the Mobility Database",
      "url": "https://obehy.cz"},
-    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech"},
+    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech", "feeds": ["flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

@@ -1212,7 +1212,9 @@ measure stops at the border.
   job. Nothing is held out for a search answer key.
 - **Postcodes:** 3,018 five-digit codes, written before the post town ("00100 Helsinki"), each
   at a point inside its Paavo postcode area. PO-box and company codes are not among them.
-- **Timetables:** Fintraffic's national GTFS dump (CC BY 4.0), alone, service date 2026-12-15.
+- **Timetables:** Fintraffic's national GTFS dump (CC BY 4.0), alone. The published build
+  (2026-12-11) is read for Tuesday 2027-01-12: 245,660 connections, 49,452 stops (the first build
+  was for 2026-12-15).
   Modes: bus, "Train, metro & tram", any public transport; no coach mode (the feed files
   express coaches as buses).
 - **Homes:** to rent and for sale on our own map from Oikotie through the listings service
@@ -1260,9 +1262,10 @@ and Finland. Gotland and Öland are inside; so is the Danish shore of the Øresu
 without a neighbourhood figure. Kilometres. The neighbourhood measure stops at the border.
 
 - **Zones:** all 6,160 DeSO 2025 areas (about 1,700 people each; SCB, CC0). Four indicators from
-  SCB's DeSO tables for 2024 (CC0): `overall` "Socio-economic conditions" (Statistics Sweden's
-  socio-economic index, which it publishes for 3,363 larger areas, worked out here per DeSO by
-  the same formula), `income` (low economic standard), `education` (pre-secondary only), all
+  SCB's DeSO tables for 2024 (CC0): `overall` "Socio-economic conditions" (homearea.info's own
+  score per DeSO on the formula of Statistics Sweden's socio-economic index, which SCB publishes
+  for 3,363 larger areas only; education is read for ages 25 to 65, the band SCB publishes per
+  DeSO, where its index describes 20 to 64), `income` (low economic standard), `education` (pre-secondary only), all
   three featured, and `employment` (the unemployed among people aged 20 to 65, standing in for
   SCB's third ingredient). Ranked among Sweden's DeSO, 10 the best conditions. Added up to
   SCB's areas the index correlates 0.997 with the published one. Income tenths are uneven (332
@@ -1394,7 +1397,8 @@ extract ends just past it. The basemap and the timetable reach into the margin (
   the middle of its addresses in the register and filed as "1468" and as "L1468", so "L-1468"
   is found.
 - **Timetables:** the national feed (Administration des transports publics; CC BY as catalogued
-  on data.public.lu), service date 2026-12-15. Modes: bus, "Train & tram", any public
+  on data.public.lu). The published build (2026-12-09) is read for Tuesday 2027-01-12: 48,053
+  connections, 2,696 stops (the first build, for 2026-12-15, had 52,304). Modes: bus, "Train & tram", any public
   transport; no coach mode (FlixBus publishes no Luxembourg feed).
 - **Homes:** athome.lu links that carry the drawn area, to rent and to buy
   (`portals=["athome"]`), kept to about 85 points. None on our own map yet (`DATA-SOURCES.md`,
@@ -1649,8 +1653,10 @@ m8gd.4xlarge: 3 h; geocode rebuilt in run `20261209-000905-027f`).
 - **Place names:** 1,088,217, many of them hamlets and lieux-dits; a place-name shard keeps its
   best-ranked entries under 4.5 MB (`NAMES_SHARD_BYTES`).
 - **Timetables:** 259 feeds from transport.data.gouv.fr (SNCF, Île-de-France Mobilités, seven
-  regional aggregates, the other networks, FlixBus, BlaBlaCar Bus): 270,097 stops, 1,684,735
-  connections and 112,564 trips, 07:00 to 09:00 on Tuesday 2026-12-15. Six feeds unreadable
+  regional aggregates, the other networks, FlixBus, BlaBlaCar Bus). The published build
+  (2026-12-09, run `20261209-064459-632b`) was read for Tuesday 2026-12-08: 269,410 stops,
+  1,661,695 connections and 111,043 trips, 07:00 to 09:00 (the overnight build for 2026-12-15 had
+  270,097 stops, 1,684,735 connections and 112,564 trips). Six feeds unreadable
   (Sophia Antipolis and Le Puy-en-Velay's hosts time out; Angers' river ferries have no
   `agency_timezone`). Modes: bus, coach, train ("Train, metro & tram"), any public transport.
 - **Homes:** on the map through the listings service (Bien'ici, rent and buy), and Bien'ici

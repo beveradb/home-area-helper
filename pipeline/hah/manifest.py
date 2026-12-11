@@ -26,24 +26,64 @@ MODES = {
 
 MAX_FEED_CREDITS = 8
 
+#: Where a region's feeds come from, by the host of the file's address: a catalogue's mirror or a
+#: hub that republishes other people's timetables. The folded "N more" credit line says where those
+#: feeds really came from (until 2026-12-11 it said "via the Mobility Database" for every region,
+#: France's transport.data.gouv.fr and Poland's mkuran.pl included). A host not listed here is the
+#: publisher's own (or its supplier's: Remix, Trillium): "from their own sites".
+FEED_HUBS: dict[str, tuple[str, str]] = {
+    "mobilitydatabase.org": ("via the Mobility Database", "https://mobilitydatabase.org"),
+    "transport.data.gouv.fr": ("from transport.data.gouv.fr", "https://transport.data.gouv.fr"),
+    "data.gouv.fr": ("from transport.data.gouv.fr", "https://transport.data.gouv.fr"),
+    "hdtp.codeandomexico.org": ("via Codeando México's transport data hub", "https://hdtp.codeandomexico.org"),
+    "dtpr.gob.cl": ("from the División de Transporte Público Regional", "https://dtpr.gob.cl"),
+    "mkuran.pl": ("via mkuran.pl", "https://mkuran.pl/gtfs/"),
+    "data.odt.org.pl": ("via ODT", "https://data.odt.org.pl"),
+    "zbiorkom.live": ("via zbiorkom.live", "https://zbiorkom.live"),
+    "kasznia.net": ("via kasznia.net", "https://kasznia.net"),
+    "busone.app": ("via BusOne", "https://busone.app"),
+}
+OWN_SITES = "from their own sites"
 
-def _feed_credits(feeds: list[dict]) -> list[dict]:
+
+def feed_hub(url: str) -> tuple[str, str | None]:
+    """Where a feed's file came from: ``(words, link)`` of the hub its address is on, else its
+    publisher's own site (no link: there is one per publisher)."""
+    from urllib.parse import urlparse
+
+    host = (urlparse(url).hostname or "").lower()
+    for hub, words in FEED_HUBS.items():
+        if host == hub or host.endswith("." + hub):
+            return words
+    return OWN_SITES, None
+
+
+def _feed_credits(feeds: list[dict], credited: frozenset[str] | set[str] = frozenset()) -> list[dict]:
     """Credit lines for a region's timetables: one per publisher, the largest first. A US state's
     hundred-odd agencies would swamp the panel, so past ``MAX_FEED_CREDITS`` the rest are one line
-    (every feed is still listed in transit-meta.json); feeds under a licence that asks for credit
-    (ODbL: Flix) are always named."""
+    that says where they came from (``FEED_HUBS``; every feed is still listed in
+    transit-meta.json); feeds under a licence that asks for credit (ODbL: Flix) are always named.
+    ``credited``: ids of feeds the region's own attribution already credits (a line with
+    ``"feeds"``, ``build_manifest``): no second line for them."""
     seen: dict[str, dict] = {}
     for f in sorted(feeds, key=lambda f: -f.get("connections", 0)):
-        if f.get("connections", 0) > 0:
+        if f.get("connections", 0) > 0 and f.get("id") not in credited:
             seen.setdefault(f["name"], f)
     named = list(seen.values())
     if len(named) <= MAX_FEED_CREDITS:
         return [{"text": _feed_text(f), "url": f["url"]} for f in named]
     top = named[:MAX_FEED_CREDITS] + [f for f in named[MAX_FEED_CREDITS:] if "ODbL" in f.get("licence", "") or f.get("credit")]
-    rest = len(named) - len(top)
-    return [*({"text": _feed_text(f), "url": f["url"]} for f in top),
-            {"text": f"Timetables: {rest} more transit agencies' published GTFS, via the Mobility Database",
-             "url": "https://mobilitydatabase.org"}]
+    folded = [f for f in named if f not in top]
+    by_hub: dict[tuple[str, str | None], int] = {}
+    for f in folded:
+        hub = feed_hub(f["url"])
+        by_hub[hub] = by_hub.get(hub, 0) + 1
+    hubs = sorted(by_hub.items(), key=lambda kv: (kv[0][1] is None, -kv[1]))  # hubs first, the biggest first
+    # "…, via the Mobility Database" from one place; "…: 9 via mkuran.pl, 7 from their own sites" from several
+    where = f", {hubs[0][0][0]}" if len(hubs) == 1 else ": " + ", ".join(f"{n} {words}" for (words, _), n in hubs)
+    text = f"Timetables: {len(folded)} more transit agencies' published GTFS{where}"
+    link = next((url for (_, url), _ in hubs if url), None)
+    return [*({"text": _feed_text(f), "url": f["url"]} for f in top), {"text": text, **({"url": link} if link else {})}]
 
 
 def _feed_text(f: dict) -> str:
@@ -102,7 +142,10 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         for m in ("bus", "coach", "train", "transit"):
             if m not in transit["modes"]:
                 modes[m] = {"label": modes[m]["label"], "enabled": False, "note": "No timetables for this here"}
-        attribution = [*attribution, *_feed_credits(transit["feeds"])]
+        credited = {fid for a in attribution for fid in a.get("feeds", ())}
+        attribution = [*attribution, *_feed_credits(transit["feeds"], credited)]
+    # a region's own credit line may say which feeds it credits (``"feeds"``): build-only, not published
+    attribution = [{k: v for k, v in a.items() if k != "feeds"} for a in attribution]
     manifest = {
         "id": region["id"],
         "name": region["name"],

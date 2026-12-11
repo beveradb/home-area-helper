@@ -14,8 +14,10 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Portugal"
   from INE's 2021 census and 2024 tax-return income (``zones/pt.py``; CC BY 4.0). No published
   index is current: EDI-PT is from the 2011 census.
 - Roads, places, walkability: Geofabrik's Portugal extract (it has Madeira and the Azores; the ring
-  cuts them off). Portugal's general limits: 50 in town, 90 outside, 100 on roads for motor
-  vehicles only, 120 on motorways (``roads/profiles.py``).
+  cuts them off). Drive profile ``pt`` (``roads/profiles.py``; untuned): where no
+  limit is tagged, motorways 120, trunk roads 100, primary to tertiary 80 to 60, minor roads 50,
+  residential streets 40 (Portugal's general limits: 50 in town, 90 outside, 100 on roads for
+  motor vehicles only, 120 on motorways).
 - Places are written with their municipality (concelho: "Carcavelos, Cascais"): OpenStreetMap
   level 7, with the district (6) above and the parish (8) below.
 - Addresses: INE's address dataset (its building register's addresses, INSPIRE, CC BY 4.0), from
@@ -191,7 +193,7 @@ ATTRIBUTION = [
      "url": INE_ADDRESSES_URL},
     {"text": "Timetables: CP, Metro de Lisboa, Metro do Porto, STCP, Carris Metropolitana, Fertagus, and the operators in the "
              "Mobility Database", "url": "https://mobilitydatabase.org"},
-    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech"},
+    {"text": "Coach timetables: FlixBus (Flix)", "url": "https://gtfs.gis.flix.tech", "feeds": ["flix-eu"]},
     WALKABILITY_ATTRIBUTION,
 ]
 

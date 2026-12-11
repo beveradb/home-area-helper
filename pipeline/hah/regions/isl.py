@@ -13,8 +13,9 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Iceland".
   ``zones/isl.py``).
 - Box (lead): the island and its near islands, Vestmannaeyjar in the south and Grímsey on the
   Arctic Circle. The register's addresses span 24.53° to 13.51° W and 63.32° to 66.56° N.
-- Roads, places, walkability: Geofabrik's Iceland extract (65 MB). There is no Icelandic drive
-  profile yet: Norway's stands in (lead). Iceland's general limits (Umferðarlög 77/2019,
+- Roads, places, walkability: Geofabrik's Iceland extract (65 MB). Drive profile ``is``
+  (``roads/profiles.py``; untuned): where no limit is tagged, trunk roads 90, primary 85,
+  secondary 75, tertiary 65, minor roads 55, residential streets 40. Iceland's general limits (Umferðarlög 77/2019,
   arts. 37-38): 50 km/h in built-up areas, 90 on paved roads outside them, 80 on gravel; there
   are no motorways, in law or in the data. Many residential streets are signed 30.
 - Admin areas: the country (2, "Ísland", so that nothing outside ranks first), the eight regions
@@ -109,7 +110,7 @@ ATTRIBUTION = [
     {"text": "Addresses and postcodes: byggir á upplýsingum frá HMS (Staðfangaskrá); postal towns: byggt á gögnum frá "
              "Byggðastofnun",
      "url": "https://gatt.lmi.is/geonetwork/srv/api/records/%7BA879D973-CA98-49D7-AA50-7BC35047E461%7D"},
-    {"text": "Timetables: Strætó bs.", "url": "https://www.straeto.is/en/open-data"},
+    {"text": "Timetables: Strætó bs.", "url": "https://www.straeto.is/en/open-data", "feeds": ["straeto"]},
     WALKABILITY_ATTRIBUTION,
 ]
 
