@@ -462,6 +462,21 @@ const CASES: Record<string, Case[]> = {
     { q: "88 o king road tseung kwan o", expect: { label: "88 O King Road", kind: "address" }, near: [114.2535, 22.3055], km: 0.6 },
     { q: "The University of Hong Kong", expect: { label: "The University of Hong Kong" }, near: [114.1374, 22.2832], km: 1 },
   ],
+  sg: [
+    { q: "Tampines", expect: (r) => /^Tampines/.test(r.label), near: [103.945, 1.353], km: 3 },
+    { q: "Jurong East", expect: { label: "Jurong East" }, near: [103.742, 1.333], km: 3 },
+    { q: "Changi Village", expect: (r) => /Changi Village/.test(r.label), near: [103.988, 1.389], km: 2 },
+    // six-digit postal codes, one a building, as people write them
+    { q: "018956", expect: { label: "018956", kind: "postcode" }, near: [103.8584, 1.2824], km: 0.5 },
+    { q: "Singapore 238801", expect: { label: "238801", kind: "postcode" }, near: [103.8318, 1.3042], km: 0.5 },
+    { q: "S(529510)", expect: { label: "529510", kind: "postcode" }, near: [103.944, 1.354], km: 1 },
+    // "Blk", the unit and short street words left out or spelled out; the number before the street
+    { q: "Blk 123 Ang Mo Kio Ave 6 #05-67 Singapore 560123", expect: { label: "123 Ang Mo Kio Avenue 6", kind: "address" }, near: [103.8448, 1.3705], km: 0.3 },
+    { q: "Block 338B Yishun Ave 6", expect: { kind: "address" }, near: [103.8451, 1.4337], km: 0.3 },
+    { q: "blk 105 jln bt merah", expect: { label: "105 Jalan Bukit Merah", kind: "address" }, near: [103.8249, 1.2806], km: 0.3 },
+    { q: "10 Bayfront Avenue", expect: { kind: "address" }, near: [103.8584, 1.2824], km: 0.5 },
+    { q: "National University of Singapore", expect: (r) => /National University of Singapore/.test(r.label), near: [103.7764, 1.2966], km: 2 },
+  ],
   dk: [
     { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },
     { q: "Aarhus", expect: { label: "Aarhus" }, near: [10.203, 56.157], km: 5 },

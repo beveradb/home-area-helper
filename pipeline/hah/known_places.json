@@ -618,5 +618,16 @@
   {"index": "find", "name": "Taikoo Shing"},
   {"index": "find", "name": "Mei Foo Sun Chuen"},
   {"index": "addr", "name": "King's Road", "town": "North Point"}
+ ],
+ "sg": [
+  {"index": "names", "name": "Singapore", "kind": "city"},
+  {"index": "names", "name": "Tampines"},
+  {"index": "names", "name": "Woodlands"},
+  {"index": "names", "name": "Bedok"},
+  {"index": "pc", "code": "018956"},
+  {"index": "pc", "code": "238801"},
+  {"index": "pc", "code": "560123"},
+  {"index": "addr", "name": "Ang Mo Kio Avenue 6", "town": "Ang Mo Kio"},
+  {"index": "addr", "name": "Tampines Street 81", "town": "Tampines"}
  ]
 }

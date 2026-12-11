@@ -134,6 +134,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Tallinn": "ee",
   "Europe/Warsaw": "pl",
   "Asia/Hong_Kong": "hk",
+  "Asia/Singapore": "sg",
   // Mexico's clocks (a zone named here wins over "the Americas mean the USA": Tijuana's is Mexico's)
   "America/Mexico_City": "mx",
   "America/Monterrey": "mx",

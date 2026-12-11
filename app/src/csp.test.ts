@@ -52,6 +52,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://ireland.apollo.olxcdn.com/v1/files/",
       // Subito's (Italy: its listing photos under the ads' images path)
       "https://images.sbito.it/api/v1/sbt-ads-images-pro/",
+      // 99.co's (Singapore)
+      "https://pic2.99.co",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

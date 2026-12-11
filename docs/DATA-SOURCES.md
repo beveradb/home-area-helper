@@ -4408,6 +4408,97 @@ other half of the green minibuses, residents' buses, cross-boundary coaches.
   by its own district ids; Squarefoot, Spacious and House730 refused plain requests (research).
   No radius or box link either.
 
+### Singapore (`sg`)
+
+The whole country as one region, clipped to Singapore's subzones widened by about 400 m (the
+middle of the Johor Strait at the Causeway: Johor Bahru stays out; `[103.598, 1.203, 104.095,
+1.478]`; `pipeline/hah/regions/sg.py`), built in the cloud (2026-12-10). Research:
+`docs/research/2026-12-08-countries/sg.md`; the build: `sg-impl.md` beside it. Everything from
+data.gov.sg is under the **Singapore Open Data Licence 1.0** (read: commercial use, redistribution
+and derivatives allowed; name the source, link the licence, imply no endorsement), fetched through
+its poll-download API (`hah/datagov_sg.py`: a signed S3 link per request, HTTP 201 as often as
+200, about three calls in ten seconds without a key).
+
+**The measure: our own "Type of home" score per URA subzone** (no published small-area index:
+the research's search stands). From the General Household Survey 2025's residents by subzone and
+type of dwelling (`d_59f9cd511cc4ba054f4007f9c3bbe405`): each resident's home is a rung (1- and
+2-room HDB 1, 3-room 2, 4-room 3, 5-room and executive 4, condominium and other flats 5, landed 6;
+"Others" left out), a subzone's score is the mean rung, ranked into tenths over the **217
+subzones with 500 or more residents** (236 have any). Validated against GHS 2025 planning-area
+figures: Spearman **0.74** with the share of working households earning S$15,000 a month or more
+(29 areas), 0.46 with the share of graduates. Adding floor area (`d_10013e9a…`) made it worse
+(0.64): left out. Not used: the subzone tables by ethnic group and by age and sex (protected).
+Words: "Type of home", from "Smaller public flats" to "Private and landed homes", with the
+income levels' words; the help text says it is not income and not an official index.
+**Boundaries:** URA Master Plan 2019 subzones, no sea (`d_8594ae9ff96d0c708bc2af633048edfb`, 332
+polygons, WGS84), joined by name (all match).
+
+**Addresses: OneMap's buildings as of 2020** (the community copy
+`github.com/xkjyeah/singapore-postal-codes`, `buildings.json`, 141,726 records gathered 2017-2020;
+the copy says OneMap's Open Data Licence and has none of its own: used under Andrew's
+include-all rule, credited to SLA's OneMap) plus **HDB's blocks built since**
+(`d_16b157c52ed637edd6ba1232e026258d`, 13,509 blocks with postal codes; 498 codes not in the copy;
+297 added, their street from the other blocks with HDB's street code, else GeoNames). Every
+address is block (or house) number and street, its planning area as the town. **The register's
+building and estate names** are named things in search (15,329: a name on three buildings or
+more, or ending "Estate" or "Conservation Area", is an Estate at their middle; otherwise a
+Building with its address). Held out for the answer key: Clementi and Serangoon planning areas
+(15,231 points). OneMap's own API needs a token from an account whose sign-up has a reCAPTCHA:
+not done.
+
+**Postal codes:** six digits, one per building (`PostcodeFormat(r"\d{6}", shard 2)`, "Postal
+code", areas by the first two digits, "Postal sector"): the register's, HDB's blocks, then
+GeoNames (`SG.zip`, CC BY 4.0) for any code neither has: **122,098 codes**. Typed as "560123",
+"Singapore 560123" or "S(560123)" (`tidySingapore` in `app/src/geocode.ts`).
+
+**Language (`language: "sg"`):** English, the number first. "Blk"/"Block" before the number and
+the unit ("#05-67") are dropped; short street words are spelled out (Bt, Jln, Lor, Upp, Ctrl,
+Nth, Sth, Kg, Tg, Hts, Pk, C'wealth, Ind; Ave, St, Rd, Dr, Cres were already); Malay kinds of
+street that come first (Jalan, Lorong, Lengkok, Persiaran, Taman) are never the word a street is
+filed under (`LANGUAGE_GENERIC["sg"]`). OSM's `name` is English (no `english_names`).
+
+**Timetables: homearea.info's own estimate** (`hah/regions/sg_transit.py`): no official GTFS.
+**LTA DataMall's AccountKey could not be had** (its sign-up form, `request-for-api.html`, has a
+picture captcha: a human step). So: **buses** from **busrouter.sg** (`data.busrouter.sg/v1/
+{stops,services,firstlast}.min.json`, MIT, rebuilt from LTA's data; 5,210 stops, 605 services
+with their stops in order, first and last bus at each stop), **headways** from the 2021 RushOwl
+feed (`mdb-1076`, no licence stated: peak and off-peak bands per service and direction; 148 of
+765 service directions are new since 2021 and run every 12 minutes), **times between stops
+estimated** at 0.29 s a metre as the crow flies (the 2021 feed's own rate; at least 30 s);
+**MRT and LRT** from OpenStreetMap's route relations (stations in order; Thomson-East Coast to
+Bayshore, Punggol Coast and Circle Line stage 6 as OSM has them; the Jurong Region Line, tagged
+`construction`, and stations tagged under construction left out; the airport's Skytrain left
+out), run times **estimated** (50 s a stop plus 0.052 s a metre: East-West end to end about 70
+minutes, North East 31, Thomson-East Coast 52), headways from the 2021 feed per line (Sentosa
+Express every 5 minutes, estimated). One weekday service, 2026-01-01 to 2027-12-31: no pinned
+date. **280,775 connections** on 2027-01-12 (bus 266,312, MRT and LRT 14,463). From Raffles
+Place, transit 30 reaches 110.7 km² against 12.3 walking (`hah plausible`). Cached as
+`transit/sg/sg-network-v1.zip`: bump the version when the module changes.
+
+**Roads:** Geofabrik's `asia/malaysia-singapore-brunei` extract, clipped; profile `sg`: 50
+wherever unsigned, expressways 90, trunk 70, residential 40; `maxspeed` is numeric. Untuned.
+
+**Homes: 99.co on the map, and 99.co links round the area.**
+- *On the map* (`listings/hah_listings/adapters/ninetynine.py`): the search API 99.co's website
+  calls (`GET www.99.co/api/v11/web/search/listings`) with `query_type=user_location`,
+  `query_coords` and `radius_max` (metres): the homes within the radius, nearest first, each
+  with its building's point, price (S$, rents a month), beds, baths, floor area, HDB/condo/landed,
+  year built, listed date, photo (pic2.99.co, in the CSP). Found in its scripts on 2026-12-10: a
+  `map_bounds` box alone, or a point with any other query type, is ignored (all 23,208 rentals
+  come back). The cell's middle and the radius to its farthest corner are sent (at most 4 km);
+  homes are cut to the area; rooms in shared flats are tagged `roomShare`. Up to two pages of
+  50, 4 s apart, **150 lookups a day**, 12 h cache. **Its pages sit behind Cloudflare, its API
+  not:** direct (browser fingerprint) answered from the US and through a Singapore proxy; the
+  transports are direct, ProxyEmpire (SG), Firecrawl. Probed with 6 requests (4 through
+  Firecrawl). **Terms:** not read (the site's pages refuse plain fetches).
+- *Links* (`home_links`, shape `circle`): the same search on 99.co's site
+  (`/singapore/rent|sale?query_coords=…&query_type=user_location&query_limit=radius&radius_max=…`),
+  the radius rounded up to 1-4 km. Checked through Firecrawl: Ang Mo Kio's rent link showed "322
+  properties for rent near my location", the API's count. No portal carries a drawn shape.
+- *Tried:* PropertyGuru (Cloudflare challenge, every route), HDB's Flat Portal API
+  (`api.homes.hdb.gov.sg`, 403 with its own Origin and Referer; behind a queue page), PropNex
+  (answers, but no box or coordinates in its lists): not built.
+
 ### Mexico (`mx`)
 
 The whole country as one region, clipped to a ring of the country plus 15 km (`[-118.55, 14.38,
@@ -4743,7 +4834,7 @@ carriageways where untagged; `EE:urban`, `EE:rural`, `EE:living_street`. Untuned
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile and Poland (2026-12-10); Italy (2026-12-11). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal, Hong Kong, Switzerland, Estonia, Mexico and Austria (2026-12-09/10); Chile and Poland (2026-12-10); Italy and Singapore (2026-12-11). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4950,6 +5041,9 @@ unless Otodom's map call is worked out in a browser.**
 
 #### Singapore (`sg`)
 
+*Shipped (see above); kept as the research record. Timetables were estimated from busrouter.sg,
+OSM and the 2021 feed; 99.co's API answered where its pages refuse.*
+
 No overall grade in the report. **Measure:** no index; income and education are published only
 for planning areas (55). Our own "housing affluence" score per subzone (332; 223 with 500
 residents or more; median 9,260 people) from dwelling type: in a trial it agreed with
@@ -5019,7 +5113,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
-| Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
 | Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
 
 ---
@@ -5472,3 +5565,4 @@ What each region has today:
 | mx | none open to us: Mercado Libre's search API needs an OAuth token (403 keyless) | **Inmuebles24's website search** (`POST /rplis-api/postings`, the cell as a polygon in `coordenates`; newest 60 a lookup; 100 lookups a day, 4 s apart; **only through a Mexican residential IP**: Cloudflare refuses others; 2026-12-09, Andrew's standing yes on blocks), then **Casas y Terrenos' map search** by box (direct; strong in Jalisco and Mexico City, thin in Monterrey). Lamudi, Vivanuncios, Propiedades.com and Mercado Libre answered through the proxy: not built | none: no Mexican portal takes a drawn area in a link (Inmuebles24 ignores `?coordenates=` in a URL) | the fallback if the service fails, with **Mercado Libre** map links by box, to rent and for sale (Monterrey box: 1,349 and 1,435; 2026-12-09) |
 | cl | none open: Mercado Libre's API (Portal Inmobiliario's owner) needs a token (403 keyless) | **Goplaceit's map list** by the cell's box (direct, each home's own point; 150 lookups a day, 4 s apart; 2026-12-10), then **Portal Inmobiliario's map view** of the box through a Chilean residential IP (often walled by Mercado Libre's captcha; 40 a day; Andrew's standing yes on blocks). TocToc (reCAPTCHA), iCasas (no coordinates) not built | none: no Chilean portal takes a drawn area in a link (TocToc's `viewboard` didn't apply) | the fallback if the service fails, with **Portal Inmobiliario** map links by box (flats to rent, flats for sale, houses for sale; Providencia box: 417 flats to rent, 2026-12-10) |
 | ee | none open: City24's MCP endpoint (keyless) searches by place name only, no coordinates | **City24's own search API** (`api.city24.ee/et_EE/search/realties`, `boundingBox[nw]`/`[se]`, newest first, its own points): behind Cloudflare's managed challenge, fetched through **Firecrawl** (one credit a lookup; `adapters/city24.py`, 2026-12-09; 60 lookups a day). kv.ee and kinnisvara24.ee answer pages through an Estonian IP, but kv.ee's map API wants a token its browser check sets and kinnisvara24.ee's search a Turnstile check | none confirmed: kv.ee's `poly=` is a server-side hash; kinnisvara24.ee takes `polygons=`/`hulknurk=` (its robots file lists them) behind Turnstile; City24's site needs a browser | the fallback if City24 is down, with no links |
+| sg | none found: HDB's flat portal API refused (403); URA's and LTA's APIs are past deals or need keys | **99.co's search API** (`api/v11/web/search/listings`, `query_type=user_location`, a point and radius round the cell, nearest first; listings `ninetynine`, 2026-12-10): rent and buy, two pages of 50, 4 s apart, 150 lookups a day; its pages are behind Cloudflare, its API answers direct (ProxyEmpire SG, Firecrawl as fallbacks). PropertyGuru refused every route | none carry a drawn shape | **99.co** links round the area's middle (rent, sale; radius 1-4 km), checked 2026-12-10 |

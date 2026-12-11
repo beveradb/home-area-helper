@@ -2285,3 +2285,50 @@ hundreds of metres away) and village names written differently ("Tsing Fai San T
 OSM's "San Tsuen"). Named searches (`search.data.test.ts`) include estates ("Taikoo Shing", "Mei
 Foo Sun Chuen") and "88 o king road tseung kwan o" (a street word that is also the town's).
 
+
+## Singapore (`sg`)
+
+The whole country, clipped to its subzones widened by about 400 m (`[103.598, 1.203, 104.095,
+1.478]`; `pipeline/hah/regions/sg.py`): the ring follows the middle of the Johor Strait, so Johor
+Bahru is outside; Sudong and Semakau (no residents) too. Kilometres. Built on `hah cloud` (spot,
+small), 2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Singapore (`sg`)".
+
+- **Zones:** 332 URA Master Plan 2019 subzones; 217 scored (500 residents or more). One indicator:
+  `overall`, "Type of home": the residents' mean rung of dwelling type (GHS 2025), ranked into
+  tenths, 10 the largest and most private homes (levels worded as for income). Our own score, not
+  an index; Spearman 0.74 with planning-area household income of S$15,000 or more.
+- **Roads, places, walkability:** Geofabrik `asia/malaysia-singapore-brunei`, clipped; profile `sg`
+  (50 unsigned, expressways 90; untuned). Admin levels 2 (Singapore, home), 6 (planning areas,
+  shown after a place) and 7 (subzones). `language: "sg"`: the number first, "Blk" and units
+  dropped, Bt/Jln/Lor/Upp/Ctrl… spelled out, Malay kinds of street never the filing word.
+- **Addresses:** OneMap's buildings as of 2020 (community copy) plus 297 HDB blocks built since:
+  126,754 points, 15,231 held out (Clementi, Serangoon); 15,329 building and estate names.
+- **Postcodes:** 122,098 six-digit codes (register, HDB, GeoNames), "Postal code".
+- **Timetables:** one feed made here (`sg_transit.py`): busrouter.sg's buses with 2021 headways,
+  OSM's MRT and LRT, run times estimated. The "train" button is "MTR & LRT" ("MRT & LRT").
+- **Basemap:** Protomaps to z13, not cut to an outline.
+- **Homes:** 99.co on the site's map (rent and buy, listings `ninetynine`) and 99.co links round
+  the area (circle, 1-4 km).
+
+### Outputs (`pipeline/out/sg`, built 2026-12-10 on `hah cloud`, run `20261211-030021-3204`)
+
+- Zones 0.1 MB (217 scored subzones); roads 15 MB (walk 286,489 nodes / 745,278 edges, cycle
+  152,912 / 285,913, drive 98,750 / 165,762); geocode 49 MB (1,244 place names; 50,287 named
+  things, 15,329 of them the register's; 5,229 streets; 126,754 register points, 15,231 held out;
+  122,098 postal codes); walkability 0.4 MB; transit 4.6 MB; basemap 6.1 MB (z13).
+- Timetable for Tuesday 2027-01-12 (the feed runs 2026-01-01 to 2027-12-31), 07:00 to 09:00:
+  280,775 connections, 5,613 stops, 12,026 trips: bus 266,312, metro (MRT, LRT, Sentosa Express)
+  14,463. One feed, not at 0. `hah plausible`: from the centre (Downtown), 30 minutes reach 12.3
+  km² on foot, 37.8 by bus, 94.8 by train and 110.7 by any public transport (Woodlands: 9.1,
+  20.5, 39.7, 63.9). 0 blocking, 0 warnings.
+- Step times on the builder: zones under a second, roads 12 s, geocode 39 s, walkability 26 s,
+  transit 2 s (the feed itself is made once, about 5 s, and cached).
+
+### Search (2026-12-10)
+
+`app/corpus/search/sg.jsonl`, 525 cases (300 held-out register addresses written the Singapore
+ways, 60 postal codes as typed, GeoNames' places and URA's planning areas and subzones): 95.4%
+first right (in full with "Blk" and the code 96%, with the town 95%, typed with a unit 94%; postal
+codes 100%; planning areas 93%, subzones 99%); floors a few points under. Most misses are
+held-out numbers OSM lacks (the answer is the street), GeoNames' old names ("Bedok New Town",
+"Kampong Java Teban") and two areas outside the ring (Changi Bay, the Southern Group).

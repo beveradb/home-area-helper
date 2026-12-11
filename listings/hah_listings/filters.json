@@ -240,7 +240,8 @@
     "goplaceit",
     "portalinmobiliario",
     "otodom",
-    "subito"
+    "subito",
+    "ninetynine"
    ],
    "tag": "types",
    "complete": true,
@@ -348,7 +349,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -411,7 +413,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "ninetynine"
    ],
    "field": "sqft",
    "complete": true,
@@ -1423,7 +1426,8 @@
     "propertypal",
     "boligportal",
     "flatfox",
-    "willhaben"
+    "willhaben",
+    "ninetynine"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1717,7 +1721,8 @@
     "city24",
     "willhaben",
     "otodom",
-    "subito"
+    "subito",
+    "ninetynine"
    ],
    "field": "daysOnMarket",
    "complete": true,

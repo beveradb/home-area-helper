@@ -838,5 +838,14 @@
     "town-bare": 0.97,
     "village-bare": 0.86,
     "postcode": 0.97
+  },
+  "sg": {
+    "all": 0.93,
+    "address-full": 0.93,
+    "address": 0.92,
+    "address-typed": 0.91,
+    "postcode": 0.98,
+    "town-bare": 0.9,
+    "suburb-bare": 0.96
   }
 }

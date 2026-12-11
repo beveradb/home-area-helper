@@ -52,6 +52,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
   pl: { path: "/pl", blurb: "All sixteen voivodeships" },
   se: { path: "/se", blurb: "All 21 counties" },
+  sg: { path: "/sg", blurb: "The main island, Sentosa, Pulau Ubin and Pulau Tekong" },
   // Alaska and Hawaii: no outline (neither has a neighbour that is a region)
   "us-ak": { path: "/us/ak", blurb: "United States" },
   "us-hi": { path: "/us/hi", blurb: "United States" },

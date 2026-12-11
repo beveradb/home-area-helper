@@ -227,6 +227,15 @@ class Settings:
     budget_subito: int = 150
     pace_subito_s: float = 4.0
     transports_subito: tuple[str, ...] = ("direct", "proxyempire")
+    # 99.co (Singapore): the search API its website calls, the homes within a radius of the cell's middle,
+    # nearest first (GET), up to ninetynine_max_pages pages; its pages sit behind Cloudflare, its API not.
+    # The same strict limits as every scraped portal
+    budget_ninetynine: int = 150
+    ninetynine_page_size: int = 50
+    ninetynine_max_pages: int = 2
+    ninetynine_max_radius_m: int = 4000
+    pace_ninetynine_s: float = 4.0
+    transports_ninetynine: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -606,6 +615,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["subito"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Singapore (the bounds of the ring its data is clipped to: pipeline/hah/regions/sg.py). 99.co, to rent and
+    # for sale: the homes within a radius of the cell's middle, cut to the ring by each home's building; prices
+    # in Singapore dollars, rents a month; rooms in shared flats tagged (adapters/ninetynine.py).
+    "sg": RegionConfig(
+        id="sg",
+        bbox=(103.598, 1.203, 104.095, 1.478),
+        adapters=["ninetynine"],
+        redfin_market=None,
+        currency="SGD",
     ),
 }
 
