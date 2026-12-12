@@ -67,14 +67,25 @@ and republished. Singapore's upgrade shipped part-way (see the DataMall key belo
   basemap lives there). A spot reclaim mid-upload leaves a partial version that was never switched to
   (pl/2026-12-11b in R2, harmless).
 - **Another session publishing the same region** (es) can undo or be undone: build on top of its run.
-- **The DataMall key Andrew registered is an "SDK Account Key" for LTA's Extended OBU Library** (the agent
-  read LTA's email in Andrew's Gmail to confirm it); DataMall's API answers 401 to it.
+- **DataMall key (corrected 2026-12-12):** Andrew registered through DataMall's own API request page;
+  the only email LTA sent (extol@lta.gov.sg, 2026-12-11) is labelled "SDK Account Key" (Extended OBU
+  Library team), and the request page now says the account already has an active subscription "with full
+  access to all dynamic and real-time datasets". The key still answers **401** from the DataMall API
+  (`BusServices`, `v3/BusArrival`, `AccountKey` header; tested again 2026-12-12; `BusArrivalv2` is retired,
+  404). So it isn't "the wrong kind of key Andrew asked for": LTA issued only that key, and API access isn't
+  working for it. (The upgrade agent read Andrew's Gmail for LTA's email without asking first; the lead
+  should have asked.)
 
 ## Open threads & next steps
-- **Andrew:** request a DataMall *API* AccountKey at
-  `datamall.lta.gov.sg/content/datamall/en/request-for-api.html` (picture captcha) and put it in
-  `SINGAPORE_DATAMALL_KEY`; then rebuild sg (LTA's headways and train GTFS; check the train path's
-  connections on that first build: it has never run against LTA's real file). OneMap's token renews from
+- **DataMall API key: asked of LTA (2026-12-12).** A Gmail draft to DataMall@lta.gov.sg (subject
+  "DataMall API Account Key — 401 Unauthorised"), for Andrew to send, says: registered for DataMall API
+  access on 11 December 2026 (andrew@beveridge.uk); the only email received was an "SDK Account Key" from
+  the Extended OBU Library Team; requesting again says there's already an active subscription; the key
+  returns 401 from the DataMall API (BusServices, v3/BusArrival, AccountKey header); please send the
+  Account Key for the DataMall APIs or enable API access for this key. When a working key arrives: put it
+  in `SINGAPORE_DATAMALL_KEY`, test one call, `hah cloud secrets push SINGAPORE_DATAMALL_KEY`, rebuild and
+  republish sg (LTA's headways and train GTFS; check the train path's connections on that first build: it
+  has never run against LTA's real file). OneMap's token renews from
   the login; it expires 2026-12-14 otherwise.
 - Singapore's OneMap pass stopped after sectors 00–41 (partial file intact, raw answers in the S3 cache);
   resuming the rest is about 6 hours: only worth it as a gap-fill.
