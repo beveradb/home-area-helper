@@ -75,8 +75,13 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
     return _note(src, _fetch(src, refresh=refresh, max_age_days=max_age_days, timeout=timeout))
 
 
+#: Waits before asking again after the network failed (no route, reset, timeout): an unattended
+#: refresh on a GitHub runner met "Network is unreachable" from Geofabrik once (2026-12-13).
+NETWORK_RETRY_WAITS = (30, 120)
+
+
 def _fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = None, timeout: int = 600,
-           _attempt: int = 0) -> Path:
+           _attempt: int = 0, _net: int = 0) -> Path:
     """Return the local path of ``src``, downloading it into the cache if needed.
 
     ``max_age_days``: a cached copy older than that is downloaded again, for sources the publisher
@@ -121,6 +126,16 @@ def _fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = N
                 return _fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt + 1)
             raise requests.HTTPError("the server sent a page, not the zip file, five times")
         tmp_path.replace(dest)  # atomic: a half-written file never looks cached
+    except (requests.ConnectionError, requests.Timeout) as e:
+        if _net < len(NETWORK_RETRY_WAITS):
+            log.warning("%s: %s; trying again in %d s", src.key, type(e).__name__, NETWORK_RETRY_WAITS[_net])
+            time.sleep(NETWORK_RETRY_WAITS[_net])
+            return _fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt, _net=_net + 1)
+        if src.manual:
+            raise ManualDownloadRequired(
+                f"Could not download {src.url} ({e}).\n{src.manual}\nSave it as: {dest}"
+            ) from e
+        raise
     except requests.RequestException as e:
         if src.manual:
             raise ManualDownloadRequired(

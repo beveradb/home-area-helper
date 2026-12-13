@@ -85,7 +85,7 @@ def test_a_failed_download_is_tried_once_a_run(cached, monkeypatch):
     monkeypatch.setattr(sources.requests, "get", down)
     assert fetch(SRC, max_age_days=7) == dest
     assert fetch(SRC, max_age_days=7) == dest
-    assert len(calls) == 1
+    assert len(calls) == 1 + len(sources.NETWORK_RETRY_WAITS)  # the first run's tries, none after
 
 
 def test_used_records_what_was_read_and_how_old(cached):
@@ -111,3 +111,30 @@ def test_record_sources_keeps_other_steps(tmp_path):
     doc = json.loads((tmp_path / "sources.json").read_text())
     assert set(doc["steps"]) == {"roads", "transit"}
     assert list(doc["steps"]["transit"]["sources"]) == ["transit/b.zip"]  # a step run again replaces its own
+
+
+def test_a_network_failure_is_tried_again(tmp_path, monkeypatch):
+    monkeypatch.setenv("HAH_CACHE", str(tmp_path))
+    monkeypatch.setattr(sources, "NETWORK_RETRY_WAITS", (0, 0))
+    calls = []
+
+    def get(url, **kw):
+        calls.append(url)
+        if len(calls) < 3:
+            raise requests.ConnectionError("Network is unreachable")
+        return _Response(b"PKnew")
+
+    monkeypatch.setattr(sources.requests, "get", get)
+    assert fetch(SRC).read_bytes() == b"PKnew" and len(calls) == 3
+
+
+def test_a_network_failure_that_persists_is_raised(tmp_path, monkeypatch):
+    monkeypatch.setenv("HAH_CACHE", str(tmp_path))
+    monkeypatch.setattr(sources, "NETWORK_RETRY_WAITS", (0,))
+
+    def get(url, **kw):
+        raise requests.ConnectionError("down")
+
+    monkeypatch.setattr(sources.requests, "get", get)
+    with pytest.raises(requests.ConnectionError):
+        fetch(SRC)
