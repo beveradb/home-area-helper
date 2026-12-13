@@ -1,3 +1,5 @@
+import { CF_TOKEN } from "./cfBeaconToken";
+
 /**
  * Counting how the site is used, without cookies and without anything personal (docs/ANALYTICS.md).
  *
@@ -17,8 +19,7 @@
 export const ANALYTICS_HOST = "homearea.info";
 export const GOATCOUNTER = "https://homearea.goatcounter.com/count";
 export const CF_BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
-/** Cloudflare Web Analytics site token for homearea.info (public: it is in every page that counts). */
-export const CF_TOKEN = "c219ab6f03bc4af78d103f02759ea3c7";
+export { CF_TOKEN };
 
 /**
  * Every event, and when it is sent. The detail is a region id, a sheet's kind or an error's kind:
@@ -32,6 +33,7 @@ export type EventName =
   | "homes" // "Show homes" pressed
   | "homes-empty" // homes were asked for and none came back
   | "homes-failed" // homes were asked for and the service, the connection or the person check failed
+  | "homes-check-slow" // the person check before homes took over 10 s or asked them to do something (2026-12-13)
   | "listing" // a listing opened (on the property site)
   | "portal" // a property site's own search opened
   | "saved" // a search saved in this browser

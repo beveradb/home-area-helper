@@ -198,6 +198,6 @@ test("on a phone: when homes can't be fetched, the apology and its email are fin
   await page.getByRole("button", { name: /^Homes/ }).first().click();
   const sheet = page.getByRole("dialog");
   await sheet.getByRole("button", { name: "Show homes" }).click();
-  await expect(sheet.getByRole("note").getByRole("link", { name: "Email feedback@homearea.info" })).toBeVisible();
+  await expect(sheet.getByRole("note").getByRole("button", { name: "Report a problem" })).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
 });

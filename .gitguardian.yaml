@@ -4,8 +4,7 @@ secret:
   # watermark, signed by OLX, on every public Otodom page), not credentials (PR #135).
   ignored_paths:
     - listings/tests/fixtures/otodom_*.json
-  # Cloudflare Web Analytics' site token for homearea.info (app/src/analytics.ts): public by design, sent
-  # in every page that counts and readable in any browser; it can only report page loads (PR #148).
-  ignored_matches:
-    - name: Cloudflare Web Analytics site token (public)
-      match: c219ab6f03bc4af78d103f02759ea3c7
+    # Cloudflare Web Analytics' site token for homearea.info: public by design (sent in every page that
+    # counts, readable in any browser; it can only report page loads). Alone in this file so nothing
+    # else is skipped (incident 43162811, PR #148).
+    - app/src/cfBeaconToken.ts

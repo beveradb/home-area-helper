@@ -46,6 +46,7 @@ class Probe:
     lon: float
     lat: float
     place: str
+    channel: str | None = None  # a source that lists one kind only, where its region doesn't say so
 
 
 # One busy spot per source, in a region that uses it: a city centre where a 0.05° cell always has homes.
@@ -62,7 +63,7 @@ PROBES: dict[str, Probe] = {
     "fotocasa": Probe("es", -3.7038, 40.4168, "Madrid"),
     "funda": Probe("nl", 4.9041, 52.3676, "Amsterdam"),
     "goplaceit": Probe("cl", -70.6100, -33.4300, "Providencia, Santiago"),
-    "homeq": Probe("se", 18.0686, 59.3293, "Stockholm"),
+    "homeq": Probe("se", 18.0686, 59.3293, "Stockholm", channel="rent"),  # rentals only (homeq.py)
     "homesnz": Probe("nz", 174.7633, -36.8485, "Auckland"),
     "immoscout": Probe("de", 13.4050, 52.5200, "Berlin"),
     "inmuebles24": Probe("mx", -99.1650, 19.4150, "Roma, Mexico City"),
@@ -93,6 +94,8 @@ def probe_cell(p: Probe, cell_deg: float) -> Cell:
 
 def probe_channel(source: str, region_id: str) -> str:
     """The channel to ask: buying, unless the source only lists rentals there."""
+    if (p := PROBES.get(source)) and p.channel:
+        return p.channel
     served = REGIONS[region_id].channels.get(source, ("buy", "rent"))
     return "buy" if "buy" in served else served[0]
 

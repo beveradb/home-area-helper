@@ -1,0 +1,15 @@
+/* "Report a problem" (FeedbackSheet.tsx). Built from the shared controls in styles.css. */
+.feedback-form { display: flex; flex-direction: column; gap: 1rem; }
+.feedback-form .field { display: flex; flex-direction: column; gap: 0.25rem; }
+.feedback-form textarea {
+  min-height: 7.5rem; padding: 0.7rem 0.85rem; border: 2px solid var(--field); border-radius: 14px;
+  background: #fff; font: inherit; font-size: var(--t2); resize: vertical; width: 100%;
+}
+.feedback-form textarea:focus-visible, .feedback-form input[type="email"]:focus-visible { border-color: var(--action); outline-offset: 0; }
+.feedback-form input[type="email"] {
+  min-height: 48px; padding: 0 0.85rem; border: 2px solid var(--field); border-radius: 14px; background: #fff; font: inherit; width: 100%;
+}
+.feedback-form .include { display: flex; flex-direction: column; gap: 0.35rem; }
+.feedback-form .include input[type="text"] { width: 100%; }
+/* "Report a problem" where something went wrong: a quiet text action under the message */
+.report { margin-top: 0.25rem; }

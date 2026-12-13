@@ -36,6 +36,7 @@ def test_rent_only_sources_are_asked_for_rentals():
     assert probe_channel("boligportal", "dk") == "rent"
     assert probe_channel("boligsiden", "dk") == "buy"
     assert probe_channel("funda", "nl") == "buy"
+    assert probe_channel("homeq", "se") == "rent"  # HomeQ has nothing for sale; Sweden's config doesn't say so
 
 
 async def test_a_source_that_returns_homes_is_ok_and_a_probe_touches_no_visitor_state():

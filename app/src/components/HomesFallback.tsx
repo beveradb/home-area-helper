@@ -3,9 +3,7 @@ import { useMemo } from "react";
 import { useApp } from "../state/store";
 import { Icon } from "./Icon";
 import { track } from "../analytics";
-
-/** Where to send listings sources worth trying (Cloudflare Email Routing to Andrew's inbox; checked 2026-12-06). */
-export const FEEDBACK_EMAIL = "feedback@homearea.info";
+import { ReportLink } from "../feedback/ReportLink";
 
 /**
  * What the Homes sheet says when we can't show homes ourselves, for any region (Andrew, 2026-12-06):
@@ -21,7 +19,6 @@ export function HomesFallback({ reason, index }: { reason: "none" | "failed"; in
   const templates = useApp((s) => s.manifest?.homeLinks);
   const rings = useApp((s) => s.result?.result.coordinates[index]);
   const links = useMemo(() => (rings && templates ? templates.map((t) => ({ ...t, url: roughLink(t.url, rings) })) : []), [rings, templates]);
-  const mail = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Listings source for ${region}`)}`;
   return (
     <div className="homes-fallback" role="note">
       {reason === "none" ? (
@@ -42,9 +39,11 @@ export function HomesFallback({ reason, index }: { reason: "none" | "failed"; in
         </>
       )}
       {/* a control of its own: 44 px, like every other (app/e2e/mobile.spec.ts) */}
-      <a className="btn wide" href={mail}>
-        Email {FEEDBACK_EMAIL}
-      </a>
+      {reason === "none" ? (
+        <ReportLink className="btn wide" label="Suggest a source" page="homes" start="idea" doing="Homes: no source for this region yet" />
+      ) : (
+        <ReportLink className="btn wide" label="Report a problem" page="homes" doing="Homes: the listings sites aren’t answering" />
+      )}
       {links.length > 0 && (
         <>
           <p className="hint">

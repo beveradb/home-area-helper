@@ -18,7 +18,7 @@ which set `navigator.webdriver`).
 
 | Counter | What it receives | Where to read it |
 |---|---|---|
-| **Cloudflare Web Analytics** (site `homearea.info`, token in `analytics.ts`) | Its beacon script's page loads: path (it strips the query and `#…` itself), referrer, country, browser, speed (Core Web Vitals) | Cloudflare dashboard → Analytics & Logs → Web Analytics → homearea.info; or the GraphQL API (`rumPageloadEventsAdaptiveGroups`) |
+| **Cloudflare Web Analytics** (site `homearea.info`, token in `cfBeaconToken.ts`, public by design and ignored by GitGuardian there alone) | Its beacon script's page loads: path (it strips the query and `#…` itself), referrer, country, browser, speed (Core Web Vitals) | Cloudflare dashboard → Analytics & Logs → Web Analytics → homearea.info; or the GraphQL API (`rumPageloadEventsAdaptiveGroups`) |
 | **GoatCounter** (`homearea.goatcounter.com`) | Page views and named events built by `analytics.ts`: a path, the referring site's origin, the screen width. GoatCounter adds country and browser from the request and counts unique visits with a server-side hash that changes daily (no cookie) | <https://homearea.goatcounter.com>; API below |
 | **Google Search Console** (`sc-domain:homearea.info`, owned by andrew.d.beveridge@gmail.com) | Nothing from the site: Google's own record of searches that showed or clicked homearea.info | <https://search.google.com/search-console?resource_id=sc-domain:homearea.info> |
 
@@ -40,6 +40,7 @@ for each detail; the four marked "every" are a person's clicks and are sent each
 | `homes/<id>` | "Show homes" pressed | `HomesController.start` |
 | `homes-empty/<id>` | homes asked for, none came back | `HomesController` |
 | `homes-failed/<id>` | the listings service, the connection or the person check failed | `HomesController` |
+| `homes-check-slow/<id>` | Cloudflare's person check before homes took over 10 s or asked the person to do something (Andrew, 2026-12-13): does the check lose people? | `homes/turnstile.ts` |
 | `listing/<id>` (every) | a listing opened on the property site: **the success measure** | `ListingsSheet.tsx` |
 | `portal/<id>` (every) | a property site's own search opened (portal links, fallback links) | `HomesSheet.tsx`, `HomesFallback.tsx` |
 | `saved/<id>` (every) | a search saved in this browser | `store.save` |
@@ -73,6 +74,17 @@ detail must still be an id you'd defend to Andrew; never a place, value or text.
 - **Cloudflare**: `CLOUDFLARE_API_TOKEN` (read) in `~/Projects/beveradb/.envrc`, GraphQL at
   `https://api.cloudflare.com/client/v4/graphql`, dataset `rumPageloadEventsAdaptiveGroups` filtered by
   `siteTag: "9960a494878f4e2680fa8b75a5466e91"`. Changing the site needs `CLOUDFLARE_WRITE_ALL_TOKEN`.
+
+## Feedback ("Report a problem")
+
+People report problems and ideas through a form (`app/src/feedback/`) that becomes a public GitHub issue
+labelled `feedback` (+ `broken` or `idea`): <https://github.com/beveradb/home-area-helper/issues?q=label%3Afeedback>.
+The form lists what goes with the message before it is sent (region, app version, where it was opened,
+what the app says was happening, the browser's name); search contents (what was typed, the "Why here?"
+lines, the search's link) go only when the person ticks them. A contact goes to Andrew alone (ntfy, and
+the listings service's database for 90 days). Where it is offered: How this works (both versions), the
+Homes apology (no source / sources not answering), "Why here?", a place search with no match, and
+Areas when nowhere matches. Server side: `docs/OPERATIONS.md`, "Report a problem".
 
 ## Sitemap
 

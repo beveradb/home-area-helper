@@ -467,7 +467,7 @@ describe("HomesSheet", () => {
     render(<HomesSheet index={0} onClose={() => undefined} />);
     expect(screen.getByRole("heading", { name: /no homes to show here yet/ })).toBeInTheDocument();
     expect(screen.getByText(/in Germany that this site could fetch/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", expect.stringMatching(/^mailto:feedback@homearea\.info\?subject=Listings%20source%20for%20Germany$/));
+    expect(screen.getByRole("button", { name: "Suggest a source" })).toBeInTheDocument();
     // a circle around the area's middle, rounded up to a radius the site offers
     expect(screen.getByRole("link", { name: "Example Homes" })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/homes\.example\/search\?lat=52\.575&lon=-0\.25&r=1$/));
     expect(screen.getByText(/rather defeats the point of this site/)).toBeInTheDocument();
@@ -478,7 +478,7 @@ describe("HomesSheet", () => {
   test("with neither a source nor rough links: the apology and the address alone", () => {
     useApp.setState({ manifest: { ...manifest, name: "Germany", portals: [] }, result: result(), areaNames: { 0: "Mitte" } });
     render(<HomesSheet index={0} onClose={() => undefined} />);
-    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Suggest a source" })).toBeInTheDocument();
     expect(screen.queryByText(/defeats the point/)).not.toBeInTheDocument();
   });
 });
@@ -490,7 +490,10 @@ describe("HomesFallback when the listings service fails", () => {
     render(<HomesFallback reason="failed" index={0} />);
     expect(screen.getByRole("heading", { name: /can’t fetch homes right now/ })).toBeInTheDocument();
     expect(screen.getByText(/Everything else on this site still works/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toBeInTheDocument();
+    // "Report a problem" opens the form, which comes back here when closed
+    useApp.setState({ sheet: { kind: "homes", index: 0 } });
+    screen.getByRole("button", { name: "Report a problem" }).click();
+    expect(useApp.getState().sheet).toEqual({ kind: "feedback", page: "homes", doing: "Homes: the listings sites aren’t answering", back: { kind: "homes", index: 0 } });
   });
 });
 

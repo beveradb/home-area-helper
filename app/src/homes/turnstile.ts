@@ -5,6 +5,8 @@
  */
 
 import { HomesError } from "./client";
+import { track } from "../analytics";
+import { useApp } from "../state/store";
 
 interface TurnstileApi {
   render(el: HTMLElement, opts: Record<string, unknown>): string;
@@ -19,6 +21,8 @@ declare global {
 }
 
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+/** A check that takes longer than this, or asks the person to do something, is counted (`homes-check-slow`). */
+export const SLOW_MS = 10_000;
 /** With no answer and nothing for the person to do after this long, the check (or the loading of its script) has failed. */
 const TIMEOUT_MS = 45_000;
 
@@ -64,10 +68,16 @@ export class HumanCheck {
   private timer: ReturnType<typeof setTimeout> | undefined;
   /** told when the widget needs the person (true) and when it is done with them (false) */
   onInteractive: ((needed: boolean) => void) | null = null;
+  /** when the current request for a token began, and whether the widget asked the person to do something */
+  private startedAt = 0;
+  private asked = false;
 
   constructor(
     private readonly siteKey: string,
     private readonly scriptUrl = TURNSTILE_SCRIPT,
+    /** what the check is for: a slow one before homes is counted (analytics.ts); the feedback form's isn't */
+    private readonly purpose: "homes" | "feedback" = "homes",
+    private readonly now: () => number = () => Date.now(),
   ) {}
 
   /** Where the widget may draw itself. Null when the sheet has gone. */
@@ -98,6 +108,8 @@ export class HumanCheck {
     const w = this.waiting;
     this.waiting = null;
     if (!w) return;
+    // does the check lose people before they see any homes? (Andrew, 2026-12-13: count it, no contents)
+    if (this.purpose === "homes" && (this.asked || this.now() - this.startedAt > SLOW_MS)) track("homes-check-slow", useApp.getState().regionId);
     if (token) return w.resolve(token);
     // a widget that failed is thrown away, so trying again starts a clean one
     if (this.widget && this.api) {
@@ -120,6 +132,8 @@ export class HumanCheck {
   async token(signal?: AbortSignal): Promise<string> {
     if (!this.el) throw new HomesError("check", undefined, "no_place");
     if (this.waiting) this.settle(null, "superseded");
+    this.startedAt = this.now();
+    this.asked = false;
     let api: TurnstileApi;
     try {
       api = this.api = await loadScript(this.scriptUrl);
@@ -159,6 +173,7 @@ export class HumanCheck {
             },
             "unsupported-callback": () => this.settle(null, "unsupported"),
             "before-interactive-callback": () => {
+              this.asked = true;
               clearTimeout(this.timer); // the person is answering it; Turnstile times that itself
               this.onInteractive?.(true);
             },

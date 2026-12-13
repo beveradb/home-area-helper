@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { HomesState } from "./controller";
 import { homesCount, waitText } from "./format";
 import type { Channel } from "./types";
+import { ReportLink } from "../feedback/ReportLink";
 
 /** What the Homes sheet says about where things stand, and whether "Try again" goes with it. */
 export interface StatusWords {
@@ -76,6 +77,9 @@ function useSaid(w: StatusWords): Said {
 }
 
 /** The count (or what went wrong) on show, the same said politely to a screen reader, the credit, and "Try again". */
+/** Whether to offer "Report a problem" under the status: nothing came back, or the person check is in the way. */
+export const reportable = (w: StatusWords) => w.key === "check" || w.key === "challenge" || (w.key === "ready" && w.title.startsWith("No homes"));
+
 export function HomesStatus({ words, credit, onRetry }: { words: StatusWords; credit: string | null | undefined; onRetry(): void }) {
   const said = useSaid(words);
   return (
@@ -92,6 +96,8 @@ export function HomesStatus({ words, credit, onRetry }: { words: StatusWords; cr
           Try again
         </button>
       )}
+      {/* where scrapers break: no homes, or a person check that fails or won't clear ("unavailable" has its own, in HomesFallback) */}
+      {reportable(words) && <ReportLink page="homes" doing={`Homes: ${words.title}`} />}
     </div>
   );
 }

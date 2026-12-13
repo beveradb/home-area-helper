@@ -48,6 +48,7 @@ Secrets come from the environment only and are never logged:
 | `FIRECRAWL_API_KEY` | Firecrawl's API key. Without it the `firecrawl` transport is left out |
 | `TRAVELTIME_APP_ID`, `TRAVELTIME_API_KEY` | TravelTime's API, through the guard (below). Without them `/v1/traveltime/*` answers 503 |
 | `ADMIN_TOKEN` | The operator's bearer token for `/v1/traveltime/*`. Without it no one may call them |
+| `GITHUB_FEEDBACK_TOKEN` | A fine-grained GitHub token, Issues read and write on `beveradb/home-area-helper` only, for `POST /v1/feedback` ("Report a problem", `feedback.py`). Without it the form answers 503 and offers email |
 
 `HAH_LISTINGS_DEV=1` with no `TURNSTILE_SECRET` accepts any non-empty Turnstile token. Use it
 only for local development and tests.

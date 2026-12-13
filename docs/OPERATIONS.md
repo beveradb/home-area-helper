@@ -318,6 +318,15 @@ needs a `PROBES` entry (`tests/test_health.py` fails without one). Off with
 `HAH_LISTINGS_HEALTH_CHECKS=0`, and always off in development mode. To stop everything: `docker compose stop homearea-listings`.
 The site keeps working without it; only homes on the map go away.
 
+"Report a problem" (`hah_listings/feedback.py`, from 0.28.0): `POST /v1/feedback` turns the app's form
+into a GitHub issue in `beveradb/home-area-helper`, labelled `feedback` plus `broken` or `idea`, and
+pushes "Feedback #N" to ntfy. Turnstile (a token is used once), 3 an hour and 10 a day per address, 50 a
+day for everyone, 16 kB. Emails and phone numbers are taken out of the message (the repo is public); a
+contact the person gives never goes in the issue: it is in the ntfy push and in the `feedback` table
+(`issue`, `contact`; kept 90 days). Needs `GITHUB_FEEDBACK_TOKEN` in `homearea-listings.env` (a
+fine-grained token, Issues read/write on this repo only); without it the form says to email
+feedback@homearea.info.
+
 Verified 2026-11-30: a real Turnstile token from a page on `localhost` got a session, and
 lookups for a Charleston polygon with a hole returned 29 homes for sale (filtered to under
 $900k and 2+ beds) and 87 rentals from Redfin, none in the hole or outside, in 6–8 s uncached.

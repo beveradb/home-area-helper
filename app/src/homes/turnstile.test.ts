@@ -57,3 +57,35 @@ test("a script that never loads ends as a failed check, and the next try starts 
   await vi.advanceTimersByTimeAsync(120_000); // the first try's clock is not still running
   expect(vi.getTimerCount()).toBe(0);
 });
+
+test("a slow or interactive check before homes is counted, once, with the region alone; the feedback form's isn't", async () => {
+  const { resetAnalytics, startAnalytics } = await import("../analytics");
+  const { useApp } = await import("../state/store");
+  const sent: string[] = [];
+  resetAnalytics();
+  startAnalytics(() => false, { force: true, transport: (u) => sent.push(new URL(u).searchParams.get("p")!) });
+  sent.length = 0;
+  useApp.setState({ regionId: "nir" });
+  let opts: Record<string, (...a: unknown[]) => unknown> = {};
+  window.turnstile = { render: (_el, o) => ((opts = o as typeof opts), "w"), reset: () => undefined, remove: () => undefined };
+  let t = 0;
+  const now = () => t;
+  const run = async (purpose: "homes" | "feedback", wait: number, interactive = false) => {
+    const check = new HumanCheck("site-key", SCRIPT, purpose, now);
+    check.mount(document.createElement("div"));
+    const p = check.token();
+    await vi.advanceTimersByTimeAsync(0);
+    if (interactive) opts["before-interactive-callback"]();
+    t += wait;
+    opts.callback("tok");
+    await p;
+  };
+  await run("homes", 2_000); // quick: nothing
+  expect(sent).toEqual([]);
+  await run("homes", 12_000); // slow
+  expect(sent).toEqual(["homes-check-slow/nir"]);
+  await run("homes", 1_000, true); // asked the person: counted, but only once per page load
+  await run("feedback", 30_000, true);
+  expect(sent).toEqual(["homes-check-slow/nir"]);
+  resetAnalytics();
+});
