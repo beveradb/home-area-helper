@@ -45,6 +45,8 @@ CREATE TABLE IF NOT EXISTS api_calls (
 );
 -- when each source last answered a visitor's cell with homes (health.py's evidence; written by put_cell)
 CREATE TABLE IF NOT EXISTS source_homes (source TEXT PRIMARY KEY, at REAL NOT NULL);
+-- feedback sent as GitHub issues (feedback.py): a contact the person chose to give, kept 90 days, never public
+CREATE TABLE IF NOT EXISTS feedback (issue INTEGER PRIMARY KEY, created REAL NOT NULL, contact TEXT);
 -- each source's daily check (health.py): its last state, kept across restarts
 CREATE TABLE IF NOT EXISTS health (
   source TEXT PRIMARY KEY, checked_at REAL NOT NULL, homes INTEGER, failures INTEGER NOT NULL,
@@ -122,6 +124,15 @@ class Store:
     def last_homes(self, source: str) -> float | None:
         """When the source last answered a visitor's cell with at least one home, or None."""
         rows = self._run("SELECT at FROM source_homes WHERE source=?", (source,))
+        return rows[0][0] if rows else None
+
+    # Feedback
+
+    def put_feedback(self, issue: int, contact: str | None) -> None:
+        self._run("INSERT OR REPLACE INTO feedback (issue, created, contact) VALUES (?,?,?)", (issue, self.clock(), contact))
+
+    def feedback_contact(self, issue: int) -> str | None:
+        rows = self._run("SELECT contact FROM feedback WHERE issue=?", (issue,))
         return rows[0][0] if rows else None
 
     # Health checks
@@ -294,3 +305,4 @@ class Store:
         # rentals and addresses last seen a month ago: listings come and go, and our address data is rebuilt
         self._run("DELETE FROM seen WHERE seen_at < ?", (now - 30 * 86400,))
         self._run("DELETE FROM addresses WHERE checked_at < ?", (now - 30 * 86400,))
+        self._run("DELETE FROM feedback WHERE created < ?", (now - 90 * 86400,))

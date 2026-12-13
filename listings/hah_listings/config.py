@@ -18,6 +18,7 @@ SECRET_ENV = {
     "traveltime_app_id": "TRAVELTIME_APP_ID",
     "traveltime_key": "TRAVELTIME_API_KEY",
     "admin_token": "ADMIN_TOKEN",
+    "github_feedback_token": "GITHUB_FEEDBACK_TOKEN",
 }
 
 
@@ -284,6 +285,12 @@ class Settings:
     db: str = "/data/listings.sqlite"
     # Development mode: any non-empty Turnstile token is accepted when no secret is set.
     dev: bool = False
+    # "Report a problem" (feedback.py): issues in this repo; limits per client address and for everyone
+    feedback_repo: str = "beveradb/home-area-helper"
+    feedback_ip_per_hour: int = 3
+    feedback_ip_per_day: int = 10
+    feedback_per_day: int = 50
+    feedback_max_bytes: int = 16 * 1024
     # the daily check that each source still returns homes (health.py); off in development and tests
     health_checks: bool = True
     # When set, siteverify's `hostname` must be one of these.
@@ -300,6 +307,7 @@ class Settings:
     traveltime_key: str | None = field(default=None, repr=False)
     # Bearer token for the operator's endpoints (/v1/traveltime/*): scripts, not visitors
     admin_token: str | None = field(default=None, repr=False)
+    github_feedback_token: str | None = field(default=None, repr=False)  # fine-grained, issues-write on feedback_repo only
 
     def pace(self, source: str) -> float:
         """Seconds between calls to a source: its own `pace_<source>_s` where it has one, else pace_s."""

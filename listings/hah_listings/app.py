@@ -27,10 +27,11 @@ from .adapters.base import Adapter
 from .bait import AddressBook
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
+from .feedback import FeedbackRequest, GitHubUnavailable, body_of, create_issue, labels_of, title_of
 from .geo import BadPolygon, cells_for, validate_polygon
 from .guarded import TRAVELTIME_ENDPOINTS, GuardRefused, Guarded, UpstreamError, traveltime, traveltime_hits
 from .health import Health
-from .limits import Limits, QuotaExceeded, RateLimiter
+from .limits import Limits, QuotaExceeded, RateLimiter, day_key
 from .models import SearchRequest, SearchResponse
 from .notify import notify
 from .service import Deps, Unavailable, UnknownRegion, lookup
@@ -216,6 +217,8 @@ def create_app(
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
     listings_ip_rate = RateLimiter(s.listings_ip_rate_per_min, 60, clock)
     check_rate = RateLimiter(s.check_rate_per_min, 60, clock)
+    feedback_hour = RateLimiter(s.feedback_ip_per_hour, 3600, clock)
+    feedback_day = RateLimiter(s.feedback_ip_per_day, 86400, clock)
     lookups = asyncio.Semaphore(s.max_concurrent_lookups)
 
     def purge_if_due() -> None:
@@ -340,6 +343,51 @@ def create_app(
         return JSONResponse(
             {"token": session_token, "expiresAt": expires_at, "lookupsLeft": deps.limits.session_left(session_id)}
         )
+
+    @app.post("/v1/feedback")
+    async def feedback(request: Request) -> JSONResponse:
+        """ "Report a problem": a GitHub issue in the public repo (feedback.py)."""
+        if not s.github_feedback_token:
+            return error(503, "unavailable", 3600)
+        ip = client_ip(request, s.dev)
+        waits = [w for w in (feedback_hour.hit(ip.key), feedback_day.hit(ip.key)) if w is not None]
+        if waits:
+            return error(429, "rate", max(waits))
+        day = day_key(clock())
+        if deps.store.get("feedback:all", day) >= s.feedback_per_day:
+            return error(429, "rate", int(86400 - clock() % 86400) + 1)
+        try:
+            req = FeedbackRequest.model_validate_json(await read_body(request, s.feedback_max_bytes))
+        except _TooLarge:
+            return error(413, "too_large")
+        except ValidationError:
+            return error(400, "bad_request")
+        token = req.turnstileToken
+        try:
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
+        except ValueError:
+            return error(401, "turnstile")
+        if deps.store.has_token(token_hash):
+            return error(401, "turnstile")
+        try:
+            verified = await verify_turnstile(token, ip.address, s, http)
+        except VerifyUnavailable:
+            return error(503, "verify_unavailable")
+        if deps.store.seen_token(token_hash) or not verified:
+            return error(401, "turnstile")
+        deps.store.incr("feedback:all", day)
+        try:
+            number, url = await create_issue(s, http, title_of(req), body_of(req), labels_of(req))
+        except GitHubUnavailable:
+            return error(503, "unavailable", 300)
+        contact = (req.contact or "").strip() or None
+        await asyncio.to_thread(deps.store.put_feedback, number, contact)
+        where = f", {req.context.region}" if req.context.region else ""
+        await deps.notify(
+            f"Feedback #{number} ({req.kind}{where})",
+            f"{url}" + (f"\nContact (private): {contact}" if contact else ""),
+        )
+        return JSONResponse({"issue": number, "url": url})
 
     @app.post("/v1/listings")
     async def listings(request: Request) -> Response:
