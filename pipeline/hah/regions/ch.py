@@ -52,7 +52,7 @@ from pathlib import Path
 
 from ..address_points import AddressPoints
 from ..sources import Source, cache_dir, fetch
-from ..transit import Feed
+from ..transit import Feed, timetable_year
 from ..zones import ch as zones_ch
 from .country import (
     OSM_ATTRIBUTION,
@@ -220,7 +220,7 @@ def postcodes() -> Iterator[tuple[str, float, float]]:
 
 
 #: the timetable year read: the file for 2027 runs from 13 December 2026 (change it each December)
-GTFS_YEAR = 2027
+GTFS_YEAR = timetable_year()  # the timetable year the step's day is in (changes mid-December)
 GTFS_CH = Source(
     key=f"transit/ch/gtfs-fp{GTFS_YEAR}.zip",
     url=f"https://data.opentransportdata.swiss/dataset/timetable-{GTFS_YEAR}-gtfs2020/permalink",

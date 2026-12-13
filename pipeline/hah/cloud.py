@@ -210,11 +210,20 @@ def _pushed_sha(ref: str) -> str:
     return sha
 
 
+#: What a refresh (``--fresh``) downloads again instead of reading from the cache: OpenStreetMap
+#: extracts and the files clipped or filtered from them, the basemap's tiles, and every timetable
+#: (derived feeds are made again from their parents). Globs for ``aws s3 sync --exclude``, matched
+#: against paths under ``cache/`` (``*`` crosses folders). Addresses and index tables made by
+#: scripts or by hand stay as cached: docs/REFRESH.md, "What a refresh reads again".
+FRESH_EXCLUDE = ("osm/*", "basemap/*", "find/*", "transit/*", "*.osm.pbf", "*tmp*")
+
+
 def user_data(run: str, cloud: Cloud, sha: str, commands: str, max_hours: int, cache_prefixes: list[str],
-              save_out: bool, from_run: str = "") -> str:
+              save_out: bool, from_run: str = "", cache_exclude: tuple[str, ...] = ()) -> str:
     head = {
         "RUN_ID": run, "BUCKET": cloud.bucket, "ECR": cloud.ecr, "AWS_REGION": AWS_REGION, "SHA": sha,
-        "MAX_HOURS": str(max_hours), "CACHE_PREFIXES": " ".join(cache_prefixes), "COMMANDS": commands,
+        "MAX_HOURS": str(max_hours), "CACHE_PREFIXES": " ".join(cache_prefixes),
+        "CACHE_EXCLUDE": " ".join(cache_exclude), "COMMANDS": commands,
         "SAVE_OUT": "1" if save_out else "0", "FROM_RUN": from_run,
     }
     script = BUILDER_SCRIPT.read_text()
@@ -231,7 +240,8 @@ def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tup
     cloud = Cloud()
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
-    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []))
+    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []),
+                   FRESH_EXCLUDE if getattr(args, "fresh", False) else ())
     cloud.launch(run, ud, args.size, spot=not args.on_demand, wait_minutes=getattr(args, "wait", 0))
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
@@ -532,6 +542,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
                    help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")
     b.add_argument("--steps", nargs="+", metavar="STEP",
                    help="with --step-by-step: only these steps, in order (to carry on: --from the runs of the ones done)")
+    b.add_argument("--fresh", action="store_true",
+                   help="a refresh: download OSM, the basemap and timetables again instead of reading the cache (docs/REFRESH.md)")
     b.add_argument("--corpus", action="store_true",
                    help="also make the search corpus (app/corpus/search/<region>.jsonl); `hah cloud fetch` brings it back")
     launch_opts(b)

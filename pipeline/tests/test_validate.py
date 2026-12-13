@@ -109,9 +109,10 @@ def test_a_good_build_passes_and_writes_its_counts(tmp_path):
     assert counts["basemap.glyphs"] == 1
 
 
-def test_counts_json_is_published_but_meta_files_are_not():
-    assert v.published(Path("counts.json"))
-    assert not v.published(Path("roads/roads-meta.json")) and not v.published(Path("walkability-grid.npz"))
+def test_counts_and_meta_files_are_published_but_npz_is_not():
+    """Metadata is published since 2026-12-13: a timetable-only refresh starts from the live version."""
+    assert v.published(Path("counts.json")) and v.published(Path("roads/roads-meta.json"))
+    assert not v.published(Path("walkability-grid.npz"))
 
 
 def test_manifest_against_schema_and_missing_files(tmp_path):

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs once on a homearea builder (EC2, Amazon Linux 2023), as its user data. `hah cloud`
 # (pipeline/hah/cloud.py) puts the run's settings above this line:
-#   RUN_ID BUCKET ECR AWS_REGION SHA MAX_HOURS CACHE_PREFIXES COMMANDS SAVE_OUT FROM_RUN
+#   RUN_ID BUCKET ECR AWS_REGION SHA MAX_HOURS CACHE_PREFIXES CACHE_EXCLUDE COMMANDS SAVE_OUT FROM_RUN
 # It mounts the instance's NVMe, checks out the commit, gets the pipeline image (from ECR, or
 # builds and pushes it), syncs the source cache from S3, runs the commands in the image, then
 # saves the cache and pipeline/out back to S3 and powers off (the instance then terminates).
@@ -74,10 +74,15 @@ fi
 # --- sources: the whole cache (S3 to the instance in one region is free and fast)
 aws configure set default.s3.max_concurrent_requests 64
 status cache-down
+# a refresh (hah cloud build --fresh) leaves out what it should download again: S3 keeps it, and
+# the fresh copies replace it when the run saves the cache
+excl=()
+set -f; for g in ${CACHE_EXCLUDE:-}; do excl+=(--exclude "$g"); done; set +f
+[ "${#excl[@]}" -gt 0 ] && echo "not syncing down (fetched fresh): ${CACHE_EXCLUDE}"
 if [ -n "$CACHE_PREFIXES" ]; then
-  for p in $CACHE_PREFIXES; do aws s3 sync "s3://$BUCKET/cache/$p" "/data/cache/$p" --only-show-errors; done
+  for p in $CACHE_PREFIXES; do aws s3 sync "s3://$BUCKET/cache/$p" "/data/cache/$p" --only-show-errors "${excl[@]}"; done
 else
-  aws s3 sync "s3://$BUCKET/cache/" /data/cache/ --only-show-errors
+  aws s3 sync "s3://$BUCKET/cache/" /data/cache/ --only-show-errors "${excl[@]}"
 fi
 du -sh /data/cache
 

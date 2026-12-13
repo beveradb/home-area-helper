@@ -662,6 +662,44 @@ def write_transit(tt: Timetable, out_dir: Path) -> dict:
     return meta
 
 
+#: How far in the past a pinned service day (``HAH_TRANSIT_DATE``, or a region's own pin) may be.
+#: A pin outlives the reason for it: a stale cached feed still runs on its old day, so the build
+#: would pass every check and publish an old timetable (lead review, 2026-12-13; docs/REFRESH.md).
+PIN_MAX_AGE_DAYS = 21
+
+
+def pin_service_date(day: str, today: dt.date | None = None) -> None:
+    """A region's own pin of the service day (a feed with no service on the day the step would
+    choose): set ``HAH_TRANSIT_DATE`` to ``day`` unless it is already set, and only until
+    ``PIN_MAX_AGE_DAYS`` after it. Past that the step chooses a coming Tuesday itself, so a
+    scheduled refresh never needs the pin removed by hand (docs/REFRESH.md)."""
+    import os
+
+    today = today or dt.date.today()
+    if not os.environ.get("HAH_TRANSIT_DATE") and (today - dt.date.fromisoformat(day)).days <= PIN_MAX_AGE_DAYS:
+        os.environ["HAH_TRANSIT_DATE"] = day
+
+
+def timetable_year(today: dt.date | None = None) -> int:
+    """The timetable year a build made today reads: European railways change timetable on the
+    second Sunday of December, and the year's file is named for the year it mostly covers (ÖBB's
+    ``GTFS_Fahrplan_2027`` from 13 December 2026). The step's day is at least a week ahead."""
+    d = (today or dt.date.today()) + dt.timedelta(days=7)
+    second_sunday = 8 + (6 - dt.date(d.year, 12, 8).weekday()) % 7
+    return d.year + 1 if d.month == 12 and d.day >= second_sunday else d.year
+
+
+def check_pinned_date(date: dt.date, today: dt.date) -> None:
+    """Refuse a pinned service day more than ``PIN_MAX_AGE_DAYS`` before ``today``, unless
+    ``HAH_ALLOW_OLD_TRANSIT_DATE=1`` (a deliberate rebuild of an old day)."""
+    import os
+
+    if (today - date).days > PIN_MAX_AGE_DAYS and not os.environ.get("HAH_ALLOW_OLD_TRANSIT_DATE"):
+        raise SystemExit(f"transit: the service day is pinned to {date}, {(today - date).days} days ago "
+                         f"(over {PIN_MAX_AGE_DAYS}). Remove the pin (HAH_TRANSIT_DATE, or the region's TRANSIT_DATE) "
+                         "so the build picks a coming Tuesday, or set HAH_ALLOW_OLD_TRANSIT_DATE=1 to rebuild that day.")
+
+
 def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str | None = None, region_tz: str | None,
                   bbox: tuple[float, float, float, float] | None = None, date: dt.date | None = None) -> dict:
     """The region's ``build_transit`` step. ``HAH_TRANSIT_DATE`` (YYYY-MM-DD) fixes the day."""
@@ -669,6 +707,7 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
 
     if date is None and os.environ.get("HAH_TRANSIT_DATE"):
         date = dt.date.fromisoformat(os.environ["HAH_TRANSIT_DATE"])
+        check_pinned_date(date, dt.date.today())
     coverage = None
     if date is None:
         ranges = []
