@@ -36,9 +36,13 @@ SIMPLIFY_DEG = 0.0003
 class AdminAreas:
     """Collects ``boundary=administrative`` areas at the given levels during the OSM pass."""
 
-    def __init__(self, levels: tuple[int, ...], show_level: int, home: str | None = None) -> None:
+    def __init__(self, levels: tuple[int, ...], show_level: int, home: str | None = None,
+                 hide: tuple[str, ...] = ()) -> None:
         self.levels = tuple(sorted(levels, reverse=True))  # finest (highest admin_level) first
         self.show_level = show_level
+        # areas at the show level that tell nobody anything ("Unorganized Borough": half of Alaska):
+        # the next coarser area is shown instead ("Nome, Alaska")
+        self.hide = frozenset(hide)
         self.home = home
         self.areas: dict[int, list[tuple[str, list[str], object]]] = {lv: [] for lv in self.levels}
         self._wkb = None
@@ -133,7 +137,10 @@ class AdminAreas:
             if name not in names:
                 names.append(name)
             also += [x for x in alts if x not in also and x not in names]
-            if lv == self.show_level:
+            if lv == self.show_level and name not in self.hide:
+                show = name
+            elif lv < self.show_level and not show and any(  # coarser, and the show-level area is hidden
+                    self.areas[sl][b][0] in self.hide for sl, b in zip(self.levels, key) if sl == self.show_level and b >= 0):
                 show = name
         e: dict = {"names": names}
         if show:
