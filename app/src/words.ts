@@ -33,7 +33,8 @@ export interface Phrases {
   modeLabel: Record<string, string>;
   /** "30 min cycle", "20 min bike ride" */
   modeNoun: Record<string, string>;
-  comingSoon: string;
+  /** what a region without timetables can't do yet, said once under the travel choices */
+  modesNotHere: string;
   currency: string;
   flats: string;
   /** ISO code prices are formatted in when a listing names none */
@@ -61,7 +62,7 @@ const EN_GB: Phrases = {
   placeKinds: "Work, a school, a station",
   modeLabel: { walk: "Walk", cycle: "Cycle", drive: "Drive", bus: "Bus", coach: "Coach", train: "Train, Tube & tram", transit: "Any public transport" },
   modeNoun: { walk: "walk", cycle: "cycle", drive: "drive", bus: "bus", coach: "coach", train: "train", transit: "public transport" },
-  comingSoon: "Bus, coach and train journeys are coming.",
+  modesNotHere: "Bus, coach and train journeys aren’t available here yet.",
   currency: "£",
   flats: "Flats",
   currencyCode: "GBP",
@@ -84,7 +85,7 @@ const EN_US: Phrases = {
   placeKinds: "Work, a school, a hospital",
   modeLabel: { walk: "Walk", cycle: "Bike", drive: "Drive", bus: "Bus", coach: "Intercity bus", train: "Train", transit: "Any public transit" },
   modeNoun: { walk: "walk", cycle: "bike ride", drive: "drive", bus: "bus ride", coach: "intercity bus ride", train: "train ride", transit: "transit ride" },
-  comingSoon: "Bus and train journeys are coming.",
+  modesNotHere: "Bus and train journeys aren’t available here yet.",
   currency: "$",
   flats: "Apartments",
   currencyCode: "USD",
@@ -169,10 +170,10 @@ export function homesIn(name: string): string {
   return /^(\d|Around |Near )/.test(name) ? `Homes ${name.charAt(0).toLowerCase()}${name.slice(1)}` : `Homes in ${name}`;
 }
 
-export function comingSoon(manifest: RegionManifest): string | null {
+export function modesNotHere(manifest: RegionManifest): string | null {
   if (manifest.transit) return null; // the region has timetables: what it lacks, it lacks
   const off = (Object.entries(manifest.modes) as [Mode, { label: string; enabled: boolean }][]).filter(([, m]) => !m.enabled);
-  return off.length ? t(manifest.locale).comingSoon : null;
+  return off.length ? t(manifest.locale).modesNotHere : null;
 }
 
 /**

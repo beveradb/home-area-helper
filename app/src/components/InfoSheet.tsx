@@ -2,14 +2,14 @@ import type { RegionManifest } from "@homearea/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
-import { COMING_SOON, PITCH } from "../intro";
+import { PITCH } from "../intro";
 import { clock, criteriaNames, t } from "../words";
 import { FEEDBACK_EMAIL } from "./HomesFallback";
 import { Flag } from "./Flag";
 import { Sheet } from "./Sheet";
 import { clearAndStartAgain } from "../state/reset";
 
-/** What the site is and what's coming: the part of "How this works" that needs no region. */
+/** What the site is: the part of "How this works" that needs no region. */
 function About() {
   return (
     <p>
@@ -18,19 +18,12 @@ function About() {
   );
 }
 
-function Coming() {
+/** Where to say something is wrong or missing. */
+function Feedback() {
   return (
-    <>
-      <h3>Coming soon</h3>
-      <ul className="coming-list">
-        {COMING_SOON.map((c) => (
-          <li key={c}>{c[0].toUpperCase() + c.slice(1)}</li>
-        ))}
-      </ul>
-      <p className="sources">
-        <a href={`mailto:${FEEDBACK_EMAIL}`}>Ask for somewhere or something sooner: {FEEDBACK_EMAIL}</a>
-      </p>
-    </>
+    <p className="sources">
+      <a href={`mailto:${FEEDBACK_EMAIL}`}>Email {FEEDBACK_EMAIL}</a>
+    </p>
   );
 }
 
@@ -82,13 +75,13 @@ export function StartAgain({ go }: { go?: (url: string) => void }) {
   );
 }
 
-/** Before a region is chosen there is no data to describe: what the site is, and what's coming. */
+/** Before a region is chosen there is no data to describe: what the site is. */
 export function AboutSheet({ onClose }: { onClose(): void }) {
   return (
     <Sheet title="How this works" onClose={onClose}>
       <About />
       <p>Choose where you’re looking to see how the answer is worked out there, and the data it comes from.</p>
-      <Coming />
+      <Feedback />
       <StartAgain />
     </Sheet>
   );
@@ -150,7 +143,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           is sent, there are no accounts, and the server keeps its record of lookups for 14 days.
         </p>
       )}
-      <Coming />
+      <Feedback />
       <h3>Data sources</h3>
       <ul className="sources">
         {manifest.attribution.map((a) => (

@@ -6,7 +6,7 @@ import { Icon } from "./Icon";
 
 /**
  * The map beside "Where are you looking?" on a desktop, in two levels. First the countries of
- * North America and Europe: a country that is a region (Great Britain) is chosen by pressing it,
+ * the world: a country that is a region (Great Britain) is chosen by pressing it,
  * like its row in the list, and a country split into regions (the USA, `COUNTRIES` in config)
  * opens the second level, that country with its parts, where a published state is pressed to
  * choose it. Pressing anywhere else says there is no map there yet. The list is the way for a

@@ -1,5 +1,12 @@
 # Phase: new regions (USA state by state, South Carolina first; Europe)
 
+**Now (2026-12-13):** 80 regions are live, every US state and DC and 29 other regions
+(`PRODUCT.md`, "Coverage"), and the queue is empty. What comes next needs research:
+which countries have open small-area data and a source of homes (`docs/DATA-SOURCES.md`, the
+playbook and "Homes for a new region"), then Andrew's choice. Everything below is the history of
+how the first regions were chosen and built; "Europe (not researched yet)" is out of date: the
+countries are in `docs/DATA-SOURCES.md`.
+
 **Status:** South Carolina is **live** (2026-11-30, app 2.3.0, data `us-sc/2026-11-30`): roads
 with a 30-mile border buffer, our own Census-based "Economic hardship" index, ZIP and place
 search, walkability, a z13 basemap, US wording, and a "Where are you looking?" question. The

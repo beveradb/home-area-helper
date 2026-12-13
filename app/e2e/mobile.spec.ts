@@ -161,7 +161,8 @@ test("on a phone: every screen and sheet fits across the screen, even with a lon
   await page.getByRole("dialog").getByRole("button", { name: "How the scores are made" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { level: 3, name: "Travel times" })).toBeVisible();
   await check("how the scores are made");
-  expect(await tooSmall(page)).toEqual([]);
+  // polled: once in CI the sheet's Close measured just under 44 px while the sheet was settling
+  await expect.poll(() => tooSmall(page)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: "How this works" })).toBeVisible();
   await page.keyboard.press("Escape");

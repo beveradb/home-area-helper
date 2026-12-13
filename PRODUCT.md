@@ -10,8 +10,9 @@ web
 
 Public-first: design for a house-hunter who arrives cold (from search or a shared link),
 knows nothing about the tool, and decides within seconds whether it is useful. They are looking
-in a region the site has data for: Great Britain, the Netherlands, or a US state (the first five, South
-Carolina, North Carolina, Texas, New York and California, and since 2026-12-08 every other state and DC). The owner's own
+in one of the 80 regions the site has data for (since 2026-12-11): Great Britain, Northern
+Ireland, every US state and DC, Canada, and 26 other countries and territories across Europe,
+Oceania, Asia and Latin America (Coverage, below). The owner's own
 power-user needs (several targets, fine-grained filters) must stay reachable, but not in the
 stranger's way. House-hunting happens on phones, so mobile is the primary device; there is no
 traffic data to say otherwise.
@@ -35,12 +36,14 @@ their partner shared.
 
 Answer "where could I live?" on a map, from any mix of three independent criteria (commute,
 walkability, deprivation), then show the homes in each matching area: as pins on the site's
-own map where the region has a listings service (the US states), or by handing the area to
-a property portal where it does not (Great Britain).
+own map where the region has a listings service (most regions, the US states among them), and
+by handing the area to a property portal in a link where a portal takes one (Great Britain,
+and many countries alongside the pins).
 
 Success today: the user sees an area that matches what they care about and opens a real
-listing from it, on Redfin or Realtor.com from a pin, or on Zoopla, Rightmove or OnTheMarket
-through the area's portal link.
+listing from it: from a pin (Redfin or Realtor.com in a US state, Funda, ImmoScout24 and the
+rest elsewhere), or through the area's portal link (Zoopla, Rightmove or OnTheMarket in Great
+Britain).
 
 ## Positioning
 
@@ -63,122 +66,67 @@ through the area's portal link.
   browser.
 - The first screen says what the site is before asking anything more than the first question: who
   it is for (anyone looking for a place to rent or buy), the idea (find the right area first,
-  leaving out the rough parts of town), how it works in three steps, and what is coming soon.
+  leaving out the rough parts of town) and how it works in three steps. No roadmap: nothing
+  is promised on the home screen (2026-12-13, as Andrew starts on those items).
   It shows every time, to everyone, including after Start again (`app/src/intro.ts`). Andrew,
   2026-12-09: the site needs one consistent home screen, a returning visitor may need the
   reminder, and a demo shouldn't need "Clear and start again" first. The pitch sits on the very
   first question only: once a country has been picked, step 1 keeps How it works, which covers
   the same ground.
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
-- Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
-  Scotland (SIMD 2020v2); the Netherlands, with the government's Leefbaarometer 2024
-  (liveability, and its five dimensions) ranked among Dutch neighbourhoods, in English and in
-  kilometres; and US states (South Carolina, North Carolina, Texas, New York and California, then from
-  2026-12-08 every other state and DC, built the same way from one command), each with the site's own
-  economic-hardship index from Census survey data, ranked within the state. Each region is a
-  separate data build with its own address (`/gb`, `/nl`, `/us/sc`, `/us/nc`, `/us/tx`, `/us/ny`, `/us/ca`, and `/us/<state>` for every other state). Each state's map
-  reaches about 30 miles over its line, so the two Carolinas overlap around Charlotte. On a
-  first visit to the bare address the app asks "Where are you looking?"; after
-  that the choice is remembered, and a share link always opens in its own region (a link with
-  no region is Great Britain's). Saved searches are kept per region. The region shows in the
-  header on every screen and changes from there. Someone who used the site before regions
-  existed is assumed to be in Great Britain, unless their browser's clock says they are in the
-  Americas or the Netherlands, in which case they are asked. The question lists a country's regions together, by
-  name; in the Americas the US states come first (the clock can't tell one state from another),
-  and on Amsterdam time the Netherlands.
-- More countries since 2026-12-08, each one region with its own address, in English and
-  kilometres, each with public transport from its timetables: **New Zealand** (`/nz`: the
-  University of Auckland's Index of Multiple Deprivation 2023, overall and seven domains with
-  crime among them, ranked among New Zealand's neighbourhoods; homes on the site's map from
-  homes.co.nz); **Ireland** (`/ie`: the whole island's roads, and for the Republic the Pobal HP
-  Deprivation Index 2022 per Small Area, with education and employment from the 2022 census;
-  Eircode areas); **Northern Ireland** (`/nir`, in miles: the official NIMDM 2017,
-  overall and seven domains with crime, over 4,537 Small Areas; BT postcodes; no timetables
-  yet). Ireland and Northern Ireland have no source of homes yet: their Homes button says so
-  and asks for one. **Norway** (`/no`: household income after tax per delområde, from
-  Statistics Norway, the only open small-area figure; every address from the national register;
-  FINN.no links that carry the drawn area) and **Belgium** (`/be`: the middle tax declaration's
-  income per statistical sector, from Statbel; addresses in Dutch, French and German from the
-  national register; Immoweb links that carry the drawn area). **Australia** (`/au`: the ABS's
-  SEIFA 2021 Index of Relative Socio-economic Disadvantage per SA1, with SEIFA's education and
-  occupation index, income and employment; every G-NAF address; homes on the site's map from
-  view.com.au, rents by the week); **Sweden** (`/se`: Statistics Sweden's socio-economic
-  ingredients per DeSO; rentals on the site's map from HomeQ; nothing yet for buying);
-  **Finland** (`/fi`: the site's own index from Statistics Finland's postcode-area figures;
-  homes on the site's map from Oikotie); **Iceland** (`/is`: the site's own index for the 205
-  census small areas; a rental link by map box; nothing yet for buying); **Luxembourg**
-  (`/lu`: salaries and unemployment per commune; athome.lu links that carry the drawn area);
-  **Czechia** (`/cz`: the site's own index per municipality and city borough; every RÚIAN
-  address; homes on the site's map from Sreality); **Denmark** (`/dk`: the site's own index of
-  work and education per parish from Statistics Denmark; every DAR address; homes for sale on the
-  site's map from Boligsiden, rentals from BoligPortal, Boligsiden links that carry the drawn area);
-  **France** (`/fr`, the mainland and Corsica: the French European Deprivation Index (F-EDI 2021)
-  per IRIS, with a caution, and Insee's income, education and employment; every Base Adresse
-  Nationale address; homes to rent and buy on the site's map from Bien'ici, and Bien'ici links
-  that carry the drawn area);
-  **Spain** (`/es`: the mainland and the Balearic Islands; the site's own index of
-  income, poverty, work and education per census section from INE; every CartoCiudad address;
-  homes to rent and buy on the site's map from Fotocasa, and Fotocasa links that carry the drawn area);
-  **Germany** (`/de`: the Robert Koch Institute's GISD per municipality, as published, one value
-  for a whole city; the official house coordinates of fifteen Länder, OpenStreetMap's in Bavaria;
-  homes to rent and buy on the site's map from ImmoScout24, and ImmoScout24 links that carry the
-  drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
-  and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
-  homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
-  area). **Estonia** (`/ee`: our own index of hardship, half from the 2021 census's employment
-  rate on a 1 km grid shared out by where homes are, half from each municipality's or Tallinn
-  district's unemployment and education, ranked in tenths of people; every address in the
-  national address system; homes on the site's map from City24, to rent and for sale). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
-  income per commune, one value for a whole town; every address in swisstopo's official
-  directory, read in German, French and Italian; homes on the site's map from Flatfox, mostly to
-  rent, and Flatfox links for the box round the drawn area). **Austria** (`/at`: the site's own
-  index of unemployment and education per commune, Vienna by district, from Statistik Austria;
-  every address in the national address register; Vienna's city network and ÖBB's trains, no
-  regional buses; homes to rent and buy on the site's map from willhaben, and willhaben links
-  nearest the drawn area first). **Poland** (`/pl`: the site's own index of hardship, half from
-  the 2021 census's employment rate on a 1 km grid (each square its own area in the bigger towns),
-  half from each gmina's or Warsaw district's unemployment, education and income tax; every
-  address in the national register of address points; every train and the timetables of 33 city
-  networks; homes to rent and buy on the site's map from Otodom, and Otodom links that carry the
-  drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
-  nearest the drawn area first). **Italy** (`/it`: the site's own index of employment and schooling
-  for areas of about 1,500 to 3,000 people, from ISTAT's census sections, with income per commune
-  beside it; every address in ANNCSU, the national archive of house numbers; Trenitalia, Italo and
-  sixty city and regional networks; homes to rent and buy on the site's map from Subito, and
-  Idealista links that carry the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
-  per small area, as published; every building in the government's address file, with its estate
-  and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
-  map from Centaline, no portal link). **Mexico** (`/mx`: CONAPO's urban marginalisation index per
-  census tract (AGEB), as published, towns and cities only; INEGI's 12.9 million addresses; Mexico
-  City's Metro, Metrobús and buses, Guadalajara's, Mérida's, Querétaro's and a dozen smaller
-  networks; homes to rent and buy on the site's map from Inmuebles24, and Mercado Libre links for
-  the box round the drawn area). **Chile** (`/cl`: the mainland and Chiloé, opening on Santiago;
-  the site's own index of schooling, skilled work and unemployment per urban census zone from the
-  2024 census, towns and cities only; INE's 3.6 million addresses; Santiago's Metro, buses and
-  trains, the city buses of 18 other cities (2025's timetables) and FlixBus; homes to rent and buy
-  on the site's map from Goplaceit and Portal Inmobiliario, and Portal Inmobiliario links for the
-  box round the drawn area). **Singapore** (`/sg`: the site's own score of the type of home
-  people live in per URA subzone, from the General Household Survey 2025 (no income figures are
-  published for areas this small); OneMap's buildings and HDB's blocks, with condominium and estate
-  names and six-digit postal codes; buses, MRT and LRT on a timetable the site estimates from open
-  data (no official one is published); homes to rent and buy on the site's map from 99.co, and
-  99.co links round the drawn area). **Brazil** (`/br`, the whole country as one region: the site's own
-  index of income, literacy and basic services per census sector from IBGE's 2022 census, small
-  sectors merged to about 1,000 people, favelas kept apart; IBGE's 52 million census addresses and
-  every CEP; São Paulo's buses, metro and trains, the state's metropolitan buses, Rio's buses and
-  BRT, Belo Horizonte, Curitiba, Recife, Fortaleza and Porto Alegre, nothing for Brasília or
-  Salvador; homes to rent and buy on the site's map from QuintoAndar, then ZAP Imóveis, and ZAP and
-  VivaReal links for the box round the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
-  there), each province ranked within itself: Statistics Canada's
-  Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
-  income, education and employment from the 2021 census, every address from the
-  National Address Register, postal codes, homes for sale on the site's map from Redfin.ca and
-  a Kijiji link for rentals. A clock in one of these countries puts it first in "Where are you looking?".
-  How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
-- The US states have no property-portal links (no US portal takes a drawn area in a link);
-  their homes come from the site's own listings service and are shown on its map.
-- The Netherlands has both (since 2026-12-06): Funda links that carry the drawn area, and Funda
-  homes on the site's map through the listings service (`docs/DATA-SOURCES.md`, "Funda").
+- Coverage: 80 regions, each a separate data build with its own address. A country is one
+  region, except the USA, where each state and DC is one (`/us/<state>`). Every region has
+  walkability and an area measure from its own official data, ranked within the region (Great
+  Britain within each nation, Canada within each province, Brazil within each state). Where a
+  region publishes an index we use it as published (Andrew, 2026-12-08); elsewhere the site
+  builds its own from census figures. Every region but Northern Ireland has public transport
+  from its timetables. Homes come from the site's own listings service (pins on its map), from
+  portal links that carry the drawn area, or both. In brief (the full account of each: its
+  "How the scores are made" sheet, `app/src/methodology/regions/<id>.ts`; sources and how each
+  was chosen: `docs/DATA.md` and `docs/DATA-SOURCES.md`):
+
+  | Region (address) | Area measure | Homes on the site's map | Portal links |
+  |---|---|---|---|
+  | Great Britain (`/gb`) | IoD2025, WIMD 2025, SIMD 2020v2, by nation | none (undecided) | Zoopla, Rightmove, OnTheMarket |
+  | Northern Ireland (`/nir`, no timetables) | NIMDM 2017 | PropertyPal | none |
+  | Ireland (`/ie`, the whole island's roads) | Pobal HP Deprivation Index 2022 | Daft, then PropertyPal | none |
+  | US states and DC (`/us/<state>`) | our own economic-hardship index, Census ACS | Redfin, Realtor.com | none (no US portal takes a drawn area) |
+  | Canada (`/ca`; `/ca/on` redirects) | CIMD 2021, by province | Redfin.ca, for sale | Kijiji, rentals |
+  | Netherlands (`/nl`) | Leefbaarometer 2024 | Funda | Funda |
+  | New Zealand (`/nz`) | NZ IMD 2023 | homes.co.nz | none |
+  | Australia (`/au`) | ABS SEIFA 2021 IRSD | view.com.au, rents by the week | none |
+  | Norway (`/no`) | household income after tax | none | FINN.no |
+  | Belgium (`/be`) | income per statistical sector | none | Immoweb |
+  | Luxembourg (`/lu`) | our own, salaries and unemployment per commune | none | athome.lu |
+  | Iceland (`/is`) | our own, 205 census small areas | none | a rental link by map box |
+  | Sweden (`/se`) | Statistics Sweden's ingredients per DeSO | HomeQ, to rent only | none |
+  | Finland (`/fi`) | our own, postcode areas | Oikotie | none |
+  | Czechia (`/cz`) | our own, per municipality and city borough | Sreality | none |
+  | Denmark (`/dk`) | our own, work and education per parish | Boligsiden (buy), BoligPortal (rent) | Boligsiden |
+  | France (`/fr`, mainland and Corsica) | F-EDI 2021 (with a caution) | Bien'ici | Bien'ici |
+  | Spain (`/es`, mainland and Balearics) | our own, per census section | Fotocasa | Fotocasa |
+  | Germany (`/de`) | RKI's GISD per municipality | ImmoScout24 | ImmoScout24 |
+  | Portugal (`/pt`, mainland) | our own, per parish | Casa Sapo | Imovirtual |
+  | Estonia (`/ee`) | our own, census grid and municipality | City24 | none |
+  | Switzerland (`/ch`) | median income per commune | Flatfox, mostly rentals | Flatfox, box round the area |
+  | Austria (`/at`) | our own, per commune (Vienna by district) | willhaben | willhaben, nearest first |
+  | Poland (`/pl`) | our own, census grid and gmina | Otodom | Otodom |
+  | Italy (`/it`) | our own, census sections, income per commune | Subito | Idealista |
+  | Hong Kong (`/hk`) | GHESI, as published | Centaline | none |
+  | Singapore (`/sg`) | our own, type of home per subzone | 99.co | 99.co, round the area |
+  | Mexico (`/mx`, towns and cities) | CONAPO urban marginalisation | Inmuebles24 | Mercado Libre, box round the area |
+  | Chile (`/cl`, mainland and Chiloé) | our own, 2024 census, towns and cities | Goplaceit, Portal Inmobiliario | Portal Inmobiliario, box |
+  | Brazil (`/br`, by state) | our own, 2022 census sectors | QuintoAndar, then ZAP Imóveis | ZAP, VivaReal, box |
+
+  Distances are in miles in Great Britain, Northern Ireland and the USA, kilometres elsewhere;
+  the USA reads in American English, everywhere else in British English. Each US state's map
+  reaches about 30 miles over its line, so neighbouring states overlap.
+- Choosing a region: on a first visit to the bare address the app asks "Where are you
+  looking?"; after that the choice is remembered, and a share link always opens in its own
+  region (a link with no region is Great Britain's). Saved searches are kept per region. The
+  region shows in the header on every screen and changes from there. The question lists
+  countries first and a country's regions together, by name; the country the browser's clock
+  points to comes first.
 
 ## Capabilities and Constraints
 
@@ -212,7 +160,8 @@ through the area's portal link.
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
   its listing on the source's site. There are no saved homes, alerts or accounts yet: alerts for
-  new homes that fit and a profile are planned, and the first screen lists them as coming soon.
+  new homes that fit and a profile are planned (`docs/roadmap/README.md`), and the site doesn't
+  mention them until they work.
 - Independence is preferred, but a good experience comes first (Andrew, 2026-12-06): build on
   open data we publish where it answers as well; use a live service where it can't (TravelTime's
   API is allowed: Andrew has an agreement with them). **Every call to a third-party API goes

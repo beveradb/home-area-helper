@@ -5,7 +5,7 @@ import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames"
 import { activeCriteria, buildCriteria, chipText, getLevel, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
-import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
+import { areaChip, areaSize, clock, modesNotHere, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
 
 const manifest = {
   zones: {
@@ -190,7 +190,7 @@ describe("locale words", () => {
     expect(gb.currency).toBe("£");
     expect(modeLabel("cycle", manifest)).toBe("Cycle");
     expect(clock("09:00", undefined)).toBe("09:00");
-    expect(comingSoon({ modes: { bus: { label: "Bus", enabled: false } } } as unknown as RegionManifest)).toBe("Bus, coach and train journeys are coming.");
+    expect(modesNotHere({ modes: { bus: { label: "Bus", enabled: false } } } as unknown as RegionManifest)).toBe("Bus, coach and train journeys aren’t available here yet.");
     expect(neighbourhoodChip(noFilters(), [])).toBe("Any neighbourhood");
   });
 
@@ -206,7 +206,7 @@ describe("locale words", () => {
     expect(modeLabel("walk", us)).toBe("Walk");
     expect(clock("09:00", "en-US")).toBe("9 am");
     expect(clock("08:30", "en-US")).toBe("8:30 am");
-    expect(comingSoon(us)).toBe("Bus and train journeys are coming.");
+    expect(modesNotHere(us)).toBe("Bus and train journeys aren’t available here yet.");
     expect(neighbourhoodChip(noFilters(), [], "en-US")).toBe("Any neighborhood");
     expect(targetChip(newTarget({ label: "College of Charleston", modes: { cycle: 20 } }), us)).toBe("20 min bike ride to College of Charleston");
     expect(targetChip(newTarget({ label: "Work", modes: { walk: 15, cycle: 20 } }), us)).toBe("15 min walk or 20 min bike ride to Work");
@@ -272,7 +272,7 @@ describe("public transport words", () => {
   const withTransit = { ...base, transit: { date: "2026-12-15" } } as unknown as RegionManifest;
   test("a region with timetables names its own vehicles and has nothing 'coming'", () => {
     expect(modeLabel("train", withTransit)).toBe("Train, metro & tram");
-    expect(comingSoon(withTransit)).toBeNull();
+    expect(modesNotHere(withTransit)).toBeNull();
     expect(modeLabel("train", base as unknown as RegionManifest)).toBe("Train, Tube & tram"); // no timetables: the locale's words
   });
   test("the timetable's day is said once a public transport mode is chosen", () => {

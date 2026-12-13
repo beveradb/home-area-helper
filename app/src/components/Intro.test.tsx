@@ -2,7 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { COMING_SOON, HOW_IT_WORKS, PITCH } from "../intro";
+import { HOW_IT_WORKS, PITCH } from "../intro";
 import { useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
 import { AboutSheet } from "./InfoSheet";
@@ -43,16 +43,15 @@ beforeEach(() => {
 });
 
 describe("what the site is, on the first screen every time", () => {
-  test("the first question comes with who it's for, how it works and what's coming", () => {
+  test("the first question comes with who it's for and how it works, and no roadmap", () => {
     render(<StepFlow manifest={manifest} />);
     expect(pitch()).toBeInTheDocument();
     expect(screen.getByText(PITCH.how)).toBeInTheDocument();
     expect(screen.getByText(PITCH.terms)).toBeInTheDocument();
     const steps = screen.getByRole("region", { name: "How it works" });
     expect([...steps.querySelectorAll("li b")].map((b) => b.textContent)).toEqual(HOW_IT_WORKS.map((s) => s.title));
-    const coming = screen.getByRole("region", { name: "Coming soon" });
-    expect(coming.querySelectorAll("li")).toHaveLength(COMING_SOON.length);
-    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", "mailto:feedback@homearea.info");
+    // a promise on the home screen ages badly (2026-12-13, as Andrew starts on those items)
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
     // the question is still there, and still the thing to press
     expect(screen.getByRole("button", { name: /Yes, one place/ })).toBeInTheDocument();
   });
@@ -97,7 +96,6 @@ describe("what the site is, on the first screen every time", () => {
     render(<StepFlow manifest={manifest} />);
     expect(pitch()).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "How it works" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Coming soon" })).toBeInTheDocument();
   });
 
   test("asked again after Start again, the region question has the pitch above it, as on a first visit", () => {
@@ -114,14 +112,14 @@ describe("what the site is, on the first screen every time", () => {
   });
 
   test("it is read before a region is chosen, so it uses no word Britain and America spell differently", () => {
-    const words = [...Object.values(PITCH), ...HOW_IT_WORKS.flatMap((s) => [s.title, s.detail]), ...COMING_SOON].join(" ");
+    const words = [...Object.values(PITCH), ...HOW_IT_WORKS.flatMap((s) => [s.title, s.detail])].join(" ");
     expect(words).not.toMatch(/neighbou?r|colou?r|centre|center|metre|meter|favou?rite|postcode|zip code/i);
   });
 
-  test("How this works answers before a region is chosen: what the site is and what's coming", () => {
+  test("How this works answers before a region is chosen: what the site is, and where to write", () => {
     render(<AboutSheet onClose={() => undefined} />);
     expect(screen.getByText(/Home Area Helper is for anyone looking for a place to rent or buy/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Coming soon" })).toBeInTheDocument();
-    expect(screen.getByText("Email alerts when a home that fits is listed")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", "mailto:feedback@homearea.info");
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
   });
 });
