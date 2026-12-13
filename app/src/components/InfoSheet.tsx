@@ -133,8 +133,8 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
         </p>
       )}
       <p>
-        Everything is calculated in your browser from open data. {manifest.listings ? "Nothing you search for is sent anywhere unless you ask to see homes." : "Nothing you search for is sent anywhere."} Travel
-        times are estimates without live traffic.
+        Everything is calculated in your browser from open data. {manifest.listings ? "Nothing you search for is sent anywhere unless you ask to see homes." : "Nothing you search for is sent anywhere."} We count
+        visits, never what you search for. No cookies, nothing personal. Travel times are estimates without live traffic.
       </p>
       {manifest.listings && (
         <p>

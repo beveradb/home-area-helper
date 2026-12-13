@@ -52,7 +52,8 @@ Britain).
 - Commute, walkability and deprivation are independent and optional: a search can have no
   commute at all.
 - Static and private: every search is computed in the browser from open data, with no
-  accounts, no API keys and no tracking. Nothing about a search is sent anywhere, with one
+  accounts, no API keys and no cookies. Visits are counted, never what anyone searched for, and nothing
+  personal (`docs/ANALYTICS.md`). Nothing about a search is sent anywhere, with one
   exception the person chooses: pressing "Show homes" sends that area's outline, rent or buy,
   and the price and bedroom limits to homearea.info's own listings server, after a Cloudflare
   check that a person is asking; listing photos then load from the property sites.
@@ -189,7 +190,9 @@ Britain).
   7.6 points (`docs/ACCURACY.md`). Agreement in GB is unmeasured.
 - Travel-time accuracy against TravelTime reference isochrones: walk 0.80 and cycle 0.81 median
   IoU; drive 0.54.
-- There are no usage analytics, testimonials or user research. Do not invent any.
+- Usage is counted from 2026-12-13 (cookieless: Cloudflare Web Analytics, GoatCounter events,
+  Search Console; `docs/ANALYTICS.md`). There are no testimonials or user research yet. Do not
+  invent any.
 
 ## Product Principles
 

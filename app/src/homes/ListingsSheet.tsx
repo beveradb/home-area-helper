@@ -388,7 +388,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           {form}
           <p className="hint">
             Showing homes sends this area’s outline and the choices above to homearea.info’s own server, which fetches listings from property sites after a quick
-            check by Cloudflare that you’re a person. Photos load from those sites. Nothing else about your search is sent, and there are no accounts.
+            check by Cloudflare that you’re a person. Photos load from those sites. Nothing else about your search is sent, there are no accounts and no cookies.
           </p>
           <button className="btn primary wide" onClick={show}>
             Show homes
