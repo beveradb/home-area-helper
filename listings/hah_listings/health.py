@@ -4,8 +4,9 @@ Andrew within a day even when no visitor reports it (2026-12-13).
 For each source, at most once a day (RentCast, a metered API with 50 calls a month: once a week):
 - if visitors got homes from it in that time (the cell cache says so), that is the answer: nothing is asked;
 - if its breaker is open or its budget spent, it is left alone (the block or budget alert already went);
-- otherwise one lookup of one cell at a busy spot (`PROBES`), through the same path as a visitor's
-  (`service._ask`: the source's lock, pace, budget, breaker; the answer is cached for visitors).
+- otherwise one lookup of one cell at a busy spot (`PROBES`), under the visitor's rules (the source's
+  lock, pace, budget and breaker) but charging no visitor's quota and writing nothing to the cache.
+Not between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
 
 Two failed checks in a row (no homes, an error or a block), three hours apart, send one alert; the
 next success sends one "working again". Nothing repeats nightly. `/healthz` shows each source's state.
@@ -19,10 +20,10 @@ import math
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from .catalogue import upstream
+from .adapters.base import Blocked, SourceError
 from .config import REGIONS
-from .geo import Cell, filters_key
-from .models import Filters, SearchRequest
+from .geo import Cell, cell_bbox, cell_ring
+from .models import Filters
 
 log = logging.getLogger("hah_listings")
 
@@ -32,6 +33,11 @@ FAILS_TO_ALERT = 2
 TICK_S = 600  # how often the loop looks for a source that is due
 START_DELAY_S = 300  # a deploy's restart doesn't start with a burst
 EVERY_S = {"rentcast": 7 * DAY_S}
+LOCK_WAIT_S = 60  # a visitor's lookup holding the source this long: try again at the next tick
+PROBE_TIMEOUT_S = 60
+NOT_ASKED = "not asked"
+# Not while the live checks' contract run (06:30 UTC, .github/workflows/live-checks.yml) uses the sources.
+QUIET_UTC = (6.0, 7.5)
 
 
 @dataclass(frozen=True)
@@ -119,30 +125,63 @@ class Health:
         if deps.limits.breaker_open(source) or not deps.limits.budget_ok(source):
             return await self._record(source, now, homes=None, ok=None, via="paused")
         homes = await self._probe(source, probe)
+        if homes == NOT_ASKED:
+            return await self._record(source, now, homes=None, ok=None, via="paused")
         return await self._record(source, now, homes=homes, ok=bool(homes), via="probe")
 
-    async def _probe(self, source: str, probe: Probe) -> int | None:
-        """One cell's homes from the source, or None when it errored, refused or wasn't asked."""
-        from .service import _Run, _ask  # the visitor's path, unchanged
+    async def _probe(self, source: str, probe: Probe) -> int | None | str:
+        """How many homes the source returns for one cell; None when it errored or refused; NOT_ASKED
+        when its turn didn't come (another lookup held it too long, or it became paused).
 
+        The visitor's rules, without a visitor's side effects: the source's lock, pace, budget and
+        breaker apply (a block opens the breaker and alerts, as for a visitor), but no visitor's
+        quota is charged and nothing is written to the cache (a probe's answer must never replace
+        the cell a region's first source filled).
+        """
         deps = self.deps
+        limits, s = deps.limits, deps.settings
+        adapter = deps.adapters[source]
         region = deps.regions[probe.region]
         channel = probe_channel(source, probe.region)
-        cell = probe_cell(probe, deps.settings.cell_deg)
-        key = filters_key(channel, Filters(), upstream(source, channel, None)[1])
-        req = SearchRequest(region=region.id, channel=channel, polygon={"type": "Polygon", "coordinates": []})
-        day = int(deps.clock() // DAY_S)
-        run = _Run(req, f"health-{day}", f"health:{source}", region, [deps.adapters[source]], key, deps.clock())
+        cell = probe_cell(probe, s.cell_deg)
+        lock = limits.lock(source)
+        try:
+            await asyncio.wait_for(lock.acquire(), LOCK_WAIT_S)
+        except asyncio.TimeoutError:
+            return NOT_ASKED
         alerts: list[tuple[str, str]] = []
         try:
-            got = await _ask(deps.adapters[source], cell, run, deps, alerts)
-        except Exception as exc:  # a check must never take the service down
-            log.warning("health check of %s failed: %s", source, type(exc).__name__)
-            return None
+            if limits.breaker_open(source) or not limits.budget_ok(source):
+                return NOT_ASKED
+            wait = limits.pace_wait(source)
+            if wait > 0:
+                await limits.sleep(wait)
+            limits.mark_called(source)
+            if limits.spend(source):
+                alerts.append(("Budget at 80%", f"FYI: {source} has used 80% of its request budget."))
+            try:
+                listings, _ = await asyncio.wait_for(
+                    adapter.search(channel, cell_ring(cell, s), cell_bbox(cell, s), Filters(), region), PROBE_TIMEOUT_S
+                )
+            except Blocked as exc:
+                hours = limits.record_block(source) / 3600
+                log.warning("health: blocked by %s: %s", source, exc)
+                alerts.append(("Source blocked", f"FYI: {source} refused a request. Paused for {hours:g} h; no action needed."))
+                return None
+            except (SourceError, asyncio.TimeoutError) as exc:
+                log.warning("health: error from %s: %s", source, type(exc).__name__)
+                return None
+            except Exception as exc:  # a check must never take the service down
+                log.warning("health: %s failed: %s", source, type(exc).__name__)
+                return None
+            finally:
+                limits.mark_done(source)
+            limits.record_success(source)
+            return len(listings)
         finally:
+            lock.release()
             for title, message in alerts:
                 await deps.notify(title, message)
-        return None if got is None else len(got.listings)
 
     async def _record(self, source: str, now: float, homes: int | None, ok: bool | None, via: str) -> str:
         deps = self.deps
@@ -182,7 +221,10 @@ class Health:
         return out
 
     async def run_due(self) -> None:
-        """Check every source that is due, one after another."""
+        """Check every source that is due, one after another (none in the live checks' window)."""
+        hour = (self.deps.clock() % DAY_S) / 3600
+        if QUIET_UTC[0] <= hour < QUIET_UTC[1]:
+            return
         for source in list(self.deps.adapters):
             if self.due(source, self.deps.clock()):
                 await self.check(source)

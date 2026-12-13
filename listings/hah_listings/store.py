@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS api_calls (
   id INTEGER PRIMARY KEY, api TEXT NOT NULL, endpoint TEXT NOT NULL, key TEXT NOT NULL, request TEXT NOT NULL,
   charged INTEGER NOT NULL, started REAL NOT NULL, status INTEGER, outcome TEXT
 );
+-- when each source last answered a visitor's cell with homes (health.py's evidence; written by put_cell)
+CREATE TABLE IF NOT EXISTS source_homes (source TEXT PRIMARY KEY, at REAL NOT NULL);
 -- each source's daily check (health.py): its last state, kept across restarts
 CREATE TABLE IF NOT EXISTS health (
   source TEXT PRIMARY KEY, checked_at REAL NOT NULL, homes INTEGER, failures INTEGER NOT NULL,
@@ -114,11 +116,13 @@ class Store:
             "INSERT OR REPLACE INTO cells (region, key, ix, iy, source, fetched_at, capped, listings) VALUES (?,?,?,?,?,?,?,?)",
             (region, key, cell[0], cell[1], source, fetched_at, int(capped), raw),
         )
+        if listings:
+            self._run("INSERT OR REPLACE INTO source_homes (source, at) VALUES (?, ?)", (source, fetched_at))
 
     def last_homes(self, source: str) -> float | None:
-        """When the source last answered a cell with at least one home (from the cache), or None."""
-        rows = self._run("SELECT MAX(fetched_at) FROM cells WHERE source=? AND listings != '[]'", (source,))
-        return rows[0][0] if rows and rows[0][0] is not None else None
+        """When the source last answered a visitor's cell with at least one home, or None."""
+        rows = self._run("SELECT at FROM source_homes WHERE source=?", (source,))
+        return rows[0][0] if rows else None
 
     # Health checks
 

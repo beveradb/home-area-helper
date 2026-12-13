@@ -294,8 +294,10 @@ don't work around a block.
 Does each source still return homes? (`hah_listings/health.py`, from 0.27.0.) Once a day per source
 (RentCast once a week: it is metered), the service checks: if visitors got homes from the source in
 that time, that is the answer and nothing is asked; otherwise it looks up one cell at a busy spot
-(`PROBES`, a city centre per source) through the same path as a visitor's, so the source's pace,
-budget and breaker apply and the answer is cached. A blocked or out-of-budget source is left alone.
+(`PROBES`, a city centre per source) under the visitor's rules (the source's lock, pace, budget and
+breaker), charging no visitor's quota and writing nothing to the cache, so a probe can't replace the
+cell a region's first source filled. A blocked, out-of-budget or busy source is left alone (`paused`).
+No checks between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
 Two failed checks in a row, three hours apart, send one ntfy alert ("No homes from …"); the next
 success sends "… returns homes again". `/healthz` → `health` gives each source's `state` (`ok`,
 `failing`, `paused`, `unchecked`), `via` (`visitors` or `probe`), `homes` and `checked`. State is kept
