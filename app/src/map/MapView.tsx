@@ -12,7 +12,7 @@ import { isPending, resultQuery, useApp } from "../state/store";
 import { setMapInstance } from "./instance";
 import { areaLabel, zonePopup } from "./nodes";
 import { ACTION, BANDS, bandedTile, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
-import { placeEdgeLabels, type EdgeShape } from "./edgeLabels";
+import { type Box, placeEdgeLabels, type EdgeShape } from "./edgeLabels";
 import { reachLayers } from "./whyLayers";
 import { PATHS } from "../components/Icon";
 import { areaChip } from "../words";
@@ -24,6 +24,8 @@ const ms = (n: number): number => (typeof matchMedia === "function" && matchMedi
 const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection;
 /** Areas that get their name written on the map (the rest are named in the list). */
 const MAX_LABELS = 6;
+/** half the room a place's pin takes on the map, with a little air: no "why" label goes over it */
+const PIN_R = 20;
 
 /** Everything a result should keep in view: the answer (or what stands in for it) and the pins. */
 function resultBounds(result: QueryResult | null): maplibregl.LngLatBounds | null {
@@ -107,6 +109,8 @@ export function MapView() {
   const stale = useApp((s) => isPending(s) || s.status === "running");
   const check = useApp((s) => s.check);
   const checkMarker = useRef<maplibregl.Marker | null>(null);
+  // the view before a check moved the camera, to go back to when the check closes (null: the person moved the map since)
+  const beforeCheck = useRef<{ center: maplibregl.LngLat; zoom: number } | null>(null);
   const [ready, setReady] = useState(false);
 
   // the region's outline, once its map is ready (a small bundled file per region, loaded with it)
@@ -325,7 +329,14 @@ export function MapView() {
       const box = canvas.getBoundingClientRect();
       const sheet = document.querySelector("dialog.sheet[open]")?.getBoundingClientRect();
       const overlaps = sheet && sheet.right > box.left && sheet.left < box.right && sheet.bottom > box.top && sheet.top < box.bottom;
-      const avoid = overlaps ? { x0: sheet.left - box.left, y0: sheet.top - box.top, x1: sheet.right - box.left, y1: sheet.bottom - box.top } : null;
+      const avoid: Box[] = overlaps ? [{ x0: sheet.left - box.left, y0: sheet.top - box.top, x1: sheet.right - box.left, y1: sheet.bottom - box.top }] : [];
+      // nor over a place's pin (or the town looked around): the label would hide what it explains
+      const pins = [...useApp.getState().search.targets.map((t) => t.at), search.area?.kind === "circle" ? search.area.at : null];
+      for (const at of pins) {
+        if (!at) continue;
+        const p = map.project(at as [number, number]);
+        avoid.push({ x0: p.x - PIN_R, y0: p.y - PIN_R, x1: p.x + PIN_R, y1: p.y + PIN_R });
+      }
       const shapes: EdgeShape[] = items.map((it) => ({
         id: it.id,
         rings: it.geometry.coordinates.map((poly) => poly[0].map((c) => {
@@ -456,6 +467,10 @@ export function MapView() {
     if (!checkAt) {
       checkMarker.current?.remove();
       checkMarker.current = null;
+      // the check closed: back to the answer as it was, unless the map was moved meanwhile
+      const back = beforeCheck.current;
+      beforeCheck.current = null;
+      if (back) map.easeTo({ center: back.center, zoom: back.zoom, duration: ms(500) });
       return;
     }
     if (!checkMarker.current) {
@@ -467,7 +482,18 @@ export function MapView() {
     checkMarker.current.setLngLat(checkAt);
     checkMarker.current.getElement().setAttribute("aria-label", checkLabel ? `Checking ${checkLabel}` : "The spot being checked");
     // only a new spot moves the camera (not its facts arriving): a searched one, or one out of view
-    if (checkLabel || !map.getBounds().contains(checkAt)) map.flyTo({ center: checkAt, zoom: Math.max(map.getZoom(), 14), duration: ms(600) });
+    if (checkLabel || !map.getBounds().contains(checkAt)) {
+      beforeCheck.current ??= { center: map.getCenter(), zoom: map.getZoom() };
+      map.flyTo({ center: checkAt, zoom: Math.max(map.getZoom(), 14), duration: ms(600) });
+      // a drag or a pinch after this means the person wants the map where they put it
+      const mine = (e: { originalEvent?: unknown }) => {
+        if (e.originalEvent) beforeCheck.current = null;
+      };
+      map.on("movestart", mine);
+      return () => {
+        map.off("movestart", mine);
+      };
+    }
   }, [checkAt, checkLabel, ready]);
 
   return <div ref={el} className="map" role="region" aria-label="Map" data-testid="map" />;

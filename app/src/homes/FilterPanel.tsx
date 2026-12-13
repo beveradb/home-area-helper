@@ -31,6 +31,12 @@ export function changed(prefs: PropertyPrefs, source: string | null, id: string,
   return patch;
 }
 
+/** "Hiding student housing, possible bait homes", but "Hiding house shares, retirement homes". */
+export function hidingLine(labels: string[]): string {
+  const words = labels.map((l) => l.toLowerCase()).join(", ");
+  return words ? `Hiding ${words}${/\bhomes$/.test(words) ? "" : " homes"}` : "";
+}
+
 /** Words for what a section has set: "Hiding students, income-restricted, 55+", "Dogs allowed, Pool". */
 export function sectionSummary(entries: Entry[], eff: More, channel: Channel): string {
   const parts: string[] = [];
@@ -162,7 +168,7 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
   const on = activeCount(more, source, channel);
   // what the defaults hide, said where anyone looking for a filter will look
   const hiddenByDefault = all.filter((e) => e.kind === "category" && source && e.default?.[source] === "hide" && eff[e.id] === "hide");
-  const defaultsLine = hiddenByDefault.length ? `Hiding ${hiddenByDefault.map((e) => e.label.toLowerCase()).join(", ")} homes` : "";
+  const defaultsLine = hidingLine(hiddenByDefault.map((e) => e.label));
   // a value set by default reads as set: "Hide" for students shows as chosen
   const shown = (e: Entry) => (Object.hasOwn(more, e.id) ? more[e.id] : source ? e.default?.[source] : undefined);
   return (

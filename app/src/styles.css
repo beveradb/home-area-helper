@@ -240,7 +240,7 @@ button:disabled { cursor: not-allowed; }
 .step-nav.sticky { position: sticky; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); z-index: 4; margin: 0 -0.875rem; padding: 0.6rem 0.875rem 0.25rem; background: linear-gradient(to bottom, rgba(255, 241, 230, 0), var(--ground) 0.6rem); }
 
 /* ---------- form controls ---------- */
-input[type="text"], input:not([type]), input[inputmode], input[type="number"], select {
+input[type="text"], input:not([type]), input[inputmode], input[type="number"], input[type="date"], select {
   min-height: 48px; padding: 0 0.85rem; border: 2px solid var(--field); border-radius: 14px; background: #fff; max-width: 100%;
 }
 input::placeholder { color: #736a7c; opacity: 1; }

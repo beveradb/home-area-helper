@@ -22,6 +22,8 @@ test("How the scores are made opens from How this works, explains the scores, an
   }
   await sheet.getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: "How this works" })).toBeVisible();
+  // the keyboard is back where it left
+  await expect(page.getByRole("dialog").getByRole("button", { name: "How the scores are made" })).toBeFocused();
 });
 
 test("where the score is chosen: whom areas are compared with, and the explainer returns to the choices", async ({ page }) => {
@@ -37,4 +39,5 @@ test("where the score is chosen: whom areas are compared with, and the explainer
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: "How the scores are made" })).toBeVisible();
   await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: "Neighborhood" })).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "How is this score made?" })).toBeFocused();
 });

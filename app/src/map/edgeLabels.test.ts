@@ -65,3 +65,13 @@ test("a label goes on a shape's big part, not on a small island further out", ()
   const spots = placeEdgeLabels([{ id: "x", rings: [main] }, { id: "a", rings: [main, island] }], { width: 1000, height: 800 });
   expect(spots.a![0]).toBeLessThanOrEqual(700); // pulled right, but onto the big part's edge
 });
+
+test("a label keeps off every pin it is given, not just the sheet", () => {
+  // where the label goes with nothing in the way; then a pin there
+  const free = placeEdgeLabels([{ id: "a", rings: [square(200, 200, 800, 600)] }], { width: 1000, height: 800, box: { w: 180, h: 36 } }).a!;
+  const pin = { x0: free[0] - 20, y0: free[1] - 20, x1: free[0] + 20, y1: free[1] + 20 };
+  const spots = placeEdgeLabels([{ id: "a", rings: [square(200, 200, 800, 600)] }], { width: 1000, height: 800, box: { w: 180, h: 36 }, avoid: [pin] });
+  const s = spots.a!;
+  expect(s).not.toBeNull();
+  expect(s[0] > pin.x0 - 90 && s[0] < pin.x1 + 90 && s[1] > pin.y0 - 18 && s[1] < pin.y1 + 18).toBe(false);
+});

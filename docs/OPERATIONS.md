@@ -301,7 +301,21 @@ unknown fields with `400 bad_request`. Bump the image tag in home-servers-config
 Watching it: `ssh homefanless2local 'docker logs --tail 50 homearea-listings'` (one line per
 lookup). `/healthz` shows each source as `ok`, `open` (blocked, backing off) or `budget`
 (daily budget spent). A blocked source recovers by itself after 1 h, then 6 h, then 24 h;
-don't work around a block. To stop everything: `docker compose stop homearea-listings`.
+don't work around a block.
+
+Does each source still return homes? (`hah_listings/health.py`, from 0.27.0.) Once a day per source
+(RentCast once a week: it is metered), the service checks: if visitors got homes from the source in
+that time, that is the answer and nothing is asked; otherwise it looks up one cell at a busy spot
+(`PROBES`, a city centre per source) under the visitor's rules (the source's lock, pace, budget and
+breaker), charging no visitor's quota and writing nothing to the cache, so a probe can't replace the
+cell a region's first source filled. A blocked, out-of-budget or busy source is left alone (`paused`).
+No checks between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
+Two failed checks in a row, three hours apart, send one ntfy alert ("No homes from …"); the next
+success sends "… returns homes again". `/healthz` → `health` gives each source's `state` (`ok`,
+`failing`, `paused`, `unchecked`), `via` (`visitors` or `probe`), `homes` and `checked`. State is kept
+in the database (table `health`), so a restart neither repeats nor forgets a check. A new source
+needs a `PROBES` entry (`tests/test_health.py` fails without one). Off with
+`HAH_LISTINGS_HEALTH_CHECKS=0`, and always off in development mode. To stop everything: `docker compose stop homearea-listings`.
 The site keeps working without it; only homes on the map go away.
 
 Verified 2026-11-30: a real Turnstile token from a page on `localhost` got a session, and

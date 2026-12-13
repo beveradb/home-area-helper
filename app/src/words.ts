@@ -162,7 +162,8 @@ export function neighbourhoodChip(f: NeighbourhoodFilters, criteria: Criterion[]
 export function journeyText(area: AreaInfo, targets: { label: string }[], locale?: string | null): string {
   if (!area.minutes.length) return "";
   const many = targets.length > 1;
-  return area.minutes.map((m) => `${many ? "" : "from "}${m.minutes} min ${byMode(m.mode, locale)}${many ? ` to ${targets[m.target]?.label ?? "your place"}` : ""}`).join(", ");
+  // "from" with several places too: "1 min by bike to Alexanderplatz" reads as the whole trip
+  return area.minutes.map((m) => `from ${m.minutes} min ${byMode(m.mode, locale)}${many ? ` to ${targets[m.target]?.label ?? "your place"}` : ""}`).join(", ");
 }
 
 /** "Homes in Headingley", "Homes near Yaxley", "Homes 2 miles north of Leeds". */
