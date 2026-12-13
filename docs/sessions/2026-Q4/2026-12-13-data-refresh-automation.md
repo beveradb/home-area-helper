@@ -25,8 +25,8 @@ everything built: **`docs/REFRESH.md`**.
   13th): runners reading S3 pay $0.09/GB. Hence restore from R2 and fetch feeds from publishers.
 - Runners (`ubuntu-latest`) build whole from nothing: lu 2.5 min, ee 6, ch 25 (8.5 GB), se 39
   (14.9 GB, near the limit); us-vt needs its hand-made OpenAddresses file (cache only); no hit a
-  Geofabrik "network unreachable" (downloads now retry). the nl and it probes were still running
-  after 1 h 45 (Actions run 49161413033 has their result): at that pace, both are AWS regions.
+  Geofabrik "network unreachable" (downloads now retry). nl passed (101 min, 15.2 GB); it was killed out of memory
+  at 15.9 GB (Actions run 49161413033).
 
 ## What changed
 - `sources.json` per build; `hah refresh status|plan|restore|record`; step `*-meta.json` published;
