@@ -56,12 +56,14 @@ detail must still be an id you'd defend to Andrew; never a place, value or text.
 
 ## Reading the numbers from a session
 
-- **GoatCounter API**: token `GOATCOUNTER_TOKEN` in the repo `.envrc` (git-ignored).
+- **GoatCounter API**: token `GOATCOUNTER_TOKEN` in the repo `.envrc` (git-ignored; read statistics
+  and export, the homearea site only). The site is `homearea`, under Andrew's account (sign in at
+  beveradb.goatcounter.com, andrew@beveridge.uk). Dates are RFC 3339; send `Content-Type: application/json`.
   ```sh
-  direnv exec . curl -s -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
-    "https://homearea.goatcounter.com/api/v0/stats/hits?start=2026-12-13&limit=100" | jq '.hits[] | {path, count}'
+  direnv exec . bash -c 'curl -s -H "Content-Type: application/json" -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
+    "https://homearea.goatcounter.com/api/v0/stats/hits?start=2026-12-13T00:00:00Z&limit=100"' | jq '.hits[] | {path, count}'
   ```
-  `stats/total`, `stats/hits`, `stats/toprefs`, `stats/locations` take `start`/`end` dates.
+  `stats/total`, `stats/hits`, `stats/toprefs`, `stats/locations`, `stats/browsers` take `start`/`end`.
 - **Search Console**: the `gsc-server` MCP tools use the Nomad Karaoke login. homearea.info is on Andrew's
   personal account, whose token is `~/.config/homearea/gsc-token.json` (scopes: webmasters,
   siteverification; made with the same OAuth client, `~/.config/mcp-gsc/client_secrets.json`). Query it
