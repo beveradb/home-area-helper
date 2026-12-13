@@ -60,6 +60,36 @@ def test_a_contact_never_goes_in_the_public_issue_only_to_andrew():
     assert "Contact (private): me@example.com" in deps.sent[0][1]
 
 
+def test_numbers_that_end_a_sentence_still_come_out():
+    for text in ("Call me on 07911 123456.", "(803) 555-0199, thanks", "my number is 5551234567?", "ring +44 7700 900123!"):
+        out = scrub(text)
+        assert "[number removed]" in out, text
+        assert not any(ch.isdigit() for ch in out.replace("[number removed]", "")), text
+
+
+def test_a_carriage_return_cant_break_out_of_its_table_cell():
+    req = FeedbackRequest.model_validate({**GOOD, "context": {"doing": "x\r\r![t](https://evil/p.png) org/repo#1 <a href=x>", "userAgent": "a\rb"}})
+    lines = body_of(req).replace("\r", "\n").splitlines()
+    assert any("evil" in line and line.startswith("| ") for line in lines)  # still in its cell
+    assert not any("evil" in line for line in lines if not line.startswith("| "))
+
+
+def test_the_browser_row_keeps_its_version_numbers():
+    ua = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0 Chrome/131.0.0.0"
+    body = body_of(FeedbackRequest.model_validate({**GOOD, "context": {"userAgent": ua}}))
+    assert "Gecko/20100101" in body and "Chrome/131.0.0.0" in body
+
+
+@respx.mock
+def test_a_github_failure_doesnt_use_up_everyones_cap():
+    respx.post(ISSUES).mock(side_effect=httpx.ConnectError("down"))
+    client, _ = make(feedback_per_day=1)
+    assert send(client, token="a").status_code == 503
+    respx.post(ISSUES).respond(201, json={"number": 1, "html_url": "u"})
+    r = client.post("/v1/feedback", json={**GOOD, "turnstileToken": "b"}, headers={"CF-Connecting-IP": "198.51.100.1"})
+    assert r.status_code == 200
+
+
 def test_scrub_keeps_ordinary_numbers():
     assert scrub("26 min by bike, should be 10; postcode SW1A 1AA; 2.54.0; 1,250 homes") == "26 min by bike, should be 10; postcode SW1A 1AA; 2.54.0; 1,250 homes"
     assert scrub("call (803) 555-0199") == "call [number removed]"

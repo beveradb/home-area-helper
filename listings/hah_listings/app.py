@@ -375,11 +375,11 @@ def create_app(
             return error(503, "verify_unavailable")
         if deps.store.seen_token(token_hash) or not verified:
             return error(401, "turnstile")
-        deps.store.incr("feedback:all", day)
         try:
             number, url = await create_issue(s, http, title_of(req), body_of(req), labels_of(req))
         except GitHubUnavailable:
             return error(503, "unavailable", 300)
+        deps.store.incr("feedback:all", day)  # only issues made count towards everyone's cap
         contact = (req.contact or "").strip() or None
         await asyncio.to_thread(deps.store.put_feedback, number, contact)
         where = f", {req.context.region}" if req.context.region else ""

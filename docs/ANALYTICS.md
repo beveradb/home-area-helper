@@ -40,6 +40,7 @@ for each detail; the four marked "every" are a person's clicks and are sent each
 | `homes/<id>` | "Show homes" pressed | `HomesController.start` |
 | `homes-empty/<id>` | homes asked for, none came back | `HomesController` |
 | `homes-failed/<id>` | the listings service, the connection or the person check failed | `HomesController` |
+| `homes-check-slow/<id>` | Cloudflare's person check before homes took over 10 s or asked the person to do something (Andrew, 2026-12-13): does the check lose people? | `homes/turnstile.ts` |
 | `listing/<id>` (every) | a listing opened on the property site: **the success measure** | `ListingsSheet.tsx` |
 | `portal/<id>` (every) | a property site's own search opened (portal links, fallback links) | `HomesSheet.tsx`, `HomesFallback.tsx` |
 | `saved/<id>` (every) | a search saved in this browser | `store.save` |

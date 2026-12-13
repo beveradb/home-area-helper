@@ -32,7 +32,10 @@ CONTACT_KEEP_S = 90 * 86400
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # a run of 7+ digits, allowing spaces, dots, dashes, brackets and a leading +, as phone numbers are written
-PHONE = re.compile(r"(?<![\w.])\+?\(?\d(?:[\s().-]*\d){6,}(?![\w.])")
+# (a full stop may end the sentence after it; a dot followed by a digit is a version or a decimal)
+PHONE = re.compile(r"(?<![\w.])\+?\(?\d(?:[\s().-]*\d){6,}(?!\w|\.\d)")
+CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+ZWSP = "​"  # after an @, so a handle in a cell mentions no one
 _ID = r"^[a-z0-9-]{1,24}$"
 
 
@@ -84,8 +87,11 @@ def _fence(text: str) -> str:
     return f"```text\n{body}\n```"
 
 
-def _cell(text: str) -> str:
-    return scrub(text).replace("|", "/").replace("\n", " ").replace("`", "'").replace("@", "@​")
+def _cell(text: str, scrubbed: bool = True) -> str:
+    """One table cell's text: one line (every kind of line break, a lone CR too), no pipes, backticks or live @mentions."""
+    t = scrub(text) if scrubbed else EMAIL.sub("[email removed]", text)
+    t = re.sub(r"\s+", " ", CONTROL.sub(" ", t)).strip()
+    return t.replace("|", "/").replace("`", "'").replace("@", "@" + ZWSP)
 
 
 def title_of(req: FeedbackRequest) -> str:
@@ -107,7 +113,8 @@ def body_of(req: FeedbackRequest) -> str:
         ("Browser", c.userAgent),
     ]
     lines = [_fence(scrub(req.message)), "", "| | |", "|---|---|"]
-    lines += [f"| {k} | `{_cell(v)}` |" for k, v in rows if v]
+    # a browser's name has version numbers that look like phone numbers to `scrub`: only emails come out of it
+    lines += [f"| {k} | `{_cell(v, scrubbed=k != 'Browser')}` |" for k, v in rows if v]
     inc = req.include
     if inc and (inc.query or inc.link or inc.detail):
         lines += ["", "**Included by the person:**", ""]

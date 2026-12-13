@@ -67,7 +67,7 @@ export function FeedbackSheet({ context, start, regionName, offer, onClose, serv
   const [busy, setBusy] = useState(false);
   const [challenge, setChallenge] = useState(false);
   const [result, setResult] = useState<FeedbackResult | null>(null);
-  const human = useMemo(() => (check ? check() : new HumanCheck(TURNSTILE_SITE_KEY)), [check]);
+  const human = useMemo(() => (check ? check() : new HumanCheck(TURNSTILE_SITE_KEY, undefined, "feedback")), [check]);
   const mount = useCallback((el: HTMLDivElement | null) => human.mount(el), [human]);
   useEffect(() => {
     human.onInteractive = setChallenge;

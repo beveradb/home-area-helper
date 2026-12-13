@@ -33,6 +33,7 @@ export type EventName =
   | "homes" // "Show homes" pressed
   | "homes-empty" // homes were asked for and none came back
   | "homes-failed" // homes were asked for and the service, the connection or the person check failed
+  | "homes-check-slow" // the person check before homes took over 10 s or asked them to do something (2026-12-13)
   | "listing" // a listing opened (on the property site)
   | "portal" // a property site's own search opened
   | "saved" // a search saved in this browser
