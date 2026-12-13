@@ -149,8 +149,13 @@ def cmd_status(args: argparse.Namespace) -> None:
     print(f"{'region':7} {'version':12} {'built':10} {'timetable':10} {'tt built':10} {'osm':10} {'part':4}  due")
     for r in rows:
         print(f"{r.id:7} {r.version:12} {r.built or '?':10} {r.transit_date or '-':10} {r.transit_built or '-':10} "
-              f"{r.osm_fetched or '?':10} {'yes' if r.restorable else 'no':4}  {due(r, today) or ''}")
+              f"{r.osm_fetched or '?':10} {'yes' if r.restorable else 'no':4}  {due(r, today) or ''}"
+              + (f"  (unreadable: {r.error})" if r.error else ""))
     print("part: the version carries its steps' metadata, so timetables can be rebuilt alone (else a whole rebuild)")
+    failed = read_state(args.base).get("failed", {})
+    for rid, f in sorted(failed.items()):
+        held = (today - dt.date.fromisoformat(f["date"])).days < FAILED_HOLD_DAYS
+        print(f"FAILED {rid} ({f.get('kind')}) on {f['date']}{', held' if held else ''}: {f.get('detail', '')}")
 
 
 def read_state(base: str = DATA) -> dict:

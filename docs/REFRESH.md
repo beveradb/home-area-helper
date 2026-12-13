@@ -197,6 +197,15 @@ from their publishers, and whole refreshes run on AWS next to the cache.
 
 Stopping AWS entirely: `infra/aws/teardown.sh --keep-cache` (`docs/OPERATIONS.md`).
 
+## When a refresh fails
+
+Andrew gets **one ntfy note** per run (`homelab-andrew`), listing each region that failed and the
+check that stopped it, with a link to the run. The region stays on its live version and is held
+for 7 days, then tried again. A later session finds it in `hah refresh status` (a `FAILED` line
+per region, from `ops/refresh-state.json`) and in the run's log; fix the cause (a feed URL, a pin,
+an expired key), then run it by hand (`gh workflow run refresh.yml -f regions=<id>`), which
+ignores the hold.
+
 ## January 2027 (the first real run)
 
 Andrew's choice (2026-12-13): **backfill and split.** The 31 live versions that a saved cloud
@@ -205,4 +214,7 @@ had their step metadata added to R2 on 2026-12-13 (`scripts/backfill_build_meta.
 the run that published each version). They refresh timetables only, on runners. The other 49
 (published from the Mac, or before saved builds) have nothing to start from and get whole
 refreshes on AWS (about $15 of credits). Timetables come due from 6 January (30 days after the
-7–11 December builds); at 12 + 6 a day, the 80 are through by mid-January.
+7–11 December builds). **The schedule starts all of it by itself**, the 49 AWS rebuilds included:
+up to 12 timetable and 6 whole refreshes a day, so the 80 are through by mid-January, about $15 of
+credits in all (well under the $100 a month). Nobody needs to start anything; a session only
+acts on a failure note.
