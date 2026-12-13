@@ -150,7 +150,18 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
  * behind "More filters" everything else the region's listings can be filtered by, in sections.
  * Built from the catalogue, so a region shows only what its source can apply.
  */
-export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { prefs: PropertyPrefs; channels?: readonly Channel[]; source: string | null }) {
+export function FilterPanel({
+  prefs,
+  channels = ["rent", "buy"],
+  source,
+  part = "all",
+}: {
+  prefs: PropertyPrefs;
+  channels?: readonly Channel[];
+  source: string | null;
+  /** the phone's Homes sheet asks rent or buy first and keeps the rest behind "Filters" (Andrew, 2026-12-13) */
+  part?: "all" | "channel" | "rest";
+}) {
   const setPrefs = useApp((s) => s.setPrefs);
   const w = useWords();
   const channel = channels.includes(prefs.channel) ? prefs.channel : channels[0];
@@ -171,23 +182,25 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
   const defaultsLine = hidingLine(hiddenByDefault.map((e) => e.label));
   // a value set by default reads as set: "Hide" for students shows as chosen
   const shown = (e: Entry) => (Object.hasOwn(more, e.id) ? more[e.id] : source ? e.default?.[source] : undefined);
+  const channelPills = channels.length > 1 && (
+    <fieldset className="level">
+      <legend>Renting or buying?</legend>
+      <div className="pills">
+        {(["rent", "buy"] as const)
+          .filter((c) => channels.includes(c))
+          .map((c) => (
+            <label key={c} className="pill">
+              <input type="radio" name="channel" checked={channel === c} onChange={() => setPrefs({ channel: c })} />
+              <span>{c === "rent" ? "Rent" : "Buy"}</span>
+            </label>
+          ))}
+      </div>
+    </fieldset>
+  );
+  if (part === "channel") return channelPills || null;
   return (
     <div className="prop-form">
-      {channels.length > 1 && (
-        <fieldset className="level">
-          <legend>Renting or buying?</legend>
-          <div className="pills">
-            {(["rent", "buy"] as const)
-              .filter((c) => channels.includes(c))
-              .map((c) => (
-                <label key={c} className="pill">
-                  <input type="radio" name="channel" checked={channel === c} onChange={() => setPrefs({ channel: c })} />
-                  <span>{c === "rent" ? "Rent" : "Buy"}</span>
-                </label>
-              ))}
-          </div>
-        </fieldset>
-      )}
+      {part === "all" && channelPills}
       <div className="grid2">
         <label className="span2">
           Bedrooms
