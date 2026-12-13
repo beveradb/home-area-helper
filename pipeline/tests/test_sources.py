@@ -86,3 +86,28 @@ def test_a_failed_download_is_tried_once_a_run(cached, monkeypatch):
     assert fetch(SRC, max_age_days=7) == dest
     assert fetch(SRC, max_age_days=7) == dest
     assert len(calls) == 1
+
+
+def test_used_records_what_was_read_and_how_old(cached):
+    """``hah build`` writes ``used()`` into the build as sources.json: each layer's data age."""
+    sources.used(clear=True)
+    cached(age_days=10)
+    fetch(SRC)
+    rec = sources.used(clear=True)[SRC.key]
+    assert rec["url"] == SRC.url and rec["bytes"] == 5
+    age = time.time() - __import__("datetime").datetime.fromisoformat(rec["fetched"]).timestamp()
+    assert 9.9 < age / 86400 < 10.1
+    assert sources.used() == {}  # cleared
+
+
+def test_record_sources_keeps_other_steps(tmp_path):
+    import json
+
+    from hah.cli import record_sources
+
+    record_sources(tmp_path, "roads", {"osm/x.pbf": {"url": "u", "fetched": "2026-12-01T00:00:00+00:00", "bytes": 1}})
+    record_sources(tmp_path, "transit", {"transit/a.zip": {"url": "v", "fetched": "2026-12-02T00:00:00+00:00", "bytes": 2}})
+    record_sources(tmp_path, "transit", {"transit/b.zip": {"url": "w", "fetched": "2027-01-05T00:00:00+00:00", "bytes": 3}})
+    doc = json.loads((tmp_path / "sources.json").read_text())
+    assert set(doc["steps"]) == {"roads", "transit"}
+    assert list(doc["steps"]["transit"]["sources"]) == ["transit/b.zip"]  # a step run again replaces its own

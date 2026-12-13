@@ -94,8 +94,10 @@ class Report:
 
 
 def published(rel: Path) -> bool:
-    """Whether ``hah publish`` uploads this file (see ``publish.stage``)."""
-    return not (rel.name.endswith("-meta.json") or rel.suffix in (".tmp", ".npz"))
+    """Whether ``hah publish`` uploads this file (``publish.stage``). The steps' ``*-meta.json``
+    are published too (since 2026-12-13): with them, a later ``hah build --only transit manifest``
+    can start from the live version (``hah refresh restore``, docs/REFRESH.md)."""
+    return rel.suffix not in (".tmp", ".npz")
 
 
 def _json(path: Path):

@@ -15,11 +15,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
-        region: [lu, ee, us-vt]
+        region: [nl, ch, se, no, it]
     steps:
       - uses: actions/checkout@v4
       - name: Free disk (preinstalled toolchains)
@@ -36,15 +36,15 @@ jobs:
       - name: Build ${{ matrix.region }}
         run: |
           mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out"
-          ( while sleep 20; do echo "$(date -u +%T) $(free -m | awk '/Mem:/ {print "used_mb=" $3}') $(df -m / | awk 'NR==2 {print "disk_used_mb=" $3}')"; done ) > "$RUNNER_TEMP/samples.txt" &
+          ( while sleep 20; do echo "$(date -u +%T) mem=$(free -m | awk '/Mem:/ {print $3}') disk=$(df -m / | awk 'NR==2 {print $3}')"; done ) > "$RUNNER_TEMP/samples.txt" &
           t0=$SECONDS
           set +e
           docker run --rm -e HAH_CACHE=/cache -v "$PWD:/work" -v "$RUNNER_TEMP/cache:/cache" -v "$RUNNER_TEMP/out:/work/pipeline/out" -w /work/pipeline hah \
             bash -euo pipefail -c "uv sync -q --frozen --no-dev -p 3.13; uv run hah build ${{ matrix.region }} && uv run hah plausible ${{ matrix.region }}"
           rc=$?
           echo "build+plausible exit $rc in $((SECONDS - t0)) s"
-          echo "peak used_mb: $(grep -o 'used_mb=[0-9]*' "$RUNNER_TEMP/samples.txt" | cut -d= -f2 | sort -n | tail -1)"
-          echo "peak disk_used_mb: $(grep -o 'disk_used_mb=[0-9]*' "$RUNNER_TEMP/samples.txt" | cut -d= -f2 | sort -n | tail -1)"
+          echo "peak memory MB: $(grep -o ' mem=[0-9]*' "$RUNNER_TEMP/samples.txt" | cut -d= -f2 | sort -n | tail -1)"
+          echo "peak disk MB (root, incl. image): $(grep -o ' disk=[0-9]*' "$RUNNER_TEMP/samples.txt" | cut -d= -f2 | sort -n | tail -1)"
           sudo du -sh "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out/${{ matrix.region }}"
           sudo du -sh "$RUNNER_TEMP"/cache/* | sort -h | tail -15
           exit $rc

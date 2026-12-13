@@ -10,17 +10,19 @@ def test_stage_splits_compressed_and_raw(tmp_path):
     (region / "roads/walk/12/1").mkdir(parents=True)
     (region / "roads/walk/12/1/2.bin").write_bytes(b"HAHR" + b"\0" * 100)
     (region / "manifest.json").write_text(json.dumps({"id": "gb"}))
-    (region / "zones-meta.json").write_text("{}")  # bookkeeping: not published
+    (region / "zones-meta.json").write_text("{}")  # published: a refresh restores from it
+    (region / "roads/graph.npz").write_bytes(b"x")  # build-only: not published
     big = tmp_path / "big.pmtiles"
     big.write_bytes(b"PMTiles" + b"\1" * 50)
     (region / "basemap").mkdir()
     (region / "basemap/gb.pmtiles").symlink_to(big)
     staging = tmp_path / "stage"
     staging.mkdir()
-    assert stage(region, staging) == (2, 1)
+    assert stage(region, staging) == (3, 1)
     assert gzip.decompress((staging / "gz/roads/walk/12/1/2.bin").read_bytes()).startswith(b"HAHR")
     assert (staging / "raw/basemap/gb.pmtiles").read_bytes().startswith(b"PMTiles")
-    assert not (staging / "gz/zones-meta.json").exists()
+    assert (staging / "gz/zones-meta.json").exists()
+    assert not (staging / "raw/roads/graph.npz").exists()
 
 
 def test_local_index(tmp_path):

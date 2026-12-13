@@ -77,13 +77,15 @@ def rclone_env() -> dict[str, str]:
 
 def stage(region_dir: Path, staging: Path) -> tuple[int, int]:
     """Split the build into gz/ (to compress) and raw/ trees; resolves symlinks."""
+    from .validate import published  # validate imports this module
+
     n_gz = n_raw = 0
     for src in region_dir.rglob("*"):
         if src.is_dir():
             continue
         rel = src.relative_to(region_dir)
-        if rel.name.endswith("-meta.json") or rel.suffix in (".tmp", ".npz"):  # build-only files
-            continue  # build bookkeeping, not served
+        if not published(rel):  # build-only files (validate.published)
+            continue
         real = src.resolve()
         if real.stat().st_size > MAX_OBJECT_BYTES:
             raise SystemExit(f"{rel} is {real.stat().st_size / 1e6:.0f} MB; objects over "
