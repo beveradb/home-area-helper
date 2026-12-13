@@ -14,6 +14,8 @@ export interface EdgeShape {
   id: string;
   /** outer rings, in screen pixels */
   rings: Px[][];
+  /** this label's own size, when known (a place's name makes some twice as wide as others) */
+  box?: { w: number; h: number };
 }
 
 export interface PlaceOptions {
@@ -66,15 +68,16 @@ export function direction(k: number, n: number): Px {
 
 /** One spot per shape (or null when none of its edge is in view), in screen pixels. */
 export function placeEdgeLabels(shapes: EdgeShape[], o: PlaceOptions): Record<string, Px | null> {
-  const box = o.box ?? { w: 150, h: 34 };
-  // labels are centred on their spot, so keep the spot half a label in from each edge
-  const mx = box.w / 2 + (o.margin ?? 8);
-  const my = box.h / 2 + (o.margin ?? 8);
+  const fallback = o.box ?? { w: 150, h: 34 };
   const cx = o.width / 2;
   const cy = o.height / 2;
-  const placed: Px[] = [];
+  const placed: { p: Px; box: { w: number; h: number } }[] = [];
   const out: Record<string, Px | null> = {};
   shapes.forEach((s, k) => {
+    const box = s.box ?? fallback;
+    // labels are centred on their spot, so keep the spot half a label in from each edge
+    const mx = box.w / 2 + (o.margin ?? 8);
+    const my = box.h / 2 + (o.margin ?? 8);
     const [dx, dy] = direction(k, shapes.length);
     const inView: { p: Px; score: number }[] = [];
     const avoid = o.avoid ? (Array.isArray(o.avoid) ? o.avoid : [o.avoid]) : [];
@@ -108,9 +111,10 @@ export function placeEdgeLabels(shapes: EdgeShape[], o: PlaceOptions): Record<st
         }
       }
     inView.sort((a, b) => b.score - a.score);
-    const clear = (p: Px) => placed.every((q) => Math.abs(q[0] - p[0]) > box.w || Math.abs(q[1] - p[1]) > box.h);
+    // two labels clear each other by half of each one's size, plus a little air
+    const clear = (p: Px) => placed.every((q) => Math.abs(q.p[0] - p[0]) > (q.box.w + box.w) / 2 + 4 || Math.abs(q.p[1] - p[1]) > (q.box.h + box.h) / 2 + 4);
     const spot = inView.find((c) => clear(c.p))?.p ?? null;
-    if (spot) placed.push(spot);
+    if (spot) placed.push({ p: spot, box });
     out[s.id] = spot;
   });
   return out;

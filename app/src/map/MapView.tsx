@@ -321,6 +321,17 @@ export function MapView() {
     if (!items.length) return;
     const markersById = new Map(items.map((it) => [it.id, new maplibregl.Marker({ element: whyLabel(it.text, it.colour, it.kind, it.icon), anchor: "center" })]));
     whyLabels.current = [...markersById.values()];
+    // each label's real size: a place's name makes some twice as wide as a fixed box allows
+    const sizes = new Map<string, { w: number; h: number }>();
+    for (const [id, mk] of markersById) {
+      const el = mk.getElement();
+      const was = el.style.cssText;
+      el.style.cssText += ";position:absolute;visibility:hidden;left:-9999px;top:0";
+      document.body.appendChild(el);
+      if (el.offsetWidth) sizes.set(id, { w: el.offsetWidth, h: el.offsetHeight });
+      el.remove();
+      el.style.cssText = was;
+    }
     const place = () => {
       const canvas = map.getCanvas();
       const width = canvas.clientWidth;
@@ -337,8 +348,14 @@ export function MapView() {
         const p = map.project(at as [number, number]);
         avoid.push({ x0: p.x - PIN_R, y0: p.y - PIN_R, x1: p.x + PIN_R, y1: p.y + PIN_R });
       }
+      // nor over an area's name on the map
+      for (const node of el.current?.querySelectorAll<HTMLElement>(".area-label") ?? []) {
+        const r = node.getBoundingClientRect();
+        if (r.width) avoid.push({ x0: r.left - box.left, y0: r.top - box.top, x1: r.right - box.left, y1: r.bottom - box.top });
+      }
       const shapes: EdgeShape[] = items.map((it) => ({
         id: it.id,
+        box: sizes.get(it.id),
         rings: it.geometry.coordinates.map((poly) => poly[0].map((c) => {
           const p = map.project(c as [number, number]);
           return [p.x, p.y] as [number, number];
@@ -356,14 +373,16 @@ export function MapView() {
       }
     };
     place();
-    // and again once the sheet has opened and taken its place on screen
+    // and again once the sheet has opened and taken its place on screen (it rises for 0.22 s)
     const frame = requestAnimationFrame(place);
+    const settled = setTimeout(place, 300);
     map.on("moveend", place);
     map.on("resize", place);
     return () => {
       map.off("moveend", place);
       map.off("resize", place);
       cancelAnimationFrame(frame);
+      clearTimeout(settled);
       clear();
     };
   }, [result, resultFor, search, why, whyOpen, ready]);

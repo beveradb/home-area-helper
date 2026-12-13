@@ -23,7 +23,8 @@ export type Sheet =
   | { kind: "neighbourhood" }
   | { kind: "homes"; index: number }
   | { kind: "why" }
-  | { kind: "info" }
+  /** How this works; `back`: where closing it returns, when it was opened from another sheet (the explainer's sources) */
+  | { kind: "info"; back?: Sheet }
   | { kind: "check" }
   /** "How the scores are made"; closing it returns to `back` (How this works, the neighbourhood sheet) */
   | { kind: "method"; back?: Sheet }

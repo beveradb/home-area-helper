@@ -194,6 +194,12 @@ export function MethodSheet({
   );
 }
 
+/** How this works, opened for the explainer's sources: the one it came from, or a new one that returns to where it came from. */
+export function sourcesSheet(back: SheetState | undefined): SheetState {
+  if (back?.kind === "info") return back;
+  return back ? { kind: "info", back } : { kind: "info" };
+}
+
 /** The sheet as the app opens it: closing it returns to where it was opened from (`back`). */
 export function MethodSheetFrom({ sheet, manifest }: { sheet: Extract<SheetState, { kind: "method" }>; manifest: RegionManifest }) {
   const openSheet = useApp((s) => s.openSheet);
@@ -202,5 +208,11 @@ export function MethodSheetFrom({ sheet, manifest }: { sheet: Extract<SheetState
     if (sheet.back) returnFocusTo("[data-opens-method]");
     openSheet(sheet.back ?? null);
   };
-  return <MethodSheet manifest={manifest} onClose={close} onSources={() => openSheet({ kind: "info" })} />;
+  // its sources are in How this works; closing that comes back to where the explainer was opened
+  // from (the neighbourhood sheet), not to nothing, and the keyboard lands on the sources
+  const sources = () => {
+    returnFocusTo("#info-sources");
+    openSheet(sourcesSheet(sheet.back));
+  };
+  return <MethodSheet manifest={manifest} onClose={close} onSources={sources} />;
 }
