@@ -38,6 +38,7 @@ concurrency:
 permissions:
   contents: read
   actions: write # start live-checks.yml at the end
+  issues: write # one `refresh` issue per failing region
 
 env:
   PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
@@ -218,6 +219,24 @@ jobs:
               '{topic:"homelab-andrew", title:"[homearea] Data refresh: some regions not refreshed", message:$m, priority:3, tags:["warning"], click:$c}')
             curl -fsS -A "homearea-refresh/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
           fi
+      - name: Issues (one per failing region, closed when it next refreshes)
+        if: always() && env.PUBLISH == 'true' && steps.results.outputs.any == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in results/*.json; do
+            r=$(jq -r .region "$f"); ok=$(jq -r .ok "$f")
+            title="Data refresh failing: $r"
+            num=$(gh issue list -R "$GITHUB_REPOSITORY" --label refresh --state open --search "\"$title\" in:title" --json number,title \
+                  -q ".[] | select(.title == \"$title\") | .number" | head -1)
+            if [ "$ok" = true ]; then
+              [ -z "$num" ] || gh issue close "$num" -R "$GITHUB_REPOSITORY" -c "Refreshed by $RUN_URL"
+              continue
+            fi
+            body=$(jq -r '"**\(.kind)** refresh failed: \(.detail // "no detail")\n\nThe live version stays; the region is held 7 days, then tried again (docs/REFRESH.md, \"When a refresh fails\"). Run: "' "$f")$RUN_URL
+            if [ -n "$num" ]; then gh issue comment "$num" -R "$GITHUB_REPOSITORY" -b "$body"
+            else gh issue create -R "$GITHUB_REPOSITORY" --label refresh -t "$title" -b "$body"; fi
+          done
       - name: Live checks (once)
         if: always() && env.PUBLISH == 'true' && steps.results.outputs.any == 'true'
         env:
