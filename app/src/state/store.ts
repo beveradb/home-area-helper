@@ -1,6 +1,6 @@
 import type { Extent, LngLat, Mode, PointFacts, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
-import { nameAreas } from "../areaNames";
+import { nameAreas, townsIn } from "../areaNames";
 import { exampleFor } from "../examples";
 import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
@@ -102,6 +102,8 @@ export interface AppState {
   /** selected area (index into the result) and where it was chosen, so the other side follows */
   selectedArea: { index: number; from: "map" | "list" } | null;
   areaNames: Record<number, string>;
+  /** a huge area's biggest towns, for its card ("Includes Lisburn, Bangor and Newtownards") */
+  areaTowns: Record<number, string[]>;
   /** true once the names are real place names (they start as positions: "2 miles north of ...") */
   areasNamed: boolean;
   areaWalk: (number | null)[] | null;
@@ -291,6 +293,7 @@ export const useApp = create<AppState>((set, get) => {
     check: null,
     selectedArea: null,
     areaNames: {},
+    areaTowns: {},
     areaWalk: null,
     fallbackOk: {},
   });
@@ -343,6 +346,7 @@ export const useApp = create<AppState>((set, get) => {
     sheet: null,
     selectedArea: null,
     areaNames: {},
+    areaTowns: {},
     areasNamed: false,
     areaWalk: null,
     fallbackOk: {},
@@ -593,6 +597,7 @@ export const useApp = create<AppState>((set, get) => {
           areaWalk: null,
           areasNamed: false,
           areaNames: nameAreas(result.areas, result.result.coordinates, null, place, imperial),
+          areaTowns: {},
         });
         history.replaceState(null, "", `#${encodeSearch(ranWith, manifest.id)}`);
         track(result.areas.length ? "search" : "search-none", manifest.id);
@@ -601,7 +606,9 @@ export const useApp = create<AppState>((set, get) => {
           void get()
             .geocoder?.near(manifest.geocode.near, bbox)
             .then((places) => {
-              if (places && seq === runSeq) set({ areasNamed: true, areaNames: nameAreas(result.areas, result.result.coordinates, places, place, imperial) });
+              if (!places || seq !== runSeq) return;
+              const areaNames = nameAreas(result.areas, result.result.coordinates, places, place, imperial);
+              set({ areasNamed: true, areaNames, areaTowns: townsIn(result.areas, result.result.coordinates, places, areaNames) });
             })
             .catch(() => undefined);
         if (manifest.walkability && result.parts)

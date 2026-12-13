@@ -5,7 +5,7 @@ import { inPolygon, nameAreas, relativeName, townsIn, type NearPlace } from "./a
 import { activeCriteria, buildCriteria, chipText, getLevel, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
-import { areaChip, areaSize, clock, modesNotHere, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
+import { areaChip, areaSize, clock, modesNotHere, homesIn, journeyText, listWords, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
 
 const manifest = {
   zones: {
@@ -307,4 +307,8 @@ describe("public transport words", () => {
     expect(journeyText(a, [{ label: "Work" }])).toBe("from 21 min by public transport");
     expect(journeyText(a, [{ label: "Work" }], "en-US")).toBe("from 21 min by transit");
   });
+});
+
+test("lists in words", () => {
+  expect([listWords([]), listWords(["Lisburn"]), listWords(["Lisburn", "Bangor"]), listWords(["Lisburn", "Bangor", "Holywood"])]).toEqual(["", "Lisburn", "Lisburn and Bangor", "Lisburn, Bangor and Holywood"]);
 });

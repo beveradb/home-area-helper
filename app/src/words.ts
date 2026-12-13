@@ -198,3 +198,8 @@ export function criteriaNames(criteria: Criterion[]): string {
   const index = criteria.find((c) => c.kind !== "walkability");
   return [walk, index].filter((c): c is Criterion => !!c).map((c) => c.chip.toLowerCase()).join(" and ");
 }
+
+/** "Lisburn", "Lisburn and Bangor", "Lisburn, Bangor and Holywood". */
+export function listWords(items: string[]): string {
+  return items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}

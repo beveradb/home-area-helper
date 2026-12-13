@@ -2,7 +2,7 @@ import type { AreaInfo, RegionManifest } from "@homearea/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeCriteria, buildCriteria, chipText, relaxed, withLevel } from "../criteria";
 import { canRun, useApp } from "../state/store";
-import { areaSize, homesIn, journeyText } from "../words";
+import { areaSize, homesIn, journeyText, listWords } from "../words";
 import { Icon } from "./Icon";
 import { ReportLink } from "../feedback/ReportLink";
 
@@ -29,7 +29,13 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
     if (isSel && selected?.from === "map") ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }, [isSel, selected]);
   // two fixed lines: the journey, then the neighbourhood facts (no line can end on a separator)
-  const facts = [journeyText(area, targets, manifest.locale), [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · ")].filter(Boolean);
+  // a huge area is more than one place: say which towns it takes in
+  const towns = useApp((s) => s.areaTowns[area.index]);
+  const facts = [
+    journeyText(area, targets, manifest.locale),
+    [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · "),
+    towns?.length ? `Includes ${listWords(towns)}` : "",
+  ].filter(Boolean);
   return (
     <li ref={ref} className={`area ${isSel ? "sel" : ""}`}>
       <button className="area-main" aria-pressed={isSel} onClick={() => selectArea(isSel ? null : area.index, "list")}>

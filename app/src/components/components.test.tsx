@@ -90,6 +90,7 @@ beforeEach(() => {
     sheet: null,
     selectedArea: null,
     areaNames: {},
+    areaTowns: {},
     areasNamed: false,
     areaWalk: null,
     fallbackOk: {},
@@ -372,6 +373,12 @@ describe("AreasView", () => {
     expect(useApp.getState().selectedArea).toEqual({ index: 0, from: "list" });
     await u.click(screen.getByRole("button", { name: "Homes in Woodston & Fletton" }));
     expect(useApp.getState().sheet).toEqual({ kind: "homes", index: 0 });
+  });
+
+  test("a huge area's card says which towns it takes in", () => {
+    useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Around Belfast" }, areaTowns: { 0: ["Lisburn", "Bangor", "Newtownards"] }, areaWalk: [14] });
+    render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("button", { name: /Around Belfast/, pressed: false })).toHaveTextContent("Includes Lisburn, Bangor and Newtownards");
   });
 
   test("small pockets are folded away and not counted", () => {
