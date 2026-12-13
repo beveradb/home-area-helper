@@ -2,8 +2,8 @@
 
 **https://homearea.info**: for anyone looking for a place to rent or buy. Find the right area
 first, by commute, walkability and neighbourhood (leaving out the rough parts of town), then see
-the homes for rent or sale in each area: on the site's own map, or on Zoopla, Rightmove,
-OnTheMarket or Funda.
+the homes for rent or sale in each area: on the site's own map, or on a property site such as
+Zoopla, Rightmove, Funda or ImmoScout24.
 
 ![The Areas screen on a desktop: named areas listed beside a map where they are the only strong colour](docs/images/areas-desktop.jpg)
 
@@ -14,13 +14,13 @@ OnTheMarket or Funda.
 
 You answer three questions (is there somewhere you need to get to, where and how, and what the
 neighbourhood should be like). The map then shows where you could live as named areas, and each
-area's **Homes** button opens it on a property site. There is no "run" button: the map follows
+area's **Homes** button shows the homes there, on the site's map or on a property site. There is no "run" button: the map follows
 your answers.
 
 Use any mix of three criteria:
 - **Commute:** the places you need to get to (a workplace, a station, a school) and how long
-  you're willing to travel to arrive there by 9am (walking, cycling, driving; public
-  transport is coming).
+  you're willing to travel to arrive there by 9am (walking, cycling, driving, and by bus, train
+  or any public transport from each region's timetables).
 - **Walkability:** how many everyday places (shops, food, cafés, parks, schools) are a short
   walk away, scored 0–100 like Walk Score, from OpenStreetMap.
 - **Deprivation:** how deprived you're willing for the neighbourhood to be, overall or on any
@@ -29,15 +29,15 @@ Use any mix of three criteria:
 
 Without a commute, look around a town ("the most walkable parts of Bristol") or across the
 area the map shows. The site draws the areas that meet everything you chose, names them, and
-gives you a property-portal link for each one, so you can set up alerts for new listings there.
+shows the homes in each one, on its own map or through a property-portal link that carries the
+area, so you can set up alerts for new listings there.
 
-It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2); the
-Netherlands; New Zealand, Australia, Ireland, Northern Ireland, Norway, Sweden, Finland, Iceland, Belgium,
-Luxembourg and the other countries added since
-(`docs/DATA-SOURCES.md`); and
-US states, the first five (South Carolina, North Carolina, Texas, New York and California) and, since
-2026-12-08, every other state and DC (`docs/DATA.md`, "The other US states"), each with the site's own economic-hardship
-index from Census survey data and homes for sale or to rent on the site's own map.
+It covers 80 regions (since 2026-12-11): Great Britain (England IoD2025, Wales WIMD 2025, Scotland
+SIMD 2020v2), Northern Ireland, Ireland, every US state and DC (each with the site's own
+economic-hardship index from Census survey data), Canada, the Netherlands, most of the rest of
+Europe, Australia, New Zealand, Hong Kong, Singapore, Mexico, Chile and Brazil. Each region's
+measure, homes and portal links: `PRODUCT.md`, "Coverage"; its sources: `docs/DATA.md` and
+`docs/DATA-SOURCES.md`.
 
 ## How it works
 
@@ -53,7 +53,7 @@ Everything is static and free to host:
 - The **app** (`app/`, React + MapLibre) is a static site on Cloudflare Pages.
 
 No accounts, no API keys, no tracking, and nothing you search for is sent anywhere. The one
-exception is yours to choose: in a region with homes on the map (the US states), pressing
+exception is yours to choose: in a region with homes on the map (most of them), pressing
 "Show homes" sends that area's outline and your rent-or-buy, price and bedroom choices to a
 small listings service (`listings/`, on the author's home server), after a Cloudflare check
 that you're a person; listing photos then load from the property sites. Everything else keeps

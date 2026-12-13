@@ -2,35 +2,39 @@
 
 Small follow-ups found in code review and operations on 2026-11-28. None block anything.
 
+**Status, checked 2026-12-13:** each item is marked **Open**, **Partly done** or **Done**. "Open"
+means nothing in the code or history says it was done; check before starting.
+
 ## Engine and app
-- **Keyhole slits can cross other holes** (`engine/src/portals.ts` `keyhole`). The fill is still
+- **Open. Keyhole slits can cross other holes** (`engine/src/portals.ts` `keyhole`). The fill is still
   right, but a portal that validates polygons might reject the link. Reject slits that cross
   existing edges; try the next-nearest vertex pair.
-- **Holes can poke outside the outer ring** after separate simplification at large tolerances
+- **Open. Holes can poke outside the outer ring** after separate simplification at large tolerances
   (`fitPolygon`). Simplify the keyholed ring as one, or clip.
-- **Pruned data in old tabs** shows a quietly smaller area instead of an error: a missing tile
+- **Open. Pruned data in old tabs** shows a quietly smaller area instead of an error: a missing tile
   counts as sea. A per-mode tile index (list of existing tiles) in the manifest would let 404s be
   treated as errors.
-- **Geocoder shards are keyed by name words only,** so a query starting with a context word
+- **Open. Geocoder shards are keyed by name words only,** so a query starting with a context word
   ("Cambridge Addenbrooke's") misses. Also index the context's words, or search two shards.
-- **Superseded searches keep running in the worker** (there's no cancellation). Add an abort flag
-  checked between targets and modes.
-- **"Merge nearby parts" setting** from spec §6.4 isn't implemented (the UI suggests widening the
+- **Partly done. Superseded searches keep running in the worker** (there's no cancellation). The
+  store now ignores a superseded result (`runSeq` in `state/store.ts`), but the worker still
+  finishes it. Add an abort flag checked between targets and modes.
+- **Open. "Merge nearby parts" setting** from spec §6.4 isn't implemented (the UI suggests widening the
   search instead).
-- **Bundle size:** the main chunk is 400 KB gzipped (mostly MapLibre). Consider lazy-loading
+- **Open (not re-measured since). Bundle size:** the main chunk is 400 KB gzipped (mostly MapLibre). Consider lazy-loading
   the map style or code splitting.
 
 ## Pipeline and operations
-- **Automate the monthly data refresh.** It's manual today (`docs/OPERATIONS.md`). Options: a
-  launchd job on the Mac, or a cheap ephemeral cloud VM. Notify via ntfy `homelab-andrew` (see
-  `~/.claude/rules/notifications.md`).
-- **`publish` read-modify-write of `regions.json`** isn't conditional; fine for one maintainer,
-  but add an ETag check if regions are ever published concurrently.
-- **`validate()` reads through the CDN,** so after a `--force` republish it may see stale content.
+- **In progress (lane A, 2026-12-13). Automate the monthly data refresh.** Builds already run in the
+  cloud (`hah cloud`); the refresh itself is still started by hand.
+  `docs/handoff/2026-12-13-data-refresh-automation-handoff.md`.
+- **Done. `publish` read-modify-write of `regions.json`** reads the index from R2 with its ETag
+  (`read_index_etag` in `pipeline/hah/publish.py`).
+- **Open. `validate()` reads through the CDN,** so after a `--force` republish it may see stale content.
   Read from R2 instead.
-- **SIMD 2026** (Scotland, new 2022 data zones) is due "late 2026". When it lands, update
+- **Waiting on Scotland. SIMD 2026** (Scotland, new 2022 data zones) is due "late 2026". When it lands, update
   `regions/gb.py` and the canonical mapping.
-- **Old legacy data on hf1** (`/home/andrew/home.beveradb.com/home-area-helper`, `hah-data/`,
+- **Done 2026-11-29 (backup in Dropbox). Old legacy data on hf1** (`/home/andrew/home.beveradb.com/home-area-helper`, `hah-data/`,
   ~5 GB): delete it when Andrew is happy (a copy is on the Mac).
-- **Analytics:** none at the moment. Cloudflare Web Analytics (cookieless, first-party) would fit
-  the CSP if wanted.
+- **In progress (lane B, 2026-12-13). Analytics:** Andrew agreed to cookieless aggregate events.
+  `docs/handoff/2026-12-13-analytics-feedback-handoff.md`.
