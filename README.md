@@ -52,7 +52,8 @@ Everything is static and free to host:
   combines targets, and draws the result as polygons.
 - The **app** (`app/`, React + MapLibre) is a static site on Cloudflare Pages.
 
-No accounts, no API keys, no tracking, and nothing you search for is sent anywhere. The one
+No accounts, no API keys, no cookies, and nothing you search for is sent anywhere. The site
+counts visits and which steps people use, without cookies or anything personal (`docs/ANALYTICS.md`). The one
 exception is yours to choose: in a region with homes on the map (most of them), pressing
 "Show homes" sends that area's outline and your rent-or-buy, price and bedroom choices to a
 small listings service (`listings/`, on the author's home server), after a Cloudflare check

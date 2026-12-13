@@ -23,7 +23,10 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   fine (rank the options, don't rule them out). Today the app fetches from its own origin and
   `data.homearea.info`, plus, after someone presses "Show homes", the listings service
   (`listings.homearea.info`, listing photos from the sources' image hosts) and Cloudflare
-  Turnstile (`challenges.cloudflare.com`), lazily (`app/src/homes/`). Every host is listed in the
+  Turnstile (`challenges.cloudflare.com`), lazily (`app/src/homes/`). On homearea.info only, two
+  cookieless counters also load (Andrew, 2026-12-13): Cloudflare Web Analytics
+  (`static.cloudflareinsights.com`, `cloudflareinsights.com`) and GoatCounter
+  (`homearea.goatcounter.com`); what they may receive is in `docs/ANALYTICS.md`. Every host is listed in the
   CSP (`app/public/_headers`, guarded by `app/src/csp.test.ts`): add one there deliberately. Keys
   stay server-side (proxy on hf2, like the listings service). **TravelTime's API is allowed for
   anything on the site** (Andrew has an agreement with them, within the free tier; it powered the

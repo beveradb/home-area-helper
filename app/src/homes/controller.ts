@@ -7,6 +7,7 @@ import { HomesError, isAbort, type LookupResult } from "./client";
 import { type BBox, type Attribution, type Channel, type Listing, type ListingFilters, type LookupRequest } from "./types";
 import { passes } from "./filters";
 import { bboxOf, contains, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
+import { track } from "../analytics";
 
 export type Status =
   | { kind: "idle" }
@@ -164,6 +165,7 @@ export class HomesController {
   /** Begin asking (someone pressed "Show homes"). The first lookup doesn't wait. */
   start(): void {
     this.running = true;
+    track("homes", this.deps.region);
     this.schedule(0);
   }
 
@@ -319,10 +321,13 @@ export class HomesController {
       else if (truncated && !incomplete) this.capped = [...this.capped.slice(-7), { view, zoom }];
       this.autoRetried = false;
       this.set({ status: { kind: "ready" }, truncated, incomplete });
+      if (!this.held.size) track("homes-empty", this.deps.region);
     } catch (e) {
       if (isAbort(e) || !live()) return;
       if (!(e instanceof HomesError)) {
         console.error("homes lookup failed", e);
+        track("error", "homes");
+        track("homes-failed", this.deps.region);
         return this.set({ status: { kind: "unavailable" } });
       }
       if (e.code) console.warn(`homes: ${e.kind} (${e.code})`);
@@ -336,6 +341,7 @@ export class HomesController {
         return this.set({ status: { kind: "limit", until: this.limit.until, over: false } });
       }
       this.set({ status: { kind: e.kind } });
+      track("homes-failed", this.deps.region);
     }
   }
 }
