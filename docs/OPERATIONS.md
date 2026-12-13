@@ -7,7 +7,7 @@
 | Site | Cloudflare Pages project `homearea` → `homearea.info` | free |
 | Data | R2 bucket `homearea-data` → `data.homearea.info` (custom domain) | free tier (≤ 10 GB, egress free) |
 | Edge cache | zone `homearea.info` cache rule "Edge-cache all region data on data.homearea.info" | free |
-| Builds | one-off AWS builders (`hah cloud`, every region since 2026-12-08); the Mac for development only; GitHub Actions (app) | AWS from the Nomad Karaoke account's credits (below); Actions free |
+| Builds | one-off AWS builders (`hah cloud`, every region since 2026-12-08); the Mac for development only; GitHub Actions (app; timetable refreshes, `docs/REFRESH.md`) | AWS from the Nomad Karaoke account's credits (below); Actions free |
 | Source cache | S3 `homearea-build-790139457751/cache/` (every source any build has used, kept) | about $0.023/GB-month of credits (100 GB: $2.30) |
 
 All in the personal Cloudflare account: `hah publish` reads `CLOUDFLARE_API_TOKEN` and
@@ -126,18 +126,31 @@ always deploys.
 
 Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project-name homearea --branch main`.
 
-## Refreshing data (monthly is plenty)
+## Refreshing data (automatic, since 2026-12-13)
 
-In the cloud (`hah cloud`, below). Feeds from the Mobility Database catalogue (every US state's,
-and Canada's) and the US agencies' own refresh themselves: a cached copy older than 7 days is
-downloaded again by the build. Other regions' timetables are read as cached: delete them in the
-builder's copy to refresh, as for OSM. Everything else is read as cached. A fresh
-OSM extract is a delete in the builder's copy of the cache, then a build:
+`.github/workflows/refresh.yml` keeps every region current with no one present: timetables
+monthly on free GitHub runners (from the live version), whole rebuilds quarterly on AWS
+(`hah cloud build --fresh`), each published only if it passes `hah validate` and `hah plausible`;
+a failure pushes one ntfy note and the live version stays. **`docs/REFRESH.md` is the guide**:
+cadence, costs now and after the credits, what can't refresh by itself, secrets, how to stop it.
 
 ```bash
-cd pipeline   # direnv exec ~/Projects/beveradb uv run hah cloud …
-hah cloud run -- "rm -f /cache/osm/great-britain-latest*.pbf && uv run hah build gb"
-hah cloud build gb --publish --version 2027-01-12   # validates against live, `hah plausible`, then uploads and switches
+cd pipeline
+uv run hah refresh status                 # every live region's data age; what is due
+uv run hah refresh plan                   # what today's run would do
+gh workflow run refresh.yml -f regions="lu us-vt" -f kind=transit   # now, by hand (publish=false: check only)
+gh workflow disable refresh.yml           # stop it
+```
+
+By hand, a whole refresh of one region: `hah cloud build gb --fresh --publish --next-free-version`.
+`--fresh` leaves OSM, the basemap cuts and every timetable out of the builder's cache, so they
+are downloaded again (deleting only `osm/<x>-latest.osm.pbf`, the old recipe, changed nothing:
+builds read the clipped copy). A timetable-only refresh by hand, on any machine with the R2 token:
+
+```bash
+uv run hah refresh restore lu             # the live version into pipeline/out/lu (needs its *-meta.json)
+HAH_CACHE=$(mktemp -d) uv run hah build lu --only transit manifest   # an empty cache: every feed fresh
+uv run hah publish lu --next-free-version
 ```
 
 ### Validating a build
@@ -235,8 +248,7 @@ cd app && npx playwright test e2e/prod.spec.ts --config playwright.prod.config.t
 
 - Travel times are modelled (free-flow speeds × tuned peak factors), not live traffic.
 - Public transport timetables are for one Tuesday, chosen at build time (`transit-meta.json`,
-  `HAH_TRANSIT_DATE` to fix it). They age: rebuild `--only transit manifest` and publish at least
-  every month or two, before the feeds' calendars run out (GB rail's covers about 3 months ahead).
+  `HAH_TRANSIT_DATE` to fix it). They age: the refresh rebuilds them monthly (`docs/REFRESH.md`).
 - Portal links (measured 2026-11-28 in Chrome, central Peterborough, rentals):
 
   | Portal | 4 km square | same, city centre cut out (keyhole) | 438-vertex ring, ~2.7 KB URL |

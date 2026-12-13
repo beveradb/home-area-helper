@@ -125,10 +125,11 @@ def cmd_status(args: argparse.Namespace) -> None:
         print(json.dumps([asdict(r) for r in rows], indent=1))
         return
     today = dt.date.today()
-    print(f"{'region':7} {'version':12} {'built':10} {'timetable':10} {'tt built':10} {'osm':10}  due")
+    print(f"{'region':7} {'version':12} {'built':10} {'timetable':10} {'tt built':10} {'osm':10} {'part':4}  due")
     for r in rows:
         print(f"{r.id:7} {r.version:12} {r.built or '?':10} {r.transit_date or '-':10} {r.transit_built or '-':10} "
-              f"{r.osm_fetched or '?':10}  {due(r, today) or ''}")
+              f"{r.osm_fetched or '?':10} {'yes' if r.restorable else 'no':4}  {due(r, today) or ''}")
+    print("part: the version carries its steps' metadata, so timetables can be rebuilt alone (else a whole rebuild)")
 
 
 def read_state(base: str = DATA) -> dict:
