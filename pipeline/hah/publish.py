@@ -196,6 +196,16 @@ def update_index(env: dict, change, attempts: int = 8):
                      "with --force (the upload is done).")
 
 
+def next_free_version(version: str, taken) -> str:
+    """``version`` if ``taken(version)`` is false, else ``version`` + b, c, … (a second publish on
+    one day; ``hah refresh``)."""
+    base = version.rstrip("bcdefghijklmnopqrstuvwxyz") if version[-1:].isalpha() else version
+    for v in [base, *(base + c for c in "bcdefghijklmnopqrstuvwxyz")]:
+        if not taken(v):
+            return v
+    raise SystemExit(f"every version of {base} is taken")
+
+
 def prefix_exists(prefix: str, env: dict) -> bool:
     r = subprocess.run(["rclone", "lsf", f"hahr2:{BUCKET}/{prefix}/", "--include", "manifest.json"],
                        capture_output=True, text=True, env=env)
@@ -240,7 +250,7 @@ def validate_build(out_root: Path, region: str) -> None:
 
 def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False,
             skip_validate: bool = False, live_checks: bool = True, skip_plausible: bool = False,
-            accept: list[str] | None = None) -> None:
+            accept: list[str] | None = None, next_free: bool = False) -> None:
     region_dir = out_root / region
     if skip_validate:
         log.warning("--skip-validate: publishing %s without checking it", region)
@@ -248,6 +258,8 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
         validate_build(out_root, region)  # also writes counts.json, published with the build
     manifest = json.loads((region_dir / "manifest.json").read_text())
     version = version or manifest["version"]
+    if next_free:  # an unattended refresh: the date, else the date with the next free letter
+        version = next_free_version(version, lambda v: prefix_exists(f"{region}/{v}", rclone_env()))
     if manifest["version"] != version:
         manifest["version"] = version
         (region_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -416,6 +428,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--out", default=str(DEFAULT_OUT))
     p.add_argument("--no-prune", action="store_true")
     p.add_argument("--force", action="store_true", help="overwrite an already-published version (dangerous)")
+    p.add_argument("--next-free-version", action="store_true",
+                   help="if the version is taken, publish as the next free one (2027-01-12b): for unattended refreshes")
     p.add_argument("--skip-validate", action="store_true", help="publish even if `hah validate` fails")
     p.add_argument("--no-live-checks", action="store_true",
                    help="don't start the live checks: for a new region, whose checks are in the app's PR, not yet on main")
@@ -424,7 +438,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
                    help="accept a `hah plausible` warning (rule or rule@Town) with the reason")
     p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force,
                                           skip_validate=a.skip_validate, live_checks=not a.no_live_checks,
-                                          skip_plausible=a.skip_plausible, accept=a.accept))
+                                          skip_plausible=a.skip_plausible, accept=a.accept,
+                                          next_free=a.next_free_version))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))

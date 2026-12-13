@@ -347,9 +347,10 @@ def cmd_build(args: argparse.Namespace) -> None:
         version = f" --version {shlex.quote(args.version)}" if args.version else ""
         # the live checks are started from here when the run ends (the builder has no gh)
         accept = "".join(f" --accept {shlex.quote(a)}" for a in (args.accept or []))
-        cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}{accept}")
+        nxt = " --next-free-version" if args.next_free_version else ""
+        cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}{accept}{nxt}")
     run, rc = start(args, " && ".join(cmds))
-    if args.publish and not args.detach and rc == 0:
+    if args.publish and not args.detach and rc == 0 and not args.no_live_checks:
         from .publish import start_live_checks
 
         start_live_checks(f"cloud publish {region} ({run})")
@@ -538,6 +539,10 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("--accept", action="append", default=[], metavar="ID=REASON",
                    help="with --publish: accept a `hah plausible` warning, with the reason (hah publish --accept)")
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
+    b.add_argument("--next-free-version", action="store_true",
+                   help="with --publish: if the version is taken, the next free one (2027-01-12b): unattended refreshes")
+    b.add_argument("--no-live-checks", action="store_true",
+                   help="with --publish: don't start the live checks after it (a refresh starts them once, at its end)")
     b.add_argument("--step-by-step", action="store_true",
                    help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")
     b.add_argument("--steps", nargs="+", metavar="STEP",

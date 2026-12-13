@@ -1,0 +1,201 @@
+name: refresh
+
+# Keeps every region's data current with no one present (docs/REFRESH.md).
+# Each day `hah refresh plan` reads the live site and picks what is due, oldest first, a few a day:
+# - timetables (monthly): on a GitHub runner, from the live version (`hah refresh restore`), rebuilt
+#   with fresh feeds (`hah build --only transit manifest`);
+# - whole rebuilds (quarterly, or a version with no metadata to start from): on an AWS builder,
+#   with OpenStreetMap, the basemap and timetables downloaded again (`hah cloud build --fresh`).
+# Both publish through `hah publish`, which refuses a build that fails `hah validate` or
+# `hah plausible`: the live version then stays. The last job records failures in R2 (a failed
+# region is left a week), pushes one ntfy note listing them, and starts the live checks once.
+# Stop it: Actions → refresh → "Disable workflow" (or `gh workflow disable refresh.yml`).
+on:
+  schedule:
+    - cron: '15 3 * * *' # 03:15 UTC, before the live checks at 06:30
+  push: # TEMPORARY (lane A, until merged): check-only run of lu (timetables) and us-vt (whole, AWS)
+    branches: ['feat/sess-20261213-refresh-*']
+    paths: ['.github/workflows/refresh.yml']
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: Regions to refresh, space-separated (empty = whatever is due)
+        required: false
+        default: ''
+      kind:
+        description: With regions, the kind of refresh (due = what is due, else timetables)
+        required: false
+        default: due
+        type: choice
+        options: [due, transit, full]
+      publish:
+        description: Publish what passes (off = build and check only)
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write # start live-checks.yml at the end
+
+env:
+  PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      actions: ${{ steps.plan.outputs.actions }}
+      aws: ${{ steps.plan.outputs.aws }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - id: plan
+        working-directory: pipeline
+        env:
+          REGIONS: ${{ github.event_name == 'push' && 'lu us-vt' || inputs.regions }}
+          KIND: ${{ inputs.kind }}
+        run: |
+          args=()
+          if [ -n "$REGIONS" ]; then read -ra ids <<< "$REGIONS"; args+=(--regions "${ids[@]}"); fi
+          if [ -n "$KIND" ] && [ "$KIND" != due ]; then args+=(--kind "$KIND"); fi
+          uv run --no-dev hah refresh plan "${args[@]}" --github-output "$GITHUB_OUTPUT"
+
+  timetables:
+    needs: plan
+    if: needs.plan.outputs.actions != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        item: ${{ fromJson(needs.plan.outputs.actions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
+      - uses: docker/setup-buildx-action@v3
+      - name: Pipeline image
+        uses: docker/build-push-action@v6
+        with:
+          context: pipeline
+          file: pipeline/Dockerfile
+          tags: hah
+          load: true
+          cache-from: type=gha,scope=pipeline
+          cache-to: type=gha,scope=pipeline,mode=max
+      - name: Refresh ${{ matrix.item.region }}'s timetables
+        env:
+          R: ${{ matrix.item.region }}
+          HAH_CF_TOKEN: ${{ secrets.HAH_R2_TOKEN }}
+          HAH_CF_ACCOUNT: ${{ secrets.HAH_CF_ACCOUNT }}
+          MOBILITAETSVERBUENDE_EMAIL: ${{ secrets.MOBILITAETSVERBUENDE_EMAIL }}
+          MOBILITAETSVERBUENDE_PASSWORD: ${{ secrets.MOBILITAETSVERBUENDE_PASSWORD }}
+          SINGAPORE_DATAMALL_KEY: ${{ secrets.SINGAPORE_DATAMALL_KEY }}
+          DATAFORDELER_API_KEY: ${{ secrets.DATAFORDELER_API_KEY }}
+          BDL_API_KEY: ${{ secrets.BDL_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out" results
+          publish="uv run hah validate $R && uv run hah plausible $R"
+          [ "$PUBLISH" = true ] && publish="uv run hah publish $R --no-live-checks --next-free-version"
+          set +e
+          docker run --rm -e HAH_CACHE=/cache -e HAH_CF_TOKEN -e HAH_CF_ACCOUNT -e MOBILITAETSVERBUENDE_EMAIL \
+            -e MOBILITAETSVERBUENDE_PASSWORD -e SINGAPORE_DATAMALL_KEY -e DATAFORDELER_API_KEY -e BDL_API_KEY \
+            -v "$PWD:/work" -v "$RUNNER_TEMP/cache:/cache" -v "$RUNNER_TEMP/out:/work/pipeline/out" -w /work/pipeline hah \
+            bash -euo pipefail -c "uv sync -q --frozen --no-dev -p 3.13; uv run hah refresh restore $R && uv run hah build $R --only transit manifest && $publish" 2>&1 | tee run.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          python3 .github/scripts/refresh_result.py "$R" transit "$rc" run.log > "results/$R.json"
+          cat "results/$R.json"
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.item.region }}
+          path: results/*.json
+          if-no-files-found: ignore
+
+  rebuilds:
+    needs: plan
+    if: needs.plan.outputs.aws != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355 # the builder powers off at 6 h whatever happens here
+    strategy:
+      fail-fast: false
+      max-parallel: 3 # the account's spot vCPU quota (64): three large builders
+      matrix:
+        item: ${{ fromJson(needs.plan.outputs.aws) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # `hah cloud` checks the commit is on GitHub (git branch -r --contains)
+      - uses: astral-sh/setup-uv@v6
+      - name: Rebuild ${{ matrix.item.region }} on AWS
+        working-directory: pipeline
+        env:
+          R: ${{ matrix.item.region }}
+          SIZE: ${{ matrix.item.size }}
+          HAH_AWS_ACCESS_KEY_ID: ${{ secrets.HAH_AWS_ACCESS_KEY_ID }}
+          HAH_AWS_SECRET_ACCESS_KEY: ${{ secrets.HAH_AWS_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ../results
+          publish=(--publish --next-free-version --no-live-checks)
+          [ "$PUBLISH" = true ] || publish=()
+          set +e
+          uv run --no-dev hah cloud build "$R" --fresh --size "$SIZE" --wait 120 --ref "$GITHUB_SHA" "${publish[@]}" 2>&1 | tee ../run.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          python3 ../.github/scripts/refresh_result.py "$R" full "$rc" ../run.log > "../results/$R.json"
+          cat "../results/$R.json"
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.item.region }}
+          path: results/*.json
+          if-no-files-found: ignore
+
+  report:
+    needs: [plan, timetables, rebuilds]
+    if: always() && (needs.plan.outputs.actions != '[]' || needs.plan.outputs.aws != '[]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+          merge-multiple: true
+      - name: Record, alert, start the live checks
+        working-directory: pipeline
+        env:
+          HAH_CF_TOKEN: ${{ secrets.HAH_R2_TOKEN }}
+          HAH_CF_ACCOUNT: ${{ secrets.HAH_CF_ACCOUNT }}
+          NTFY_TOKEN: ${{ secrets.NTFY_PUBLISH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p ../results
+          # a job that died before writing its result (cancelled, timed out) still counts as a failure
+          for r in $(echo '${{ needs.plan.outputs.actions }} ${{ needs.plan.outputs.aws }}' | jq -rs 'add | .[].region'); do
+            [ -f "../results/$r.json" ] || echo "{\"region\":\"$r\",\"ok\":false,\"detail\":\"the job ended without a result (timed out or cancelled)\"}" > "../results/$r.json"
+          done
+          if [ "$PUBLISH" = true ]; then
+            uv run --no-dev hah refresh record ../results --summary ../alert.txt
+          else
+            echo "a check-only run: nothing recorded"; : > ../alert.txt
+          fi
+          if [ -s ../alert.txt ] && [ -n "$NTFY_TOKEN" ]; then
+            body=$(jq -n --arg m "$(cat ../alert.txt)" --arg c "$RUN_URL" \
+              '{topic:"homelab-andrew", title:"[homearea] Data refresh: some regions not refreshed", message:$m, priority:3, tags:["warning"], click:$c}')
+            curl -sS -A "homearea-refresh/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
+          fi
+          if [ "$PUBLISH" = true ] && jq -se 'map(select(.ok and .version)) | length > 0' ../results/*.json > /dev/null; then
+            gh workflow run live-checks.yml -R "$GITHUB_REPOSITORY" -f reason="data refresh ($(jq -rs 'map(select(.ok and .version) | .region) | join(" ")' ../results/*.json))"
+          fi

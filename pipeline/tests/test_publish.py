@@ -319,3 +319,11 @@ def test_a_build_that_isnt_plausible_is_not_published(r2, tmp_path, monkeypatch)
     with pytest.raises(SystemExit, match="not published"):
         pub.publish(_built(tmp_path), "gb", "2026-12-09", prune=False)
     assert not r2.copies  # nothing uploaded
+
+
+def test_next_free_version():
+    from hah.publish import next_free_version
+
+    taken = {"2027-01-12", "2027-01-12b"}
+    assert next_free_version("2027-01-12", taken.__contains__) == "2027-01-12c"
+    assert next_free_version("2027-01-13", taken.__contains__) == "2027-01-13"
