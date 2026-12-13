@@ -26,7 +26,9 @@ export type Sheet =
   | { kind: "info" }
   | { kind: "check" }
   /** "How the scores are made"; closing it returns to `back` (How this works, the neighbourhood sheet) */
-  | { kind: "method"; back?: Sheet };
+  | { kind: "method"; back?: Sheet }
+  /** "Report a problem" (feedback/): where it was opened, what was happening, search contents it may offer to include; closing returns to `back` */
+  | { kind: "feedback"; page: "info" | "about" | "homes" | "why" | "search" | "areas"; start?: "broken" | "idea" | "other"; doing?: string; offer?: { query?: string; detail?: string }; back?: Sheet };
 
 /** A spot on the map being checked against the search ("why not here?"). */
 export interface PointCheck {
@@ -506,7 +508,7 @@ export const useApp = create<AppState>((set, get) => {
     // the checked spot goes with its sheet: another sheet, or none, takes the pin away
     openSheet: (sheet) => {
       if (sheet?.kind === "info" || sheet?.kind === "method" || sheet?.kind === "why") track("help", sheet.kind);
-      set(sheet?.kind === "check" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null });
+      set(sheet?.kind === "check" || sheet?.kind === "feedback" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null });
     },
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
     async checkPoint(at, label) {

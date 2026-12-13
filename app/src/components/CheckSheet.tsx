@@ -6,6 +6,7 @@ import { useApp } from "../state/store";
 import { Icon } from "./Icon";
 import { PlaceSearch } from "./PlaceSearch";
 import { Sheet } from "./Sheet";
+import { ReportLink } from "../feedback/ReportLink";
 
 /**
  * "Why not here?": a spot on the map (tapped, or found with the search) against each part of
@@ -69,6 +70,14 @@ export function CheckSheet({ manifest, onClose }: { manifest: RegionManifest; on
         </div>
       )}
       <p className="hint">Tap anywhere on the map to check another spot.</p>
+      {why && check && (
+        <ReportLink
+          page="why"
+          label="Something wrong here?"
+          doing={check.facts?.inResult ? "Why here?" : "Why not here?"}
+          offer={{ detail: [check.label ?? check.place ?? formatPoint(check.at), why.verdict, ...why.rows.map((r) => r.text)].join(" · ").slice(0, 400) }}
+        />
+      )}
     </Sheet>
   );
 }

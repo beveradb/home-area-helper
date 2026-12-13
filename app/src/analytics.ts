@@ -1,3 +1,5 @@
+import { CF_TOKEN } from "./cfBeaconToken";
+
 /**
  * Counting how the site is used, without cookies and without anything personal (docs/ANALYTICS.md).
  *
@@ -17,8 +19,7 @@
 export const ANALYTICS_HOST = "homearea.info";
 export const GOATCOUNTER = "https://homearea.goatcounter.com/count";
 export const CF_BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
-/** Cloudflare Web Analytics site token for homearea.info (public: it is in every page that counts). */
-export const CF_TOKEN = "c219ab6f03bc4af78d103f02759ea3c7";
+export { CF_TOKEN };
 
 /**
  * Every event, and when it is sent. The detail is a region id, a sheet's kind or an error's kind:

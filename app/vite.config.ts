@@ -11,6 +11,8 @@ const named = (ext: string) => `assets/[name]-${rel}-[hash]${ext}`;
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // the release, for "Report a problem" (it says which version the person was using)
+  define: { __APP_VERSION__: JSON.stringify(rel) },
   build: {
     target: "es2022",
     sourcemap: true,

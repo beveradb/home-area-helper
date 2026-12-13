@@ -119,7 +119,7 @@ describe("what the site is, on the first screen every time", () => {
   test("How this works answers before a region is chosen: what the site is, and where to write", () => {
     render(<AboutSheet onClose={() => undefined} />);
     expect(screen.getByText(/Home Area Helper is for anyone looking for a place to rent or buy/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", "mailto:feedback@homearea.info");
+    expect(screen.getByRole("button", { name: "Report a problem or suggest something" })).toBeInTheDocument();
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
   });
 });

@@ -21,6 +21,7 @@ import { MapView } from "./map/MapView";
 import { OverviewMap } from "./components/OverviewMap";
 import { canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import { cap } from "./words";
+import { FeedbackFrom } from "./feedback/FeedbackFrom";
 
 // Homes on the map (and everything it needs: the listings client, Turnstile, the clipper) is
 // fetched only when someone opens Homes in a region that has listings.
@@ -35,6 +36,8 @@ function Sheets() {
   const close = () => openSheet(null);
   // before a region is chosen the info button still answers: what the site is
   if (sheet?.kind === "info" && !manifest) return <AboutSheet onClose={close} />;
+  // the feedback form works with or without a region
+  if (sheet?.kind === "feedback") return <FeedbackFrom sheet={sheet} />;
   if (!sheet || !manifest) return null;
   if (sheet.kind === "homes")
     return manifest.listings ? (

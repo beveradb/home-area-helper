@@ -5,6 +5,7 @@ import { type FoundElsewhere, regionAt, searchElsewhere } from "../data/elsewher
 import type { PlaceResult } from "../geocode";
 import { useApp, useWords } from "../state/store";
 import { Flag } from "./Flag";
+import { ReportLink } from "../feedback/ReportLink";
 
 interface Props {
   label: string;
@@ -286,6 +287,9 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
             </li>
           )}
         </ul>
+      )}
+      {showList && !searching && nothing && (
+        <ReportLink page="search" label="Tell us what you searched for" doing="Place search: nothing matched" offer={{ query: q }} />
       )}
       {/* what the list is doing, said once to screen readers (the rows themselves aren't announced) */}
       <p className="sr-only" role="status">

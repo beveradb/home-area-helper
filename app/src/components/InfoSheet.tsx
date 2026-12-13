@@ -4,7 +4,7 @@ import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
 import { PITCH } from "../intro";
 import { clock, criteriaNames, t } from "../words";
-import { FEEDBACK_EMAIL } from "./HomesFallback";
+import { ReportLink } from "../feedback/ReportLink";
 import { Flag } from "./Flag";
 import { Sheet } from "./Sheet";
 import { clearAndStartAgain } from "../state/reset";
@@ -18,13 +18,9 @@ function About() {
   );
 }
 
-/** Where to say something is wrong or missing. */
-function Feedback() {
-  return (
-    <p className="sources">
-      <a href={`mailto:${FEEDBACK_EMAIL}`}>Email {FEEDBACK_EMAIL}</a>
-    </p>
-  );
+/** Where to say something is wrong or missing, or to suggest something: the feedback form. */
+function Feedback({ page }: { page: "info" | "about" }) {
+  return <ReportLink page={page} label="Report a problem or suggest something" />;
 }
 
 /**
@@ -81,7 +77,7 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
     <Sheet title="How this works" onClose={onClose}>
       <About />
       <p>Choose where you’re looking to see how the answer is worked out there, and the data it comes from.</p>
-      <Feedback />
+      <Feedback page="about" />
       <StartAgain />
     </Sheet>
   );
@@ -143,7 +139,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           is sent, there are no accounts, and the server keeps its record of lookups for 14 days.
         </p>
       )}
-      <Feedback />
+      <Feedback page="info" />
       <h3>Data sources</h3>
       <ul className="sources">
         {manifest.attribution.map((a) => (

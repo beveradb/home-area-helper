@@ -4,6 +4,7 @@ import { activeCriteria, buildCriteria, chipText, relaxed, withLevel } from "../
 import { canRun, useApp } from "../state/store";
 import { areaSize, homesIn, journeyText } from "../words";
 import { Icon } from "./Icon";
+import { ReportLink } from "../feedback/ReportLink";
 
 /** Areas under this share of the biggest one are "small pockets": listed, but folded away. */
 const POCKET_SHARE = 0.03;
@@ -121,6 +122,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
         <>
           <p className="lede">{result.emptyBecause}</p>
           <EmptyHelp manifest={manifest} />
+          <ReportLink page="areas" label="Should something match? Tell us" doing="Areas: nowhere matched" />
         </>
       )}
       {warnings.map((w) => (
