@@ -46,6 +46,27 @@ Licences: "republish" means whether we may publish the data, or something derive
 `data.homearea.info`. Licence checks were made against the publishers' pages on 2026-12-03
 unless an entry says otherwise (North Carolina's: 2026-12-04).
 
+**How sources are refreshed** (2026-12-13, `docs/REFRESH.md`): builds read a cached file
+whenever it exists, and the cache keeps every file. A scheduled refresh downloads again what
+changes on its own: OpenStreetMap extracts (and the copies clipped from them), the Protomaps
+basemap, and every timetable (each month; derived feeds are made again from their parents; feeds
+found through an API are found again). Address registers made by scripts and index editions stay
+as cached and are remade by hand on publication. What the inventory found about update rhythms,
+for the next session that automates them:
+
+| Source | Publisher's rhythm | Read today |
+|---|---|---|
+| Geofabrik / openstreetmap.fr extracts | daily | each whole refresh (quarterly) |
+| Protomaps planet build | daily (the second newest is used) | each whole refresh |
+| National timetables (gtfs.de, OVapi, Entur, Rejseplanen, Fintraffic, Samtrafiken, NTA, BODS, Luxembourg, CZPTT/PID) | daily or weekly, often only about a month ahead (gtfs.de) | each timetable refresh (monthly) |
+| ÖBB, Swiss national, Austrian Verbünde | one file per timetable year, changing on the second Sunday of December | the year follows the build date (`timetable_year`) |
+| BAG (NL), BD-Adresses (LU), BAN (FR), RÚIAN (CZ), Matrikkelen (NO), ALS (HK), BeST (BE) | daily to monthly | by hand (kept cached) |
+| BEV (AT) | April and October | by hand |
+| NAR (CA) | twice a year (`NAR_RELEASE`) | by hand |
+| G-NAF (AU) | quarterly | by hand |
+| Paavo (FI) | yearly, January | by hand (`EDITION`) |
+| SIMD (Scotland), Leefbaarometer (NL) | SIMD 2026 due; Leefbaarometer every two years (2026 due) | by hand |
+
 ---
 
 ## Summary

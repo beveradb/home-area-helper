@@ -53,7 +53,7 @@ from pathlib import Path
 
 from ..address_points import AddressPoints
 from ..sources import Source, cache_dir, fetch
-from ..transit import Feed
+from ..transit import Feed, timetable_year
 from ..zones import at as zones_at
 from .country import (
     OSM_ATTRIBUTION,
@@ -194,7 +194,7 @@ def postcodes() -> Iterator[tuple[str, float, float]]:
 
 # ---- timetables ------------------------------------------------------------------------------------
 #: ÖBB publishes one file a timetable year; 2026's ends on 12 December 2026 (2027's was not out on 2026-12-09)
-OEBB_YEAR = 2026
+OEBB_YEAR = timetable_year()  # ÖBB names each December's file for the coming year
 #: the day read, inside every feed (ÖBB's ends two days later): a Thursday, not a holiday
 TRANSIT_DATE = "2026-12-10"
 WIENER_LINIEN = Source(
@@ -222,7 +222,7 @@ MVO_TOKEN = "https://user.mobilitaetsverbuende.at/auth/realms/dbp-public/protoco
 MVO_CLIENT = "dbp-public-ui"
 MVO_TERMS = "https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use"
 #: the platform's timetable year read (from the second Sunday of December), and a Tuesday in it
-MVO_YEAR = 2027
+MVO_YEAR = timetable_year()
 MVO_TRANSIT_DATE = "2027-01-12"
 #: data set id -> our feed id (the platform's list: /data-sets?tagFilterModeInclusive=true, 2026-12-09)
 MVO_DATASETS = {
@@ -369,5 +369,7 @@ def build_transit(out_dir: Path) -> dict:
     account = mvo_account()
     if account:
         mvo_download(account)
-    os.environ.setdefault("HAH_TRANSIT_DATE", MVO_TRANSIT_DATE if account else TRANSIT_DATE)
+    from ..transit import pin_service_date
+
+    pin_service_date(MVO_TRANSIT_DATE if account else TRANSIT_DATE)  # until three weeks after; then the step chooses
     return _build_transit(out_dir)

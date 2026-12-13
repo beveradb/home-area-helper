@@ -429,5 +429,7 @@ def build_geocode(out_dir: Path) -> dict:
 
 def build_transit(out_dir: Path) -> dict:
     """The country's transit step on ``TRANSIT_DATE`` (``HAH_TRANSIT_DATE`` overrides it)."""
-    os.environ.setdefault("HAH_TRANSIT_DATE", TRANSIT_DATE)
+    from ..transit import pin_service_date
+
+    pin_service_date(TRANSIT_DATE)  # until three weeks after it; then the step chooses
     return _build_transit(out_dir)
