@@ -127,7 +127,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
       ))}
       {(manifest.zones.indicators.length > 0 || manifest.walkability) && (
         <p>
-          <button className="link" onClick={() => openSheet({ kind: "method", back: { kind: "info" } })}>
+          <button className="link" data-opens-method onClick={() => openSheet({ kind: "method", back: { kind: "info" } })}>
             How the scores are made
           </button>
         </p>

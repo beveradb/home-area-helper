@@ -23,8 +23,15 @@ export interface PlaceOptions {
   margin?: number;
   /** a label's box, to keep two from overlapping */
   box?: { w: number; h: number };
-  /** a part of the map covered by something else (a sheet), in the same pixels */
-  avoid?: { x0: number; y0: number; x1: number; y1: number } | null;
+  /** parts of the map covered by something else (a sheet), or that a label must not hide (a pin), in the same pixels */
+  avoid?: Box | Box[] | null;
+}
+
+export interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
 }
 
 /** The part of segment a→b inside the box, as fractions along it (Liang–Barsky), or null. */
@@ -70,10 +77,10 @@ export function placeEdgeLabels(shapes: EdgeShape[], o: PlaceOptions): Record<st
   shapes.forEach((s, k) => {
     const [dx, dy] = direction(k, shapes.length);
     const inView: { p: Px; score: number }[] = [];
-    const av = o.avoid;
+    const avoid = o.avoid ? (Array.isArray(o.avoid) ? o.avoid : [o.avoid]) : [];
     const consider = (p: Px) => {
-      // centred on its spot, a label must clear whatever covers the map
-      if (av && p[0] > av.x0 - box.w / 2 && p[0] < av.x1 + box.w / 2 && p[1] > av.y0 - box.h / 2 && p[1] < av.y1 + box.h / 2) return;
+      // centred on its spot, a label must clear whatever covers the map, and every pin
+      if (avoid.some((av) => p[0] > av.x0 - box.w / 2 && p[0] < av.x1 + box.w / 2 && p[1] > av.y0 - box.h / 2 && p[1] < av.y1 + box.h / 2)) return;
       inView.push({ p, score: (p[0] - cx) * dx + (p[1] - cy) * dy });
     };
     // the shape's big parts only: a reach is often one large area and many small islands

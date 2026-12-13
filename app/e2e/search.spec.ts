@@ -171,7 +171,7 @@ test("two places: near all of them vs any of them", async ({ page }) => {
   await page.getByRole("checkbox", { name: "Walk" }).nth(1).check();
   await page.getByRole("combobox", { name: "Walk: longest journey" }).nth(1).selectOption("10");
   await showAreas(page);
-  await expect(cards(page).first()).toContainText(/min on foot to PE1 1QL, \d+ min on foot to Peterborough/);
+  await expect(cards(page).first()).toContainText(/min on foot to PE1 1QL, from \d+ min on foot to Peterborough/);
   const all = await listedSize(page);
   await tab(page, "Search").click();
   await page.getByRole("radio", { name: "Near any of them" }).check();

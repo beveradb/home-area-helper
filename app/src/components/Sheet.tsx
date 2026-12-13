@@ -2,6 +2,16 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 
 /**
+ * A sheet opened again on the way back from another (How this works, after "How the scores are
+ * made") is a new dialog: without this its first button would take the focus, not the button
+ * the person pressed to leave it. Set just before the sheet comes back; used once.
+ */
+let focusOnReturn: string | null = null;
+export function returnFocusTo(selector: string) {
+  focusOnReturn = selector;
+}
+
+/**
  * A sheet built on the native <dialog>: a bottom sheet on phones, a panel on desktop.
  *
  * `edit` sheets change the answer, so they are not modal: there is no scrim, they dock over
@@ -45,6 +55,10 @@ export function Sheet({
       if (variant === "modal" && typeof d.showModal === "function") d.showModal();
       else if (typeof d.show === "function") d.show();
       else d.setAttribute("open", "");
+    }
+    if (focusOnReturn) {
+      d.querySelector<HTMLElement>(focusOnReturn)?.focus();
+      focusOnReturn = null;
     }
     // a non-modal dialog has no Escape handling of its own
     const onKey = (e: KeyboardEvent) => {
