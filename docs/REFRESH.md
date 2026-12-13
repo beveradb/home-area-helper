@@ -201,7 +201,9 @@ Stopping AWS entirely: `infra/aws/teardown.sh --keep-cache` (`docs/OPERATIONS.md
 
 Andrew gets **one ntfy note** per run (`homelab-andrew`), listing each region that failed and the
 check that stopped it, with a link to the run. The region stays on its live version and is held
-for 7 days, then tried again. A later session finds it in `hah refresh status` (a `FAILED` line
+for 7 days, then tried again. Each failing region also has one open GitHub issue labelled
+`refresh` ("Data refresh failing: <id>"; a later failure comments on it, the next success closes
+it). A later session finds it there, in `hah refresh status` (a `FAILED` line
 per region, from `ops/refresh-state.json`) and in the run's log; fix the cause (a feed URL, a pin,
 an expired key), then run it by hand (`gh workflow run refresh.yml -f regions=<id>`), which
 ignores the hold.
