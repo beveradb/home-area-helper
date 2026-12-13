@@ -162,7 +162,7 @@ describe("CommuteEditor", () => {
     const u = userEvent.setup();
     render(<Live />);
     expect(screen.getAllByRole("checkbox").map((c) => c.getAttribute("name") ?? (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Cycle", "Drive"]);
-    expect(screen.getByText(/Bus, coach and train journeys are coming/)).toBeInTheDocument();
+    expect(screen.getByText(/Bus, coach and train journeys aren’t available here yet/)).toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: /longest journey/ })).not.toBeInTheDocument();
     await u.click(screen.getByRole("checkbox", { name: "Drive" }));
     expect(screen.getByText(/Driving times are estimates/)).toBeInTheDocument();
@@ -586,7 +586,7 @@ describe("a region with its own words (South Carolina)", () => {
     expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "Address, place or ZIP code");
     expect(screen.getAllByRole("checkbox").map((c) => (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Bike", "Drive"]);
     expect(screen.getByText(/Times are for arriving by 9 am on a weekday\./)).toBeInTheDocument();
-    expect(screen.getByText(/Bus and train journeys are coming\./)).toBeInTheDocument();
+    expect(screen.getByText(/Bus and train journeys aren’t available here yet\./)).toBeInTheDocument();
     await u.click(screen.getByRole("checkbox", { name: "Bike" }));
     expect(screen.getByRole("combobox", { name: "Bike: longest journey" })).toBeInTheDocument();
     act(() => useApp.getState().updateTarget("t1", { at: [-79.94, 32.78], label: "College of Charleston" }));

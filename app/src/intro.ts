@@ -1,9 +1,9 @@
 /**
- * What the site is, who it's for and what's coming (Andrew, 2026-12-06: "it's not obvious what
+ * What the site is and who it's for (Andrew, 2026-12-06: "it's not obvious what
  * purpose the site serves, who it serves, why people might want to try using it"). Shown on the
  * first screen every time, to everyone (Andrew, 2026-12-09: it is the site's home screen, a
  * returning visitor may need it again, and a demo shouldn't need a reset first). One place for the words, so the first screen and "How this works"
- * stay in step, and a feature that ships moves out of COMING_SOON in one edit.
+ * stay in step. No roadmap here (2026-12-13, as Andrew starts on those items): a promise on the home screen ages badly.
  *
  * These words are read before a region is chosen, so they avoid anything spelt differently in
  * Britain and America ("neighbourhood", "colour"): "area" and "part of town" do the work.
@@ -31,16 +31,4 @@ export const HOW_IT_WORKS: { title: string; detail: string }[] = [
     title: "Find homes there",
     detail: "Homes for rent or sale inside each area, on our map or on the main property sites.",
   },
-];
-
-/**
- * Planned, not built (Andrew, 2026-12-06: "include everything on the roadmap as we'll be
- * shipping fast"). Always shown under the words "Coming soon", never as something that works
- * today. Delete a line here when it ships, and say it in HOW_IT_WORKS instead.
- */
-export const COMING_SOON: string[] = [
-  "email alerts when a home that fits is listed",
-  "a profile that keeps your searches",
-  "more countries, with Germany, France, Italy, Spain, Sweden and Norway next",
-  "a city finder, for when you don’t yet know which city",
 ];

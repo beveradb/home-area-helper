@@ -1,7 +1,7 @@
 import { ALL_MODES, type Mode, type RegionManifest } from "@homearea/engine";
 import { useApp } from "../state/store";
 import type { TargetDraft } from "../state/types";
-import { clock, comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t, timetableNote } from "../words";
+import { clock, modesNotHere, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t, timetableNote } from "../words";
 import { Icon } from "./Icon";
 import { PlaceSearch } from "./PlaceSearch";
 
@@ -12,7 +12,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
   const setMode = useApp((s) => s.setMode);
   const setActive = useApp((s) => s.setActive);
   const modes = ALL_MODES.filter((m) => manifest.modes[m]?.enabled);
-  const soon = comingSoon(manifest);
+  const missing = modesNotHere(manifest);
   const w = t(manifest.locale);
   const anyMode = Object.values(target.modes).some((v) => (v ?? 0) > 0);
 
@@ -64,7 +64,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
         <p className="hint">
           {target.at && !anyMode ? "Choose at least one way to travel. " : ""}
           Times are for arriving by {clock(manifest.arriveBy, manifest.locale)} on a weekday.{(target.modes.drive ?? 0) > 0 ? " Driving times are estimates without live traffic." : ""}
-          {soon ? ` ${soon}` : ""}
+          {missing ? ` ${missing}` : ""}
           {timetableNote(manifest, target.modes) ? ` ${timetableNote(manifest, target.modes)}` : ""}
         </p>
       </fieldset>

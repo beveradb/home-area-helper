@@ -1,5 +1,4 @@
-import { COMING_SOON, HOW_IT_WORKS, PITCH } from "../intro";
-import { FEEDBACK_EMAIL } from "./HomesFallback";
+import { HOW_IT_WORKS, PITCH } from "../intro";
 
 /**
  * A first visit, above the first question: who the site is for and what it does, in the time
@@ -31,23 +30,6 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-/** What's planned, said as planned, and where to ask for somewhere sooner. */
-export function ComingSoon() {
-  return (
-    <section className="coming" aria-labelledby="coming-title">
-      <h2 id="coming-title">Coming soon</h2>
-      <ul className="coming-list">
-        {COMING_SOON.map((c) => (
-          <li key={c}>{c[0].toUpperCase() + c.slice(1)}</li>
-        ))}
-      </ul>
-      <p>
-        Want somewhere or something sooner? <a href={`mailto:${FEEDBACK_EMAIL}`}>Email {FEEDBACK_EMAIL}</a>
-      </p>
     </section>
   );
 }
