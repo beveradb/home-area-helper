@@ -149,10 +149,23 @@ more than 10% against the live version, missing known places, and every plausibi
   index editions (SIMD 2026 due, Leefbaarometer 2026 due, Paavo January 2027, IMD, SEIFA) are
   remade by hand: `docs/DATA-SOURCES.md` has each one's rhythm. A whole refresh reads them as
   cached.
-- **Whole refreshes on runners.** Small regions build whole on a free runner in minutes (probe
-  2026-12-13: Luxembourg 2.5 min, Estonia 6 min, from nothing). They run on AWS for now because a
-  runner can't yet tell which cached files a region needs; once every live version carries
-  `sources.json`, a runner can fetch exactly those keys and the small regions can move.
+- **Whole refreshes on runners.** Measured 2026-12-13 on `ubuntu-latest` (4 vCPU, 16 GB), every
+  source fetched from its publisher, nothing from the cache, then `hah validate` and
+  `hah plausible` (all passed):
+
+  | Region | Whole build + checks | Peak memory |
+  |---|---|---|
+  | Luxembourg | 2.5 min | small |
+  | Estonia | 6 min | small |
+  | Switzerland | 25 min | 8.5 GB |
+  | Sweden | 39 min | 14.9 GB (near the runner's 16 GB) |
+  | Vermont | stopped: needs its OpenAddresses file, made by hand (cache only) | |
+  | Norway | stopped: "network unreachable" from Geofabrik once (downloads now retry) | |
+
+  So regions up to Sweden's size fit, and the runner image builds in about 2 minutes. They run on
+  AWS for now because a runner can't yet tell which cached files (hand-made addresses) a region
+  needs; once every live version carries `sources.json`, a runner can fetch exactly those keys
+  (from S3 at $0.09/GB, or from R2 after the credits) and the small regions can move.
 
 ## Costs
 

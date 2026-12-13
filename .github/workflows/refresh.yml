@@ -13,9 +13,6 @@ name: refresh
 on:
   schedule:
     - cron: '15 3 * * *' # 03:15 UTC, before the live checks at 06:30
-  push: # TEMPORARY (lane A, until merged): check-only run of lu (timetables)
-    branches: ['feat/sess-20261213-refresh-*']
-    paths: ['.github/workflows/refresh.yml']
   workflow_dispatch:
     inputs:
       regions:
@@ -57,7 +54,7 @@ jobs:
       - id: plan
         working-directory: pipeline
         env:
-          REGIONS: ${{ github.event_name == 'push' && 'lu' || inputs.regions }}
+          REGIONS: ${{ inputs.regions }}
           KIND: ${{ inputs.kind }}
         run: |
           args=()
