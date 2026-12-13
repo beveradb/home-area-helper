@@ -29,6 +29,7 @@ from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
 from .geo import BadPolygon, cells_for, validate_polygon
 from .guarded import TRAVELTIME_ENDPOINTS, GuardRefused, Guarded, UpstreamError, traveltime, traveltime_hits
+from .health import Health
 from .limits import Limits, QuotaExceeded, RateLimiter
 from .models import SearchRequest, SearchResponse
 from .notify import notify
@@ -209,6 +210,7 @@ def create_app(
             chain.attach(deps.limits, deps.notify)
     # every call to TravelTime goes through this guard: our caps, the ledger, the record of answers
     tt_guard = guard or traveltime(deps.store, s, http, clock or deps.clock, deps.notify)
+    health = Health(deps)
     state = {"purged_at": 0.0}
     session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
@@ -225,7 +227,10 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         purge_if_due()
+        checks = asyncio.create_task(health.loop()) if s.health_checks and not s.dev else None
         yield
+        if checks is not None:
+            checks.cancel()
         if own_client:
             await http.aclose()
 
@@ -267,6 +272,8 @@ def create_app(
             "catalogue": CATALOGUE_HASH,
             "sources": sources,
             "transports": transports,
+            # does each source still return homes? (health.py: visitors' answers, else a daily check)
+            "health": await asyncio.to_thread(health.summary),
         }
 
     @app.post("/v1/check")

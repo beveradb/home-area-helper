@@ -284,6 +284,8 @@ class Settings:
     db: str = "/data/listings.sqlite"
     # Development mode: any non-empty Turnstile token is accepted when no secret is set.
     dev: bool = False
+    # the daily check that each source still returns homes (health.py); off in development and tests
+    health_checks: bool = True
     # When set, siteverify's `hostname` must be one of these.
     turnstile_hostnames: tuple[str, ...] = ()
     ntfy_url: str = "https://notify.beveradb.com/homelab-andrew"
