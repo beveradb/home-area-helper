@@ -85,6 +85,7 @@ beforeEach(() => {
     regions: [{ id: "gb", name: "Great Britain", version: "v", path: "gb/v", bbox: [-8.7, 49.8, 1.8, 60.9] }],
     search: { targets: [newTarget({ label: EVIL, at: [-1.54, 53.79], modes: { cycle: 20 } })], combine: "all", area: null, filters: noFilters(), prefs: { channel: "rent", propertyType: "any" } },
     areaNames: {},
+    areaTowns: {},
     viewBBox: null,
   });
 });
