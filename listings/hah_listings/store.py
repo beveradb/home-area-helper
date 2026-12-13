@@ -43,6 +43,11 @@ CREATE TABLE IF NOT EXISTS api_calls (
   id INTEGER PRIMARY KEY, api TEXT NOT NULL, endpoint TEXT NOT NULL, key TEXT NOT NULL, request TEXT NOT NULL,
   charged INTEGER NOT NULL, started REAL NOT NULL, status INTEGER, outcome TEXT
 );
+-- each source's daily check (health.py): its last state, kept across restarts
+CREATE TABLE IF NOT EXISTS health (
+  source TEXT PRIMARY KEY, checked_at REAL NOT NULL, homes INTEGER, failures INTEGER NOT NULL,
+  alerted INTEGER NOT NULL, state TEXT NOT NULL, via TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS addresses (
   region TEXT NOT NULL, street TEXT NOT NULL, found INTEGER, checked_at REAL NOT NULL,
   PRIMARY KEY (region, street)
@@ -108,6 +113,29 @@ class Store:
         self._run(
             "INSERT OR REPLACE INTO cells (region, key, ix, iy, source, fetched_at, capped, listings) VALUES (?,?,?,?,?,?,?,?)",
             (region, key, cell[0], cell[1], source, fetched_at, int(capped), raw),
+        )
+
+    def last_homes(self, source: str) -> float | None:
+        """When the source last answered a cell with at least one home (from the cache), or None."""
+        rows = self._run("SELECT MAX(fetched_at) FROM cells WHERE source=? AND listings != '[]'", (source,))
+        return rows[0][0] if rows and rows[0][0] is not None else None
+
+    # Health checks
+
+    def get_health(self, source: str) -> dict | None:
+        rows = self._run(
+            "SELECT checked_at, homes, failures, alerted, state, via FROM health WHERE source=?", (source,)
+        )
+        if not rows:
+            return None
+        return dict(zip(("checked_at", "homes", "failures", "alerted", "state", "via"), rows[0]))
+
+    def put_health(
+        self, source: str, checked_at: float, homes: int | None, failures: int, alerted: int, state: str, via: str
+    ) -> None:
+        self._run(
+            "INSERT OR REPLACE INTO health (source, checked_at, homes, failures, alerted, state, via) VALUES (?,?,?,?,?,?,?)",
+            (source, checked_at, homes, failures, alerted, state, via),
         )
 
     # Counters
