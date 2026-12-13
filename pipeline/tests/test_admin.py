@@ -132,3 +132,14 @@ def test_a_junction_mapped_per_carriageway_is_one_place():
                           3: ["26", "", -0.5, 51.5, "M62"]})  # the same number far away is another junction
     assert len(rows) == 2
     assert rows[0][2:4] == [-1.726, 53.736] and "Chain Bar" in rows[0][6]
+
+
+def test_a_hidden_county_shows_the_state_instead(tmp_path):
+    """Alaska's "Unorganized Borough" tells a searcher nothing: "Nome, Alaska" (us_ak.admin_hide)."""
+    admin = AdminAreas((4, 6), show_level=6, hide=("Wiltshire",))
+    osm = tmp_path / "p.osm"
+    osm.write_text(OSM)
+    collect(osm, admin)
+    ids, table = admin.assign([-1.5, -2.5], [51.5, 51.5])
+    assert table[ids[0]]["show"] == "South Carolina" and table[ids[0]]["names"] == ["Wiltshire", "South Carolina"]
+    assert table[ids[1]]["show"] == "South Gloucestershire"  # other counties as before

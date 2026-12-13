@@ -26,6 +26,10 @@ STATE = UsState(
     extracts=['alaska'],
     # z13 for the box is 396 MB (dry run), under the 500 MB a file may be
     basemap_max_zoom=13,
+    # Half the state is in no organized borough: OpenStreetMap's county-level area there is the
+    # "Unorganized Borough", which tells a searcher nothing ("Nome, Unorganized Borough"). Show
+    # the state instead ("Nome, Alaska"); lane C's audit, 2026-12-13.
+    admin_hide=("Unorganized Borough",),
     # OpenAddresses' sources for the state (545,199 points after repeats), downloaded with
     # Andrew's account and merged into one CSV by scripts/make_openaddresses_csv.py, each point
     # tagged with its Census county. Terms differ by source (docs/DATA-SOURCES.md, "OpenAddresses,

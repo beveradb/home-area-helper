@@ -243,6 +243,8 @@ class UsState:
     train_label: str = "Train & light rail"
     portals: list[str] = field(default_factory=lambda: list(PORTALS))
     listings: dict = field(default_factory=lambda: dict(LISTINGS))
+    # county-level areas never shown beside a result; the state is shown instead (AdminAreas.hide)
+    admin_hide: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         self.clip = Area(self.area) if self.area else None
@@ -344,7 +346,7 @@ class UsState:
         within = self.within
         zips = build_zip_codes(fetch(ZCTA_GAZETTEER), out_dir, self.bbox, within=within)
         # states (4) and counties (6); places outside the home state rank after those in it
-        admin = AdminAreas((4, 6), show_level=6, home=self.name)
+        admin = AdminAreas((4, 6), show_level=6, home=self.name, hide=self.admin_hide)
         # address points, where the state publishes them; HAH_NO_ADDRESS_POINTS=1 builds without (to compare)
         tally: dict = {}
         if self.address_points is None or os.environ.get("HAH_NO_ADDRESS_POINTS"):
