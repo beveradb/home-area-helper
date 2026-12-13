@@ -6,7 +6,7 @@ import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
 import { Icon } from "./Icon";
-import { ComingSoon, HowItWorks, Pitch } from "./Intro";
+import { HowItWorks, Pitch } from "./Intro";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { RegionStep } from "./RegionStep";
 
@@ -141,8 +141,6 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
           </span>
         </button>
       )}
-
-      {intro && <ComingSoon />}
 
       {step > 1 && !manifest && <p className="lede">Loading map data…</p>}
 

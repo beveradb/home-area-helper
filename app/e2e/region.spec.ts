@@ -52,7 +52,7 @@ test.describe("first visit", () => {
     await page.goto("/");
     await expect(pitch).toBeVisible();
     await expect(page.getByRole("region", { name: "How it works" }).getByRole("listitem")).toHaveCount(3);
-    await expect(page.getByRole("region", { name: "Coming soon" })).toContainText("Email alerts when a home that fits is listed");
+    await expect(page.getByText(/coming soon/i)).toHaveCount(0);
     // the info button answers before a region is chosen, too
     await page.getByRole("button", { name: "How this works" }).click();
     await expect(page.getByRole("dialog")).toContainText("Home Area Helper is for anyone looking for a place to rent or buy");

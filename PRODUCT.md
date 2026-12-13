@@ -66,7 +66,8 @@ Britain).
   browser.
 - The first screen says what the site is before asking anything more than the first question: who
   it is for (anyone looking for a place to rent or buy), the idea (find the right area first,
-  leaving out the rough parts of town), how it works in three steps, and what is coming soon.
+  leaving out the rough parts of town) and how it works in three steps. No roadmap: nothing
+  is promised on the home screen (2026-12-13, as Andrew starts on those items).
   It shows every time, to everyone, including after Start again (`app/src/intro.ts`). Andrew,
   2026-12-09: the site needs one consistent home screen, a returning visitor may need the
   reminder, and a demo shouldn't need "Clear and start again" first. The pitch sits on the very
@@ -159,7 +160,8 @@ Britain).
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
   its listing on the source's site. There are no saved homes, alerts or accounts yet: alerts for
-  new homes that fit and a profile are planned, and the first screen lists them as coming soon.
+  new homes that fit and a profile are planned (`docs/roadmap/README.md`), and the site doesn't
+  mention them until they work.
 - Independence is preferred, but a good experience comes first (Andrew, 2026-12-06): build on
   open data we publish where it answers as well; use a live service where it can't (TravelTime's
   API is allowed: Andrew has an agreement with them). **Every call to a third-party API goes
