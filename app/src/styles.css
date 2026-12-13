@@ -253,6 +253,7 @@ input:focus-visible, select:focus-visible { border-color: var(--action); outline
   /* room for five rows on a phone; past that it scrolls, and the last row shows it's cut */
   max-height: min(24rem, 55dvh); overflow: auto; overscroll-behavior: contain;
 }
+.suggestions.settled { position: static; }
 .suggestions li { padding: 0.55rem 0.85rem; min-height: 48px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
 .suggestions li.hi, .suggestions li:hover { background: var(--action-soft); }
 .suggestions li.none { cursor: default; color: var(--ink-2); background: none; }

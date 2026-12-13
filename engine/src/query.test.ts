@@ -184,6 +184,8 @@ describe("QueryEngine on the fixture region", () => {
     const res = await engine().run({ targets: [{ ...target, modes: { walk: 10 } }], combine: "all", filters: { deprivation: { income: 10 } } });
     expect(res.parts).toBe(0);
     expect(res.emptyBecause).toMatch(/near Station meets Income ≥ 10/);
+    // and which filter it was, for the app to word
+    expect(res.emptyFilters).toEqual({ where: "near Station", filters: [{ id: "income", level: 10 }] });
   });
 
   test("no modes falls back to a radius; a smaller limit reuses the cached search", async () => {
@@ -228,6 +230,7 @@ describe("QueryEngine on the fixture region", () => {
     const w90 = await engine().run({ targets: [], combine: "all", extent, filters: { deprivation: {}, walkability: 90 } });
     expect(w90.parts).toBe(0);
     expect(w90.emptyBecause).toMatch(/in Peterborough meets walkability ≥ 90/);
+    expect(w90.emptyFilters).toEqual({ where: "in Peterborough", filters: [{ id: "walkability", level: 90 }] });
   });
 
   test("deprivation alone inside a map-view box; walkability ANDs with it", async () => {

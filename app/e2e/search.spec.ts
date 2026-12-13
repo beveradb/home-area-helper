@@ -99,7 +99,7 @@ test("when nothing matches it says why and one tap loosens a choice", async ({ p
   await level(page, "Income", "Best 10%").check();
   await page.getByRole("button", { name: /^(Show (my|\d+) areas?|Working it out…)$/ }).click();
   await expect(answer(page)).toHaveText("Nowhere matches yet", { timeout: 30_000 });
-  await expect(page.getByText(/No area near .* meets/)).toBeVisible();
+  await expect(page.getByText(/Nothing near PE1 1QL fits “Deprivation: best 10%” or “Income: best 10%”\./)).toBeVisible();
   await expect(page.getByRole("button", { name: /^Homes/ })).toHaveCount(0);
   await page.getByRole("button", { name: /Loosen to “Income: best 30%”/ }).click();
   await expect(page.getByRole("button", { name: /Income: best 30%|Loosen to “Income: better half”/ }).first()).toBeVisible();

@@ -1,6 +1,6 @@
-import type { AreaInfo, RegionManifest } from "@homearea/engine";
+import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { activeCriteria, buildCriteria, chipText, relaxed, withLevel } from "../criteria";
+import { activeCriteria, buildCriteria, chipText, type Criterion, relaxed, withLevel } from "../criteria";
 import { canRun, useApp } from "../state/store";
 import { areaSize, homesIn, journeyText, listWords } from "../words";
 import { Icon } from "./Icon";
@@ -55,6 +55,19 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
 }
 
 /** When nothing matches: say why, and offer to loosen each neighbourhood choice in one tap. */
+/**
+ * Why nowhere matched, in the words the choices are made in: "Nothing near PE1 1QL fits
+ * “Deprivation: best 10%” or “Income: best 10%”." (the engine's own line says "Income ≥ 10").
+ */
+export function emptyLine(result: Pick<QueryResult, "emptyBecause" | "emptyFilters">, criteria: Criterion[]): string | undefined {
+  const named = (result.emptyFilters?.filters ?? []).map(({ id, level }) => {
+    const c = criteria.find((x) => x.id === id);
+    return c ? `“${chipText(c, level)}”` : null;
+  });
+  if (!result.emptyFilters || !named.length || named.some((n) => !n)) return result.emptyBecause;
+  return `Nothing ${result.emptyFilters.where} fits ${named.join(" or ")}.`;
+}
+
 function EmptyHelp({ manifest }: { manifest: RegionManifest }) {
   const filters = useApp((s) => s.search.filters);
   const setFilters = useApp((s) => s.setFilters);
@@ -84,6 +97,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
   const shareUrl = useApp((s) => s.shareUrl);
   const clear = useApp((s) => s.clear);
   const [copied, setCopied] = useState(false);
+  const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
 
   if (!result && status === "error" && error)
     return (
@@ -126,7 +140,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
       </div>
       {n === 0 && (
         <>
-          <p className="lede">{result.emptyBecause}</p>
+          <p className="lede">{emptyLine(result, criteria)}</p>
           <EmptyHelp manifest={manifest} />
           <ReportLink page="areas" label="Should something match? Tell us" doing="Areas: nowhere matched" />
         </>
