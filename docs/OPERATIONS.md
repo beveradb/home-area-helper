@@ -244,6 +244,13 @@ curl -sI https://homearea.info | head -3
 cd app && npx playwright test e2e/prod.spec.ts --config playwright.prod.config.ts   # smoke test production
 ```
 
+**Live checks** (`.github/workflows/live-checks.yml`) run nightly, after a deploy, after a publish and
+after a data refresh. Its concurrency group keeps one run going and **one pending**: a later dispatch
+(a deploy, another publish) replaces a pending one, and the replaced dispatch's `reason` is lost. The
+run that goes ahead still checks the same live site and data, so nothing goes unchecked, but an alert
+names the trigger of the run that went ahead, not of every dispatch before it. Read the run list
+(`gh run list -w live-checks.yml`) to see what asked when.
+
 ## Known limits
 
 - Travel times are modelled (free-flow speeds × tuned peak factors), not live traffic.
