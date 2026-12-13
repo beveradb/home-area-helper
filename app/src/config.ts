@@ -68,11 +68,19 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
  * itself (Great Britain is "gb"). On a desktop, "Where are you looking?" shows the world's
  * countries first, and pressing one of these opens a second view of its parts; the list groups
  * shows that country's regions. `part` names one of them, for "maps of 3 states"; `the`: "Where
- * in the United States?".
+ * in the United States?"; `whole`: what to say once every part has a map ("maps of 51 states"
+ * reads wrong when one of them is DC).
  */
-export const COUNTRIES: Record<string, { name: string; part: string; the?: boolean }> = {
-  us: { name: "United States", part: "state", the: true },
+export const COUNTRIES: Record<string, { name: string; part: string; the?: boolean; whole?: { count: number; words: string } }> = {
+  us: { name: "United States", part: "state", the: true, whole: { count: 51, words: "every state and DC" } },
 };
+
+/** "3 states", "1 state", or, once every part has a map, "every state and DC". */
+export function partsOf(country: string, n: number): string {
+  const c = COUNTRIES[country];
+  if (c.whole && n >= c.whole.count) return c.whole.words;
+  return `${n} ${c.part}${n === 1 ? "" : "s"}`;
+}
 
 /** localStorage key for the region last chosen. */
 export const REGION_KEY = "homearea.region";

@@ -58,7 +58,7 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
     <div className="ranking">
       {ranking && <p className="hint">{ranking}</p>}
       {/* from the edit sheet, closing the explainer comes back to it; from the question, to the question */}
-      <button className="link" onClick={() => openSheet({ kind: "method", back: useApp.getState().sheet ?? undefined })}>
+      <button className="link" data-opens-method onClick={() => openSheet({ kind: "method", back: useApp.getState().sheet ?? undefined })}>
         How is this score made?
       </button>
     </div>

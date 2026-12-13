@@ -1,5 +1,5 @@
 import { type MouseEvent, type PointerEvent, type ReactElement, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { COUNTRIES } from "../config";
+import { COUNTRIES, partsOf } from "../config";
 import { countryOf, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
 import { Icon } from "./Icon";
@@ -160,8 +160,6 @@ export function frameFor(data: OverviewData, shapes: [number, number, number, nu
   if (h <= by1 - by0) y0 = Math.min(Math.max(y0, by0), by1 - h);
   return [x0, y0, w, h];
 }
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** The view eased from where it was to where it is going (a level changed), or set at once. */
 function useEased(target: [number, number, number, number] | null, level: string | null, seen?: () => View | null) {
@@ -390,7 +388,7 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
   const caption = hoverRegion
     ? hoverRegion.name
     : hoverCountry && COUNTRIES[hoverCountry]
-      ? `${COUNTRIES[hoverCountry].name}: maps of ${plural(count(hoverCountry), COUNTRIES[hoverCountry].part)}`
+      ? `${COUNTRIES[hoverCountry].name}: maps of ${partsOf(hoverCountry, count(hoverCountry))}`
       : note
         ? `No map of ${note} yet`
         : `Press a highlighted ${part ?? "place"} to start there`;
