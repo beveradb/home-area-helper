@@ -22,6 +22,28 @@ log = logging.getLogger(__name__)
 
 # sources whose new download failed in this process: their cached copy is used from then on
 _refresh_failed: set[str] = set()
+# every source this process read, by cache key: what a build was made from, and how old each
+# file was (``used``; ``hah build`` writes it into the build as sources.json, docs/REFRESH.md)
+_used: dict[str, dict] = {}
+
+
+def used(clear: bool = False) -> dict[str, dict]:
+    """The sources read so far in this process: ``{key: {url, fetched, bytes}}``, ``fetched`` being
+    when the cached copy was downloaded (UTC, ISO). ``clear`` starts a new record (one per step)."""
+    out = dict(_used)
+    if clear:
+        _used.clear()
+    return out
+
+
+def _note(src: "Source", path: Path) -> Path:
+    import datetime as dt
+
+    st = path.stat()
+    _used[src.key] = {"url": src.url,
+                      "fetched": dt.datetime.fromtimestamp(st.st_mtime, dt.UTC).isoformat(timespec="seconds"),
+                      "bytes": st.st_size}
+    return path
 
 USER_AGENT = "homearea.info data pipeline (+https://github.com/beveradb/home-area-helper)"
 
@@ -47,8 +69,19 @@ class ManualDownloadRequired(RuntimeError):
     pass
 
 
-def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = None, timeout: int = 600,
-          _attempt: int = 0) -> Path:
+def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = None, timeout: int = 600) -> Path:
+    """Return the local path of ``src``, downloading it into the cache if needed (``_fetch``), and
+    note it in the record of what this process read (``used``)."""
+    return _note(src, _fetch(src, refresh=refresh, max_age_days=max_age_days, timeout=timeout))
+
+
+#: Waits before asking again after the network failed (no route, reset, timeout): an unattended
+#: refresh on a GitHub runner met "Network is unreachable" from Geofabrik once (2026-12-13).
+NETWORK_RETRY_WAITS = (30, 120)
+
+
+def _fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = None, timeout: int = 600,
+           _attempt: int = 0, _net: int = 0) -> Path:
     """Return the local path of ``src``, downloading it into the cache if needed.
 
     ``max_age_days``: a cached copy older than that is downloaded again, for sources the publisher
@@ -63,7 +96,7 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
         if max_age_days is None or age_days <= max_age_days or src.key in _refresh_failed:
             return dest
         try:
-            return fetch(src, refresh=True, timeout=timeout)
+            return _fetch(src, refresh=True, timeout=timeout)
         except Exception as e:  # noqa: BLE001 - any failure: the copy we have is better than none
             # (once a run: a build asks for a feed twice, and a dead server costs minutes each time)
             _refresh_failed.add(src.key)
@@ -90,9 +123,19 @@ def fetch(src: Source, *, refresh: bool = False, max_age_days: float | None = No
             tmp_path.unlink()
             if _attempt < 4:
                 time.sleep(5 + 20 * _attempt)
-                return fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt + 1)
+                return _fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt + 1)
             raise requests.HTTPError("the server sent a page, not the zip file, five times")
         tmp_path.replace(dest)  # atomic: a half-written file never looks cached
+    except (requests.ConnectionError, requests.Timeout) as e:
+        if _net < len(NETWORK_RETRY_WAITS):
+            log.warning("%s: %s; trying again in %d s", src.key, type(e).__name__, NETWORK_RETRY_WAITS[_net])
+            time.sleep(NETWORK_RETRY_WAITS[_net])
+            return _fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt, _net=_net + 1)
+        if src.manual:
+            raise ManualDownloadRequired(
+                f"Could not download {src.url} ({e}).\n{src.manual}\nSave it as: {dest}"
+            ) from e
+        raise
     except requests.RequestException as e:
         if src.manual:
             raise ManualDownloadRequired(

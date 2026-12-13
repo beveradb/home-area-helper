@@ -509,3 +509,19 @@ def test_each_timetable_is_credited_once(region, tmp_path, monkeypatch):
     assert all("feeds" not in a for a in m["attribution"])  # build-only: never published
     generated = [a["text"] for a in m["attribution"] if a.get("url", "").endswith(".example/gtfs.zip")]
     assert generated == ["Timetables: Another network"]
+
+
+def test_a_pin_far_in_the_past_stops_the_build(monkeypatch):
+    """A pinned service day outlives its reason: an old feed still runs on it, so every later check
+    passes. Over three weeks old, the build stops (docs/REFRESH.md)."""
+    import datetime as dt
+
+    import pytest
+
+    from hah.transit import check_pinned_date
+
+    check_pinned_date(dt.date(2026, 12, 15), dt.date(2027, 1, 5))  # 21 days: still fine
+    with pytest.raises(SystemExit, match="pinned to 2026-12-15"):
+        check_pinned_date(dt.date(2026, 12, 15), dt.date(2027, 1, 12))
+    monkeypatch.setenv("HAH_ALLOW_OLD_TRANSIT_DATE", "1")
+    check_pinned_date(dt.date(2026, 12, 15), dt.date(2027, 1, 12))

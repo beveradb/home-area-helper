@@ -17,10 +17,10 @@ MODES = {
     "walk": {"label": "Walk", "enabled": True},
     "cycle": {"label": "Cycle", "enabled": True},
     "drive": {"label": "Drive", "enabled": True},
-    "bus": {"label": "Bus", "enabled": False, "note": "Coming soon"},
-    "coach": {"label": "Coach", "enabled": False, "note": "Coming soon"},
-    "train": {"label": "Train, Tube & tram", "enabled": False, "note": "Coming soon"},
-    "transit": {"label": "Any public transport", "enabled": False, "note": "Coming soon"},
+    "bus": {"label": "Bus", "enabled": False, "note": "No timetables for this here"},
+    "coach": {"label": "Coach", "enabled": False, "note": "No timetables for this here"},
+    "train": {"label": "Train, Tube & tram", "enabled": False, "note": "No timetables for this here"},
+    "transit": {"label": "Any public transport", "enabled": False, "note": "No timetables for this here"},
 }
 
 

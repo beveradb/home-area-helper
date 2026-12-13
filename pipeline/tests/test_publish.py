@@ -10,17 +10,19 @@ def test_stage_splits_compressed_and_raw(tmp_path):
     (region / "roads/walk/12/1").mkdir(parents=True)
     (region / "roads/walk/12/1/2.bin").write_bytes(b"HAHR" + b"\0" * 100)
     (region / "manifest.json").write_text(json.dumps({"id": "gb"}))
-    (region / "zones-meta.json").write_text("{}")  # bookkeeping: not published
+    (region / "zones-meta.json").write_text("{}")  # published: a refresh restores from it
+    (region / "roads/graph.npz").write_bytes(b"x")  # build-only: not published
     big = tmp_path / "big.pmtiles"
     big.write_bytes(b"PMTiles" + b"\1" * 50)
     (region / "basemap").mkdir()
     (region / "basemap/gb.pmtiles").symlink_to(big)
     staging = tmp_path / "stage"
     staging.mkdir()
-    assert stage(region, staging) == (2, 1)
+    assert stage(region, staging) == (3, 1)
     assert gzip.decompress((staging / "gz/roads/walk/12/1/2.bin").read_bytes()).startswith(b"HAHR")
     assert (staging / "raw/basemap/gb.pmtiles").read_bytes().startswith(b"PMTiles")
-    assert not (staging / "gz/zones-meta.json").exists()
+    assert (staging / "gz/zones-meta.json").exists()
+    assert not (staging / "raw/roads/graph.npz").exists()
 
 
 def test_local_index(tmp_path):
@@ -317,3 +319,22 @@ def test_a_build_that_isnt_plausible_is_not_published(r2, tmp_path, monkeypatch)
     with pytest.raises(SystemExit, match="not published"):
         pub.publish(_built(tmp_path), "gb", "2026-12-09", prune=False)
     assert not r2.copies  # nothing uploaded
+
+
+def test_next_free_version():
+    from hah.publish import next_free_version
+
+    taken = {"2027-01-12", "2027-01-12b"}
+    assert next_free_version("2027-01-12", taken.__contains__) == "2027-01-12c"
+    assert next_free_version("2027-01-13", taken.__contains__) == "2027-01-13"
+
+
+def test_a_refresh_wont_undo_a_publish_made_meanwhile():
+    import pytest
+
+    from hah.publish import LiveChanged, check_live
+
+    index = {"regions": [{"id": "lu", "version": "2027-01-12"}]}
+    check_live(index, "lu", "2027-01-12")
+    with pytest.raises(LiveChanged, match="live is 2027-01-12, not 2026-12-09"):
+        check_live(index, "lu", "2026-12-09")

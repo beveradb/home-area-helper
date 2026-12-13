@@ -302,11 +302,9 @@ TRANSIT_DATE = "2026-12-15"
 
 
 def build_transit(out_dir: Path) -> dict | None:
-    import datetime as dt
-    import os
+    from ..transit import pin_service_date
 
-    if not os.environ.get("HAH_TRANSIT_DATE") and dt.date.today() < dt.date(2026, 12, 31):
-        os.environ["HAH_TRANSIT_DATE"] = TRANSIT_DATE
+    pin_service_date(TRANSIT_DATE)  # until three weeks after it; then the step chooses
     return _build_transit(out_dir)
 
 

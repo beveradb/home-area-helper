@@ -26,6 +26,17 @@ def test_user_data_puts_the_runs_settings_after_the_shebang_quoted(tmp_path):
     assert len(ud.encode()) < 16_000  # EC2's user-data limit
 
 
+def test_a_fresh_build_leaves_regenerable_sources_out_of_the_sync(tmp_path):
+    """--fresh: the builder's sync gets one --exclude per glob, unexpanded by the shell."""
+    ud = cloud.user_data("r1", _cloud(), "abc", "true", 6, [], True, "", cloud.FRESH_EXCLUDE)
+    head = "\n".join(ud.split("\n")[:12])
+    (tmp_path / "osm").mkdir()  # a glob the shell could expand, if it were let
+    script = head + '\nexcl=(); set -f; for g in ${CACHE_EXCLUDE:-}; do excl+=(--exclude "$g"); done; set +f; printf "%s\\n" "${excl[@]}"'
+    got = subprocess.run(["bash", "-c", script], capture_output=True, text=True, cwd=tmp_path).stdout.split()
+    assert got == [x for g in cloud.FRESH_EXCLUDE for x in ("--exclude", g)]
+    assert "set -f; for g in ${CACHE_EXCLUDE:-}" in ud  # the builder does the same
+
+
 class FakeEC2:
     def __init__(self, refuse):
         self.refuse = set(refuse)

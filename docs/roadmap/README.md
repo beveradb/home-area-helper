@@ -29,7 +29,7 @@ The gaps now are upkeep, evidence and depth, not breadth.
 
 | Lane | What | Handoff |
 |---|---|---|
-| A | Automate the data refresh, as cheaply as can last past the AWS credits | [2026-12-13-data-refresh-automation-handoff.md](../handoff/2026-12-13-data-refresh-automation-handoff.md) |
+| A | Automate the data refresh, as cheaply as can last past the AWS credits. **Built** (pipeline 2.4.0): daily `refresh.yml`, timetables monthly on free runners, whole rebuilds quarterly on AWS; [REFRESH.md](../REFRESH.md). Next: addresses and index editions, whole refreshes of small regions on runners | [2026-12-13-data-refresh-automation-handoff.md](../handoff/2026-12-13-data-refresh-automation-handoff.md) |
 | B | Analytics (cookieless, aggregate), scraper monitoring, in-app feedback | [2026-12-13-analytics-feedback-handoff.md](../handoff/2026-12-13-analytics-feedback-handoff.md) |
 | C | Stale docs, remove "Coming soon", then a full UX audit on phone, tablet and desktop | [2026-12-13-quick-wins-and-ux-audit-handoff.md](../handoff/2026-12-13-quick-wins-and-ux-audit-handoff.md) |
 
