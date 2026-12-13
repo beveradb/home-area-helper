@@ -329,6 +329,8 @@ def build_by_step(args: argparse.Namespace) -> tuple[str, int]:
 
 def cmd_build(args: argparse.Namespace) -> None:
     region = args.region
+    if args.fresh and args.cache:
+        raise SystemExit("--fresh can't be combined with --cache: the exclusions are relative to the whole cache")
     if args.step_by_step:
         if args.detach:
             raise SystemExit("--step-by-step follows each step: it can't --detach")
@@ -348,6 +350,7 @@ def cmd_build(args: argparse.Namespace) -> None:
         # the live checks are started from here when the run ends (the builder has no gh)
         accept = "".join(f" --accept {shlex.quote(a)}" for a in (args.accept or []))
         nxt = " --next-free-version" if args.next_free_version else ""
+        nxt += f" --expect-live {shlex.quote(args.expect_live)}" if args.expect_live else ""
         cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}{accept}{nxt}")
     run, rc = start(args, " && ".join(cmds))
     if args.publish and not args.detach and rc == 0 and not args.no_live_checks:
@@ -541,6 +544,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
     b.add_argument("--next-free-version", action="store_true",
                    help="with --publish: if the version is taken, the next free one (2027-01-12b): unattended refreshes")
+    b.add_argument("--expect-live", metavar="VERSION",
+                   help="with --publish: switch only if VERSION is still live then (a refresh; hah publish --expect-live)")
     b.add_argument("--no-live-checks", action="store_true",
                    help="with --publish: don't start the live checks after it (a refresh starts them once, at its end)")
     b.add_argument("--step-by-step", action="store_true",

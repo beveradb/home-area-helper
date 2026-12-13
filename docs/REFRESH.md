@@ -22,7 +22,9 @@ uv run hah refresh plan                      # what today's run would do
 It reads only the live site, so it needs no credentials. Since 2026-12-13 every build writes
 `sources.json` (published with it): when each step ran, and each source file it read with the
 date that file was downloaded. Versions built before then fall back to the manifest's `builtAt`.
-The run's own record (which regions failed, when, why) is `https://data.homearea.info/ops/refresh-state.json`.
+The run's own record (which regions failed, when, why) is `https://data.homearea.info/ops/refresh-state.json`
+(public: details are scrubbed of anything that looks like a key or token). A region whose live
+files can't be read is skipped for the day, never planned as a rebuild on a guess.
 
 ## What is refreshed, how often
 
@@ -91,6 +93,17 @@ an old timetable. Since 2026-12-13:
 4. **report**: folds the results into `ops/refresh-state.json` (R2), pushes **one** ntfy note to
    `homelab-andrew` listing the regions that failed and why, and starts `live-checks.yml` once if
    anything was published (each publish is `--no-live-checks`).
+
+**A refresh never undoes a publish made meanwhile.** Each refresh notes the live version it
+starts from, and publishes with `--expect-live <that version>`: if someone published the region
+by hand while it ran (new addresses from the Mac, say), the switch is refused and the region
+fails for this run (`check_live` in `publish.py`). Versions are never overwritten
+(`--next-free-version` takes `2027-01-12b`).
+
+**A builder can outlive its job.** A whole refresh's AWS builder runs up to 6 hours and may wait
+up to 2 hours for capacity; if the GitHub job ends first (its 355-minute limit), the builder
+carries on and may still publish. The run then records that region as failed (held a week) though
+it went live; `hah refresh status` shows the truth, and `hah cloud status` the builder.
 
 By hand: Actions → refresh → Run workflow, with regions (`lu us-vt`), a kind (`transit`/`full`),
 and "publish" off for a check-only run. A run by hand ignores the 7-day hold.

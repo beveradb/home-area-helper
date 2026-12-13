@@ -250,7 +250,7 @@ def validate_build(out_root: Path, region: str) -> None:
 
 def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False,
             skip_validate: bool = False, live_checks: bool = True, skip_plausible: bool = False,
-            accept: list[str] | None = None, next_free: bool = False) -> None:
+            accept: list[str] | None = None, next_free: bool = False, expect_live: str | None = None) -> None:
     region_dir = out_root / region
     if skip_validate:
         log.warning("--skip-validate: publishing %s without checking it", region)
@@ -272,6 +272,8 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     env = rclone_env()
     prefix = f"{region}/{version}"
     index = read_index(env)  # fail before uploading anything if the live index is unreadable
+    if expect_live is not None:
+        check_live(index, region, expect_live)
     if prefix_exists(prefix, env) and not force:
         # Versioned objects are cached as immutable; overwriting them would mix builds in
         # clients' caches (HAHR foreign refs are indices into other tiles of the same build).
@@ -290,7 +292,7 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     # writing back the copy read before the upload would drop theirs. The write is conditional on
     # the copy read (update_index), so a publisher on another machine can't be overwritten either.
     with flip_lock():
-        keep = _flip(region, version, prefix, manifest, env)
+        keep = _flip(region, version, prefix, manifest, env, expect_live)
     if prune:
         prune_versions(region, env, keep=keep)
     if live_checks:
@@ -328,9 +330,24 @@ def flip_lock():
         lock.rmdir()
 
 
-def _flip(region: str, version: str, prefix: str, manifest: dict, env: dict) -> set[str]:
+class LiveChanged(SystemExit):
+    pass
+
+
+def check_live(index: dict, region: str, expected: str) -> None:
+    """A refresh rebuilt part of ``expected`` (``hah refresh``): refuse if another publish (a hand
+    publish from the Mac, say) has made a different version live since, which this one would undo."""
+    live = next((r["version"] for r in index.get("regions", []) if r["id"] == region), "")
+    if live != expected:
+        raise LiveChanged(f"{region}: live is {live or 'nothing'}, not {expected} this was built from: "
+                          "someone published meanwhile; not switching (run the refresh again)")
+
+
+def _flip(region: str, version: str, prefix: str, manifest: dict, env: dict, expect_live: str | None = None) -> set[str]:
     """Point regions.json at the new version; returns the versions to keep (this one and the last)."""
     def change(index: dict) -> set[str]:
+        if expect_live is not None:
+            check_live(index, region, expect_live)
         entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
                  "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
         if manifest.get("area"):
@@ -428,6 +445,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--out", default=str(DEFAULT_OUT))
     p.add_argument("--no-prune", action="store_true")
     p.add_argument("--force", action="store_true", help="overwrite an already-published version (dangerous)")
+    p.add_argument("--expect-live", metavar="VERSION",
+                   help="switch only if VERSION is still live (a refresh built from it; hah refresh)")
     p.add_argument("--next-free-version", action="store_true",
                    help="if the version is taken, publish as the next free one (2027-01-12b): for unattended refreshes")
     p.add_argument("--skip-validate", action="store_true", help="publish even if `hah validate` fails")
@@ -439,7 +458,7 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force,
                                           skip_validate=a.skip_validate, live_checks=not a.no_live_checks,
                                           skip_plausible=a.skip_plausible, accept=a.accept,
-                                          next_free=a.next_free_version))
+                                          next_free=a.next_free_version, expect_live=a.expect_live))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))

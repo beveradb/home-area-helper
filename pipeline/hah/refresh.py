@@ -60,14 +60,25 @@ class Freshness:
     osm_fetched: str | None  # when the OpenStreetMap extract the roads were built from was downloaded
     full_built: str  # when the last whole build ran (roads step), else the version's build
     restorable: bool = True  # the version carries its steps' metadata (a timetable-only rebuild can start from it)
+    error: str | None = None  # the live files couldn't be read: nothing is planned for it today
+
+
+class Unreadable(Exception):
+    """A file of the live site answered neither with itself nor with 404."""
 
 
 def _get(url: str, s: requests.Session) -> dict | None:
+    """The JSON at ``url``; None if it doesn't exist (404); ``Unreadable`` for anything else
+    (a network error mustn't read as "absent": that would plan an AWS rebuild, or wipe the holds)."""
     try:
         r = s.get(url, timeout=30)
-        return r.json() if r.status_code == 200 else None
-    except (requests.RequestException, ValueError):
-        return None
+        if r.status_code == 404:
+            return None
+        if r.status_code != 200:
+            raise Unreadable(f"{url}: HTTP {r.status_code}")
+        return r.json()
+    except (requests.RequestException, ValueError) as e:
+        raise Unreadable(f"{url}: {e}") from e
 
 
 def _day(iso: str | None) -> str | None:
@@ -75,6 +86,14 @@ def _day(iso: str | None) -> str | None:
 
 
 def region_freshness(entry: dict, s: requests.Session, base: str = DATA) -> Freshness:
+    try:
+        return _region_freshness(entry, s, base)
+    except Unreadable as e:
+        return Freshness(id=entry["id"], version=entry["version"], built=None, transit_date=None, transit_built=None,
+                         transit_oldest_feed=None, osm_fetched=None, full_built=None, error=str(e)[:200])
+
+
+def _region_freshness(entry: dict, s: requests.Session, base: str) -> Freshness:
     m = _get(f"{base}/{entry['path']}/manifest.json", s) or {}
     src = _get(f"{base}/{entry['path']}/sources.json", s) or {}
     steps = src.get("steps", {})
@@ -110,6 +129,8 @@ def _age(day: str | None, today: dt.date) -> int | None:
 def due(f: Freshness, today: dt.date, cadence: dict[str, int] = CADENCE_DAYS) -> str | None:
     """What ``f`` needs today: "full" (a whole rebuild, which refreshes timetables too), "transit"
     (timetables only), or None."""
+    if f.error:
+        return None
     full_age = _age(f.full_built, today)
     if full_age is None or full_age >= cadence["full"]:
         return "full"
@@ -133,9 +154,20 @@ def cmd_status(args: argparse.Namespace) -> None:
 
 
 def read_state(base: str = DATA) -> dict:
+    """The run's record, as served (no credentials: the plan job). Absent: empty; unreadable: an error."""
     with requests.Session() as s:
         s.headers["User-Agent"] = USER_AGENT
-        return _get(f"{base}/{STATE_KEY}", s) or {"failed": {}}
+        return _get(f"{base}/{STATE_KEY}?t={dt.datetime.now().timestamp():.0f}", s) or {"failed": {}}
+
+
+def read_state_r2(s3) -> dict:
+    """The record from R2 itself (the report job, which writes it back): only a missing file is empty."""
+    from .publish import BUCKET
+
+    try:
+        return json.loads(s3.get_object(Bucket=BUCKET, Key=STATE_KEY)["Body"].read())
+    except s3.exceptions.NoSuchKey:
+        return {"failed": {}}
 
 
 def plan(rows: list[Freshness], today: dt.date, state: dict, *, only: list[str] | None = None,
@@ -146,9 +178,11 @@ def plan(rows: list[Freshness], today: dt.date, state: dict, *, only: list[str] 
     picked: list[dict] = []
     if only:
         by_id = {r.id: r for r in rows}
-        for rid in only:
+        for rid in dict.fromkeys(only):  # once each: two jobs would publish one region at once
             if rid not in by_id:
                 raise SystemExit(f"{rid} isn't live")
+            if by_id[rid].error:
+                raise SystemExit(f"{rid}: {by_id[rid].error}")
             k = kind or due(by_id[rid], today) or ("transit" if by_id[rid].restorable else "full")
             picked.append({"region": rid, "kind": k})
     else:
@@ -160,7 +194,9 @@ def plan(rows: list[Freshness], today: dt.date, state: dict, *, only: list[str] 
             if k == "transit":
                 due_now.sort(key=lambda r: r.transit_built or "")
             picked += [{"region": r.id, "kind": k} for r in due_now[:limit[k]]]
+    live = {r.id: r.version for r in rows}
     for p in picked:
+        p["live"] = live[p["region"]]  # what it is built from: the publish refuses if that changed meanwhile
         p["runner"] = "actions" if p["kind"] == "transit" else "aws"
         if p["runner"] == "aws":
             p["size"] = aws_size(p["region"])
@@ -169,12 +205,23 @@ def plan(rows: list[Freshness], today: dt.date, state: dict, *, only: list[str] 
 
 def cmd_plan(args: argparse.Namespace) -> None:
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-    items = plan(status(args.base), today, read_state(args.base), only=args.regions, kind=args.kind)
+    rows = status(args.base)
+    for r in rows:
+        if r.error:
+            print(f"{r.id}: skipped today, the live files couldn't be read ({r.error})")
+    items = plan(rows, today, read_state(args.base), only=args.regions, kind=args.kind)
     if args.github_output:  # the workflow's matrices: one per runner
         with open(args.github_output, "a") as f:
             for runner in ("actions", "aws"):
                 f.write(f"{runner}={json.dumps([i for i in items if i['runner'] == runner])}\n")
     print(json.dumps(items, indent=1) if args.json else "\n".join(f"{p['region']:7} {p['kind']:8} {p['runner']}" for p in items) or "nothing due")
+
+
+def scrub(text: str) -> str:
+    """The state file is public (data.homearea.info/ops/): no credential that a log line carried."""
+    import re
+
+    return re.sub(r"(?i)\b((?:api[_-]?)?key|token|password|secret|sig|signature|account_key)=[^&\s'\"]+", r"\1=…", text)
 
 
 def record(results: list[dict], state: dict, today: dt.date) -> dict:
@@ -185,7 +232,7 @@ def record(results: list[dict], state: dict, today: dt.date) -> dict:
         if r.get("ok"):
             failed.pop(r["region"], None)
         else:
-            failed[r["region"]] = {"date": today.isoformat(), "kind": r.get("kind"), "detail": (r.get("detail") or "")[:300]}
+            failed[r["region"]] = {"date": today.isoformat(), "kind": r.get("kind"), "detail": scrub(r.get("detail") or "")[:300]}
     return {**state, "failed": failed, "lastRun": today.isoformat()}
 
 
@@ -194,8 +241,9 @@ def cmd_record(args: argparse.Namespace) -> None:
     from .publish import BUCKET, _s3, rclone_env
 
     results = [json.loads(p.read_text()) for p in sorted(Path(args.results).glob("*.json"))]
-    state = record(results, read_state(), dt.date.today())
-    _s3(rclone_env()).put_object(Bucket=BUCKET, Key=STATE_KEY, Body=json.dumps(state, indent=1).encode(),
+    s3 = _s3(rclone_env())
+    state = record(results, read_state_r2(s3), dt.date.today())
+    s3.put_object(Bucket=BUCKET, Key=STATE_KEY, Body=json.dumps(state, indent=1).encode(),
                                  ContentType="application/json", CacheControl="no-cache")
     bad = [r for r in results if not r.get("ok")]
     published = [r for r in results if r.get("ok") and r.get("version")]
@@ -241,8 +289,24 @@ def restore(region: str, out_root: Path, version: str | None = None) -> Path:
     missing = [m for m in RESTORE_NEEDS if not (dest / m).exists()]
     if missing:
         raise SystemExit(f"{region}/{version} has no {', '.join(missing)}: it was published before builds carried "
-                         "their metadata. Rebuild it whole (hah refresh run --full).")
+                         "their metadata. Rebuild it whole (refresh.yml with kind=full).")
+    keep_build_dates(dest)
     return dest
+
+
+def keep_build_dates(out: Path) -> None:
+    """A version published before builds wrote ``sources.json`` (2026-12-13) has only its manifest's
+    ``builtAt``. Note that as every step's build date, so that a rebuild of only its timetables
+    (which writes ``sources.json`` with ``transit`` and ``manifest``) doesn't read as a new whole
+    build: else the quarterly whole refresh would never come due."""
+    from .cli import SOURCES_FILE, STEPS
+
+    path = out / SOURCES_FILE
+    if path.exists():
+        return
+    built = json.loads((out / "manifest.json").read_text()).get("builtAt")
+    if built:
+        path.write_text(json.dumps({"steps": {s: {"built": built, "sources": {}} for s in STEPS}}, indent=1))
 
 
 #: What a timetable-only rebuild needs from the version it starts from (``build_manifest``)

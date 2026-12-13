@@ -13,7 +13,7 @@ name: refresh
 on:
   schedule:
     - cron: '15 3 * * *' # 03:15 UTC, before the live checks at 06:30
-  push: # TEMPORARY (lane A, until merged): check-only run of lu (timetables) and us-vt (whole, AWS)
+  push: # TEMPORARY (lane A, until merged): check-only run of lu (timetables)
     branches: ['feat/sess-20261213-refresh-*']
     paths: ['.github/workflows/refresh.yml']
   workflow_dispatch:
@@ -57,7 +57,7 @@ jobs:
       - id: plan
         working-directory: pipeline
         env:
-          REGIONS: ${{ github.event_name == 'push' && 'lu us-vt' || inputs.regions }}
+          REGIONS: ${{ github.event_name == 'push' && 'lu' || inputs.regions }}
           KIND: ${{ inputs.kind }}
         run: |
           args=()
@@ -92,6 +92,7 @@ jobs:
       - name: Refresh ${{ matrix.item.region }}'s timetables
         env:
           R: ${{ matrix.item.region }}
+          LIVE: ${{ matrix.item.live }}
           HAH_CF_TOKEN: ${{ secrets.HAH_R2_TOKEN }}
           HAH_CF_ACCOUNT: ${{ secrets.HAH_CF_ACCOUNT }}
           MOBILITAETSVERBUENDE_EMAIL: ${{ secrets.MOBILITAETSVERBUENDE_EMAIL }}
@@ -102,12 +103,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out" results
           publish="uv run hah validate $R && uv run hah plausible $R"
-          [ "$PUBLISH" = true ] && publish="uv run hah publish $R --no-live-checks --next-free-version"
+          [ "$PUBLISH" = true ] && publish="uv run hah publish $R --no-live-checks --next-free-version --expect-live $LIVE"
           set +e
           docker run --rm -e HAH_CACHE=/cache -e HAH_CF_TOKEN -e HAH_CF_ACCOUNT -e MOBILITAETSVERBUENDE_EMAIL \
             -e MOBILITAETSVERBUENDE_PASSWORD -e SINGAPORE_DATAMALL_KEY -e DATAFORDELER_API_KEY -e BDL_API_KEY \
             -v "$PWD:/work" -v "$RUNNER_TEMP/cache:/cache" -v "$RUNNER_TEMP/out:/work/pipeline/out" -w /work/pipeline hah \
-            bash -euo pipefail -c "uv sync -q --frozen --no-dev -p 3.13; uv run hah refresh restore $R && uv run hah build $R --only transit manifest && $publish" 2>&1 | tee run.log
+            bash -euo pipefail -c "uv sync -q --frozen --no-dev -p 3.13; uv run hah refresh restore $R --version $LIVE && uv run hah build $R --only transit manifest && $publish" 2>&1 | tee run.log
           rc=${PIPESTATUS[0]}
           set -e
           python3 .github/scripts/refresh_result.py "$R" transit "$rc" run.log > "results/$R.json"
@@ -140,11 +141,12 @@ jobs:
         env:
           R: ${{ matrix.item.region }}
           SIZE: ${{ matrix.item.size }}
+          LIVE: ${{ matrix.item.live }}
           HAH_AWS_ACCESS_KEY_ID: ${{ secrets.HAH_AWS_ACCESS_KEY_ID }}
           HAH_AWS_SECRET_ACCESS_KEY: ${{ secrets.HAH_AWS_SECRET_ACCESS_KEY }}
         run: |
           mkdir -p ../results
-          publish=(--publish --next-free-version --no-live-checks)
+          publish=(--publish --next-free-version --no-live-checks --expect-live "$LIVE")
           [ "$PUBLISH" = true ] || publish=()
           set +e
           uv run --no-dev hah cloud build "$R" --fresh --size "$SIZE" --wait 120 --ref "$GITHUB_SHA" "${publish[@]}" 2>&1 | tee ../run.log
@@ -162,8 +164,13 @@ jobs:
 
   report:
     needs: [plan, timetables, rebuilds]
-    if: always() && (needs.plan.outputs.actions != '[]' || needs.plan.outputs.aws != '[]')
+    if: always()
     runs-on: ubuntu-latest
+    env:
+      PLAN_RESULT: ${{ needs.plan.result }}
+      PLANNED: ${{ needs.plan.outputs.actions }} ${{ needs.plan.outputs.aws }}
+      NTFY_TOKEN: ${{ secrets.NTFY_PUBLISH_TOKEN }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -172,30 +179,52 @@ jobs:
           pattern: result-*
           path: results
           merge-multiple: true
-      - name: Record, alert, start the live checks
+      - name: Results
+        id: results
+        run: |
+          mkdir -p results
+          : > alert.txt
+          if [ "$PLAN_RESULT" != success ]; then
+            echo "The refresh couldn't plan (the live site unreadable?): nothing was refreshed." > alert.txt
+            exit 0
+          fi
+          # a job that died before writing its result (cancelled, timed out) still counts as a failure
+          echo "$PLANNED" | jq -rs 'add | .[] | "\(.region) \(.kind)"' | while read -r r k; do
+            [ -f "results/$r.json" ] || jq -n --arg r "$r" --arg k "$k" \
+              '{region:$r, kind:$k, ok:false, detail:"the job ended without a result (timed out or cancelled)"}' > "results/$r.json"
+          done
+          ls results/*.json > /dev/null 2>&1 && echo "any=true" >> "$GITHUB_OUTPUT" || true
+      - name: Record (R2)
+        id: record
+        if: steps.results.outputs.any == 'true' && env.PUBLISH == 'true'
+        continue-on-error: true
         working-directory: pipeline
         env:
           HAH_CF_TOKEN: ${{ secrets.HAH_R2_TOKEN }}
           HAH_CF_ACCOUNT: ${{ secrets.HAH_CF_ACCOUNT }}
-          NTFY_TOKEN: ${{ secrets.NTFY_PUBLISH_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: uv run --no-dev hah refresh record ../results --summary ../alert.txt
+      - name: Alert (one note)
+        if: always()
+        env:
+          RECORD: ${{ steps.record.outcome }}
         run: |
-          mkdir -p ../results
-          # a job that died before writing its result (cancelled, timed out) still counts as a failure
-          for r in $(echo '${{ needs.plan.outputs.actions }} ${{ needs.plan.outputs.aws }}' | jq -rs 'add | .[].region'); do
-            [ -f "../results/$r.json" ] || echo "{\"region\":\"$r\",\"ok\":false,\"detail\":\"the job ended without a result (timed out or cancelled)\"}" > "../results/$r.json"
-          done
-          if [ "$PUBLISH" = true ]; then
-            uv run --no-dev hah refresh record ../results --summary ../alert.txt
-          else
-            echo "a check-only run: nothing recorded"; : > ../alert.txt
+          # the list of failures, if the record step didn't write it
+          if [ ! -s alert.txt ] && [ "$RECORD" != success ] && [ "$PUBLISH" = true ] && ls results/*.json > /dev/null 2>&1 \
+             && jq -se 'map(select(.ok | not)) | length > 0' results/*.json > /dev/null; then
+            jq -rs '"\(map(select(.ok | not)) | length) refreshes failed: " + (map(select(.ok | not) | "\(.region) (\(.kind)): \((.detail // "")[:120])") | join("; "))' results/*.json > alert.txt
           fi
-          if [ -s ../alert.txt ] && [ -n "$NTFY_TOKEN" ]; then
-            body=$(jq -n --arg m "$(cat ../alert.txt)" --arg c "$RUN_URL" \
+          if [ "$RECORD" = failure ]; then echo " The run's record couldn't be written to R2 (held regions may run again tomorrow)." >> alert.txt; fi
+          if [ -s alert.txt ]; then
+            cat alert.txt
+            [ -n "$NTFY_TOKEN" ] || { echo "no NTFY_PUBLISH_TOKEN secret; not alerting"; exit 0; }
+            body=$(jq -n --arg m "$(cat alert.txt)" --arg c "$RUN_URL" \
               '{topic:"homelab-andrew", title:"[homearea] Data refresh: some regions not refreshed", message:$m, priority:3, tags:["warning"], click:$c}')
-            curl -sS -A "homearea-refresh/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
+            curl -fsS -A "homearea-refresh/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
           fi
-          if [ "$PUBLISH" = true ] && jq -se 'map(select(.ok and .version)) | length > 0' ../results/*.json > /dev/null; then
-            gh workflow run live-checks.yml -R "$GITHUB_REPOSITORY" -f reason="data refresh ($(jq -rs 'map(select(.ok and .version) | .region) | join(" ")' ../results/*.json))"
-          fi
+      - name: Live checks (once)
+        if: always() && env.PUBLISH == 'true' && steps.results.outputs.any == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          done_=$(jq -rs 'map(select(.ok and .version) | .region) | join(" ")' results/*.json)
+          [ -z "$done_" ] || gh workflow run live-checks.yml -R "$GITHUB_REPOSITORY" -f reason="data refresh ($done_)"

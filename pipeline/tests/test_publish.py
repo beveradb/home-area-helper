@@ -327,3 +327,14 @@ def test_next_free_version():
     taken = {"2027-01-12", "2027-01-12b"}
     assert next_free_version("2027-01-12", taken.__contains__) == "2027-01-12c"
     assert next_free_version("2027-01-13", taken.__contains__) == "2027-01-13"
+
+
+def test_a_refresh_wont_undo_a_publish_made_meanwhile():
+    import pytest
+
+    from hah.publish import LiveChanged, check_live
+
+    index = {"regions": [{"id": "lu", "version": "2027-01-12"}]}
+    check_live(index, "lu", "2027-01-12")
+    with pytest.raises(LiveChanged, match="live is 2027-01-12, not 2026-12-09"):
+        check_live(index, "lu", "2026-12-09")
