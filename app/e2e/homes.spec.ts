@@ -54,7 +54,7 @@ test("Homes opens a sheet that leaves the map usable, and nothing is asked of an
   await expect(sheet(page)).toHaveClass(/\bedit\b/);
   expect(await sheet(page).evaluate((d: HTMLDialogElement) => d.matches(":modal"))).toBe(false);
   await expect(sheet(page)).toContainText("Showing homes sends this area’s outline and the choices above to homearea.info’s own server, which fetches listings from property sites");
-  await expect(sheet(page)).toContainText("Nothing else about your search is sent, there are no accounts and no cookies.");
+  await expect(sheet(page)).toContainText("Nothing else about your search is sent, and there are no accounts.");
   // the form is the region's: dollars, no British-only options, no portal links
   await expect(sheet(page).getByText("Price, $")).toBeVisible();
   await expect(sheet(page).getByRole("checkbox", { name: "Townhouse" })).toBeVisible();
