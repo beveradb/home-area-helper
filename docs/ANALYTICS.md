@@ -75,6 +75,25 @@ detail must still be an id you'd defend to Andrew; never a place, value or text.
   `https://api.cloudflare.com/client/v4/graphql`, dataset `rumPageloadEventsAdaptiveGroups` filtered by
   `siteTag: "9960a494878f4e2680fa8b75a5466e91"`. Changing the site needs `CLOUDFLARE_WRITE_ALL_TOKEN`.
 
+## A usage summary, on request
+
+There is no scheduled report (Andrew, 2026-12-13): he asks a session for "a homearea usage summary"
+when he wants one. Make it from these, for the period he names (default: the last 7 days), in a
+few short lines he can read on a phone:
+
+1. **Visits and where from**: GoatCounter `stats/total` (visits, unique visitors) and `stats/toprefs`;
+   Cloudflare's page loads by country (`rumPageloadEventsAdaptiveGroups`, dimensions `countryName`,
+   `requestPath`). Leave out `/setup-test` (a test hit, 2026-12-13).
+2. **Which regions**: GoatCounter page views by path (`/gb`, `/us/sc`…) and `region/<id>` events.
+3. **How far people got**, per region: page view → `search/<id>` → `homes/<id>` → `listing/<id>` (the
+   success measure), with `search-none`, `homes-empty`, `homes-failed` and `homes-check-slow` beside it.
+4. **Search**: Search Console `searchAnalytics/query` (dimensions `query` and `page`; impressions,
+   clicks, position) with the personal token.
+5. **Feedback and breakage**: issues labelled `feedback` in the period (`gh issue list -l feedback`),
+   `error/*` events, and `/healthz` → `health` for any source not `ok`.
+
+Say plainly when the numbers are too small to mean much. Never infer anything about a person.
+
 ## Feedback ("Report a problem")
 
 People report problems and ideas through a form (`app/src/feedback/`) that becomes a public GitHub issue

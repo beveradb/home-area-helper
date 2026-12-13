@@ -72,7 +72,8 @@ verified end to end (test issue #160, closed).
 - Goplaceit: if its retry fails, Andrew gets "No homes from goplaceit". Investigate the adapter (timeout).
   Confirm HomeQ shows `ok` via `/healthz` after its retry.
 - First real numbers: GoatCounter (`stats/hits`), CF GraphQL `rumPageloadEventsAdaptiveGroups`, GSC
-  searchAnalytics (personal token). A weekly summary for Andrew is still to do; ask him whether to schedule one.
+  searchAnalytics (personal token). **Summaries are on request** (Andrew, 2026-12-13: no scheduled task):
+  when he asks a session for "a homearea usage summary", follow docs/ANALYTICS.md, "A usage summary, on request".
   `/setup-test` is a test hit in GoatCounter.
 - Follow-up suggested by lane C: "Still checking…" a few seconds into the homes person check.
 - Lane C reviews the "Report a problem" placements in its UX audit.
