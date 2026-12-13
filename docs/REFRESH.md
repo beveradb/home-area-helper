@@ -159,10 +159,12 @@ more than 10% against the live version, missing known places, and every plausibi
   | Estonia | 6 min | small |
   | Switzerland | 25 min | 8.5 GB |
   | Sweden | 39 min | 14.9 GB (near the runner's 16 GB) |
+  | Netherlands | 101 min | 15.2 GB |
+  | Italy | killed after 97 min: out of memory (15.9 GB) | too big |
   | Vermont | stopped: needs its OpenAddresses file, made by hand (cache only) | |
   | Norway | stopped: "network unreachable" from Geofabrik once (downloads now retry) | |
 
-  So regions up to Sweden's size fit, and the runner image builds in about 2 minutes. They run on
+  So regions up to Sweden's and the Netherlands' size fit (Italy doesn't), and the runner image builds in about 2 minutes. They run on
   AWS for now because a runner can't yet tell which cached files (hand-made addresses) a region
   needs; once every live version carries `sources.json`, a runner can fetch exactly those keys
   (from S3 at $0.09/GB, or from R2 after the credits) and the small regions can move.
