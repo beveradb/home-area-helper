@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import type { HomesState, Status } from "./controller";
-import { HomesStatus, statusWords } from "./Status";
+import { HomesStatus, reportable, statusWords } from "./Status";
 import type { Listing } from "./types";
 
 const home = (id: string): Listing => ({ id, lat: 32.75, lon: -79.95, url: `https://www.redfin.com/${id}`, source: "redfin" });
@@ -76,4 +76,14 @@ test("a change of state is said: zoom in, unavailable, offline, the limit and it
 test("with filters on and nothing left, the hint says to loosen the filters", () => {
   const words = statusWords(state({ kind: "ready" }, 0), { checking: false, challenge: false, channel: "rent", channels: ["buy", "rent"], hasPortals: false, filtered: true });
   expect(words.detail).toBe("Try fewer filters, a wider price range, or move the map.");
+});
+
+test("Report a problem is offered where homes break: none came back, or the person check is in the way", () => {
+  const w = (key: string, title = "") => ({ key, title, detail: null, canRetry: false, busy: false });
+  expect(reportable(w("ready", "No homes listed here right now"))).toBe(true);
+  expect(reportable(w("check"))).toBe(true);
+  expect(reportable(w("challenge"))).toBe(true);
+  expect(reportable(w("ready", "12 homes in view"))).toBe(false);
+  expect(reportable(w("loading"))).toBe(false);
+  expect(reportable(w("unavailable"))).toBe(false); // HomesFallback has its own
 });
