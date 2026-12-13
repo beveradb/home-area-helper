@@ -39,3 +39,15 @@ test("How this works → Report a problem: says what goes with it, sends only th
   expect(body.turnstileToken).toMatch(/^e2e-token-/);
   expect(JSON.stringify(body)).not.toContain("#s="); // the search stays put unless ticked
 });
+
+test("nothing matches a place: the way to say so is under the message, not hidden behind it", async ({ page }) => {
+  await page.goto("/gb");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await page.getByRole("combobox", { name: "Where do you need to get to?" }).fill("Qwxzzy Flobbington");
+  await expect(page.getByRole("option", { name: /Nothing in .* matches that/ })).toBeVisible();
+  const tell = page.getByRole("button", { name: "Tell us what you searched for" });
+  // trial: Playwright refuses when something else would take the press (it sat under the list)
+  await tell.click({ trial: true, timeout: 3000 });
+  const list = (await page.getByRole("listbox").boundingBox())!;
+  expect((await tell.boundingBox())!.y).toBeGreaterThanOrEqual(list.y + list.height);
+});

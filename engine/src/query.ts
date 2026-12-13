@@ -120,6 +120,12 @@ export interface QueryResult {
   warnings: string[];
   /** Why the result is empty, in plain words (only set when it is) */
   emptyBecause?: string;
+  /**
+   * When the neighbourhood filters emptied it: where ("near Leeds station") and each filter that no
+   * reachable area meets ("walkability" or an indicator id, with its level), so the app can say it
+   * in the region's own words ("Deprivation: best 10%") rather than as thresholds
+   */
+  emptyFilters?: { where: string; filters: { id: string; level: number }[] };
   stats: { ms: number; bytes: number; cells: number };
 }
 
@@ -336,6 +342,7 @@ export class QueryEngine {
     const per = await Promise.all(q.targets.map((t) => this.runTarget(t)));
     let cells = per.reduce((a, p) => a + p.grid.size, 0);
     let emptyBecause = per.find((p) => p.emptyBecause)?.emptyBecause;
+    let emptyFilters: QueryResult["emptyFilters"];
 
     // 1. The commute area (targets combined), or the extent alone, on one grid.
     let grid: Grid;
@@ -383,8 +390,12 @@ export class QueryEngine {
       for (let c = 0; c < ex.length; c++) ex[c] = area[c] & (pass[c] ^ 1);
       excluded = contourMask(ex, grid);
       mask = and(area, pass);
-      if (area.some((v) => v) && !mask.some((v) => v) && !emptyBecause)
-        emptyBecause = explainFilters(zr, bands, q.filters, area, this.manifest, describeWhere(q, extent));
+      if (area.some((v) => v) && !mask.some((v) => v) && !emptyBecause) {
+        const where = describeWhere(q, extent);
+        const culprits: { id: string; level: number }[] = [];
+        emptyBecause = explainFilters(zr, bands, q.filters, area, this.manifest, where, culprits);
+        if (culprits.length) emptyFilters = { where, filters: culprits };
+      }
     }
 
     const polys = maskToPolygonsM(mask, grid);
@@ -406,7 +417,7 @@ export class QueryEngine {
       parts,
       areas,
       warnings,
-      ...(parts ? {} : { emptyBecause }),
+      ...(parts ? {} : { emptyBecause, ...(emptyFilters ? { emptyFilters } : {}) }),
       stats: { ms: Math.round(performance.now() - t0), bytes: this.bytesLoaded, cells },
     };
   }
@@ -594,6 +605,7 @@ function explainFilters(
   area: Uint8Array,
   m: RegionManifest,
   where: string,
+  out: { id: string; level: number }[] = [],
 ): string {
   const labels = Object.fromEntries(m.zones.indicators.map((i) => [i.id, i.label]));
   const culprits: string[] = [];
@@ -601,8 +613,16 @@ function explainFilters(
     for (let c = 0; c < pass.length; c++) if (pass[c] & area[c]) return true;
     return false;
   };
-  if (zr) for (const [k, v] of activeFilters(f.deprivation)) if (!meets(zoneMask(zr, { [k]: v }))) culprits.push(`${labels[k] ?? k} ≥ ${v}`);
-  if (bands && f.walkability && !meets(walkMask(bands, f.walkability))) culprits.push(`walkability ≥ ${f.walkability}`);
+  if (zr)
+    for (const [k, v] of activeFilters(f.deprivation))
+      if (!meets(zoneMask(zr, { [k]: v }))) {
+        culprits.push(`${labels[k] ?? k} ≥ ${v}`);
+        out.push({ id: k, level: v });
+      }
+  if (bands && f.walkability && !meets(walkMask(bands, f.walkability))) {
+    culprits.push(`walkability ≥ ${f.walkability}`);
+    out.push({ id: "walkability", level: f.walkability });
+  }
   if (culprits.length === 1) return `No area ${where} meets ${culprits[0]}.`;
   if (culprits.length > 1) return `No area ${where} meets ${culprits.join(" or ")}.`;
   return `No area ${where} meets all of the ${m.locale === "en-US" ? "neighborhood" : "neighbourhood"} filters at once.`;

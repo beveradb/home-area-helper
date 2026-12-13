@@ -224,7 +224,9 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
         }}
       />
       {showList && (
-        <ul id={listId} role="listbox" className="suggestions" aria-label={`${label} suggestions`} aria-busy={searching}>
+        // nothing matched: the list holds only that line, and sits in the page rather than over it,
+        // so "Tell us what you searched for" under it can be seen and pressed
+        <ul id={listId} role="listbox" className={`suggestions${!searching && nothing ? " settled" : ""}`} aria-label={`${label} suggestions`} aria-busy={searching}>
           {items.flatMap((item, i) => {
             const prev = items[i - 1];
             const groupStart = item.type === "move" && !(prev?.type === "move" && prev.regionId === item.regionId);

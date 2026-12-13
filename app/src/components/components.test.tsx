@@ -395,10 +395,11 @@ describe("AreasView", () => {
     const u = userEvent.setup();
     useApp.getState().setFilter("crime", 10);
     useApp.getState().setWalkability(50);
-    useApp.setState({ result: result({ result: { type: "MultiPolygon", coordinates: [] }, parts: 0, areaKm2: 0, areas: [], emptyBecause: "No area near Station meets Crime ≥ 10." }), status: "done" });
+    useApp.setState({ result: result({ result: { type: "MultiPolygon", coordinates: [] }, parts: 0, areaKm2: 0, areas: [], emptyBecause: "No area near Station meets Crime ≥ 10 or walkability ≥ 50.", emptyFilters: { where: "near Station", filters: [{ id: "crime", level: 10 }, { id: "walkability", level: 50 }] } }), status: "done" });
     render(<AreasView manifest={manifest} />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Nowhere matches yet");
-    expect(screen.getByText(/meets Crime ≥ 10/)).toBeInTheDocument();
+    // in the words the choices are made in, not thresholds
+    expect(screen.getByText("Nothing near Station fits “Crime: best 10%” or “Somewhat walkable”.")).toBeInTheDocument();
     await u.click(screen.getByRole("button", { name: "Loosen to “Crime: best 30%”" }));
     expect(useApp.getState().search.filters.deprivation.crime).toBe(8);
     await u.click(screen.getByRole("button", { name: "Drop “Somewhat walkable”" }));
