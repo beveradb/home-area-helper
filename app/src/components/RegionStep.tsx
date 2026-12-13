@@ -21,18 +21,36 @@ export function groupRegions(ordered: RegionEntry[]): { country: string | null; 
   return out;
 }
 
-
 /** A country with more regions than this gets a box to find one by name (the USA's states). */
 export const FIND_FROM = 9;
 
+const typedText = (typed: string) => typed.trim().toLowerCase().replace(/\s+/g, " ");
+/** Typed letters start the text, or one of its words. */
+const starts = (q: string, text: string) => {
+  const t = text.toLowerCase();
+  return t.startsWith(q) || t.split(/[\s,]+/).some((w) => w.startsWith(q));
+};
+
 /** The regions a few typed letters mean: the start of any word of the name, or a state's two letters. */
 export function matchRegions(rows: RegionEntry[], typed: string): RegionEntry[] {
-  const q = typed.trim().toLowerCase().replace(/\s+/g, " ");
+  const q = typedText(typed);
   if (!q) return rows;
-  return rows.filter((r) => {
-    const name = r.name.toLowerCase();
-    return name.startsWith(q) || name.split(" ").some((w) => w.startsWith(q)) || (q.length === 2 && r.id.split("-")[1] === q);
-  });
+  return rows.filter((r) => starts(q, r.name) || (q.length === 2 && r.id.split("-")[1] === q));
+}
+
+/**
+ * The countries a few typed letters mean, once there are many (29 on 2026-12-13): by name, by the
+ * line under it ("England" finds Great Britain), or, for a country split into regions, by any of
+ * its regions ("Texas" finds the United States).
+ */
+export function matchGroups(groups: { country: string | null; regions: RegionEntry[] }[], typed: string) {
+  const q = typedText(typed);
+  if (!q) return groups;
+  return groups.filter((g) =>
+    g.country
+      ? starts(q, COUNTRIES[g.country].name) || matchRegions(g.regions, typed).length > 0
+      : g.regions.some((r) => starts(q, r.name) || starts(q, REGIONS[r.id]?.blurb ?? "")),
+  );
 }
 
 /**
@@ -61,9 +79,34 @@ export function RegionStep() {
   const level = inside ? wanted : null;
   // a long list (the USA's states) can be narrowed by typing
   const [typed, setTyped] = useState("");
-  const finding = !!inside && inside.regions.length >= FIND_FROM;
+  const finding = inside ? inside.regions.length >= FIND_FROM : groups.length >= FIND_FROM;
   const shown = inside ? (finding ? matchRegions(inside.regions, typed) : inside.regions) : [];
-  useEffect(() => setTyped(""), [level]);
+  const shownGroups = !inside && finding ? matchGroups(groups, typed) : groups;
+  const none = finding && !!typed.trim() && (inside ? !shown.length : !shownGroups.length);
+  // Enter takes the first row left: a region, or a country's regions
+  const takeFirst = () => {
+    if (inside) {
+      if (shown.length) void choose(shown[0].id);
+      return;
+    }
+    const g = shownGroups[0];
+    if (!g) return;
+    if (!g.country) return void choose(g.regions[0].id);
+    // typed a region's name, not the country's: that region when it is the only one; else the
+    // country's own list, with what was typed carried into its box
+    if (!starts(typedText(typed), COUNTRIES[g.country].name)) {
+      const one = matchRegions(g.regions, typed);
+      if (one.length === 1) return void choose(one[0].id);
+      carry.current = typed;
+    }
+    go(g.country, true);
+  };
+  // a country opened from what was typed ("texas") keeps it, to find the region in it
+  const carry = useRef("");
+  useEffect(() => {
+    setTyped(carry.current);
+    carry.current = "";
+  }, [level]);
   const options = useRef<HTMLDivElement>(null);
   // where the keyboard goes after the level changes from the list: the first row, or back to the country
   const focusNext = useRef<string | null>(null);
@@ -143,10 +186,10 @@ export function RegionStep() {
           All countries
         </button>
       )}
-      {finding && level && (
+      {finding && (
         <div className="find-region">
           <label className="field-label" htmlFor="find-region">
-            Find a {COUNTRIES[level].part}
+            {level ? `Find a ${COUNTRIES[level].part}` : "Find a country"}
           </label>
           <input
             id="find-region"
@@ -159,7 +202,7 @@ export function RegionStep() {
             onChange={(e) => setTyped(e.target.value)}
             onKeyDown={(e) => {
               // Enter takes the first one left; Escape clears what was typed before it means "back"
-              if (e.key === "Enter" && typed.trim() && shown.length) void choose(shown[0].id);
+              if (e.key === "Enter" && typed.trim()) takeFirst();
               else if (e.key === "Escape" && typed) {
                 e.preventDefault();
                 setTyped("");
@@ -168,15 +211,15 @@ export function RegionStep() {
           />
         </div>
       )}
-      {finding && level && typed.trim() && !shown.length && (
+      {none && (
         <p className="find-none" role="status">
-          No map of a {COUNTRIES[level].part} called “{typed.trim()}” yet.
+          {level ? `No map of a ${COUNTRIES[level].part} called “${typed.trim()}” yet.` : `No map of “${typed.trim()}” yet.`}
         </p>
       )}
       <div className="options" ref={options}>
         {inside
           ? shown.map((r) => regionRow(r, false))
-          : groups.map(({ country, regions: rows }) => {
+          : shownGroups.map(({ country, regions: rows }) => {
               if (!country) return rows.map((r) => regionRow(r, true));
               const here = changing && !!current && countryOf(current) === country && current.includes("-");
               return (
