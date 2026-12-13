@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { COUNTRIES, REGIONS } from "../config";
+import { COUNTRIES, partsOf, REGIONS } from "../config";
 import { browserTimeZone, countryOf, guessRegion, orderRegions, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
 import { Flag } from "./Flag";
@@ -21,7 +21,6 @@ export function groupRegions(ordered: RegionEntry[]): { country: string | null; 
   return out;
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** A country with more regions than this gets a box to find one by name (the USA's states). */
 export const FIND_FROM = 9;
@@ -193,7 +192,7 @@ export function RegionStep() {
                   <Flag region={country} width={36} />
                   <span>
                     {COUNTRIES[country].name}
-                    <small>Maps of {plural(rows.length, COUNTRIES[country].part)}</small>
+                    <small>Maps of {partsOf(country, rows.length)}</small>
                   </span>
                   {here && nowTag}
                   <Icon name="next" />

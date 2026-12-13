@@ -7,7 +7,7 @@ import { ownIndex, scaleParagraphs, travelParagraphs, walkabilityParagraphs } fr
 import type { Methodology } from "../methodology/types";
 import { type Sheet as SheetState, useApp } from "../state/store";
 import { t } from "../words";
-import { Sheet } from "./Sheet";
+import { returnFocusTo, Sheet } from "./Sheet";
 
 /** Only a whole https address becomes a link. */
 const safeUrl = (u?: string): string | null => (typeof u === "string" && /^https:\/\/[^/]/i.test(u) ? u : null);
@@ -197,5 +197,10 @@ export function MethodSheet({
 /** The sheet as the app opens it: closing it returns to where it was opened from (`back`). */
 export function MethodSheetFrom({ sheet, manifest }: { sheet: Extract<SheetState, { kind: "method" }>; manifest: RegionManifest }) {
   const openSheet = useApp((s) => s.openSheet);
-  return <MethodSheet manifest={manifest} onClose={() => openSheet(sheet.back ?? null)} onSources={() => openSheet({ kind: "info" })} />;
+  const close = () => {
+    // back in the sheet it was opened from, the keyboard is where it left: on the way in here
+    if (sheet.back) returnFocusTo("[data-opens-method]");
+    openSheet(sheet.back ?? null);
+  };
+  return <MethodSheet manifest={manifest} onClose={close} onSources={() => openSheet({ kind: "info" })} />;
 }

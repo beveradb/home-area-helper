@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test } from "vitest";
 import { useApp } from "../state/store";
 import { DEFAULT_PREFS, newTarget, noFilters } from "../state/types";
-import { FilterChips, FilterNotes, FilterPanel, sectionSummary } from "./FilterPanel";
+import { FilterChips, FilterNotes, FilterPanel, hidingLine, sectionSummary } from "./FilterPanel";
 import { entriesFor } from "./filters";
 
 const prefs = () => useApp.getState().search.prefs;
@@ -123,5 +123,13 @@ describe("review fixes", () => {
   test("the defaults are said before More filters is opened", () => {
     render(<Panel />);
     expect(screen.getByText("Hiding student housing, income-restricted, senior (55+), possible bait homes")).toBeInTheDocument();
+  });
+});
+
+describe("what the defaults hide, in one line", () => {
+  test("says homes once, even when the last kind already ends in it", () => {
+    expect(hidingLine(["House shares", "Retirement homes"])).toBe("Hiding house shares, retirement homes");
+    expect(hidingLine(["Student housing", "Possible bait"])).toBe("Hiding student housing, possible bait homes");
+    expect(hidingLine([])).toBe("");
   });
 });

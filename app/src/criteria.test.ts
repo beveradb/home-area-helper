@@ -71,7 +71,7 @@ describe("criteria registry", () => {
     expect(homesIn("2 miles north of Leeds")).toBe("Homes 2 miles north of Leeds");
     expect(homesIn("Around Leeds")).toBe("Homes around Leeds");
     const a: AreaInfo = { index: 0, areaKm2: 1, centre: [0, 0], minutes: [{ target: 0, mode: "walk", minutes: 9 }, { target: 1, mode: "drive", minutes: 20 }] };
-    expect(journeyText(a, [{ label: "Work" }, { label: "School" }])).toBe("9 min on foot to Work, 20 min by car to School");
+    expect(journeyText(a, [{ label: "Work" }, { label: "School" }])).toBe("from 9 min on foot to Work, from 20 min by car to School");
     expect(journeyText({ ...a, minutes: a.minutes.slice(0, 1) }, [{ label: "Work" }])).toBe("from 9 min on foot");
     expect(journeyText({ ...a, minutes: [] }, [])).toBe("");
   });

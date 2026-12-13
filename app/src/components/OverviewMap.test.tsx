@@ -276,3 +276,12 @@ describe("OverviewMap", () => {
     expect(first.container.querySelectorAll("[data-now]")).toHaveLength(0);
   });
 });
+
+describe("how many parts of a country have maps", () => {
+  it("counts them, until every one has a map: then says so (DC isn't a state)", async () => {
+    const { partsOf } = await import("../config");
+    expect(partsOf("us", 1)).toBe("1 state");
+    expect(partsOf("us", 3)).toBe("3 states");
+    expect(partsOf("us", 51)).toBe("every state and DC");
+  });
+});
