@@ -45,7 +45,58 @@ export function relativeName(centre: LngLat, origin: Origin, imperial: boolean):
   return `${n} ${unit} ${dir} of ${origin.label}`;
 }
 
-function nameOne(area: AreaInfo, rings: Position[][], places: NearPlace[]): string | null {
+/**
+ * An area this big that takes in several towns is not one place: naming it after one of them
+ * ("Holywood", 577 sq miles round Belfast) misleads. It is named after what it surrounds instead,
+ * and its card lists the biggest towns in it (Andrew, 2026-12-13).
+ */
+export const HUGE_KM2 = 250;
+/** a place this close to the search's place stands for it in "Around …" ("Belfast", not "Belfast City Hall") */
+const STANDS_FOR_M = 5000;
+
+/** The towns and cities in an area, biggest first. */
+function townsInside(rings: Position[][], places: NearPlace[]): NearPlace[] {
+  return places.filter((p) => BIG.has(p[1]) && inPolygon([p[2], p[3]], rings)).sort((a, b) => b[4] - a[4]);
+}
+
+/** A huge area's name: around the search's place when the area surrounds it, else around its biggest town. */
+function hugeName(area: AreaInfo, rings: Position[][], places: NearPlace[], origin: Origin | null): string | null {
+  if (area.areaKm2 < HUGE_KM2) return null;
+  const towns = townsInside(rings, places);
+  if (towns.length < 2) return null;
+  // the outer edge alone: the middle of town is often ruled out, and the area still surrounds it;
+  // or, where a bay or a ruled-out centre opens to the outside, the area's middle is near the place
+  const reach = (Math.sqrt(area.areaKm2) * 1000) / 2;
+  if (origin && ((rings[0] && inPolygon(origin.at, [rings[0]])) || haversineM(origin.at, area.centre) < reach)) {
+    let town: NearPlace | null = null;
+    let best = STANDS_FOR_M;
+    for (const p of places) {
+      const d = haversineM([p[2], p[3]], origin.at);
+      if (BIG.has(p[1]) && d < best) [town, best] = [p, d];
+    }
+    return `Around ${town ? town[0] : origin.label}`;
+  }
+  return `Around ${towns[0][0]}`;
+}
+
+/** For a huge area only: up to three of its biggest towns, leaving out the one it is named after. */
+export function townsIn(areas: AreaInfo[], polygons: Position[][][], places: NearPlace[], names: Record<number, string>): Record<number, string[]> {
+  const out: Record<number, string[]> = {};
+  for (const a of areas) {
+    const name = names[a.index];
+    if (a.areaKm2 < HUGE_KM2 || !name?.startsWith("Around ")) continue;
+    const towns = townsInside(polygons[a.index] ?? [], places)
+      .map((p) => p[0])
+      .filter((t) => `Around ${t}` !== name)
+      .slice(0, 3);
+    if (towns.length) out[a.index] = towns;
+  }
+  return out;
+}
+
+function nameOne(area: AreaInfo, rings: Position[][], places: NearPlace[], origin: Origin | null = null): string | null {
+  const huge = hugeName(area, rings, places, origin);
+  if (huge) return huge;
   const byRankThenNear = (a: NearPlace, b: NearPlace) =>
     b[4] - a[4] || haversineM([a[2], a[3]], area.centre) - haversineM([b[2], b[3]], area.centre);
   const inside = places.filter((p) => inPolygon([p[2], p[3]], rings)).sort(byRankThenNear);
@@ -83,7 +134,7 @@ export function nameAreas(
   const used = new Map<string, number>();
   areas.forEach((a, k) => {
     const name =
-      (places && nameOne(a, polygons[a.index] ?? [], places)) ?? (origin ? relativeName(a.centre, origin, imperial) : `Area ${k + 1}`);
+      (places && nameOne(a, polygons[a.index] ?? [], places, origin)) ?? (origin ? relativeName(a.centre, origin, imperial) : `Area ${k + 1}`);
     const n = (used.get(name) ?? 0) + 1;
     used.set(name, n);
     out[a.index] = n > 1 ? `${name} (${n})` : name;

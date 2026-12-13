@@ -346,6 +346,19 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
       : null;
 
   const form = <FilterPanel prefs={prefs} channels={listings.channels} source={source} />;
+  // what Show homes will send, said before it is pressed
+  const privacy = (
+    <p className="hint">
+      Showing homes sends this area’s outline and the choices above to homearea.info’s own server, which fetches listings from property sites after a quick
+      check by Cloudflare that you’re a person. Photos load from those sites. Nothing else about your search is sent, there are no accounts and no cookies.
+    </p>
+  );
+  // the choices made before Show homes, beyond rent or buy: the folded "Filters" opens itself when any is set
+  const setBefore =
+    activeCount(withLegacy(prefs, source), source, channel) +
+    (prefs.minBeds != null || prefs.maxBeds != null ? 1 : 0) +
+    (prefs.minPrice != null || prefs.maxPrice != null ? 1 : 0) +
+    (filters.more?.types ? 1 : 0);
   const notes = started && <FilterNotes prefs={prefs} source={source} channel={channel} without={state.without} unchecked={state.unchecked} lookupsLeft={state.lookupsLeft} count={n} ready={status.kind === "ready"} />;
   const hide = (
     <button className="btn" onClick={hideHomes}>
@@ -383,13 +396,28 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
     >
       {onMap}
       <div className="human-check" ref={mountCheck} hidden={!challenge} />
-      {!started ? (
+      {!started && phone ? (
+        // on a phone the one thing to press comes first: rent or buy, then Show homes, with the
+        // rest of the choices folded under it (Andrew, 2026-12-13: it was below the fold)
+        <>
+          <FilterPanel prefs={prefs} channels={listings.channels} source={source} part="channel" />
+          <button className="btn primary wide" onClick={show}>
+            Show homes
+          </button>
+          <details className="more homes-filters" open={setBefore > 0 || undefined}>
+            <summary>
+              <span>Filters{setBefore > 0 ? ` · ${setBefore} on` : ""}</span>
+              <span className="hint">Bedrooms, price, type and more</span>
+            </summary>
+            <FilterPanel prefs={prefs} channels={listings.channels} source={source} part="rest" />
+          </details>
+          {privacy}
+          {portals}
+        </>
+      ) : !started ? (
         <>
           {form}
-          <p className="hint">
-            Showing homes sends this area’s outline and the choices above to homearea.info’s own server, which fetches listings from property sites after a quick
-            check by Cloudflare that you’re a person. Photos load from those sites. Nothing else about your search is sent, there are no accounts and no cookies.
-          </p>
+          {privacy}
           <button className="btn primary wide" onClick={show}>
             Show homes
           </button>
