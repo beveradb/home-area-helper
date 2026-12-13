@@ -31,6 +31,37 @@ export function changed(prefs: PropertyPrefs, source: string | null, id: string,
   return patch;
 }
 
+/**
+ * Every filter back to the region's defaults, rent or buy kept: bedrooms, price, kind of home and the
+ * rest. The defaults (students hidden, for one) come back with them.
+ */
+export function cleared(): Partial<PropertyPrefs> {
+  return { minBeds: undefined, maxBeds: undefined, minPrice: undefined, maxPrice: undefined, keywords: undefined, ...clearedMore() };
+}
+
+/** Only the filters beyond bedrooms and price (the phone's chips) back to the defaults. */
+export function clearedMore(): Partial<PropertyPrefs> {
+  return { more: {}, propertyType: "any", includeShared: undefined, includeRetirement: undefined };
+}
+
+/** Clear, with a way back: every loss can be undone (Andrew, 2026-12-09). */
+function clearWithUndo(patch: Partial<PropertyPrefs>) {
+  const { search, setPrefs } = useApp.getState();
+  const before = search.prefs;
+  setPrefs(patch);
+  const undo = () => {
+    useApp.getState().setPrefs({ ...cleared(), ...before });
+    useApp.setState({ notice: null });
+  };
+  useApp.setState({ notice: { text: "Filters cleared.", undo } });
+}
+
+/** Anything chosen beyond rent or buy and the defaults. */
+export function anyFilterSet(prefs: PropertyPrefs, source: string | null, channel: Channel): boolean {
+  const more = withLegacy(prefs, source);
+  return prefs.minBeds != null || prefs.maxBeds != null || prefs.minPrice != null || prefs.maxPrice != null || !!more.types || activeCount(more, source, channel) > 0;
+}
+
 /** "Hiding student housing, possible bait homes", but "Hiding house shares, retirement homes". */
 export function hidingLine(labels: string[]): string {
   const words = labels.map((l) => l.toLowerCase()).join(", ");
@@ -249,6 +280,11 @@ export function FilterPanel({
           })}
         </details>
       )}
+      {anyFilterSet(prefs, source, channel) && (
+        <button className="link clear-filters" onClick={() => clearWithUndo(cleared())}>
+          Clear filters
+        </button>
+      )}
     </div>
   );
 }
@@ -273,6 +309,13 @@ export function FilterChips({ prefs, source, channel }: { prefs: PropertyPrefs; 
           </li>
         );
       })}
+      {ids.length > 1 && (
+        <li>
+          <button className="link" onClick={() => clearWithUndo(clearedMore())}>
+            Clear all
+          </button>
+        </li>
+      )}
     </ul>
   );
 }

@@ -80,9 +80,18 @@ describe("chips and notes", () => {
   test("chips list what's set beyond the defaults, and remove it", async () => {
     useApp.getState().setPrefs({ more: { dogs: true, student: "only" } });
     render(<FilterChips prefs={prefs()} source="redfin" channel="rent" />);
-    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Remove filter: Dogs allowed", "Remove filter: Only student housing"]);
+    expect(screen.getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.getAttribute("aria-label"))).toEqual(["Remove filter: Dogs allowed", "Remove filter: Only student housing"]);
     await userEvent.click(screen.getByRole("button", { name: "Remove filter: Only student housing" }));
     expect(prefs().more).toEqual({ dogs: true });
+  });
+
+  test("two chips or more: Clear all takes them away (not bedrooms or price), with Undo", async () => {
+    useApp.getState().setPrefs({ minBeds: 3, more: { dogs: true, student: "only" } });
+    render(<FilterChips prefs={prefs()} source="redfin" channel="rent" />);
+    await userEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    expect([prefs().more, prefs().minBeds]).toEqual([{}, 3]);
+    await useApp.getState().notice!.undo!();
+    expect(prefs().more).toEqual({ dogs: true, student: "only" });
   });
 
   test("hidden homes are said, with a way to show them", async () => {
@@ -131,5 +140,26 @@ describe("what the defaults hide, in one line", () => {
     expect(hidingLine(["House shares", "Retirement homes"])).toBe("Hiding house shares, retirement homes");
     expect(hidingLine(["Student housing", "Possible bait"])).toBe("Hiding student housing, possible bait homes");
     expect(hidingLine([])).toBe("");
+  });
+});
+
+describe("clearing the filters, with a way back", () => {
+  test("Clear filters puts every choice back to the defaults, keeps rent or buy, and Undo restores them", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ search: { ...useApp.getState().search, prefs: { ...DEFAULT_PREFS, channel: "rent", minBeds: 2, maxPrice: 1500, more: { pets: true } } } });
+    render(<FilterPanel prefs={useApp.getState().search.prefs} source="redfin" />);
+    await u.click(screen.getByRole("button", { name: "Clear filters" }));
+    const p = useApp.getState().search.prefs;
+    expect([p.channel, p.minBeds, p.maxPrice, p.more]).toEqual(["rent", undefined, undefined, {}]);
+    expect(useApp.getState().notice?.text).toBe("Filters cleared.");
+    await useApp.getState().notice!.undo!();
+    const back = useApp.getState().search.prefs;
+    expect([back.minBeds, back.maxPrice, back.more]).toEqual([2, 1500, { pets: true }]);
+    expect(useApp.getState().notice).toBeNull();
+  });
+
+  test("nothing set, nothing to clear", () => {
+    render(<FilterPanel prefs={{ ...DEFAULT_PREFS, channel: "rent" }} source="redfin" />);
+    expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
   });
 });
