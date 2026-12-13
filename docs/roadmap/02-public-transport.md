@@ -1,6 +1,6 @@
 # Phase: public transport (stage 2 of the original plan)
 
-**Status (2026-12-06): built** for every region (GB, the Netherlands, SC, NC, TX, NY, CA). What was
+**Status (2026-12-06): built** for GB, NL and the first US states; as of 2026-12-13 every one of the 80 regions has timetables except Northern Ireland. What was
 built differs from the plan below: a reverse **Connection Scan** (`engine/src/transit.ts`) rather
 than RAPTOR or minotor, one arrival time (09:00, waiting counted) rather than a range, tiles in two
 layers (`local`, `fast`) by departure stop, and walking at each end as the crow flies (1.3×). How it
