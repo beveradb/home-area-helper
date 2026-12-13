@@ -1,0 +1,79 @@
+# Analytics: what is counted, and where to look
+
+Is anyone using homearea.info, from where, which regions, how far do they get, and do they open
+listings? This page says what the site counts to answer that, why, and how to read it.
+
+**The promise** (Andrew, 2026-12-13): no cookies, no visitor IDs, nothing personal, never what anyone
+searched for. The site says "Free. No sign-up. No cookies." and, in How this works, "We count
+visits, never what you search for. No cookies, nothing personal." No consent banner is needed for
+this: nothing is stored on the device and nothing identifies a person. **Anything that would change
+that is Andrew's decision first.** Do Not Track and GPC are not consulted (his call: nothing personal
+is sent either way).
+
+## What is collected
+
+All of it is in `app/src/analytics.ts`, and only on `homearea.info` in a browser a person is driving
+(not `localhost`, not `*.pages.dev` previews, not tests, e2e or the live checks' Playwright runs,
+which set `navigator.webdriver`).
+
+| Counter | What it receives | Where to read it |
+|---|---|---|
+| **Cloudflare Web Analytics** (site `homearea.info`, token in `analytics.ts`) | Its beacon script's page loads: path (it strips the query and `#…` itself), referrer, country, browser, speed (Core Web Vitals) | Cloudflare dashboard → Analytics & Logs → Web Analytics → homearea.info; or the GraphQL API (`rumPageloadEventsAdaptiveGroups`) |
+| **GoatCounter** (`homearea.goatcounter.com`) | Page views and named events built by `analytics.ts`: a path, the referring site's origin, the screen width. GoatCounter adds country and browser from the request and counts unique visits with a server-side hash that changes daily (no cookie) | <https://homearea.goatcounter.com>; API below |
+| **Google Search Console** (`sc-domain:homearea.info`, owned by andrew.d.beveridge@gmail.com) | Nothing from the site: Google's own record of searches that showed or clicked homearea.info | <https://search.google.com/search-console?resource_id=sc-domain:homearea.info> |
+
+A **page view** counts the region's address only: `/`, `/gb`, `/us/sc`… (an address the site doesn't
+have is counted as `/other`). The search, which lives after `#s=`, is never sent.
+
+## Events
+
+Each is `name/detail`; the detail is a region id (`gb`, `us-sc`), a sheet's kind or an error's kind,
+never free text (`analytics.ts` drops anything that isn't a short id). Most are sent once per page load
+for each detail; the four marked "every" are a person's clicks and are sent each time.
+
+| Event | Sent when | Where it's sent from |
+|---|---|---|
+| `region/<id>` | someone picks a region (not one restored from a link or a remembered visit) | `store.chooseRegion` |
+| `link-opened/<id>` | the page opened from a shared search link | `store.init` |
+| `search/<id>` | a search found areas | `store.run` |
+| `search-none/<id>` | a search found no area that fits | `store.run` |
+| `homes/<id>` | "Show homes" pressed | `HomesController.start` |
+| `homes-empty/<id>` | homes asked for, none came back | `HomesController` |
+| `homes-failed/<id>` | the listings service, the connection or the person check failed | `HomesController` |
+| `listing/<id>` (every) | a listing opened on the property site: **the success measure** | `ListingsSheet.tsx` |
+| `portal/<id>` (every) | a property site's own search opened (portal links, fallback links) | `HomesSheet.tsx`, `HomesFallback.tsx` |
+| `saved/<id>` (every) | a search saved in this browser | `store.save` |
+| `shared/<id>` (every) | a search's link copied | `store.shareUrl` |
+| `help/<info\|method\|why>` | How this works, How the scores are made, Why these areas? opened | `store.openSheet` |
+| `error/<data-load\|script\|homes>` | map data didn't load; an uncaught script error; a homes lookup threw | `store`, `analytics.ts`, `HomesController` |
+
+The funnel for one region reads: page view `/<path>` → `search/<id>` → `homes/<id>` → `listing/<id>`.
+GoatCounter shows each event's **visitors** (unique per day) and **pageviews** (raw count).
+
+Adding an event: add it to `EventName` with a comment, call `track(name, detail)` from the store or a
+controller where possible (components belong to the UI lane), add it to this table. A new kind of
+detail must still be an id you'd defend to Andrew; never a place, value or text.
+
+## Reading the numbers from a session
+
+- **GoatCounter API**: token `GOATCOUNTER_TOKEN` in the repo `.envrc` (git-ignored).
+  ```sh
+  direnv exec . curl -s -H "Authorization: Bearer $GOATCOUNTER_TOKEN" \
+    "https://homearea.goatcounter.com/api/v0/stats/hits?start=2026-12-13&limit=100" | jq '.hits[] | {path, count}'
+  ```
+  `stats/total`, `stats/hits`, `stats/toprefs`, `stats/locations` take `start`/`end` dates.
+- **Search Console**: the `gsc-server` MCP tools use the Nomad Karaoke login. homearea.info is on Andrew's
+  personal account, whose token is `~/.config/homearea/gsc-token.json` (scopes: webmasters,
+  siteverification; made with the same OAuth client, `~/.config/mcp-gsc/client_secrets.json`). Query it
+  with `google.oauth2.credentials` + `AuthorizedSession` against
+  `https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Ahomearea.info/searchAnalytics/query`.
+  Verification is the `google-site-verification=…` TXT record on homearea.info: don't remove it.
+- **Cloudflare**: `CLOUDFLARE_API_TOKEN` (read) in `~/Projects/beveradb/.envrc`, GraphQL at
+  `https://api.cloudflare.com/client/v4/graphql`, dataset `rumPageloadEventsAdaptiveGroups` filtered by
+  `siteTag: "9960a494878f4e2680fa8b75a5466e91"`. Changing the site needs `CLOUDFLARE_WRITE_ALL_TOKEN`.
+
+## Sitemap
+
+`app/public/sitemap.xml` lists the home page and every region's address; `robots.txt` names it.
+It is written from `REGIONS` (`app/src/sitemap.ts`) and `sitemap.test.ts` fails when they differ:
+`UPDATE_SITEMAP=1 npx vitest run src/sitemap.test.ts` rewrites it. Submitted to Search Console.

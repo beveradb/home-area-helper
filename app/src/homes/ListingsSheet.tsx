@@ -19,6 +19,7 @@ import { HomePins } from "./pins";
 import { HomesStatus, statusWords } from "./Status";
 import { HumanCheck } from "./turnstile";
 import type { Listing, ListingFilters } from "./types";
+import { track } from "../analytics";
 
 /** Rows of the list shown at first, and added by each "Show more". */
 const LIST_STEP = 20;
@@ -134,7 +135,7 @@ export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w:
         <button className="btn" onClick={onClose}>
           All homes
         </button>
-        <a className="btn primary" href={safeUrl(home.url) ?? undefined} target="_blank" rel="noopener noreferrer">
+        <a className="btn primary" href={safeUrl(home.url) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => track("listing", useApp.getState().regionId)}>
           {viewLabel(home)} <Icon name="out" size={18} />
         </a>
       </div>
@@ -154,7 +155,7 @@ export function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; on
           const facts = factsOf(h, w);
           return (
             <li key={h.id}>
-              <a href={safeUrl(h.url) ?? undefined} target="_blank" rel="noopener noreferrer" onMouseEnter={() => onHot(h.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(h.id)} onBlur={() => onHot(null)}>
+              <a href={safeUrl(h.url) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => track("listing", useApp.getState().regionId)} onMouseEnter={() => onHot(h.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(h.id)} onBlur={() => onHot(null)}>
                 <span>
                   <b>{price ?? h.address ?? "Home"}</b>
                   <small>{[h.tags?.includes("bait") ? "Possible bait" : null, ...facts, price ? h.address : null].filter(Boolean).join(" · ")}</small>

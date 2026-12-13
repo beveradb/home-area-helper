@@ -2,6 +2,7 @@ import { roughLink } from "@homearea/engine";
 import { useMemo } from "react";
 import { useApp } from "../state/store";
 import { Icon } from "./Icon";
+import { track } from "../analytics";
 
 /** Where to send listings sources worth trying (Cloudflare Email Routing to Andrew's inbox; checked 2026-12-06). */
 export const FEEDBACK_EMAIL = "feedback@homearea.info";
@@ -52,7 +53,7 @@ export function HomesFallback({ reason, index }: { reason: "none" | "failed"; in
           </p>
           <div className="portal-row">
             {links.map((l) => (
-              <a key={l.name} className="btn wide" href={l.url} target="_blank" rel="noopener noreferrer">
+              <a key={l.name} className="btn wide" href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => track("portal", useApp.getState().regionId)}>
                 {l.name} <Icon name="out" size={18} />
               </a>
             ))}

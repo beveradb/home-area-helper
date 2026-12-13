@@ -11,6 +11,7 @@ import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
 import { type Phrases, t } from "../words";
 import { decodeSearch, encodeSearch, linkRegion } from "./url";
+import { track } from "../analytics";
 
 export type Status = "idle" | "running" | "done" | "error";
 export type View = "search" | "areas" | "saved";
@@ -309,6 +310,7 @@ export const useApp = create<AppState>((set, get) => {
       if (seq !== regionSeq) return false;
       console.error(`Couldn't load map data for ${entry.id} from ${DATA_URL}`, e);
       set({ regionError: "The map data didn’t load. Check your connection and try again." });
+      track("error", "data-load");
       return false;
     }
     // the address names the region (no reload), keeping any search in it
@@ -357,6 +359,7 @@ export const useApp = create<AppState>((set, get) => {
       } catch (e) {
         console.error(`Couldn't load the list of regions from ${DATA_URL}`, e);
         set({ regionPending: false, regionError: "The map data didn’t load. Check your connection and try again." });
+        track("error", "data-load");
         return;
       }
       const hash = location.hash;
@@ -375,6 +378,7 @@ export const useApp = create<AppState>((set, get) => {
       const m = get().manifest;
       const v2 = decodeSearch(hash, m ?? undefined, m?.zones.indicators.map((i) => i.id));
       const legacy = v2 ? null : parseLegacyHash(hash);
+      if (v2 || legacy) track("link-opened", get().regionId);
       if (v2) await get().load(v2, { run: true });
       else if (legacy) {
         set({ notice: { text: "This link was made with the 2019 version of Home Area Helper. It's been converted; times are now measured as arriving by 9am." } });
@@ -404,6 +408,7 @@ export const useApp = create<AppState>((set, get) => {
     async chooseRegion(id) {
       const s = get();
       rememberRegion(id);
+      track("region", id);
       if (s.manifest && s.regionId === id) {
         set({ regionAsk: null, view: s.regionAsk?.view ?? s.view });
         return;
@@ -499,8 +504,10 @@ export const useApp = create<AppState>((set, get) => {
     // leaving Search while "Where are you looking?" is up to change region means not changing it
     setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
     // the checked spot goes with its sheet: another sheet, or none, takes the pin away
-    openSheet: (sheet) =>
-      set(sheet?.kind === "check" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null }),
+    openSheet: (sheet) => {
+      if (sheet?.kind === "info" || sheet?.kind === "method" || sheet?.kind === "why") track("help", sheet.kind);
+      set(sheet?.kind === "check" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null });
+    },
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
     async checkPoint(at, label) {
       const resultFor = get().resultFor;
@@ -586,6 +593,7 @@ export const useApp = create<AppState>((set, get) => {
           areaNames: nameAreas(result.areas, result.result.coordinates, null, place, imperial),
         });
         history.replaceState(null, "", `#${encodeSearch(ranWith, manifest.id)}`);
+        track(result.areas.length ? "search" : "search-none", manifest.id);
         const bbox = boundsOf(result.result.coordinates);
         if (bbox)
           void get()
@@ -664,6 +672,7 @@ export const useApp = create<AppState>((set, get) => {
         // saving writes our storage, which would otherwise read as "used GB before regions"
         rememberRegionIfUnset(region);
         set({ saved: saveSearch(name || "Untitled search", get().search, region) });
+        track("saved", region);
       } catch (e) {
         set({ notice: { text: e instanceof Error ? e.message : "Couldn't save the search." } });
       }
@@ -672,6 +681,7 @@ export const useApp = create<AppState>((set, get) => {
       set({ saved: deleteSaved(id) });
     },
     shareUrl() {
+      track("shared", get().regionId);
       return `${location.origin}${location.pathname}#${encodeSearch(get().search, get().regionId)}`;
     },
     clear() {

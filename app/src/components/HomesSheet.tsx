@@ -7,6 +7,7 @@ import { areaSize, homesIn } from "../words";
 import { HomesFallback } from "./HomesFallback";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
+import { track } from "../analytics";
 
 const PORTAL_NAMES: Record<PortalId, string> = { zoopla: "Zoopla", rightmove: "Rightmove", onthemarket: "OnTheMarket", funda: "Funda", finn: "FINN", immoweb: "Immoweb", fotocasa: "Fotocasa", athome: "athome.lu", boligsiden: "Boligsiden", immoscout: "ImmoScout24", bienici: "Bien'ici", imovirtual: "Imovirtual", otodom: "Otodom" , idealista: "idealista"};
 /** "Zoopla and OnTheMarket", "Funda" */
@@ -29,7 +30,7 @@ export function PortalLinks({ index }: { index: number }) {
       {links.length ? (
         <div className="portal-row">
           {links.map((l) => (
-            <a key={l.portal} className="btn primary wide" href={l.url} target="_blank" rel="noopener noreferrer">
+            <a key={l.portal} className="btn primary wide" href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => track("portal", useApp.getState().regionId)}>
               {PORTAL_NAMES[l.portal]} <Icon name="out" size={18} />
             </a>
           ))}
