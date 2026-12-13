@@ -48,7 +48,7 @@ function Sheets() {
       <HomesSheet index={sheet.index} onClose={close} />
     );
   if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
-  if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
+  if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={() => openSheet(sheet.back ?? null)} />;
   // closing the explainer returns to where it was opened from
   if (sheet.kind === "method") return <MethodSheetFrom sheet={sheet} manifest={manifest} />;
   if (sheet.kind === "check") return <CheckSheet manifest={manifest} onClose={close} />;

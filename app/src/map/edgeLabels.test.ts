@@ -75,3 +75,15 @@ test("a label keeps off every pin it is given, not just the sheet", () => {
   expect(s).not.toBeNull();
   expect(s[0] > pin.x0 - 90 && s[0] < pin.x1 + 90 && s[1] > pin.y0 - 18 && s[1] < pin.y1 + 18).toBe(false);
 });
+
+test("labels as wide as their words never overlap, and stay inside the map", () => {
+  // three nested squares (three reaches), each label 360 px wide: a 180 px guess would let them touch
+  const shapes = [0, 60, 120].map((d, i) => ({ id: String(i), rings: [square(200 + d, 150 + d, 800 - d, 650 - d)], box: { w: 360, h: 32 } }));
+  const spots = placeEdgeLabels(shapes, { width: 1000, height: 800, margin: 8, box: { w: 180, h: 36 } });
+  const placed = Object.values(spots).filter((p): p is Px => !!p);
+  expect(placed.length).toBeGreaterThan(1);
+  for (const p of placed) expect(p[0] - 180 >= 8 && p[0] + 180 <= 992).toBe(true);
+  for (let i = 0; i < placed.length; i++)
+    for (let j = i + 1; j < placed.length; j++)
+      expect(Math.abs(placed[i][0] - placed[j][0]) >= 360 || Math.abs(placed[i][1] - placed[j][1]) >= 32).toBe(true);
+});

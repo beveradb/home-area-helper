@@ -10,7 +10,7 @@ import type { Methodology } from "../methodology/types";
 import { useApp } from "../state/store";
 import { noFilters } from "../state/types";
 import { InfoSheet } from "./InfoSheet";
-import { MethodSheet, MethodSheetFrom } from "./MethodSheet";
+import { MethodSheet, MethodSheetFrom, sourcesSheet } from "./MethodSheet";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 
 const LEVELS = [
@@ -180,6 +180,12 @@ describe("ways in, and back", () => {
     await u.click(screen.getByRole("button", { name: "How is this score made?" }));
     expect(useApp.getState().sheet).toEqual({ kind: "method" });
   });
+  test("its sources, from the neighbourhood sheet: How this works, which closes back to that sheet", () => {
+    expect(sourcesSheet({ kind: "neighbourhood" })).toEqual({ kind: "info", back: { kind: "neighbourhood" } });
+    expect(sourcesSheet({ kind: "info", back: { kind: "neighbourhood" } })).toEqual({ kind: "info", back: { kind: "neighbourhood" } });
+    expect(sourcesSheet(undefined)).toEqual({ kind: "info" });
+  });
+
   test("a measure whose help already says whom areas are compared with doesn't say it twice", () => {
     // a single US state: South Carolina's help ends "Areas are compared with the rest of South Carolina."
     const ind = manifest.zones.indicators[0];

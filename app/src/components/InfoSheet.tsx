@@ -123,7 +123,15 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
       ))}
       {(manifest.zones.indicators.length > 0 || manifest.walkability) && (
         <p>
-          <button className="link" data-opens-method onClick={() => openSheet({ kind: "method", back: { kind: "info" } })}>
+          <button
+            className="link"
+            data-opens-method
+            // back to this sheet as it is, with where it returns to itself
+            onClick={() => {
+              const here = useApp.getState().sheet;
+              openSheet({ kind: "method", back: here?.kind === "info" ? here : { kind: "info" } });
+            }}
+          >
             How the scores are made
           </button>
         </p>
@@ -140,7 +148,9 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
         </p>
       )}
       <Feedback page="info" />
-      <h3>Data sources</h3>
+      <h3 id="info-sources" tabIndex={-1}>
+        Data sources
+      </h3>
       <ul className="sources">
         {manifest.attribution.map((a) => (
           <li key={a.text}>
