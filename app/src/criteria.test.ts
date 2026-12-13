@@ -1,7 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
 import { describe, expect, test } from "vitest";
 import { type AreaInfo } from "@homearea/engine";
-import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames";
+import { inPolygon, nameAreas, relativeName, townsIn, type NearPlace } from "./areaNames";
 import { activeCriteria, buildCriteria, chipText, getLevel, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
@@ -239,6 +239,26 @@ describe("area names", () => {
     const names = nameAreas([area(0, [-0.24, 52.575]), area(1, [-0.252, 52.56])], polys, places, null);
     expect(names[0]).toBe("Peterborough");
     expect(names[1]).toBe("Woodston & New Fletton");
+  });
+
+  test("a huge area that takes in several towns is named after what it surrounds, and lists its towns", () => {
+    // a big square round Peterborough with two more towns in it, the middle of the city ruled out
+    const big = [[[-0.6, 52.3], [0.1, 52.3], [0.1, 52.8], [-0.6, 52.8], [-0.6, 52.3]], [[-0.26, 52.56], [-0.23, 52.56], [-0.23, 52.58], [-0.26, 52.58], [-0.26, 52.56]]];
+    const towns: NearPlace[] = [...places, ["Huntingdon", "town", -0.18, 52.33, 25000], ["Stamford", "town", -0.48, 52.65, 20000], ["Oundle", "town", -0.47, 52.48, 5000], ["Whittlesey", "town", -0.13, 52.56, 16000]];
+    const station = { label: "Peterborough station", at: [-0.25, 52.575] as [number, number] };
+    const huge = area(0, [-0.25, 52.55], 3000);
+    const names = nameAreas([huge], [big], towns, station);
+    // the city's own point is in the ruled-out middle, but the area surrounds it
+    expect(names[0]).toBe("Around Peterborough");
+    expect(townsIn([huge], [big], towns, names)[0]).toEqual(["Huntingdon", "Stamford", "Whittlesey"]);
+    // a place just outside the outer edge (a bay cuts in) but near the area's middle: still round it
+    expect(nameAreas([huge], [big], towns, { label: "Thorney", at: [0.12, 52.62] })[0]).toBe("Around Thorney");
+    // not round the search's place: round its biggest town
+    expect(nameAreas([huge], [big], towns, { label: "Far away", at: [1.5, 53] })[0]).toBe("Around Huntingdon");
+    // the same shape, small: named as before, and no list
+    const small = area(0, [-0.25, 52.55], 40);
+    expect(nameAreas([small], [big], towns, station)[0]).toBe("Huntingdon");
+    expect(townsIn([small], [big], towns, nameAreas([small], [big], towns, station))).toEqual({});
   });
 
   test("nothing inside: the nearest place within reach, else its position, else a number", () => {
