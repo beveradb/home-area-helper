@@ -517,3 +517,5 @@ export function MapView() {
 
   return <div ref={el} className="map" role="region" aria-label="Map" data-testid="map" />;
 }
+
+export default MapView;

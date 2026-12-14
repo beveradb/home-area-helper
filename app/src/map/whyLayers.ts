@@ -2,7 +2,7 @@ import type { Mode, Query, QueryResult, RegionManifest } from "@homearea/engine"
 
 type MultiPolygon = GeoJSON.MultiPolygon;
 import { modeLabel } from "../words";
-import { MODE_COLOURS, INK } from "./style";
+import { MODE_COLOURS, INK } from "./colours";
 import { reachKey } from "../state/store";
 
 /** One way of travelling to one place, as "Why these areas?" draws and names it. */

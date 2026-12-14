@@ -4,7 +4,7 @@ import { scaleWords } from "../criteria";
 import { rankingLine } from "../methodology/ranking";
 import { hasOutline } from "../map/regionOutline";
 import { howItsMade, reachLayers } from "../map/whyLayers";
-import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
+import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/colours";
 import { resultQuery, useApp } from "../state/store";
 import { areaChip, cap, t } from "../words";
 import { Icon } from "./Icon";
