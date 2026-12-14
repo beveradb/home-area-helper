@@ -103,6 +103,8 @@ button:disabled { cursor: not-allowed; }
 .panel { padding: 0 0.875rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
 
 .map-wrap { display: none; position: relative; }
+/* the map's code didn't arrive (map/lazy.tsx) */
+.map-failed { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; text-align: center; color: var(--ink-2); }
 .shell[data-view="areas"] .map-wrap {
   display: block; position: sticky; top: 8px; z-index: 5; height: 42dvh; min-height: 240px;
   margin: 0.5rem 0.875rem 0.75rem; border-radius: var(--r-card); overflow: hidden; background: #fbf4ec;
