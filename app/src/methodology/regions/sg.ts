@@ -72,7 +72,7 @@ export const methodology: Methodology = {
       "free-flowing speeds, with no allowance for traffic or parking, and driving times here have not been measured " +
       "against another route planner. Walking is about 4.8 km/h and cycling about 16 km/h.",
     publicTransport:
-      "Singapore publishes no open timetable feed with times, so this one is homearea.info's own estimate. Bus " +
+      "Singapore publishes no open timetable feed with times, so the timetable used here is homearea.info's own estimate. Bus " +
       "routes, the order of their stops, the distances along the road between them and each service's first and " +
       "last bus come from the Land Transport Authority's DataMall (through busrouter.sg's copy, refreshed in " +
       "December 2026). Buses are timed at about 16 km/h along those distances. How often each service runs comes " +

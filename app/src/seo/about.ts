@@ -44,7 +44,7 @@ export function factsOf(m: RegionManifest): RegionFacts {
 }
 
 /** Names that take "the" in a sentence: "in the Netherlands". */
-const THE = new Set(["Netherlands"]);
+const THE = new Set(["Netherlands", "District of Columbia"]);
 export const inName = (name: string): string => (THE.has(name) ? `the ${name}` : name);
 
 export interface About {

@@ -145,6 +145,12 @@ under the USA. A country that is one region (the Netherlands) needs its shape in
 regions (Germany by Land, say) needs an entry in `COUNTRIES` (`config.ts`), its parts' shapes and
 its own `countries` entry in the script: the USA's is the template.
 
+**Its page, in this order** (since 2026-12-13): the address is a pre-rendered page built from a
+snapshot of the published manifests (`app/src/seo/regions.json`), so a region goes into `REGIONS`
+only **after** it is published. Then `cd app && npm run region-snapshot` and
+`UPDATE_SITEMAP=1 npx vitest run src/sitemap.test.ts`, in the same PR. Until the snapshot has it,
+`about.test.ts` fails and `npm run build` stops. `_redirects` doesn't list region addresses.
+
 ## 4c. How its scores are made
 
 Every region explains its neighbourhood score, travel times and place search in plain words in

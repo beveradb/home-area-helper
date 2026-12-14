@@ -2,7 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { browserTimeZone, guessRegion } from "../data/region";
 import { EXAMPLES, exampleFor } from "../examples";
 import NAMES from "../seo/names.json";
-import { addressRegion, isPending, readyToRun, stepCount, toExtent, useApp, useWords } from "../state/store";
+import { earlyRegion, isPending, readyToRun, stepCount, toExtent, useApp, useWords } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
@@ -66,12 +66,13 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const regions = useApp((s) => s.regions);
   const askRegion = useApp((s) => s.askRegion);
   // before its data has loaded, the region the address names (its pre-rendered page says it too)
-  const early = useApp((s) => (!s.manifest && !s.regionError ? addressRegion() : null));
+  const early = useApp(earlyRegion);
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name) ?? (early ? (NAMES as Record<string, string>)[early] : undefined);
   const showExample = useApp((s) => s.showExample);
   // while the region is asked the example is the likeliest region's, and pressing it goes there
   const guess = asking && regions ? guessRegion(regions, browserTimeZone()) : null;
-  const example = guess ? EXAMPLES[guess] : manifest ? exampleFor(manifest) : undefined;
+  // before the data is in, the address's region's example (as its pre-rendered page shows it)
+  const example = guess ? EXAMPLES[guess] : manifest ? exampleFor(manifest) : early ? EXAMPLES[early] : undefined;
   const found = areas?.length ? splitAreas(areas).main.length : 0;
   // the button says what pressing it will show, and when the answer is still being worked out
   const showLabel = pending || running ? "Working it out…" : found ? `Show ${found} ${found === 1 ? "area" : "areas"}` : "Show my areas";

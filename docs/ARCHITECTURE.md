@@ -138,8 +138,9 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   region's own (title, description, canonical, `og:` tags with the region's example picture, JSON-LD),
   and puts the region's first screen, as the app draws it, inside `#root`. When the app mounts,
   React replaces that markup with its own. The app names the address's region from the first paint
-  (`addressRegion` in `store.ts`, names from `seo/names.json`), so nothing moves when it does (e2e
-  `region-pages.spec.ts`). The screen's words live in one place for both (`intro.ts`,
+  (`earlyRegion` in `store.ts`, names from `seo/names.json`), with its example picture, so nothing
+  moves when it does (e2e `region-pages.spec.ts`). The About block, at the foot, waits for the
+  region's data and explainer, so below the fold it goes and comes back a moment later. The screen's words live in one place for both (`intro.ts`,
   `firstScreen.ts`). Its last block, "About the data in <region>" (`components/RegionAbout.tsx`,
   words from `seo/about.ts`), shows in the app too (Andrew, 2026-12-13): the score's summary from
   the region's explainer, the ways of travelling and whose timetables, walkability, and where the

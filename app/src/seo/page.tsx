@@ -1,6 +1,6 @@
 /**
- * Each region's own page (`/gb`, `/us/sc`…), written at build time into `dist/<path>/index.html`
- * by `scripts/prerender.mjs` from this module (built for Node with `vite build --ssr`). A page is
+ * Each region's own page (`/gb`, `/us/sc`…), written at build time into `dist/<path>.html`
+ * (`dist/gb.html`) by `scripts/prerender.mjs` from this module (built for Node with `vite build --ssr`). A page is
  * the app's `index.html` with the region's own head (title, description, address, share picture,
  * structured data) and, inside `#root`, the region's first screen as the app draws it, with the
  * "About the data" text at its foot. Search engines and link previews read it without running
@@ -36,6 +36,8 @@ export interface RegionPage {
   head: string;
   /** what goes inside #root */
   body: string;
+  /** the page's language: "en-GB", "en-US" */
+  lang: string;
   /** the share picture's address on the site ("/assets/example-gb-….jpg"), to check it was built */
   image: string;
 }
@@ -175,19 +177,19 @@ export async function regionPages(): Promise<RegionPage[]> {
       ogTitle: pageTitle(facts.name),
       description: pageDescription(facts),
       image: `${SITE}${image}`,
-      imageAlt: example ? `A map of ${facts.name}: ${example.caption}` : "Home Area Helper",
+      imageAlt: example ? `A map of ${inName(facts.name)}: ${example.caption}` : "Home Area Helper",
       crumbs: [
         { name: "Home Area Helper", url: `${SITE}/` },
         { name: facts.name, url },
       ],
     });
     const body = renderToStaticMarkup(<FirstScreen id={id} facts={facts} about={about} />);
-    out.push({ id, path: r.path, head, body, image });
+    out.push({ id, path: r.path, head, body, image, lang: facts.locale });
   }
   return out;
 }
 
-/** The home page's own head, as index.html carries it (`prerender.mjs` checks the two agree). */
+/** The home page's own head, as index.html carries it (`page.test.ts` checks the two agree). */
 export function homeHead(): string {
   return headTags({
     url: `${SITE}/`,

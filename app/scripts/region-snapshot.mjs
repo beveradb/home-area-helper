@@ -8,7 +8,8 @@
  *   DATA_URL=http://localhost:8000 npm run region-snapshot
  *
  * Run it after a region is added, or when a region's homes sources or transport change
- * (src/seo/snapshot.test.ts fails when it no longer lists the same regions as REGIONS).
+ * (src/seo/about.test.ts fails when it no longer lists the same regions as REGIONS, and the nightly
+ * src/seo/regions.live.test.ts when the published data has changed).
  */
 import { writeFileSync } from "node:fs";
 

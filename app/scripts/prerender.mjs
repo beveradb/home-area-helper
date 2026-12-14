@@ -21,13 +21,15 @@ const { regionPages } = await import(pathToFileURL(join(app, "dist-ssr", "page.j
 const index = readFileSync(join(out, "index.html"), "utf8");
 const BLOCK = /(<!-- page:[^\n]*-->\n)[\s\S]*?\n(\s*<!-- \/page -->)/;
 const ROOT = '<div id="root"></div>';
-if (!BLOCK.test(index) || !index.includes(ROOT)) throw new Error(`${out}/index.html has lost its page markers or its empty #root`);
+const LANG = /<html lang="[^"]*">/;
+if (!BLOCK.test(index) || !index.includes(ROOT) || !LANG.test(index)) throw new Error(`${out}/index.html has lost its page markers, its empty #root or <html lang>`);
 
 const pages = await regionPages();
 for (const p of pages) {
   if (!existsSync(join(out, p.image))) throw new Error(`${p.id}: its share picture ${p.image} isn't in ${out}`);
   // a function, so "$" in the text is never read as a replacement pattern
-  const html = index.replace(BLOCK, (_, open, close) => `${open}${p.head}\n${close}`).replace(ROOT, () => `<div id="root">${p.body}</div>`);
+  const html = index.replace(BLOCK, (_, open, close) => `${open}${p.head}\n${close}`).replace(ROOT, () => `<div id="root">${p.body}</div>`)
+    .replace(LANG, () => `<html lang="${p.lang}">`);
   const file = join(out, `${p.path}.html`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);

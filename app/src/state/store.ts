@@ -270,6 +270,17 @@ export function addressRegion(): string | null {
   return path && (!link || link === path) ? path : null;
 }
 
+/**
+ * The region to name on the first screen before its data has loaded: the address's, while no
+ * region has been decided yet or the decided one is the address's. Null once the data is in, and
+ * while another region loads (a region change, an Undo: the address still names the old one).
+ */
+export function earlyRegion(s: Pick<AppState, "manifest" | "regionError" | "regionId">): string | null {
+  if (s.manifest || s.regionError) return null;
+  const a = addressRegion();
+  return a && (!s.regionId || s.regionId === a) ? a : null;
+}
+
 /** How far through the first-visit questions: null when they aren't on screen. */
 export function stepCount(s: Pick<AppState, "wizard" | "view" | "regionAsk">): { n: number; of: number } | null {
   if (!s.wizard.active || s.view !== "search") return null;
