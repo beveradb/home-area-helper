@@ -1,12 +1,8 @@
-import { useApp, type View } from "../state/store";
+import { TABS } from "../firstScreen";
+import { useApp } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { Icon } from "./Icon";
 
-const TABS: { view: View; label: string; icon: string }[] = [
-  { view: "search", label: "Search", icon: "search" },
-  { view: "areas", label: "Areas", icon: "areas" },
-  { view: "saved", label: "Saved", icon: "saved" },
-];
 
 export function TabBar() {
   const view = useApp((s) => s.view);

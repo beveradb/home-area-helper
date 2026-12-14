@@ -222,3 +222,10 @@ refreshes on AWS (about $15 of credits). Timetables come due from 6 January (30 
 up to 12 timetable and 6 whole refreshes a day, so the 80 are through by mid-January, about $15 of
 credits in all (well under the $100 a month). Nobody needs to start anything; a session only
 acts on a failure note.
+
+## Region pages' facts
+
+Each region's pre-rendered page describes its data from a snapshot of the published manifests
+(`app/src/seo/regions.json`). A refresh that changes what a region offers (a homes source, a way of
+travelling) makes it stale. The nightly live checks fail when it does (`src/seo/regions.live.test.ts`);
+the fix is `cd app && npm run region-snapshot` and a PR.

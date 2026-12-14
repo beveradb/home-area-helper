@@ -130,6 +130,25 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   regions ranked within parts (GB by nation, Canada by province, Brazil by state), so the line
   under the score needs no content loaded. `methodology.test.ts` fails when a region in
   `REGIONS` has no module.
+- **Region pages** (`seo/`, `scripts/prerender.mjs`): every region's address (`/gb`, `/us/sc`) is a
+  file of its own, `dist/gb.html`, `dist/us/sc.html` (Cloudflare Pages serves `gb.html` at `/gb`;
+  `gb/index.html` would be served at `/gb/`). `npm run build` builds the app, then builds
+  `seo/page.tsx` for Node (`vite build --ssr`, into `dist-ssr`) and runs `prerender.mjs`. That
+  script takes the built `index.html`, swaps the head between its `<!-- page -->` markers for the
+  region's own (title, description, canonical, `og:` tags with the region's example picture, JSON-LD),
+  and puts the region's first screen, as the app draws it, inside `#root`. When the app mounts,
+  React replaces that markup with its own. The app names the address's region from the first paint
+  (`earlyRegion` in `store.ts`, names from `seo/names.json`), with its example picture, so nothing
+  moves when it does (e2e `region-pages.spec.ts`). The About block, at the foot, waits for the
+  region's data and explainer, so below the fold it goes and comes back a moment later. The screen's words live in one place for both (`intro.ts`,
+  `firstScreen.ts`). Its last block, "About the data in <region>" (`components/RegionAbout.tsx`,
+  words from `seo/about.ts`), shows in the app too (Andrew, 2026-12-13): the score's summary from
+  the region's explainer, the ways of travelling and whose timetables, walkability, and where the
+  homes come from. The page needs region facts without the network, so `seo/regions.json` is a
+  snapshot of the published manifests (`npm run region-snapshot`). `seo/regions.live.test.ts`
+  fails in the nightly live checks when it goes stale, and `about.test.ts` fails when it lacks a
+  region in `REGIONS`. `_redirects` must not name a region's address: its rules apply even where a
+  file matches.
 - **Place search** (`PlaceSearch.tsx`, `geocode.ts`, `coords.ts`): one box takes what people
   copy from a map app: an address, a business or building, a postcode or ZIP code, a town,
   coordinates, a map link or a Plus Code, an OS grid reference, or a Zillow, Redfin or

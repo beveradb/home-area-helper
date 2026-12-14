@@ -173,6 +173,10 @@ Britain).
   and Cloudflare Turnstile. Every host is in the CSP (`app/public/_headers`). Fonts, tiles and
   icons are self-hosted.
 - Share links v3, and the v2 and 2019 imports, must keep working.
+- Every region's address (`/gb`, `/us/sc`) is a page of its own for search engines and shared
+  links: its own title, description and picture, and its first screen readable without
+  JavaScript, ending with "About the data in <region>". That block also shows in the app (Andrew,
+  2026-12-13). It describes the region's data in the explainer's own words and never ranks places.
 - Undecided: listings for Great Britain.
 
 ## Brand Commitments
