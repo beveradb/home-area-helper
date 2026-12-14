@@ -19,6 +19,7 @@ SECRET_ENV = {
     "traveltime_key": "TRAVELTIME_API_KEY",
     "admin_token": "ADMIN_TOKEN",
     "github_feedback_token": "GITHUB_FEEDBACK_TOKEN",
+    "postmark_token": "POSTMARK_TOKEN",
 }
 
 
@@ -293,6 +294,26 @@ class Settings:
     feedback_max_bytes: int = 16 * 1024
     # the daily check that each source still returns homes (health.py); off in development and tests
     health_checks: bool = True
+    # Email alerts for new homes (alerts.py, 2026-12-14). Off until turned on where it is deployed: off,
+    # no region offers alerts and creating one answers unsupported_region. A pool's alerts may take at most
+    # alert_share of each of its sources' day budgets (cells), and none is asked once its day budget is
+    # past alert_reserve used: visitors keep the rest
+    alerts_enabled: bool = False
+    alert_share: float = 0.25
+    alert_reserve: float = 0.5
+    alert_pending_s: int = 48 * 3600
+    alert_life_s: int = 30 * 86400
+    alert_remind_s: int = 3 * 86400
+    alert_run_hour: int = 7  # local time in the pool's zone
+    alert_max_homes: int = 10  # homes listed in one email
+    alert_ip_per_hour: int = 3
+    alert_ip_per_day: int = 5
+    alert_per_day: int = 30  # alerts created a day, for everyone
+    alert_unfilled_days: int = 3  # a push to Andrew when an alert's area couldn't be filled this many days running
+    alerts_from: str = "homearea.info alerts <alerts@homearea.info>"
+    alerts_site: str = "https://homearea.info"
+    alerts_service: str = "https://listings.homearea.info"
+    postmark_stream: str = "outbound"
     # When set, siteverify's `hostname` must be one of these.
     turnstile_hostnames: tuple[str, ...] = ()
     ntfy_url: str = "https://notify.beveradb.com/homelab-andrew"
@@ -308,6 +329,7 @@ class Settings:
     # Bearer token for the operator's endpoints (/v1/traveltime/*): scripts, not visitors
     admin_token: str | None = field(default=None, repr=False)
     github_feedback_token: str | None = field(default=None, repr=False)  # fine-grained, issues-write on feedback_repo only
+    postmark_token: str | None = field(default=None, repr=False)  # the "homearea alerts" server's API token
 
     def pace(self, source: str) -> float:
         """Seconds between calls to a source: its own `pace_<source>_s` where it has one, else pace_s."""
@@ -719,3 +741,77 @@ REGIONS.update({
     id_: RegionConfig(id=id_, bbox=bbox, adapters=["redfin", "realtor", "rentcast"], redfin_market=market, currency="USD")
     for id_, (market, bbox) in STATES.items()
 })
+
+
+# Email alerts (alerts.py): which regions share slots and an allowance of cells a day.
+# Sources alerts never ask: RentCast counts a month (50), Portal Inmobiliario is the Chilean fallback (40 a day).
+ALERT_EXCLUDED: tuple[str, ...] = ("rentcast", "portalinmobiliario")
+# Fewer slots where a source's budget is spent in scarcer units (City24: Firecrawl credits)
+ALERT_SLOTS: dict[str, int] = {"ee": 2}
+ALERT_US_SLOTS = 10
+# The zone a region's morning is reckoned in (a pool takes its first region's)
+ALERT_TZ: dict[str, str] = {
+    "nl": "Europe/Amsterdam", "nz": "Pacific/Auckland", "au": "Australia/Sydney", "fi": "Europe/Helsinki",
+    "se": "Europe/Stockholm", "fr": "Europe/Paris", "cz": "Europe/Prague", "ie": "Europe/Dublin",
+    "nir": "Europe/London", "dk": "Europe/Copenhagen", "es": "Europe/Madrid", "de": "Europe/Berlin",
+    "pt": "Europe/Lisbon", "hk": "Asia/Hong_Kong", "ch": "Europe/Zurich", "ee": "Europe/Tallinn",
+    "mx": "America/Mexico_City", "at": "Europe/Vienna", "cl": "America/Santiago", "pl": "Europe/Warsaw",
+    "it": "Europe/Rome", "sg": "Asia/Singapore", "br": "America/Sao_Paulo", "ca": "America/Toronto",
+    "ca-on": "America/Toronto",
+}
+
+
+@dataclass(frozen=True)
+class AlertPool:
+    """Regions whose alerts share slots and a day's allowance of cells, because they share a source."""
+
+    id: str
+    regions: tuple[str, ...]
+    sources: tuple[str, ...]
+    slots: int
+    cells_per_day: int
+    tz: str
+
+
+def alert_sources(region: RegionConfig) -> list[str]:
+    """The region's sources an alert may ask: day-budgeted ones, not excluded."""
+    return [n for n in region.adapters if n not in ALERT_EXCLUDED]
+
+
+def alert_pools(s: Settings, regions: dict[str, RegionConfig] | None = None) -> dict[str, AlertPool]:
+    """Regions joined wherever they share a source (Redfin: every US state and Canada; PropertyPal: Ireland
+    and Northern Ireland). A pool's allowance is alert_share of the smallest day budget among the sources
+    its regions ask first."""
+    regions = regions if regions is not None else REGIONS
+    primary: set[str] = set()  # a source that is first for some channel of some region
+    groups: list[tuple[set[str], set[str]]] = []  # (regions, sources)
+    for rid, region in regions.items():
+        srcs = set(alert_sources(region))
+        if not srcs or any(s.budget(n)[1] != "day" or s.budget(n)[0] is None for n in srcs):
+            continue
+        for channel in ("buy", "rent"):
+            firsts = [n for n in region.adapters_for(channel) if n in srcs]
+            if firsts:
+                primary.add(firsts[0])
+        joined = [g for g in groups if g[1] & srcs]
+        merged = ({rid}, set(srcs))
+        for g in joined:
+            merged[0].update(g[0])
+            merged[1].update(g[1])
+            groups.remove(g)
+        groups.append(merged)
+    pools: dict[str, AlertPool] = {}
+    for rids, srcs in groups:
+        ordered = tuple(r for r in regions if r in rids)
+        us = any(r.startswith("us-") for r in ordered)
+        pid = "us" if us else ordered[0]
+        slots = ALERT_US_SLOTS if us else sum(ALERT_SLOTS.get(r, 3) for r in ordered)
+        # sized by the sources asked first; a fallback is protected by the per-source cap (Limits.alert_ok)
+        cells = int(min(s.budget(n)[0] for n in srcs & primary) * s.alert_share)  # type: ignore[type-var]
+        tz = "America/New_York" if us else ALERT_TZ.get(ordered[0], "UTC")
+        pools[pid] = AlertPool(pid, ordered, tuple(sorted(srcs)), slots, cells, tz)
+    return pools
+
+
+def pool_for(region_id: str, pools: dict[str, AlertPool]) -> AlertPool | None:
+    return next((p for p in pools.values() if region_id in p.regions), None)

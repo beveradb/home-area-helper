@@ -56,6 +56,18 @@ CREATE TABLE IF NOT EXISTS addresses (
   region TEXT NOT NULL, street TEXT NOT NULL, found INTEGER, checked_at REAL NOT NULL,
   PRIMARY KEY (region, street)
 );
+-- email alerts for new homes (alerts.py): deleted, not flagged, when an alert ends
+CREATE TABLE IF NOT EXISTS alerts (
+  id TEXT PRIMARY KEY, pool TEXT NOT NULL, region TEXT NOT NULL, kind TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
+  request TEXT NOT NULL, link TEXT, key TEXT NOT NULL, status TEXT NOT NULL, created REAL NOT NULL,
+  confirmed REAL, expires REAL NOT NULL, last_day TEXT, last_sent REAL, reminded INTEGER NOT NULL DEFAULT 0,
+  unfilled INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS alert_cells (
+  alert TEXT NOT NULL, ix INTEGER NOT NULL, iy INTEGER NOT NULL, seeded INTEGER NOT NULL DEFAULT 0, source TEXT,
+  PRIMARY KEY (alert, ix, iy)
+);
+CREATE TABLE IF NOT EXISTS alert_seen (alert TEXT NOT NULL, source TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY (alert, source, id));
 """
 
 

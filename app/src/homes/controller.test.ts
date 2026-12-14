@@ -477,3 +477,25 @@ describe("filters from the catalogue", () => {
     expect(last().homes).toEqual([]);
   });
 });
+
+describe("alertArea", () => {
+  test("is the whole area when it fits one request", () => {
+    const { ctl } = setup(async () => result([]));
+    ctl.setQuery("rent", { maxPrice: 2000 });
+    expect(ctl.alertArea()).toEqual({ request: { region: "us-sc", channel: "rent", polygon: { type: "Polygon", coordinates: AREA }, filters: { maxPrice: 2000 } }, whole: true });
+  });
+
+  test("is the part in view when the area is too big, and nothing when no part fits", () => {
+    const ctl = new HomesController({ lookup: vi.fn(), region: "us-sc", regionBBox: REGION, emit: () => undefined });
+    ctl.setArea([square(-81.0, 32.0, -79.0, 34.0)]);
+    expect(ctl.alertArea()).toBeNull(); // no view yet
+    ctl.setView([-80.05, 32.7, -79.9, 32.85]);
+    const a = ctl.alertArea();
+    expect(a?.whole).toBe(false);
+    const lons = (a!.request.polygon.coordinates[0] as number[][]).map((p) => p[0]);
+    expect(Math.min(...lons)).toBeCloseTo(-80.05);
+    ctl.setView([-81.0, 32.0, -79.0, 34.0]);
+    expect(ctl.alertArea()).toBeNull();
+    ctl.stop();
+  });
+});

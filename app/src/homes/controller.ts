@@ -6,7 +6,7 @@
 import { HomesError, isAbort, type LookupResult } from "./client";
 import { type BBox, type Attribution, type Channel, type Listing, type ListingFilters, type LookupRequest } from "./types";
 import { passes } from "./filters";
-import { bboxOf, contains, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
+import { bboxOf, clipArea, contains, fitsInOneRequest, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
 import { track } from "../analytics";
 
 export type Status =
@@ -160,6 +160,18 @@ export class HomesController {
     this.zoom = zoom ?? -Math.log2(Math.max(view[2] - view[0], 1e-12));
     this.set({}); // what is already held shows for the new view at once
     this.schedule();
+  }
+
+  /**
+   * What an email alert would watch: the whole area when it fits one request, else the biggest part of
+   * it in the current view that does. Null when neither fits (zooming in makes one).
+   */
+  alertArea(): { request: LookupRequest; whole: boolean } | null {
+    if (!this.rings.length) return null;
+    if (fitsInOneRequest(bboxOf(this.rings[0]))) return { request: this.request(this.rings), whole: true };
+    if (!this.view) return null;
+    const piece = clipArea(this.rings, this.view).find((p) => fitsInOneRequest(bboxOf(p[0])));
+    return piece ? { request: this.request(piece), whole: false } : null;
   }
 
   /** Begin asking (someone pressed "Show homes"). The first lookup doesn't wait. */

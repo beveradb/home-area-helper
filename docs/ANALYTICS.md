@@ -22,8 +22,15 @@ which set `navigator.webdriver`).
 | **GoatCounter** (`homearea.goatcounter.com`) | Page views and named events built by `analytics.ts`: a path, the referring site's origin, the screen width. GoatCounter adds country and browser from the request and counts unique visits with a server-side hash that changes daily (no cookie) | <https://homearea.goatcounter.com>; API below |
 | **Google Search Console** (`sc-domain:homearea.info`, owned by andrew.d.beveridge@gmail.com) | Nothing from the site: Google's own record of searches that showed or clicked homearea.info | <https://search.google.com/search-console?resource_id=sc-domain:homearea.info> |
 
-A **page view** counts the region's address only: `/`, `/gb`, `/us/sc`… (an address the site doesn't
-have is counted as `/other`). The search, which lives after `#s=`, is never sent.
+A **page view** counts the region's address only: `/`, `/gb`, `/us/sc`… and `/alerts` (an address the
+site doesn't have is counted as `/other`). The search, which lives after `#s=`, and an alert's token,
+after `/alerts#`, are never sent.
+
+**Email alerts** keep more than anything else on the site, on hf2 only, and only while an alert runs:
+the email address, the search (area, rent or buy, price, bedrooms, filters) and its link, and the ids
+of listings already sent. No IP, no open or click tracking (Postmark's tracking is off). Postmark keeps
+a copy of each email for its default 45 days (a shorter period is a paid add-on). The service counts
+alerts set and emails sent (`/healthz` → `alerts`); the app's events are below.
 
 ## Events
 
@@ -41,6 +48,12 @@ for each detail; the four marked "every" are a person's clicks and are sent each
 | `homes-empty/<id>` | homes asked for, none came back | `HomesController` |
 | `homes-failed/<id>` | the listings service, the connection or the person check failed | `HomesController` |
 | `homes-check-slow/<id>` | Cloudflare's person check before homes took over 10 s or asked the person to do something (Andrew, 2026-12-13): does the check lose people? | `homes/turnstile.ts` |
+| `alert-offered/<id>` | "Email me new homes here" shown under the homes (Andrew OK'd the six alert events, 2026-12-14) | `alerts/AlertForm.tsx` |
+| `alert-full/<id>` | every alert slot in the region taken when someone looked | `alerts/AlertForm.tsx` |
+| `alert-set/<id>` | an alert asked for; its confirm email sent | `alerts/AlertForm.tsx` |
+| `alert-confirmed/<id>` | an alert confirmed on its page | `alerts/AlertPage.tsx` |
+| `alert-kept/<id>` | an alert kept for 30 more days | `alerts/AlertPage.tsx` |
+| `alert-stopped/<id>` | an alert stopped and deleted on its page (not one-click unsubscribes from a mail client: the service counts those) | `alerts/AlertPage.tsx` |
 | `listing/<id>` (every) | a listing opened on the property site: **the success measure** | `ListingsSheet.tsx` |
 | `portal/<id>` (every) | a property site's own search opened (portal links, fallback links) | `HomesSheet.tsx`, `HomesFallback.tsx` |
 | `saved/<id>` (every) | a search saved in this browser | `store.save` |

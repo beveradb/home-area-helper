@@ -5670,6 +5670,12 @@ Andrew asked for an official API first (the RentCast pattern). Researched withou
 
 ### Homes for a new region (required before it ships)
 
+**Email alerts follow the homes source (2026-12-14).** A region with a day-budgeted source on our map
+gets email alerts automatically: `config.alert_pools` joins regions that share a source and gives each
+pool a few slots and 25% of the source's day budget (listings README, "Email alerts"). Not available:
+regions with only portal links (GB, Belgium…), and sources that count a month (RentCast) or are a scarce
+fallback (Portal Inmobiliario). A new source with a small budget may need its own `ALERT_SLOTS` entry.
+
 **Andrew's rule (2026-12-06):** finding a home to rent or buy is the last step of every journey,
 so no region is published without some reasonable way to take it. Adding regions fast doesn't
 change this. Work down the ladder, record every rung tried (what, terms, numbers) in this file,

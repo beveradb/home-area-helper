@@ -283,6 +283,21 @@ Homes for sale or to rent inside a polygon, for regions whose portals take no dr
 | Human check | Cloudflare Turnstile widget "homearea listings" (personal account). Site key `0x4AAAAAAGaPe-iw1hojtmwr` (public); hostnames `homearea.info`, `localhost`, `127.0.0.1` |
 | Alerts | ntfy topic `homelab-andrew`: a source blocked, a budget past 80%, all sources down |
 
+**Email alerts** (`hah_listings/alerts.py`, from listings 0.29.0; README "Email alerts"). Turned on by
+`HAH_LISTINGS_ALERTS_ENABLED=1` in the env file, which also needs `POSTMARK_TOKEN` (the Postmark
+server "homearea alerts", id 21380947, in account `homearea` / admin@homearea.info, which Cloudflare
+Email Routing forwards to Andrew's Gmail; every credential in the Mac clone's `.envrc` as
+`POSTMARK_*`). Sender `alerts@homearea.info`: DKIM `20261214034043pm._domainkey` and Return-Path
+`pm-bounces` (shared with Andrew's personal Postmark account) on homearea.info, verified; DMARC there is
+`p=reject`, so a broken signature drops every alert silently: check one real email's headers after any
+DNS change. Postmark's bounce/spam webhook posts to `https://listings.homearea.info/v1/alerts/postmark`
+(basic auth `postmark` / `ADMIN_TOKEN`). The daily run starts with the service (every 10 minutes it sends
+what is due; each pool from 07:00 in its zone). ntfy: "Alert email failed" (Postmark refused; once a day),
+"Alert run failed", "Alerts short of budget" (an alert's area not filled 3 days running). To stop
+everything: set `HAH_LISTINGS_ALERTS_ENABLED=0` and restart; alerts stay stored and resume when turned on.
+To see them: `/healthz` → `alerts`, or `sqlite3` on the volume (`alerts`, `alert_cells`, `alert_seen`).
+Postmark: free developer tier (100 emails a month); expect its $15 Basic plan once slots fill.
+
 It runs on hf2, not hf1, because `home-servers-config` says hf1 is saturated; both share the
 home connection, so sources see the same residential address.
 

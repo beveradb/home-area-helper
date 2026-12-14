@@ -1,5 +1,5 @@
 // A stand-in for the listings service (listings/README.md) for the e2e tests and local work:
-// the same two endpoints and the same answers' shape, with made-up homes on a fixed lattice so
+// sessions, listings and email alerts, with the same answers' shape, with made-up homes on a fixed lattice so
 // a request always gets the same ones. It never calls anything. No dependencies.
 import { createServer } from "node:http";
 
@@ -97,6 +97,15 @@ function homesIn(rings, channel, filters = {}) {
   return { listings: out.slice(0, 350), truncated: out.length > 350, without };
 }
 
+// Email alerts (listings alerts.py), in memory: an address "full@…" finds the region full; no email is sent.
+// Each alert's token is the next fixed-shape one; GET /stub/alerts lists them for the tests.
+const alerts = new Map();
+let made = 0;
+const tokenFor = (n) => `stub${String(n).padStart(6, "0")}.${String(n).padStart(32, "0")}`;
+function alertState(a) {
+  return { status: a.status, region: a.request.region, currency: "USD", channel: a.request.channel, filters: a.request.filters ?? {}, polygon: a.request.polygon, link: a.link ?? null, email: `${a.email[0]}•••@${a.email.split("@")[1]}`, expires: new Date(a.expires).toISOString(), actions: a.status === "pending" ? ["confirm", "delete"] : ["keep", "delete"] };
+}
+
 const send = (res, status, body) => {
   res.writeHead(status, { "Content-Type": "application/json" });
   res.end(JSON.stringify(body));
@@ -105,7 +114,7 @@ const send = (res, status, body) => {
 createServer((req, res) => {
   res.setHeader("Access-Control-Allow-Origin", req.headers.origin ?? "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") return res.writeHead(204).end();
   let raw = "";
   req.on("data", (c) => (raw += c));
@@ -145,6 +154,32 @@ createServer((req, res) => {
           }),
         delay,
       );
+    }
+    if (req.method === "GET" && path === "/v1/alerts/regions") return send(res, 200, { "us-sc": { available: true }, nl: { available: false, freesOn: "2027-01-09" } });
+    if (req.method === "GET" && path === "/stub/alerts") return send(res, 200, [...alerts.entries()].map(([token, a]) => ({ token, email: a.email, status: a.status, request: a.request, link: a.link })));
+    if (req.method === "POST" && path === "/v1/alerts") {
+      if (!body.turnstileToken) return send(res, 401, { error: "turnstile" });
+      const email = String(body.email ?? "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return send(res, 400, { error: "bad_email" });
+      if (email.startsWith("full@")) return send(res, 409, { error: "full", freesOn: "2027-01-09" });
+      if ([...alerts.values()].some((a) => a.email === email)) return send(res, 409, { error: "exists" });
+      const rings = body.request?.polygon?.coordinates;
+      if (!Array.isArray(rings?.[0])) return send(res, 400, { error: "bad_request" });
+      alerts.set(tokenFor(++made), { email, request: body.request, link: body.link, status: "pending", expires: Date.now() + 48 * 3600e3 });
+      return send(res, 202, { status: "sent" });
+    }
+    if (req.method === "POST" && path === "/v1/alerts/resend") return send(res, 202, { status: "sent" });
+    if (req.method === "POST" && (path === "/v1/alerts/view" || path === "/v1/alerts/act")) {
+      const a = alerts.get(body.token);
+      if (!a) return send(res, 404, { error: "ended" });
+      if (path.endsWith("/view")) return send(res, 200, alertState(a));
+      if (body.action === "delete") {
+        alerts.delete(body.token);
+        return send(res, 200, { status: "deleted" });
+      }
+      if (!["confirm", "keep"].includes(body.action)) return send(res, 400, { error: "bad_request" });
+      Object.assign(a, { status: "active", expires: Date.now() + 30 * 86400e3 });
+      return send(res, 200, alertState(a));
     }
     send(res, 404, { error: "not_found" });
   });

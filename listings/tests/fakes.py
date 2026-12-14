@@ -82,8 +82,27 @@ def make_deps(adapters=None, settings: Settings | None = None, clock: FakeClock 
     return deps
 
 
+class FakeMailer:
+    """Records what would have been sent."""
+
+    def __init__(self):
+        self.sent = []
+        self.ok = True
+        self.last_error = None
+
+    async def send(self, msg):
+        if not self.ok:
+            self.last_error = "422 300: Invalid email"
+            return False
+        self.sent.append(msg)
+        return True
+
+    def to(self, email):
+        return [m for m in self.sent if m.to == email]
+
+
 def box(w, s, e, n):
     return {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
 
 
-__all__ = ["T0", "FakeClock", "FakeAdapter", "make_deps", "box", "Blocked", "SourceError"]
+__all__ = ["T0", "FakeClock", "FakeAdapter", "FakeMailer", "make_deps", "box", "Blocked", "SourceError"]

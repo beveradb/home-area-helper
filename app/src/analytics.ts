@@ -38,6 +38,12 @@ export type EventName =
   | "portal" // a property site's own search opened
   | "saved" // a search saved in this browser
   | "shared" // a search's link copied
+  | "alert-offered" // "Email me new homes here" shown (2026-12-14: home alerts, Andrew's OK)
+  | "alert-set" // an alert asked for; its confirm email sent
+  | "alert-full" // a region's alert slots were all taken when someone looked
+  | "alert-confirmed" // an alert confirmed from its email
+  | "alert-kept" // an alert kept for 30 more days
+  | "alert-stopped" // an alert stopped and deleted from its page
   | "help" // How this works, How the scores are made or Why these areas? opened
   | "error"; // data-load, script, homes
 
