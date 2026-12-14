@@ -17,8 +17,8 @@ import { StepFlow } from "./components/StepFlow";
 import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
 import { RegionStep } from "./components/RegionStep";
-import { MapView } from "./map/MapView";
 import { OverviewMap } from "./components/OverviewMap";
+import { loadMap } from "./map/lazy";
 import { earlyRegion, canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import NAMES from "./seo/names.json";
 import { cap } from "./words";
@@ -27,6 +27,10 @@ import { FeedbackFrom } from "./feedback/FeedbackFrom";
 // Homes on the map (and everything it needs: the listings client, Turnstile, the clipper) is
 // fetched only when someone opens Homes in a region that has listings.
 const ListingsSheet = lazy(() => import("./homes/ListingsSheet"));
+// The map (MapLibre, the basemap style, pmtiles) is its own chunk, fetched as the app starts: the
+// questions beside it don't wait for it, so the first screen is ready sooner (docs/ANALYTICS.md).
+const mapChunk = loadMap();
+const MapView = lazy(() => mapChunk);
 
 function Sheets() {
   const sheet = useApp((s) => s.sheet);
@@ -197,7 +201,9 @@ export function App() {
       <main className="map-wrap">
         {/* under the overview the region's own map is out of reach, for the keyboard too */}
         <div inert={asking || undefined}>
-          <MapView />
+          <Suspense fallback={null}>
+            <MapView />
+          </Suspense>
         </div>
         {/* desktop: the blank map pane beside "Where are you looking?" shows where there are maps */}
         {asking && regions && regions.length > 1 && <OverviewMap regions={regions} />}

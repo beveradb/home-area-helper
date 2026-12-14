@@ -21,8 +21,9 @@ means nothing in the code or history says it was done; check before starting.
   finishes it. Add an abort flag checked between targets and modes.
 - **Open. "Merge nearby parts" setting** from spec §6.4 isn't implemented (the UI suggests widening the
   search instead).
-- **Open (not re-measured since). Bundle size:** the main chunk is 400 KB gzipped (mostly MapLibre). Consider lazy-loading
-  the map style or code splitting.
+- **Done 2026-12-13 (app 2.63.0). Bundle size:** the map (MapLibre, the basemap style, pmtiles) is its own
+  chunk, loaded as the app starts (`React.lazy` in `App.tsx`); the main chunk went from about 1.8 MB
+  (400 KB gzipped) to 614 KB (200 KB gzipped). Numbers in `docs/ANALYTICS.md`, "Sitemap and region pages".
 
 ## Pipeline and operations
 - **In progress (lane A, 2026-12-13). Automate the monthly data refresh.** Builds already run in the

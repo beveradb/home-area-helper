@@ -122,9 +122,13 @@ stays out of the sitemap.
 devtools throttling, `/gb`): first contentful paint 4.4 s → 1.6 s, speed index 3.2 s → 1.7 s,
 layout shift 0.022 → 0, largest contentful paint 4.4 s → 4.8 s, performance 75 → 77. LCP is the
 pitch paragraph as the app redraws it: the page paints it at 1.6 s, but React replaces the page's
-markup when it mounts, and Chrome counts that later paint. Shrinking the main bundle (MapLibre
-loaded only when the map is first needed) is the next step for LCP. Live site before the change:
+markup when it mounts, and Chrome counts that later paint. Live site before the change:
 `/` 72 (LCP 5.1 s), `/gb` 79 (LCP 3.6 s).
+
+Then the map became a chunk of its own (2.63.0; the main chunk 400 KB → 200 KB gzipped), so the app
+mounts without waiting for MapLibre. Same method, 2.62.0 → 2.63.0: `/gb` performance 77 → 91, LCP
+4.9 s → 3.0 s, FCP 1.5 s → 1.4 s; `/` performance 71 → 86, LCP 5.3 s → 3.6 s, FCP 4.4 s → 2.5 s;
+CLS 0 throughout.
 
 **Search Console follow-through** (to do once there are a few weeks of data): which queries
 appear and which region pages are indexed (`gsc-server` tools); adjust titles from what people search.
