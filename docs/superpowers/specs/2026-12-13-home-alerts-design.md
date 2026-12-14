@@ -59,8 +59,7 @@ pages served by the listings service. Lane D owns `_redirects`; the route is one
 Andrew already uses Postmark: a new account for homearea. Sender `alerts@homearea.info`; DKIM and
 the Return-Path CNAME in Cloudflare DNS (homearea.info), plus an SPF include and a DMARC record
 (`p=none` to start). Postmark's free developer tier is 100 emails a month, enough to build and test;
-with slots in use expect the **Basic plan, $15 a month** (10,000 emails). Postmark reviews new
-accounts before they may send to other domains: allow a day. Key `POSTMARK_TOKEN` in
+with slots in use expect the **Basic plan, $15 a month** (10,000 emails). Key `POSTMARK_TOKEN` in
 `homearea-listings.env` on hf2 only. All sending sits behind one small `mailer.py` (send one message),
 so a later move to SES is one file. A fake mailer records messages in tests; no real email in tests.
 Postmark keeps message content 45 days by default: set the server's retention to the shortest it
@@ -228,7 +227,7 @@ for the sources, as the sheet shows them.
   that search on our server while the alert runs, and delete both when you stop it or it ends (after
   30 days unless you keep it). Emails are sent by Postmark, which keeps them for 7 days."
 
-## Analytics (needs Andrew's OK)
+## Analytics (Andrew OK'd these six, 2026-12-13)
 
 Proposed events, each `name/<region>` like the rest: `alert-offered` (button shown), `alert-set`
 (confirm email sent), `alert-full`, `alert-confirmed`, `alert-kept`, `alert-stopped`. The service
@@ -256,8 +255,11 @@ counts sends and lapses itself (`/healthz` → `alerts: {active, pending, sentTo
 
 ## Rollout
 
-1. Postmark account (approval can take a day) + DNS records on homearea.info; tell the lead when the
-   sender domain verifies. Listings PR: tables, pools, API,
+1. ~~Postmark account + DNS~~ done 2026-12-13: account `homearea` (admin@homearea.info, which Cloudflare
+   Email Routing forwards to Andrew's Gmail), auto-approved for live sending; server "homearea alerts"
+   (id 21380947), open and link tracking off; domain homearea.info DKIM, Return-Path (`pm-bounces`,
+   shared with Andrew's personal Postmark account) and SPF verified; DMARC already `p=reject`, unchanged.
+   Credentials in the main clone's `.envrc` (`POSTMARK_*`); the server token goes to hf2 as `POSTMARK_TOKEN`. Listings PR: tables, pools, API,
    daily run, mailer, webhook, tests; deploy to hf2 with `ALERTS=0` (endpoints answer
    `unsupported_region` everywhere), then turn on.
 2. Tell the lead before the hf2 deploy (service deploys first), and send lane D the `/alerts` route.
