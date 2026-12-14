@@ -1,11 +1,9 @@
 import { layers, namedFlavor } from "@protomaps/basemaps";
 import type { RegionManifest } from "@homearea/engine";
 import type { StyleSpecification } from "maplibre-gl";
-
 import { DECILE_COLOURS, WALK_COLOURS } from "./colours";
 
 export * from "./colours";
-
 
 export function walkColourExpr(): unknown {
   return ["match", ["get", "s"], ...WALK_COLOURS.flatMap((c, i) => [(i + 1) * 10, c]), "rgba(0,0,0,0)"];

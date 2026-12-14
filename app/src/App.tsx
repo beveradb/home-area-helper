@@ -18,6 +18,7 @@ import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
 import { RegionStep } from "./components/RegionStep";
 import { OverviewMap } from "./components/OverviewMap";
+import { loadMap } from "./map/lazy";
 import { earlyRegion, canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import NAMES from "./seo/names.json";
 import { cap } from "./words";
@@ -28,7 +29,8 @@ import { FeedbackFrom } from "./feedback/FeedbackFrom";
 const ListingsSheet = lazy(() => import("./homes/ListingsSheet"));
 // The map (MapLibre, the basemap style, pmtiles) is its own chunk, fetched as the app starts: the
 // questions beside it don't wait for it, so the first screen is ready sooner (docs/ANALYTICS.md).
-const MapView = lazy(() => import("./map/MapView"));
+const mapChunk = loadMap();
+const MapView = lazy(() => mapChunk);
 
 function Sheets() {
   const sheet = useApp((s) => s.sheet);
