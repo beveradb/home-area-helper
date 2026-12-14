@@ -215,7 +215,7 @@ def datamall_link(dataset: str, key: str, *, session=None) -> str:
     value = body.get("value", body)
     if isinstance(value, list):
         value = value[0] if value else {}
-    link = value.get("Link") if isinstance(value, dict) else None
+    link = (value.get("Link") or value.get("link")) if isinstance(value, dict) else None  # LTA answers "link"
     if not link:
         raise RuntimeError(f"DataMall: no Link in the answer for {dataset}")
     return link

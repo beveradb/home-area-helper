@@ -529,6 +529,9 @@ def test_datamall_train_link_and_refusal():
     link = "https://dmprod-datasets.s3.example/train-gtfs-schedule/gtfs_schedule.zip?X-Amz=1"
     assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": [{"Link": link}]})) == link
     assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": {"Link": link}})) == link
+    # LTA's real answer (2026-12-14): a list with "timestamp" and a lowercase "link"
+    real = {"value": [{"timestamp": "2026-12-14T10:52:25+08:00", "link": link}]}
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, real)) == link
     with pytest.raises(sg_transit.DataMallRefused):
         sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(401))
     with pytest.raises(RuntimeError, match="no Link"):
