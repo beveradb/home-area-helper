@@ -369,10 +369,10 @@ def test_datamall_pages_by_500_and_says_when_the_key_is_refused():
 
 def test_bus_sources_fall_back_to_the_copy_without_a_working_key(cache, monkeypatch):
     put(cache, sg_transit.BUS_ROUTES_COPY.key, json.dumps(route_rows("10", 1, ["A", "B"], [0, 1])))
-    monkeypatch.delenv("SINGAPORE_DATAMALL_KEY", raising=False)
+    monkeypatch.delenv("SINGAPORE_DATAMALL_ACCOUNT_KEY", raising=False)
     rows, services, source = sg_transit.bus_sources()
     assert len(rows) == 2 and services is None and "busrouter" in source
-    monkeypatch.setenv("SINGAPORE_DATAMALL_KEY", "k")
+    monkeypatch.setenv("SINGAPORE_DATAMALL_ACCOUNT_KEY", "k")
 
     def refused(dataset, key, month=None):
         raise sg_transit.DataMallRefused("401")
