@@ -133,4 +133,6 @@ def test_postmark_webhook_forgets_bounced_and_complaining_addresses():
 def test_healthz_counts_alerts():
     client, deps, mailer, alerts = make()
     create(client)
-    assert client.get("/healthz").json()["alerts"] == {"enabled": True, "active": 0, "pending": 1, "sentToday": 0}
+    got = client.get("/healthz").json()["alerts"]
+    assert {k: got[k] for k in ("enabled", "active", "pending", "sentToday")} == {"enabled": True, "active": 0, "pending": 1, "sentToday": 0}
+    assert got["share"]["redfin"]["cap"] == 100

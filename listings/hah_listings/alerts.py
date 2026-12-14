@@ -482,12 +482,26 @@ class Alerts:
         return ok
 
     def summary(self) -> dict:
+        """For /healthz: how many alerts, emails sent today, and each source's alert share of its day
+        (`used` of `cap`, beside the source's own `budget` and how much of it is spent)."""
         alerts = self.all()
         day = day_key(self.deps.clock())
+        share: dict[str, dict[str, int]] = {}
+        for source in sorted({n for p in self.pools.values() for n in p.sources}):
+            limit, _ = self.s.budget(source)
+            if limit is None:
+                continue
+            share[source] = {
+                "used": self.deps.store.get(f"alerts:{source}", day),
+                "cap": int(limit * self.s.alert_share),
+                "budget": limit,
+                "budgetUsed": self.deps.store.get(f"budget:{source}", day),
+            }
         return {
             "enabled": bool(self.pools),
             "active": sum(1 for a in alerts if a.status == "active"),
             "pending": sum(1 for a in alerts if a.status == "pending"),
             "sentToday": self.deps.store.get("alerts:sent", day),
+            "share": share,
         }
 

@@ -302,7 +302,10 @@ async def test_summary_counts():
     deps, mailer, alerts = setup()
     await confirmed(alerts, mailer, "a@example.com")
     await alerts.create("b@example.com", req(), None)
-    assert alerts.summary() == {"enabled": True, "active": 1, "pending": 1, "sentToday": 0}
+    summary = alerts.summary()
+    assert {k: summary[k] for k in ("enabled", "active", "pending", "sentToday")} == {"enabled": True, "active": 1, "pending": 1, "sentToday": 0}
+    assert summary["share"]["redfin"] == {"used": 1, "cap": 100, "budget": 400, "budgetUsed": 1}  # the confirm's seeding
+    assert "rentcast" not in summary["share"]
     assert deps.store.get("alerts:created", day_key(deps.clock())) == 2
 
 

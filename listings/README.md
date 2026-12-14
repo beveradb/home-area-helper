@@ -124,7 +124,8 @@ one-click one):
 - `POST /v1/alerts/unsubscribe/<token>` (RFC 8058 one-click, `List-Unsubscribe-Post`) → deletes. A `GET` is 405.
 - `POST /v1/alerts/postmark` (basic auth `postmark` / `ADMIN_TOKEN`): Postmark's bounce, spam-complaint and
   subscription-change webhook.
-- `/healthz` → `alerts: {enabled, active, pending, sentToday}`.
+- `/healthz` → `alerts: {enabled, active, pending, sentToday, share}`; `share` gives each source alerts may ask:
+  today's alert calls (`used`) against their cap (`cap`, 25% of `budget`), beside the source's own `budgetUsed`.
 
 ## API
 
