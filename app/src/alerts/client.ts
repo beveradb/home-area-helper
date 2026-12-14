@@ -125,7 +125,8 @@ export function searchSummary(channel: Channel, f: ListingFilters & { type?: str
   else if (f.minPrice != null) parts.push(`from ${money(f.minPrice)}`);
   if (f.minBeds) parts.push(f.maxBeds != null && f.maxBeds !== f.minBeds ? `${f.minBeds}–${f.maxBeds} beds` : f.maxBeds === f.minBeds ? `${f.minBeds} beds` : `${f.minBeds}+ beds`);
   else if (f.maxBeds != null) parts.push(`up to ${f.maxBeds} beds`);
-  const more = Object.values(f.more ?? {}).filter((v) => v !== "either").length;
+  // "hide" is how the region's defaults read (student, 55+, possible bait…): only filters that ask for something count
+  const more = Object.values(f.more ?? {}).filter((v) => v !== "either" && v !== "hide").length;
   if (more) parts.push(`${more} more filter${more === 1 ? "" : "s"}`);
   return parts.join(" · ");
 }

@@ -50,6 +50,7 @@ test("summaries and dates", () => {
   const money = (n: number) => `£${n.toLocaleString("en-GB")}`;
   expect(searchSummary("rent", { maxPrice: 1400, minBeds: 2 }, money)).toBe("To rent · up to £1,400 · 2+ beds");
   expect(searchSummary("buy", { minPrice: 100000, maxPrice: 200000, more: { dogs: true, bait: "either" } }, money)).toBe("For sale · £100,000–£200,000 · 1 more filter");
+  expect(searchSummary("rent", { more: { student: "hide", senior: "hide", bait: "hide" } }, money)).toBe("To rent"); // the defaults
   expect(dateWords("2027-01-09", new Date("2027-01-01"))).toBe("9 January");
   expect(dateWords("2027-01-09", new Date("2026-12-14"))).toBe("9 January 2027");
 });
