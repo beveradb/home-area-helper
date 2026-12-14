@@ -160,9 +160,15 @@ Britain).
   "Overall deprivation: 3 out of 10 here … You asked for better half, 6 or more").
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
-  its listing on the source's site. There are no saved homes, alerts or accounts yet: alerts for
-  new homes that fit and a profile are planned (`docs/roadmap/README.md`), and the site doesn't
-  mention them until they work.
+  its listing on the source's site. There are no saved homes or accounts; a profile is planned
+  (`docs/roadmap/README.md`).
+- Email alerts for new homes (2026-12-14, design `docs/superpowers/specs/2026-12-13-home-alerts-design.md`):
+  once homes show, "Email me new homes here" asks for an email and sends a confirm link; then one
+  email a day, only when a home that fits is new in that area. No account. Andrew's decisions:
+  coverage may be patchy (only where a homes source can carry it: not GB yet); a few **slots** per
+  region (3; the US and Canada share 10), held for 30 days and released unless kept with one click;
+  a full region says when a slot frees, no waiting list; Postmark sends; paying for alerts may come
+  later. The email and the search are kept only while the alert runs.
 - Independence is preferred, but a good experience comes first (Andrew, 2026-12-06): build on
   open data we publish where it answers as well; use a live service where it can't (TravelTime's
   API is allowed: Andrew has an agreement with them). **Every call to a third-party API goes

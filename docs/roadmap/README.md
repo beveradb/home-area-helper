@@ -47,9 +47,10 @@ How the lanes share the repo: [2026-12-13-coordination.md](../handoff/2026-12-13
 4. **[New regions](05-new-regions.md).** The queue is empty: what's next needs research (which
    countries have open small-area data and a homes source), and Andrew's choice.
 5. **[Hardening and housekeeping](07-hardening.md).** Partly done; each item there is marked.
-6. **Alerts and a profile.** Asked for on 2026-12-06 (email alerts when a home that fits is
-   listed; a profile that keeps searches). Not designed yet; they need an account and a store,
-   which nothing on the site has today.
+6. **Alerts and a profile.** Asked for on 2026-12-06. **Email alerts shipped 2026-12-14** (lane E:
+   no account, a few slots per region, `docs/superpowers/specs/2026-12-13-home-alerts-design.md`).
+   Next for alerts: GB (an alerts-only fetch for its 3 slots), then perhaps paid alerts (Andrew).
+   A profile that keeps searches is not designed yet.
 
 Data refresh, analytics and feedback are lanes A and B above, not separate phases.
 
