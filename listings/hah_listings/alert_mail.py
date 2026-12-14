@@ -69,7 +69,7 @@ def search_words(channel: str, f: Filters, currency: str | None) -> str:
     if f.type and f.type != "any":
         parts.append(f.type)
     if f.more:
-        n = sum(1 for v in f.more.values() if v != "either")
+        n = sum(1 for v in f.more.values() if v not in ("either", "hide"))  # "hide": how the defaults read
         if n:
             parts.append(f"{n} more filter" + ("" if n == 1 else "s"))
     return " · ".join(parts)

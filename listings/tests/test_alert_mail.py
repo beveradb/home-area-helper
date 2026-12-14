@@ -40,8 +40,31 @@ async def test_postmark_refusal_or_network_error_is_false_with_a_reason():
         raise httpx.ConnectError("down")
 
     m = _mailer(boom)
+    m.retry_s = 0
     assert await m.send(Message("a@example.com", "s", "h", "t")) is False
     assert m.last_error == "ConnectError"
+
+
+async def test_a_connection_that_never_opened_is_tried_once_more():
+    calls = []
+
+    def flaky(request):
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx.ConnectError("blink")
+        return httpx.Response(200, json={"ErrorCode": 0})
+
+    m = _mailer(flaky)
+    m.retry_s = 0
+    assert await m.send(Message("a@example.com", "s", "h", "t")) is True and len(calls) == 2
+
+    def slow(request):
+        calls.append(1)
+        raise httpx.ReadTimeout("slow")
+
+    calls.clear()
+    m = _mailer(slow)
+    assert await m.send(Message("a@example.com", "s", "h", "t")) is False and len(calls) == 1  # may have gone: not repeated
     assert await NoMailer().send(Message("a", "s", "h", "t")) is False
 
 
@@ -51,6 +74,7 @@ def test_prices_and_lines():
     b = Listing(id="2", lat=0, lon=0, url="https://x", source="homeq", currency="SEK", units=Units(minPrice=9000, maxPrice=12000), beds=1)
     assert alert_mail.home_line(b) == "SEK 9,000–SEK 12,000 · 1 bed"
     assert alert_mail.search_words("rent", Filters(maxPrice=1400, minBeds=2), "GBP") == "To rent · up to £1,400 · 2+ beds"
+    assert alert_mail.search_words("rent", Filters(more={"student": "hide", "bait": "hide", "dogs": True}), "USD") == "To rent · 1 more filter"
 
 
 def test_new_homes_email_lists_at_most_what_it_is_given_and_escapes():
