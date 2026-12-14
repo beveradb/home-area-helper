@@ -117,3 +117,29 @@ class SearchResponse(_Sparse):
     unchecked: list[str] | None = None
     # lookups this session may still make
     lookupsLeft: int | None = None
+
+
+# Email alerts (alerts.py, app.py)
+
+class AlertCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    turnstileToken: str = Field(min_length=1, max_length=2048)
+    email: str = Field(min_length=3, max_length=254)
+    request: SearchRequest
+    # the app's own link to the search, for "See them all on the map"
+    link: str | None = Field(default=None, max_length=4000, pattern=r"^https://homearea\.info/[^\s]*$")
+
+
+class AlertResend(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    turnstileToken: str = Field(min_length=1, max_length=2048)
+    email: str = Field(min_length=3, max_length=254)
+
+
+class AlertToken(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(min_length=1, max_length=100)
+
+
+class AlertAct(AlertToken):
+    action: Literal["confirm", "keep", "delete"]

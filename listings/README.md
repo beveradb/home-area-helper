@@ -48,6 +48,7 @@ Secrets come from the environment only and are never logged:
 | `FIRECRAWL_API_KEY` | Firecrawl's API key. Without it the `firecrawl` transport is left out |
 | `TRAVELTIME_APP_ID`, `TRAVELTIME_API_KEY` | TravelTime's API, through the guard (below). Without them `/v1/traveltime/*` answers 503 |
 | `ADMIN_TOKEN` | The operator's bearer token for `/v1/traveltime/*`. Without it no one may call them |
+| `POSTMARK_TOKEN` | The Postmark server token ("homearea alerts") that sends alert emails (`mailer.py`). Without it no alert can be set (the confirm email can't go) |
 | `GITHUB_FEEDBACK_TOKEN` | A fine-grained GitHub token, Issues read and write on `beveradb/home-area-helper` only, for `POST /v1/feedback` ("Report a problem", `feedback.py`). Without it the form answers 503 and offers email |
 
 `HAH_LISTINGS_DEV=1` with no `TURNSTILE_SECRET` accepts any non-empty Turnstile token. Use it
@@ -82,6 +83,44 @@ Operator endpoints (bearer `ADMIN_TOKEN`; visitors can't use them yet):
 Areas captured before the guard existed are loaded into its record with
 `docker exec homearea-listings /app/.venv/bin/python -m hah_listings.cli import-traveltime <file>`
 (the 120 Dutch areas of 2026-12-06: `<cache>/transit/refs/nl-traveltime.geojson`).
+
+## Email alerts (`alerts.py`, from 0.29.0)
+
+An email when a new home that fits is listed in an area someone chose. Design:
+`docs/superpowers/specs/2026-12-13-home-alerts-design.md`. Off unless `HAH_LISTINGS_ALERTS_ENABLED=1`.
+
+- **Slots.** Regions that share a source form a pool (`config.alert_pools`): every US state and Canada
+  share Redfin (10 slots), Ireland and Northern Ireland PropertyPal (6), every other region 3 (Estonia 2).
+  An alert holds a slot while pending (48 h) or active (30 days from confirming or "Keep"). A pool also
+  has a day's allowance of cells, `alert_share` (25%) of the smallest day budget among the sources its
+  regions ask first; a new alert is refused (`full`, with `freesOn`) when its cells, counted once per
+  cache key, would take the pool past it.
+- **Budgets.** The daily run asks sources as the service's own caller (`service.Caller`): no visitor quota or
+  per-request cap, but a source only while alerts have taken less than 25% of its day budget
+  (`alerts:<source>`) and the budget itself is at most half used (`alert_reserve`). RentCast and Portal
+  Inmobiliario are never asked. A cell that can't be had is left out that day, never served old.
+- **New.** Each cell's homes are recorded as seen the first time it is filled (at confirming, or later),
+  without an email; afterwards a home that fits and wasn't seen is new. Possible bait is left out unless the
+  search asks for it. One email a local day from 07:00 in the pool's zone, only when something is new, at most
+  10 homes listed.
+- **Ending.** A reminder 3 days before the end, an "ended" email, and the rows deleted. A hard bounce or spam
+  complaint (Postmark's webhook) deletes at once.
+
+Routes (all JSON; the token is `<id>.<hmac>` from the email's link, sent in the body, never in a URL but the
+one-click one):
+
+- `GET /v1/alerts/regions` → `{<region>: {available, freesOn?}}` for regions with alerts.
+- `POST /v1/alerts` `{turnstileToken, email, request, link?}` → `202 {status: "sent"}`; `409 {error: "full", freesOn}`,
+  `409 exists` (one alert per address), `400 unsupported_region | bad_email | bad_request |` a polygon error,
+  `401 turnstile`, `429 rate` (3 an hour and 5 a day per address, 30 a day for everyone), `503 unavailable`
+  (the confirm email couldn't be sent; nothing is kept). `link` must start `https://homearea.info/`.
+- `POST /v1/alerts/resend` `{turnstileToken, email}` → `202` always; mails the alert's link if there is one (once an hour).
+- `POST /v1/alerts/view` `{token}` → `{status, region, channel, filters, polygon, link, email (masked), expires, actions}`, or `404 ended`.
+- `POST /v1/alerts/act` `{token, action: confirm | keep | delete}` → the new state, or `404 ended`.
+- `POST /v1/alerts/unsubscribe/<token>` (RFC 8058 one-click, `List-Unsubscribe-Post`) → deletes. A `GET` is 405.
+- `POST /v1/alerts/postmark` (basic auth `postmark` / `ADMIN_TOKEN`): Postmark's bounce, spam-complaint and
+  subscription-change webhook.
+- `/healthz` → `alerts: {enabled, active, pending, sentToday}`.
 
 ## API
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import hashlib
 import importlib
 import importlib.metadata
@@ -24,6 +25,7 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 
 from .adapters.base import Adapter
+from .alerts import AlertError, Alerts
 from .bait import AddressBook
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
@@ -32,7 +34,8 @@ from .geo import BadPolygon, cells_for, validate_polygon
 from .guarded import TRAVELTIME_ENDPOINTS, GuardRefused, Guarded, UpstreamError, traveltime, traveltime_hits
 from .health import Health
 from .limits import Limits, QuotaExceeded, RateLimiter, day_key
-from .models import SearchRequest, SearchResponse
+from .mailer import Mailer, NoMailer, PostmarkMailer
+from .models import AlertAct, AlertCreate, AlertResend, AlertToken, SearchRequest, SearchResponse
 from .notify import notify
 from .service import Deps, Unavailable, UnknownRegion, lookup
 from .session import MAX_TURNSTILE_TOKEN_CHARS, BadSession, VerifyUnavailable, check, issue, verify_turnstile
@@ -182,6 +185,7 @@ def create_app(
     client: httpx.AsyncClient | None = None,
     clock: Callable[[], float] | None = None,
     guard: Guarded | None = None,
+    mailer: Mailer | None = None,
 ) -> FastAPI:
     s = check_startup(settings or (deps.settings if deps else load_settings()))
     own_client = client is None
@@ -212,6 +216,9 @@ def create_app(
     # every call to TravelTime goes through this guard: our caps, the ledger, the record of answers
     tt_guard = guard or traveltime(deps.store, s, http, clock or deps.clock, deps.notify)
     health = Health(deps)
+    if mailer is None:
+        mailer = PostmarkMailer(s.postmark_token, s.alerts_from, http, s.postmark_stream) if s.postmark_token else NoMailer()
+    alerts = Alerts(deps, mailer)
     state = {"purged_at": 0.0}
     session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
@@ -219,6 +226,9 @@ def create_app(
     check_rate = RateLimiter(s.check_rate_per_min, 60, clock)
     feedback_hour = RateLimiter(s.feedback_ip_per_hour, 3600, clock)
     feedback_day = RateLimiter(s.feedback_ip_per_day, 86400, clock)
+    alert_hour = RateLimiter(s.alert_ip_per_hour, 3600, clock)
+    alert_day = RateLimiter(s.alert_ip_per_day, 86400, clock)
+    alert_page_rate = RateLimiter(60, 60, clock)  # the alert page's view and actions, per client address
     lookups = asyncio.Semaphore(s.max_concurrent_lookups)
 
     def purge_if_due() -> None:
@@ -231,9 +241,11 @@ def create_app(
     async def lifespan(app: FastAPI):
         purge_if_due()
         checks = asyncio.create_task(health.loop()) if s.health_checks and not s.dev else None
+        runs = asyncio.create_task(alerts.loop()) if s.alerts_enabled and not s.dev else None
         yield
-        if checks is not None:
-            checks.cancel()
+        for task in (checks, runs):
+            if task is not None:
+                task.cancel()
         if own_client:
             await http.aclose()
 
@@ -246,6 +258,7 @@ def create_app(
         max_age=600,
     )
     app.state.deps = deps
+    app.state.alerts = alerts
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -277,6 +290,7 @@ def create_app(
             "transports": transports,
             # does each source still return homes? (health.py: visitors' answers, else a daily check)
             "health": await asyncio.to_thread(health.summary),
+            "alerts": await asyncio.to_thread(alerts.summary),
         }
 
     @app.post("/v1/check")
@@ -388,6 +402,134 @@ def create_app(
             f"{url}" + (f"\nContact (private): {contact}" if contact else ""),
         )
         return JSONResponse({"issue": number, "url": url})
+
+    async def human(token: str, ip: ClientIp) -> JSONResponse | None:
+        """A Turnstile token, used once: None when it is good, else the error to answer."""
+        try:
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
+        except ValueError:
+            return error(401, "turnstile")
+        if deps.store.has_token(token_hash):
+            return error(401, "turnstile")
+        try:
+            verified = await verify_turnstile(token, ip.address, s, http)
+        except VerifyUnavailable:
+            return error(503, "verify_unavailable")
+        if deps.store.seen_token(token_hash) or not verified:
+            return error(401, "turnstile")
+        return None
+
+    @app.get("/v1/alerts/regions")
+    async def alert_regions() -> JSONResponse:
+        """Which regions offer email alerts, and whether a slot is free (alerts.py)."""
+        return JSONResponse(await asyncio.to_thread(alerts.regions), headers={"Cache-Control": "public, max-age=60"})
+
+    @app.post("/v1/alerts")
+    async def alert_create(request: Request) -> JSONResponse:
+        """Set an alert: Turnstile, limits per address and for everyone, then a confirm email."""
+        ip = client_ip(request, s.dev)
+        waits = [w for w in (alert_hour.hit(ip.key), alert_day.hit(ip.key)) if w is not None]
+        if waits:
+            return error(429, "rate", max(waits))
+        day = day_key(clock())
+        if deps.store.get("alerts:created", day) >= s.alert_per_day:
+            return error(429, "rate", int(86400 - clock() % 86400) + 1)
+        try:
+            req = AlertCreate.model_validate_json(await read_body(request, s.max_body_bytes))
+        except _TooLarge:
+            return error(413, "too_large")
+        except ValidationError:
+            return error(400, "bad_request")
+        if not alerts.pools:
+            return error(400, "unsupported_region")
+        refused = await human(req.turnstileToken, ip)
+        if refused is not None:
+            return refused
+        try:
+            await alerts.create(req.email, req.request, req.link)
+        except AlertError as exc:
+            body: dict[str, object] = {"error": exc.code}
+            if exc.frees_on:
+                body["freesOn"] = exc.frees_on
+            return JSONResponse(body, status_code=exc.status)
+        except UnknownRegion:
+            return error(400, "unsupported_region")
+        except BadPolygon as exc:
+            return error(400, exc.code)
+        return JSONResponse({"status": "sent"}, status_code=202)
+
+    @app.post("/v1/alerts/resend")
+    async def alert_resend(request: Request) -> JSONResponse:
+        """Mail an alert's link again. Always 202: it never says whether an address has an alert."""
+        ip = client_ip(request, s.dev)
+        waits = [w for w in (alert_hour.hit(ip.key), alert_day.hit(ip.key)) if w is not None]
+        if waits:
+            return error(429, "rate", max(waits))
+        try:
+            req = AlertResend.model_validate_json(await read_body(request, 4096))
+        except (_TooLarge, ValidationError):
+            return error(400, "bad_request")
+        refused = await human(req.turnstileToken, ip)
+        if refused is not None:
+            return refused
+        await alerts.resend(req.email)
+        return JSONResponse({"status": "sent"}, status_code=202)
+
+    async def _token_body(request: Request, model):
+        ip = client_ip(request, s.dev)
+        wait = alert_page_rate.hit(ip.key)
+        if wait is not None:
+            return None, error(429, "rate", wait)
+        try:
+            return model.model_validate_json(await read_body(request, 4096)), None
+        except (_TooLarge, ValidationError):
+            return None, error(400, "bad_request")
+
+    @app.post("/v1/alerts/view")
+    async def alert_view(request: Request) -> JSONResponse:
+        req, refused = await _token_body(request, AlertToken)
+        if refused is not None:
+            return refused
+        state_ = await asyncio.to_thread(alerts.view, req.token)
+        return JSONResponse(state_) if state_ is not None else error(404, "ended")
+
+    @app.post("/v1/alerts/act")
+    async def alert_act(request: Request) -> JSONResponse:
+        req, refused = await _token_body(request, AlertAct)
+        if refused is not None:
+            return refused
+        state_ = await alerts.act(req.token, req.action)
+        return JSONResponse(state_) if state_ is not None else error(404, "ended")
+
+    @app.post("/v1/alerts/unsubscribe/{token}")
+    async def alert_unsubscribe(token: str, request: Request) -> JSONResponse:
+        """RFC 8058 one-click: a POST from the mail client. A GET (a link scanner) changes nothing."""
+        ip = client_ip(request, s.dev)
+        wait = alert_page_rate.hit(ip.key)
+        if wait is not None:
+            return error(429, "rate", wait)
+        await alerts.unsubscribe(token)
+        return JSONResponse({"status": "deleted"})
+
+    @app.post("/v1/alerts/postmark")
+    async def alert_postmark(request: Request) -> JSONResponse:
+        """Postmark's bounce and spam-complaint webhook (basic auth: postmark / ADMIN_TOKEN): that address's alert goes."""
+        expected = "Basic " + base64.b64encode(f"postmark:{s.admin_token}".encode()).decode()
+        given = request.headers.get("authorization", "")
+        if not s.admin_token or not secrets.compare_digest(given.encode(), expected.encode()):
+            return error(403, "forbidden")
+        try:
+            body = json.loads(await read_body(request, 64 * 1024))
+        except (_TooLarge, ValueError):
+            return error(400, "bad_request")
+        if not isinstance(body, dict):
+            return error(400, "bad_request")
+        kind, sub = body.get("RecordType"), body.get("Type")
+        email = body.get("Email") or body.get("Recipient") or ""
+        gone = (kind == "SpamComplaint" or (kind == "Bounce" and sub in ("HardBounce", "SpamComplaint", "BadEmailAddress"))
+                or (kind == "SubscriptionChange" and body.get("SuppressSending") is True))
+        forgot = gone and isinstance(email, str) and await asyncio.to_thread(alerts.forget_email, email)
+        return JSONResponse({"forgot": bool(forgot)})
 
     @app.post("/v1/listings")
     async def listings(request: Request) -> Response:
