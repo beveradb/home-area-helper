@@ -264,9 +264,12 @@ counts sends and lapses itself (`/healthz` → `alerts: {active, pending, sentTo
    `unsupported_region` everywhere), then turn on.
 2. Tell the lead before the hf2 deploy (service deploys first), and send lane D the `/alerts` route.
 3. App PR: button, form, `/alerts` page, privacy words, events. Merge after the service is live.
-4. One real end-to-end check with Andrew's own address in one region, then announce nothing: the
+4. **Launch gate (DMARC is `p=reject`):** send one real confirm email to Andrew's Gmail directly and
+   read its raw headers: `dkim=pass` with `d=homearea.info` and `dmarc=pass`. A misaligned signature
+   would make every alert vanish silently. Record the result in the session record.
+5. One real end-to-end check with Andrew's own address in one region, then announce nothing: the
    "Coming soon" line becomes the real button.
-5. Docs: `docs/OPERATIONS.md` (alerts section: settings, pools, Postmark, webhook, how to stop),
+6. Docs: `docs/OPERATIONS.md` (alerts section: settings, pools, Postmark, webhook, how to stop),
    `listings/README.md` (API), `PRODUCT.md` (alerts; Coming soon updated), `DESIGN.md` (the button and
    page), `docs/ANALYTICS.md`, `docs/DATA-SOURCES.md` (per-region alert availability), session record.
 
