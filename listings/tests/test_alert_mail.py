@@ -32,9 +32,9 @@ async def test_postmark_request_has_no_tracking_and_the_unsubscribe_headers():
 
 
 async def test_postmark_refusal_or_network_error_is_false_with_a_reason():
-    m = _mailer(lambda r: httpx.Response(422, json={"ErrorCode": 406, "Message": "Inactive recipient"}))
+    m = _mailer(lambda r: httpx.Response(422, json={"ErrorCode": 406, "Message": "Found inactive addresses: a@example.com"}))
     assert await m.send(Message("a@example.com", "s", "h", "t")) is False
-    assert m.last_error.startswith("422 406")
+    assert m.last_error == "422 ErrorCode 406"  # never Postmark's words, which name the address
 
     def boom(request):
         raise httpx.ConnectError("down")

@@ -14,7 +14,7 @@ export interface RegionSlots {
 export type CreateResult =
   | { ok: true }
   | { ok: false; why: "full"; freesOn?: string }
-  | { ok: false; why: "exists" | "rate" | "check" | "unavailable" | "bad_email" | "unsupported" | "too_big" | "bad" | "offline" };
+  | { ok: false; why: "rate" | "check" | "unavailable" | "bad_email" | "unsupported" | "too_big" | "bad" | "offline" };
 
 export interface AlertState {
   status: "pending" | "active";
@@ -75,8 +75,8 @@ export async function createAlert(
   } catch {
     // no body
   }
+  // an address that already has an alert gets the same answer as a new one (its link is mailed instead)
   if (r.status === 409 && code === "full") return { ok: false, why: "full", freesOn };
-  if (r.status === 409) return { ok: false, why: "exists" };
   if (r.status === 429) return { ok: false, why: "rate" };
   if (r.status === 401) return { ok: false, why: "check" };
   if (code === "bad_email") return { ok: false, why: "bad_email" };
@@ -84,11 +84,6 @@ export async function createAlert(
   if (POLYGON_ERRORS.has(code)) return { ok: false, why: "too_big" };
   if (r.status === 400 || r.status === 413) return { ok: false, why: "bad" };
   return { ok: false, why: "unavailable" };
-}
-
-export async function resendLink(service: string, body: { turnstileToken: string; email: string }, fetchImpl: typeof fetch = fetch): Promise<boolean> {
-  const r = await post(`${base(service)}/v1/alerts/resend`, { ...body, email: body.email.trim() }, fetchImpl);
-  return !!r && r.status === 202;
 }
 
 async function page(r: Response | null): Promise<PageResult> {
@@ -110,7 +105,12 @@ export async function actOnAlert(service: string, token: string, action: Action,
 
 /** The page's address: /alerts#<token>, or #<token>:<action> from an email's button. */
 export function parseFragment(hash: string): { token: string; intent: Action | "stop" | null } | null {
-  const raw = decodeURIComponent(hash.replace(/^#/, ""));
+  let raw: string;
+  try {
+    raw = decodeURIComponent(hash.replace(/^#/, ""));
+  } catch {
+    return null; // a link a mail client mangled
+  }
   const m = /^([A-Za-z0-9_-]{1,40}\.[0-9a-f]{32})(?::(confirm|keep|stop))?$/.exec(raw);
   if (!m) return null;
   const intent = (m[2] ?? null) as Action | "stop" | null;

@@ -130,6 +130,10 @@ class Alerts:
     def cells(self, alert_id: str) -> dict[Cell, bool]:
         return {(ix, iy): bool(seeded) for ix, iy, seeded in self._run("SELECT ix, iy, seeded FROM alert_cells WHERE alert=?", (alert_id,))}
 
+    def cell_sources(self, alert_id: str) -> dict[Cell, str | None]:
+        """The source each seeded cell was first seen from: homes are compared only with that source's."""
+        return {(ix, iy): src for ix, iy, src in self._run("SELECT ix, iy, source FROM alert_cells WHERE alert=? AND seeded=1", (alert_id,))}
+
     def delete(self, alert_id: str) -> None:
         with self.deps.store._lock:
             db = self.deps.store._db
@@ -193,8 +197,12 @@ class Alerts:
         shape = await asyncio.to_thread(validate_polygon, req.polygon, region, self.s)  # BadPolygon
         cells = await asyncio.to_thread(cells_for, shape, self.s)
         key = cells_key(req, self.deps)
-        if self.by_email(email) is not None:
-            raise AlertError("exists", 409)
+        existing = self.by_email(email)
+        if existing is not None:
+            # said the same as a new alert, so this can't be used to learn who has one; the owner gets its link
+            if self.resend_rate.hit(email) is None:
+                await self._send(email, *alert_mail.manage_link(self.manage_url(existing.id)), alert_id=existing.id)
+            return existing.id
         alerts, cost = self._taken(pool)
         if len(alerts) >= pool.slots or len(cost | {(key, ix, iy) for ix, iy in cells}) > pool.cells_per_day:
             raise AlertError("full", 409, self.frees_on(alerts) or iso_date(self.deps.clock() + self.s.alert_pending_s))
@@ -208,11 +216,15 @@ class Alerts:
             )
         except Exception as exc:  # the email's UNIQUE: another request set one a moment ago
             if "UNIQUE" in str(exc):
-                raise AlertError("exists", 409) from None
+                raise AlertError("busy", 409) from None
             raise
-        with self.deps.store._lock:
-            self.deps.store._db.executemany("INSERT INTO alert_cells (alert, ix, iy, seeded) VALUES (?,?,?,0)",
-                                            [(alert_id, ix, iy) for ix, iy in cells])
+        try:
+            with self.deps.store._lock:
+                self.deps.store._db.executemany("INSERT INTO alert_cells (alert, ix, iy, seeded) VALUES (?,?,?,0)",
+                                                [(alert_id, ix, iy) for ix, iy in cells])
+        except Exception:
+            self.delete(alert_id)
+            raise
         currency = region.currency
         subject, html, text = alert_mail.confirm(self.manage_url(alert_id), req.channel, req.filters, currency)
         if not await self._send(email, subject, html, text, alert_id):
@@ -299,8 +311,9 @@ class Alerts:
     def _caller(self) -> Caller:
         return Caller(system=True, allow=self.deps.limits.alert_ok)
 
-    async def _homes(self, alert: Alert) -> tuple[dict[Cell, list[Listing]], list[Cell]]:
-        """Each filled cell's homes that fit the alert, and the cells that couldn't be filled today."""
+    async def _homes(self, alert: Alert) -> tuple[dict[Cell, list[Listing]], list[Cell], dict[Cell, str]]:
+        """Each filled cell's homes that fit the alert, the cells that couldn't be filled today, and which
+        source filled each."""
         req = alert.request
         region, _ = self.deps.region_adapters(req.region, req.channel)
         shape = await asyncio.to_thread(validate_polygon, req.polygon, region, self.s)
@@ -313,7 +326,7 @@ class Alerts:
         f = req.filters if "bait" in (req.filters.more or {}) or req.channel != "rent" else req.filters.model_copy(
             update={"more": {**(req.filters.more or {}), "bait": "hide"}})
         out = {cell: [h for h in homes if matches(h, f)] for cell, homes in inside.items()}
-        return out, [c for c in wanted if c not in got]
+        return out, [c for c in wanted if c not in got], {cell: cc.source for cell, cc in got.items()}
 
     async def _tag_bait(self, by_cell: dict[Cell, list[Listing]], region: str) -> dict[Cell, list[Listing]]:
         """Tag possible bait rentals, as a visitor's lookup does (service._mark_bait), so the filter applies."""
@@ -334,13 +347,17 @@ class Alerts:
     def _seen(self, alert_id: str) -> set[tuple[str, str]]:
         return {(s, i) for s, i in self._run("SELECT source, id FROM alert_seen WHERE alert=?", (alert_id,))}
 
-    def _remember(self, alert_id: str, homes: list[Listing], seeded: list[Cell]) -> None:
+    def _remember(self, alert_id: str, homes: list[Listing], seeded: dict[Cell, str]) -> None:
+        """Record homes as seen, and newly seeded cells with their source. Nothing for an alert that has gone
+        (stopped while a run awaited): its rows were deleted and must stay deleted."""
         with self.deps.store._lock:
             db = self.deps.store._db
+            if not db.execute("SELECT 1 FROM alerts WHERE id=?", (alert_id,)).fetchall():
+                return
             db.executemany("INSERT OR IGNORE INTO alert_seen (alert, source, id) VALUES (?,?,?)",
                            [(alert_id, h.source, h.id) for h in homes])
-            db.executemany("UPDATE alert_cells SET seeded=1 WHERE alert=? AND ix=? AND iy=?",
-                           [(alert_id, ix, iy) for ix, iy in seeded])
+            db.executemany("UPDATE alert_cells SET seeded=1, source=? WHERE alert=? AND ix=? AND iy=? AND seeded=0",
+                           [(src, alert_id, ix, iy) for (ix, iy), src in seeded.items()])
 
     async def seed(self, alert_id: str) -> None:
         """Right after confirming: what's there now is recorded as seen, and nothing is emailed for it."""
@@ -348,24 +365,25 @@ class Alerts:
         if alert is None or alert.status != "active":
             return
         try:
-            by_cell, _ = await self._homes(alert)
+            by_cell, _, sources = await self._homes(alert)
         except Exception as exc:
             log.warning("alert %s: seeding failed: %s", alert_id, type(exc).__name__)
             return
-        if self.get(alert_id) is None:  # stopped while it was being filled
-            return
-        self._remember(alert_id, [h for hs in by_cell.values() for h in hs], list(by_cell))
+        self._remember(alert_id, [h for hs in by_cell.values() for h in hs], sources)
 
     async def check(self, alert: Alert, today: str) -> int:
         """One alert's daily look. Returns how many new homes were emailed (0 when none or not sent)."""
-        by_cell, unfilled = await self._homes(alert)
+        by_cell, unfilled, sources = await self._homes(alert)
         if self.get(alert.id) is None:
             return 0
         seeded = self.cells(alert.id)
+        seeded_from = self.cell_sources(alert.id)
         seen = self._seen(alert.id)
         fresh: dict[tuple[str, str], Listing] = {}
         for cell, homes in by_cell.items():
-            if not seeded.get(cell):
+            # a cell is compared only with the source it was seeded from: a fallback's ids (Realtor's for
+            # Redfin's) are all unseen, and would otherwise all look new. Its homes are still remembered.
+            if not seeded.get(cell) or seeded_from.get(cell) != sources.get(cell):
                 continue
             for h in homes:
                 k = (h.source, h.id)
@@ -393,7 +411,7 @@ class Alerts:
                 self.deps.store.incr("alerts:sent", day_key(self.deps.clock()))
             else:
                 return 0  # not remembered: tomorrow's email has them
-        self._remember(alert.id, [h for hs in by_cell.values() for h in hs], list(by_cell))
+        self._remember(alert.id, [h for hs in by_cell.values() for h in hs], sources)
         return sent
 
     def _local_day(self, pool: AlertPool, now: float) -> tuple[str, int]:

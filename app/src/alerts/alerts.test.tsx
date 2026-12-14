@@ -19,7 +19,7 @@ test("the client maps the service's answers", async () => {
   const body = { turnstileToken: "t", email: " a@b.co ", request: REQ };
   expect(await createAlert("https://s", body, reply(202, { status: "sent" }))).toEqual({ ok: true });
   expect(await createAlert("https://s", body, reply(409, { error: "full", freesOn: "2027-01-09" }))).toEqual({ ok: false, why: "full", freesOn: "2027-01-09" });
-  expect(await createAlert("https://s", body, reply(409, { error: "exists" }))).toEqual({ ok: false, why: "exists" });
+  expect(await createAlert("https://s", body, reply(409, { error: "busy" }))).toEqual({ ok: false, why: "unavailable" });
   expect(await createAlert("https://s", body, reply(429, { error: "rate" }))).toEqual({ ok: false, why: "rate" });
   expect(await createAlert("https://s", body, reply(401, { error: "turnstile" }))).toEqual({ ok: false, why: "check" });
   expect(await createAlert("https://s", body, reply(400, { error: "too_wide" }))).toEqual({ ok: false, why: "too_big" });
@@ -43,6 +43,7 @@ test("the fragment carries the token and what the email's button meant", () => {
   expect(parseFragment("#nonsense")).toBeNull();
   expect(parseFragment(`#${TOKEN}:explode`)).toBeNull();
   expect(parseFragment("")).toBeNull();
+  expect(parseFragment("#%")).toBeNull(); // not even valid percent-encoding
 });
 
 test("summaries and dates", () => {
@@ -83,17 +84,6 @@ test("nothing is shown where alerts aren't offered", async () => {
   form({ load });
   await waitFor(() => expect(load).toHaveBeenCalled());
   expect(screen.queryByRole("button", { name: "Email me new homes here" })).toBeNull();
-});
-
-test("an address that has an alert can ask for its link", async () => {
-  const resend = vi.fn(async () => true);
-  form({ send: vi.fn(async () => ({ ok: false as const, why: "exists" as const })), resend });
-  fireEvent.click(await screen.findByRole("button", { name: "Email me new homes here" }));
-  fireEvent.change(screen.getByLabelText("Your email"), { target: { value: "me@example.com" } });
-  fireEvent.click(screen.getByRole("button", { name: "Send confirm link" }));
-  fireEvent.click(await screen.findByRole("button", { name: "Email me its link" }));
-  expect(await screen.findByText("If that address has an alert, its link is on the way.")).toBeInTheDocument();
-  expect(resend).toHaveBeenCalledWith("https://s", { turnstileToken: "tok", email: "me@example.com" });
 });
 
 test("too big an area asks to zoom in and can't be sent", async () => {

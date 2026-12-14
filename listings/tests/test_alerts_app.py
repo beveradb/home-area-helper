@@ -42,7 +42,8 @@ def test_create_errors():
     client, deps, mailer, alerts = make(alert_ip_per_hour=99, alert_ip_per_day=99)
     assert create(client).status_code == 202
     r = create(client, "A@Example.com", "t-2")
-    assert (r.status_code, r.json()) == (409, {"error": "exists"})
+    assert (r.status_code, r.json()) == (202, {"status": "sent"})  # the same answer: no way to learn who has one
+    assert len(alerts.all()) == 1
     r = client.post("/v1/alerts", json={"turnstileToken": "t-3", "email": "c@example.com", "request": {**REQUEST, "region": "gb"}})
     assert (r.status_code, r.json()["error"]) == (400, "unsupported_region")
     r = client.post("/v1/alerts", json={"turnstileToken": "t-4", "email": "c@example.com",

@@ -100,7 +100,9 @@ An email when a new home that fits is listed in an area someone chose. Design:
   (`alerts:<source>`) and the budget itself is at most half used (`alert_reserve`). RentCast and Portal
   Inmobiliario are never asked. A cell that can't be had is left out that day, never served old.
 - **New.** Each cell's homes are recorded as seen the first time it is filled (at confirming, or later),
-  without an email; afterwards a home that fits and wasn't seen is new. Possible bait is left out unless the
+  without an email, with the source that filled it; afterwards a home that fits and wasn't seen is new,
+  but only while the same source fills the cell (a fallback's ids would all look new: its homes are just
+  remembered). Postmark's error text is never logged (it can name the address), only its codes. Possible bait is left out unless the
   search asks for it. One email a local day from 07:00 in the pool's zone, only when something is new, at most
   10 homes listed.
 - **Ending.** A reminder 3 days before the end, an "ended" email, and the rows deleted. A hard bounce or spam
@@ -110,8 +112,10 @@ Routes (all JSON; the token is `<id>.<hmac>` from the email's link, sent in the 
 one-click one):
 
 - `GET /v1/alerts/regions` → `{<region>: {available, freesOn?}}` for regions with alerts.
-- `POST /v1/alerts` `{turnstileToken, email, request, link?}` → `202 {status: "sent"}`; `409 {error: "full", freesOn}`,
-  `409 exists` (one alert per address), `400 unsupported_region | bad_email | bad_request |` a polygon error,
+- `POST /v1/alerts` `{turnstileToken, email, request, link?}` → `202 {status: "sent"}`, also when the address
+  already has an alert (one per address): then its link is mailed instead (once an hour), so the answer
+  never says who has one; `409 {error: "full", freesOn}`,
+  `409 busy` (two at once for one address), `400 unsupported_region | bad_email | bad_request |` a polygon error,
   `401 turnstile`, `429 rate` (3 an hour and 5 a day per address, 30 a day for everyone), `503 unavailable`
   (the confirm email couldn't be sent; nothing is kept). `link` must start `https://homearea.info/`.
 - `POST /v1/alerts/resend` `{turnstileToken, email}` → `202` always; mails the alert's link if there is one (once an hour).

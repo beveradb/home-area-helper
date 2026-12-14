@@ -66,10 +66,10 @@ class PostmarkMailer:
         if r.status_code == 200:
             self.last_error = None
             return True
+        # Postmark's message text can name the address ("Found inactive addresses: …"): only the codes are kept
         try:
-            detail = r.json()
-            self.last_error = f"{r.status_code} {detail.get('ErrorCode')}: {str(detail.get('Message'))[:200]}"
-        except ValueError:
+            self.last_error = f"{r.status_code} ErrorCode {r.json().get('ErrorCode')}"
+        except (ValueError, AttributeError):
             self.last_error = f"{r.status_code}"
         log.warning("postmark refused a message: %s", self.last_error)
         return False

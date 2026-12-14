@@ -60,12 +60,14 @@ async def test_create_sends_a_confirm_email_and_nothing_else():
     assert alerts.get(alert_id).status == "pending"
 
 
-async def test_one_alert_per_email_whatever_its_case():
+async def test_one_alert_per_email_whatever_its_case_and_asking_again_mails_its_link():
     deps, mailer, alerts = setup()
+    first = await alerts.create("a@example.com", req(), None)
+    again = await alerts.create(" A@EXAMPLE.com", req(channel="rent"), None)  # no error: nothing to learn from
+    assert again == first and len(alerts.all()) == 1
+    assert [m.subject for m in mailer.sent] == ["Confirm your email alert for new homes", "Your home alert's link"]
     await alerts.create("a@example.com", req(), None)
-    with pytest.raises(AlertError) as e:
-        await alerts.create(" A@EXAMPLE.com", req(), None)
-    assert (e.value.code, e.value.status) == ("exists", 409)
+    assert len(mailer.sent) == 2  # the link at most once an hour
 
 
 async def test_regions_without_a_pool_or_with_alerts_off_are_unsupported():
@@ -311,3 +313,39 @@ async def test_resend_mails_the_link_once_an_hour_and_says_nothing():
     await alerts.resend("a@example.com")
     await alerts.resend("nobody@example.com")
     assert [m.subject for m in mailer.sent] == ["Confirm your email alert for new homes", "Your home alert's link"]
+
+
+async def test_a_fallback_source_never_makes_every_home_look_new():
+    realtor = FakeAdapter("realtor")
+    deps = make_deps(adapters=[FakeAdapter("redfin"), realtor], alerts_enabled=True, session_key="k" * 32)
+    mailer = FakeMailer()
+    alerts = Alerts(deps, mailer)
+    alert_id, _ = await confirmed(alerts, mailer)
+    assert alerts.cell_sources(alert_id) == {next(iter(alerts.cells(alert_id))): "redfin"}
+    deps.adapters["redfin"].fail = Blocked("no")  # Redfin refuses: Realtor fills the cell
+    deps.clock.now += DAY + RUN_HOUR_OFFSET
+    await alerts.run_due()
+    assert realtor.calls and len(mailer.sent) == 1  # Realtor's ids are unseen, but nothing is emailed
+    deps.adapters["redfin"].fail = None
+    deps.clock.now += 2 * DAY
+    await alerts.run_due()
+    assert len(mailer.sent) == 1  # back on Redfin: nothing new either
+
+
+async def test_stopping_during_a_send_leaves_nothing_behind():
+    deps, mailer, alerts = setup()
+    redfin = deps.adapters["redfin"]
+    redfin.homes = []
+    alert_id, token = await confirmed(alerts, mailer)
+    redfin.homes = [Listing(id="n", lat=32.77, lon=-79.93, url="https://redfin.test/n", source="redfin")]
+    send = mailer.send
+
+    async def stop_while_sending(msg):
+        await alerts.act(token, "delete")
+        return await send(msg)
+
+    mailer.send = stop_while_sending
+    deps.clock.now += DAY + RUN_HOUR_OFFSET
+    await alerts.run_due()
+    for table in ("alerts", "alert_cells", "alert_seen"):
+        assert deps.store._run(f"SELECT COUNT(*) FROM {table}")[0][0] == 0

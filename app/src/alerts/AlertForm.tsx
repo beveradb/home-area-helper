@@ -6,7 +6,7 @@ import type { Channel, ListingFilters, LookupRequest } from "../homes/types";
 import { useApp } from "../state/store";
 import { encodeSearch } from "../state/url";
 import type { Phrases } from "../words";
-import { alertRegions, type CreateResult, createAlert, dateWords, type RegionSlots, resendLink, searchSummary } from "./client";
+import { alertRegions, type CreateResult, createAlert, dateWords, type RegionSlots, searchSummary } from "./client";
 import "./alerts.css";
 
 /** One answer per service for the life of the page: which regions offer alerts, and whether one is free. */
@@ -20,7 +20,6 @@ export const forgetSlots = () => slotsBy.clear();
 
 const FAILED: Record<Exclude<CreateResult, { ok: true }>["why"], string> = {
   full: "",
-  exists: "This email already has an alert: one per address.",
   rate: "That’s a lot of alerts from here in a short time. Try again tomorrow.",
   check: "Couldn’t check that you’re a person. If you use a content blocker, allow this site, then try again.",
   unavailable: "Couldn’t set the alert just now. Try again in a few minutes.",
@@ -46,7 +45,6 @@ export interface AlertFormProps {
   /** for tests */
   load?: typeof alertRegions;
   send?: typeof createAlert;
-  resend?: typeof resendLink;
   check?: () => HumanCheck;
 }
 
@@ -54,14 +52,13 @@ export interface AlertFormProps {
  * "Email me new homes here": under the homes once they show. Says what will be kept and for how long,
  * asks for an email, and sends a confirm link (listings alerts.py). Not shown where alerts aren't offered.
  */
-export function AlertForm({ service, region, channel, filters, w, area, load, send = createAlert, resend = resendLink, check }: AlertFormProps) {
+export function AlertForm({ service, region, channel, filters, w, area, load, send = createAlert, check }: AlertFormProps) {
   const [slots, setSlots] = useState<RegionSlots | null | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [challenge, setChallenge] = useState(false);
   const [result, setResult] = useState<CreateResult | null>(null);
-  const [resent, setResent] = useState(false);
   const [where, setWhere] = useState<{ request: LookupRequest; whole: boolean } | null>(null);
   const counted = useRef<string | null>(null);
   const human = useMemo(() => (check ? check() : new HumanCheck(TURNSTILE_SITE_KEY, undefined, "alerts")), [check]);
@@ -124,14 +121,6 @@ export function AlertForm({ service, region, channel, filters, w, area, load, se
     if (r.ok) track("alert-set", region);
   };
 
-  const sendLink = async () => {
-    setBusy(true);
-    const t = await token();
-    if (t) await resend(service, { turnstileToken: t, email });
-    setBusy(false);
-    setResent(!!t);
-  };
-
   if (!open)
     return (
       <button
@@ -149,7 +138,7 @@ export function AlertForm({ service, region, channel, filters, w, area, load, se
     return (
       <div className="alert-form" role="status">
         <p className="alert-done">Check your email to confirm. Nothing is sent until you do.</p>
-        <p className="hint">The link in it works for 48 hours.</p>
+        <p className="hint">The link in it works for 48 hours. One alert per address: if this one has one already, the email has its link.</p>
       </div>
     );
 
@@ -177,14 +166,6 @@ export function AlertForm({ service, region, channel, filters, w, area, load, se
       {result && !result.ok && (
         <div role="alert">
           <p className="hint warn">{FAILED[result.why]}</p>
-          {result.why === "exists" &&
-            (resent ? (
-              <p className="hint">If that address has an alert, its link is on the way.</p>
-            ) : (
-              <button type="button" className="btn" disabled={busy} onClick={() => void sendLink()}>
-                Email me its link
-              </button>
-            ))}
         </div>
       )}
       <button className="btn primary wide" type="submit" disabled={!ready}>
