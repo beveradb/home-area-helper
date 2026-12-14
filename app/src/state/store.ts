@@ -258,6 +258,29 @@ function mustWaitToKnow(): boolean {
   return !regionOfLink(location.hash) && !regionFromPath(location.pathname) && !rememberedRegion();
 }
 
+/**
+ * The region the address names (/gb, /us/sc), known before the list of regions loads, so the first
+ * screen can say it from the start, as the region's pre-rendered page does. Null when the address
+ * names none, or a share link names another.
+ */
+export function addressRegion(): string | null {
+  if (typeof location === "undefined") return null;
+  const path = regionFromPath(location.pathname);
+  const link = regionOfLink(location.hash);
+  return path && (!link || link === path) ? path : null;
+}
+
+/**
+ * The region to name on the first screen before its data has loaded: the address's, while no
+ * region has been decided yet or the decided one is the address's. Null once the data is in, and
+ * while another region loads (a region change, an Undo: the address still names the old one).
+ */
+export function earlyRegion(s: Pick<AppState, "manifest" | "regionError" | "regionId">): string | null {
+  if (s.manifest || s.regionError) return null;
+  const a = addressRegion();
+  return a && (!s.regionId || s.regionId === a) ? a : null;
+}
+
 /** How far through the first-visit questions: null when they aren't on screen. */
 export function stepCount(s: Pick<AppState, "wizard" | "view" | "regionAsk">): { n: number; of: number } | null {
   if (!s.wizard.active || s.view !== "search") return null;

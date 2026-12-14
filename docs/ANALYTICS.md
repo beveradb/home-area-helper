@@ -105,8 +105,26 @@ the listings service's database for 90 days). Where it is offered: How this work
 Homes apology (no source / sources not answering), "Why here?", a place search with no match, and
 Areas when nowhere matches. Server side: `docs/OPERATIONS.md`, "Report a problem".
 
-## Sitemap
+## Sitemap and region pages
 
 `app/public/sitemap.xml` lists the home page and every region's address; `robots.txt` names it.
 It is written from `REGIONS` (`app/src/sitemap.ts`) and `sitemap.test.ts` fails when they differ:
 `UPDATE_SITEMAP=1 npx vitest run src/sitemap.test.ts` rewrites it. Submitted to Search Console.
+
+Each region's address is its own page (2026-12-13, app 2.62.0; how they are made: `docs/ARCHITECTURE.md`,
+"Region pages"): its own title ("Find the right area to rent or buy in Great Britain | Home Area
+Helper"), description, canonical address, share picture (the region's example) and structured data
+(`WebApplication`, `BreadcrumbList`), and the first screen's text with "About the data in <region>"
+readable without JavaScript. `/alerts` is never indexed (`X-Robots-Tag: noindex` in `_headers`) and
+stays out of the sitemap.
+
+**Speed, before and after** (Lighthouse 12, phone profile, a local production build of each,
+devtools throttling, `/gb`): first contentful paint 4.4 s → 1.6 s, speed index 3.2 s → 1.7 s,
+layout shift 0.022 → 0, largest contentful paint 4.4 s → 4.8 s, performance 75 → 77. LCP is the
+pitch paragraph as the app redraws it: the page paints it at 1.6 s, but React replaces the page's
+markup when it mounts, and Chrome counts that later paint. Shrinking the main bundle (MapLibre
+loaded only when the map is first needed) is the next step for LCP. Live site before the change:
+`/` 72 (LCP 5.1 s), `/gb` 79 (LCP 3.6 s).
+
+**Search Console follow-through** (to do once there are a few weeks of data): which queries
+appear and which region pages are indexed (`gsc-server` tools); adjust titles from what people search.

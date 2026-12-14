@@ -1,0 +1,1877 @@
+{
+ "at": {
+  "name": "Austria",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "willhaben: flats to rent, nearest first",
+   "willhaben: flats for sale, nearest first",
+   "willhaben: houses for sale, nearest first"
+  ]
+ },
+ "au": {
+  "name": "Australia",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "view.com.au: homes to rent",
+   "view.com.au: homes for sale"
+  ]
+ },
+ "be": {
+  "name": "Belgium",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "immoweb"
+  ],
+  "listings": [],
+  "homeLinks": []
+ },
+ "br": {
+  "name": "Brazil",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "ZAP Imóveis: homes to rent",
+   "ZAP Imóveis: homes for sale",
+   "VivaReal: homes to rent"
+  ]
+ },
+ "ca": {
+  "name": "Canada",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy"
+  ],
+  "homeLinks": [
+   "Kijiji: homes to rent"
+  ]
+ },
+ "ch": {
+  "name": "Switzerland",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "Flatfox: homes to rent",
+   "Flatfox: homes for sale"
+  ]
+ },
+ "cl": {
+  "name": "Chile",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "Portal Inmobiliario: flats to rent",
+   "Portal Inmobiliario: flats for sale",
+   "Portal Inmobiliario: houses for sale"
+  ]
+ },
+ "cz": {
+  "name": "Czechia",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "Sreality: flats to rent",
+   "Sreality: houses to rent",
+   "Sreality: flats for sale",
+   "Sreality: houses for sale"
+  ]
+ },
+ "de": {
+  "name": "Germany",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "immoscout"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "ImmoScout24: homes to rent",
+   "ImmoScout24: homes for sale"
+  ]
+ },
+ "dk": {
+  "name": "Denmark",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "boligsiden"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "BoligPortal: homes to rent"
+  ]
+ },
+ "ee": {
+  "name": "Estonia",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "es": {
+  "name": "Spain",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "fotocasa"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "fi": {
+  "name": "Finland",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "fr": {
+  "name": "France",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "bienici"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "gb": {
+  "name": "Great Britain",
+  "locale": "en-GB",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "zoopla",
+   "rightmove",
+   "onthemarket"
+  ],
+  "listings": [],
+  "homeLinks": []
+ },
+ "hk": {
+  "name": "Hong Kong",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "ie": {
+  "name": "Ireland",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "isl": {
+  "name": "Iceland",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [],
+  "homeLinks": [
+   "Igloo: homes to rent"
+  ]
+ },
+ "it": {
+  "name": "Italy",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "coach",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "idealista"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "Subito: flats to rent, near the area's middle",
+   "Subito: flats for sale, near the area's middle",
+   "Subito: houses for sale, near the area's middle"
+  ]
+ },
+ "lu": {
+  "name": "Luxembourg",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "athome"
+  ],
+  "listings": [],
+  "homeLinks": []
+ },
+ "mx": {
+  "name": "Mexico",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "Mercado Libre: homes to rent",
+   "Mercado Libre: homes for sale"
+  ]
+ },
+ "nir": {
+  "name": "Northern Ireland",
+  "locale": "en-GB",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "nl": {
+  "name": "Netherlands",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "funda"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "no": {
+  "name": "Norway",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "finn"
+  ],
+  "listings": [],
+  "homeLinks": []
+ },
+ "nz": {
+  "name": "New Zealand",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "pl": {
+  "name": "Poland",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "otodom"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "pt": {
+  "name": "Portugal",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [
+   "imovirtual"
+  ],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": []
+ },
+ "se": {
+  "name": "Sweden",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent"
+  ],
+  "homeLinks": [
+   "HomeQ: homes to rent"
+  ]
+ },
+ "sg": {
+  "name": "Singapore",
+  "locale": "en-GB",
+  "units": "metric",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "rent",
+   "buy"
+  ],
+  "homeLinks": [
+   "99.co: homes to rent",
+   "99.co: homes for sale"
+  ]
+ },
+ "us-ak": {
+  "name": "Alaska",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-al": {
+  "name": "Alabama",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ar": {
+  "name": "Arkansas",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-az": {
+  "name": "Arizona",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ca": {
+  "name": "California",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-co": {
+  "name": "Colorado",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ct": {
+  "name": "Connecticut",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-dc": {
+  "name": "District of Columbia",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-de": {
+  "name": "Delaware",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-fl": {
+  "name": "Florida",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ga": {
+  "name": "Georgia",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-hi": {
+  "name": "Hawaii",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ia": {
+  "name": "Iowa",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-id": {
+  "name": "Idaho",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-il": {
+  "name": "Illinois",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-in": {
+  "name": "Indiana",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ks": {
+  "name": "Kansas",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ky": {
+  "name": "Kentucky",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-la": {
+  "name": "Louisiana",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ma": {
+  "name": "Massachusetts",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-md": {
+  "name": "Maryland",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-me": {
+  "name": "Maine",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-mi": {
+  "name": "Michigan",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-mn": {
+  "name": "Minnesota",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-mo": {
+  "name": "Missouri",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ms": {
+  "name": "Mississippi",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-mt": {
+  "name": "Montana",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nc": {
+  "name": "North Carolina",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nd": {
+  "name": "North Dakota",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ne": {
+  "name": "Nebraska",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nh": {
+  "name": "New Hampshire",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nj": {
+  "name": "New Jersey",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nm": {
+  "name": "New Mexico",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-nv": {
+  "name": "Nevada",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ny": {
+  "name": "New York",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-oh": {
+  "name": "Ohio",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ok": {
+  "name": "Oklahoma",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-or": {
+  "name": "Oregon",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-pa": {
+  "name": "Pennsylvania",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ri": {
+  "name": "Rhode Island",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-sc": {
+  "name": "South Carolina",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-sd": {
+  "name": "South Dakota",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-tn": {
+  "name": "Tennessee",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-tx": {
+  "name": "Texas",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-ut": {
+  "name": "Utah",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-va": {
+  "name": "Virginia",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-vt": {
+  "name": "Vermont",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-wa": {
+  "name": "Washington",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-wi": {
+  "name": "Wisconsin",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-wv": {
+  "name": "West Virginia",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "train",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ },
+ "us-wy": {
+  "name": "Wyoming",
+  "locale": "en-US",
+  "units": "imperial",
+  "arriveBy": "09:00",
+  "walkability": true,
+  "modes": [
+   "walk",
+   "cycle",
+   "drive",
+   "bus",
+   "transit"
+  ],
+  "portals": [],
+  "listings": [
+   "buy",
+   "rent"
+  ],
+  "homeLinks": [
+   "Redfin: homes to rent",
+   "Redfin: homes for sale"
+  ]
+ }
+}
