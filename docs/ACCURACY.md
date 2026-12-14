@@ -409,8 +409,9 @@ unsigned, expressways 90, trunk 70; no tuning file. **Its timetable is itself an
 and LRT runs at 50 s a stop plus 0.052 s a metre, headways from the 2021 community feed (new
 services every 12 minutes). Checked only by end-to-end times of the long lines against published
 ones (East-West about 70 minutes, North East 31) and by `hah plausible` (from Raffles Place, 30
-minutes of public transport reach 9 times what walking does). A DataMall key (LTA's sign-up has a
-captcha) would give real first and last buses and headways.
+minutes of public transport reach 9 times what walking does). Since 2026-12-13 the MRT and LRT are
+LTA's own train timetable and bus headways DataMall's (`docs/DATA-SOURCES.md`); bus run times are still
+road distance at 16 km/h, unmeasured.
 
 ## Mexico (unmeasured)
 

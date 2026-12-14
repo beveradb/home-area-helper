@@ -369,10 +369,10 @@ def test_datamall_pages_by_500_and_says_when_the_key_is_refused():
 
 def test_bus_sources_fall_back_to_the_copy_without_a_working_key(cache, monkeypatch):
     put(cache, sg_transit.BUS_ROUTES_COPY.key, json.dumps(route_rows("10", 1, ["A", "B"], [0, 1])))
-    monkeypatch.delenv("SINGAPORE_DATAMALL_KEY", raising=False)
+    monkeypatch.delenv("SINGAPORE_DATAMALL_ACCOUNT_KEY", raising=False)
     rows, services, source = sg_transit.bus_sources()
     assert len(rows) == 2 and services is None and "busrouter" in source
-    monkeypatch.setenv("SINGAPORE_DATAMALL_KEY", "k")
+    monkeypatch.setenv("SINGAPORE_DATAMALL_ACCOUNT_KEY", "k")
 
     def refused(dataset, key, month=None):
         raise sg_transit.DataMallRefused("401")
@@ -529,6 +529,9 @@ def test_datamall_train_link_and_refusal():
     link = "https://dmprod-datasets.s3.example/train-gtfs-schedule/gtfs_schedule.zip?X-Amz=1"
     assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": [{"Link": link}]})) == link
     assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, {"value": {"Link": link}})) == link
+    # LTA's real answer (2026-12-14): a list with "timestamp" and a lowercase "link"
+    real = {"value": [{"timestamp": "2026-12-14T10:52:25+08:00", "link": link}]}
+    assert sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(200, real)) == link
     with pytest.raises(sg_transit.DataMallRefused):
         sg_transit.datamall_link("GTFSScheduleTrain", "k", session=LinkSession(401))
     with pytest.raises(RuntimeError, match="no Link"):

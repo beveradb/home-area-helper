@@ -95,7 +95,7 @@ jobs:
           HAH_CF_ACCOUNT: ${{ secrets.HAH_CF_ACCOUNT }}
           MOBILITAETSVERBUENDE_EMAIL: ${{ secrets.MOBILITAETSVERBUENDE_EMAIL }}
           MOBILITAETSVERBUENDE_PASSWORD: ${{ secrets.MOBILITAETSVERBUENDE_PASSWORD }}
-          SINGAPORE_DATAMALL_KEY: ${{ secrets.SINGAPORE_DATAMALL_KEY }}
+          SINGAPORE_DATAMALL_ACCOUNT_KEY: ${{ secrets.SINGAPORE_DATAMALL_ACCOUNT_KEY }}
           DATAFORDELER_API_KEY: ${{ secrets.DATAFORDELER_API_KEY }}
           BDL_API_KEY: ${{ secrets.BDL_API_KEY }}
         run: |
@@ -104,7 +104,7 @@ jobs:
           [ "$PUBLISH" = true ] && publish="uv run hah publish $R --no-live-checks --next-free-version --expect-live $LIVE"
           set +e
           docker run --rm -e HAH_CACHE=/cache -e HAH_CF_TOKEN -e HAH_CF_ACCOUNT -e MOBILITAETSVERBUENDE_EMAIL \
-            -e MOBILITAETSVERBUENDE_PASSWORD -e SINGAPORE_DATAMALL_KEY -e DATAFORDELER_API_KEY -e BDL_API_KEY \
+            -e MOBILITAETSVERBUENDE_PASSWORD -e SINGAPORE_DATAMALL_ACCOUNT_KEY -e DATAFORDELER_API_KEY -e BDL_API_KEY \
             -v "$PWD:/work" -v "$RUNNER_TEMP/cache:/cache" -v "$RUNNER_TEMP/out:/work/pipeline/out" -w /work/pipeline hah \
             bash -euo pipefail -c "uv sync -q --frozen --no-dev -p 3.13; uv run hah refresh restore $R --version $LIVE && uv run hah build $R --only transit manifest && $publish" 2>&1 | tee run.log
           rc=${PIPESTATUS[0]}

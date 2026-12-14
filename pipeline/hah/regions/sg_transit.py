@@ -5,7 +5,7 @@ A frequency-based GTFS feed (one weekday), put together here:
 
 - **Buses: LTA DataMall's BusRoutes** (every service and direction, its stops in order, the
   distance along the road to each, and the weekday first and last bus). Read from DataMall itself
-  with an AccountKey (``SINGAPORE_DATAMALL_KEY``), else from busrouter.sg's raw copy of the same
+  with an AccountKey (``SINGAPORE_DATAMALL_ACCOUNT_KEY``), else from busrouter.sg's raw copy of the same
   rows (``github.com/cheeaun/sgbusdata``, MIT, refreshed by a scheduled job). **Times between stops**
   come from the road distance at ``BUS_KMH`` (16 km/h, stops included: LTA's first and last buses
   imply a median of 18 km/h end to end in the empty early morning and late evening, 17.6 for the
@@ -162,7 +162,7 @@ class DataMallRefused(RuntimeError):
 
 
 def datamall_key() -> str:
-    return os.environ.get("SINGAPORE_DATAMALL_KEY", "").strip()
+    return os.environ.get("SINGAPORE_DATAMALL_ACCOUNT_KEY", "").strip()
 
 
 def datamall_rows(dataset: str, key: str, *, session=None, sleep=time.sleep, page: int = 500) -> list[dict]:
@@ -215,7 +215,7 @@ def datamall_link(dataset: str, key: str, *, session=None) -> str:
     value = body.get("value", body)
     if isinstance(value, list):
         value = value[0] if value else {}
-    link = value.get("Link") if isinstance(value, dict) else None
+    link = (value.get("Link") or value.get("link")) if isinstance(value, dict) else None  # LTA answers "link"
     if not link:
         raise RuntimeError(f"DataMall: no Link in the answer for {dataset}")
     return link
@@ -276,7 +276,7 @@ def bus_sources() -> tuple[list[dict], list[dict] | None, str]:
         except DataMallRefused as e:
             log.warning("%s; bus routes from busrouter.sg's copy, headways from the 2021 feed", e)
     else:
-        log.warning("no SINGAPORE_DATAMALL_KEY: bus routes from busrouter.sg's copy, headways from the 2021 feed")
+        log.warning("no SINGAPORE_DATAMALL_ACCOUNT_KEY: bus routes from busrouter.sg's copy, headways from the 2021 feed")
     return json.loads(fetch(BUS_ROUTES_COPY).read_text(encoding="utf-8")), None, "busrouter.sg's copy of DataMall's BusRoutes"
 
 
