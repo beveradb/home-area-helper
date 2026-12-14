@@ -119,7 +119,7 @@ runs between builds.
 | `HAH_R2_TOKEN`, `HAH_CF_ACCOUNT` | Cloudflare account token "homearea refresh (GitHub Actions): R2 homearea-data objects read/write": item read and write on the bucket `homearea-data` only | restore, publish, the state file |
 | `HAH_AWS_ACCESS_KEY_ID`, `HAH_AWS_SECRET_ACCESS_KEY` | the `homearea-operator` IAM user (`infra/aws`): can start builders and read the build bucket, nothing else | whole refreshes |
 | `NTFY_PUBLISH_TOKEN` | ntfy publisher (write-only on `homelab-*`), shared with the live checks | the alert |
-| `MOBILITAETSVERBUENDE_EMAIL`/`_PASSWORD`, `SINGAPORE_DATAMALL_KEY`, `DATAFORDELER_API_KEY`, `BDL_API_KEY` | region sources (Austria's Verbünde, Singapore's buses, Denmark, Poland's statistics) | timetable refreshes on runners. AWS builders read the same from SSM `/homearea/env/` (`hah cloud secrets`) |
+| `MOBILITAETSVERBUENDE_EMAIL`/`_PASSWORD`, `SINGAPORE_DATAMALL_ACCOUNT_KEY`, `DATAFORDELER_API_KEY`, `BDL_API_KEY` | region sources (Austria's Verbünde, Singapore's buses, Denmark, Poland's statistics) | timetable refreshes on runners. AWS builders read the same from SSM `/homearea/env/` (`hah cloud secrets`) |
 | `SINGAPORE_ONEMAP_*`, `OPENADDRESSES_API_KEY` | address harvests | not used by refreshes yet (addresses are by hand) |
 
 The older `CLOUDFLARE_API_TOKEN` secret is Pages-only, for `deploy.yml`.

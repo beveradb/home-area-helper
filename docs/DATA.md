@@ -2381,10 +2381,9 @@ small), 2026-12-10. Sources and licences: `DATA-SOURCES.md`, "Singapore (`sg`)".
   plus HDB blocks still missing: 126,885 points (126,754 before), Clementi and Serangoon held out.
 - **Postcodes:** 123,540 six-digit codes in the region (122,098 before; register, HDB, GeoNames),
   "Postal code".
-- **Timetables:** one feed made here (`sg_transit.py`): buses from LTA DataMall's BusRoutes (stops
-  in order, road distances at 16 km/h, first and last buses; busrouter.sg's raw copy until a
-  DataMall AccountKey works) with 2021 headways (DataMall's BusServices with the key); OSM's MRT
-  and LRT, run times estimated (DataMall's own train GTFS with the key). The "train" button is "MTR & LRT" ("MRT & LRT").
+- **Timetables:** buses made here (`sg_transit.py`) from LTA DataMall's BusRoutes (stops in order, road
+  distances at 16 km/h) with DataMall's BusServices headways; MRT and LRT from DataMall's own train
+  GTFS (`sg-train`). The "train" button is "MTR & LRT" ("MRT & LRT").
 - **Basemap:** Protomaps to z13, not cut to an outline.
 - **Homes:** 99.co on the site's map (rent and buy, listings `ninetynine`) and 99.co links round
   the area (circle, 1-4 km).
