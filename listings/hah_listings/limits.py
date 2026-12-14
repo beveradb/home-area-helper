@@ -11,7 +11,7 @@ from collections import deque
 from datetime import datetime, timezone
 from typing import Awaitable, Callable
 
-from .config import Settings
+from .config import ALERT_EXCLUDED, Settings
 from .store import Store
 
 
@@ -144,6 +144,22 @@ class Limits:
             return False
         mark = 0.8 * limit
         return used - n < mark <= used
+
+    # Alerts (alerts.py): their own share of each source's day, and a reserve kept for visitors
+
+    def alert_ok(self, source: str) -> bool:
+        """Whether an alert may ask this source now: its alerts have taken less than alert_share of its day
+        budget today, and the budget itself is no more than alert_reserve used."""
+        limit, window = self.s.budget(source)
+        if limit is None or window != "day" or source in ALERT_EXCLUDED:
+            return False
+        day = day_key(self.clock())
+        if self.store.get(f"alerts:{source}", day) >= int(limit * self.s.alert_share):
+            return False
+        return self.store.get(f"budget:{source}", day) <= limit * self.s.alert_reserve
+
+    def alert_spend(self, source: str, n: int = 1) -> None:
+        self.store.incr(f"alerts:{source}", day_key(self.clock()), n)
 
     # Circuit breakers
 

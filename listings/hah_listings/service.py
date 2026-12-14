@@ -107,6 +107,18 @@ def _iso(ts: float) -> str:
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+@dataclass(frozen=True)
+class Caller:
+    """Who a lookup is for. Visitors (no Caller) are charged quota and held to one request's caps; the
+    service's own alerts (system) are not, but may ask only the sources `allow` lets them, when it lets them."""
+
+    system: bool
+    allow: Callable[[str], bool]
+
+
+ALERT_DEADLINE_S = 600.0  # an alert's run is in the background: time to fill every cell, one paced call at a time
+
+
 @dataclass
 class _Run:
     """One lookup's state while it fills its missing cells."""
@@ -122,13 +134,24 @@ class _Run:
     retryable: bool = False  # a missing cell that repeating the request could fetch
     out_of_quota: QuotaExceeded | None = None
     out_of_time: bool = False
+    caller: Caller | None = None
+    deadline_s: float | None = None  # None: settings.deadline_s
+    max_calls: int | None = None  # None: settings.max_upstream_calls
+
+    @property
+    def system(self) -> bool:
+        return self.caller is not None and self.caller.system
+
+    def allows(self, source: str) -> bool:
+        return self.caller is None or self.caller.allow(source)
 
     def stopped(self) -> bool:
         return self.out_of_quota is not None or self.out_of_time
 
 
 def _time_left(run: _Run, deps: Deps) -> float:
-    return deps.settings.deadline_s - (deps.clock() - run.started)
+    deadline = deps.settings.deadline_s if run.deadline_s is None else run.deadline_s
+    return deadline - (deps.clock() - run.started)
 
 
 def _give_up(run: _Run) -> None:
@@ -151,7 +174,7 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
         _give_up(run)
         return None
     try:
-        if limits.breaker_open(name) or not limits.budget_ok(name):
+        if limits.breaker_open(name) or not limits.budget_ok(name) or not run.allows(name):
             return None
         wait = limits.pace_wait(name)
         if wait >= _time_left(run, deps):
@@ -160,17 +183,20 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
         if wait > 0:
             await limits.sleep(wait)
             # The wait let other things happen: look again before calling.
-            if limits.breaker_open(name) or not limits.budget_ok(name):
+            if limits.breaker_open(name) or not limits.budget_ok(name) or not run.allows(name):
                 return None
             if _time_left(run, deps) <= 0:
                 _give_up(run)
                 return None
-        try:
-            limits.charge(run.session_id, run.ip, 1)
-        except QuotaExceeded as exc:
-            run.out_of_quota = exc
-            run.retryable = True
-            return None
+        if run.system:
+            limits.alert_spend(name)
+        else:
+            try:
+                limits.charge(run.session_id, run.ip, 1)
+            except QuotaExceeded as exc:
+                run.out_of_quota = exc
+                run.retryable = True
+                return None
         limits.mark_called(name)
         run.calls += 1
         if limits.spend(name):
@@ -208,18 +234,20 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
 async def _fetch(cell: Cell, run: _Run, deps: Deps) -> CachedCell | None:
     """The cell from the first source that is healthy and answers."""
     s, limits = deps.settings, deps.limits
+    max_calls = s.max_upstream_calls if run.max_calls is None else run.max_calls
     for adapter in run.adapters:
-        if limits.breaker_open(adapter.name) or not limits.budget_ok(adapter.name):
+        if limits.breaker_open(adapter.name) or not limits.budget_ok(adapter.name) or not run.allows(adapter.name):
             continue
-        if run.stopped() or run.calls >= s.max_upstream_calls or _time_left(run, deps) <= 0:
+        if run.stopped() or run.calls >= max_calls or _time_left(run, deps) <= 0:
             run.retryable = True
             return None
-        try:
-            limits.check_quota(run.session_id, run.ip)
-        except QuotaExceeded as exc:
-            run.out_of_quota = exc
-            run.retryable = True
-            return None
+        if not run.system:
+            try:
+                limits.check_quota(run.session_id, run.ip)
+            except QuotaExceeded as exc:
+                run.out_of_quota = exc
+                run.retryable = True
+                return None
         alerts: list[tuple[str, str]] = []
         try:
             fetched = await _ask(adapter, cell, run, deps, alerts)
@@ -396,3 +424,40 @@ async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> Se
         # Nothing was asked of a source: no row in the log table for a cache hit.
         log.debug(line)
     return response
+
+
+async def fill_cells(req: SearchRequest, cells: list[Cell], caller: Caller, deps: Deps) -> dict[Cell, CachedCell]:
+    """The cells an alert needs, fresh from the cache or fetched now, for the service's own caller: no visitor
+    quota, no per-request cap on calls, a long deadline; each source only when `caller.allow` says so.
+
+    A cell that couldn't be had today (a source paused, out of its share, in reserve) is left out: it is not
+    served from an old copy, so an alert never compares against homes it hasn't seen fresh.
+    """
+    s, store = deps.settings, deps.store
+    region, adapters = deps.region_adapters(req.region, req.channel)
+    first = adapters[0].name
+    key = filters_key(req.channel, req.filters, upstream(first, req.channel, req.filters.more)[1])
+    base = filters_key(req.channel, req.filters, base_ids(first, req.channel, req.filters.more))
+    started = deps.clock()
+    run = _Run(req, "alerts", "alerts", region, adapters, key, started, caller=caller,
+               deadline_s=ALERT_DEADLINE_S, max_calls=10**9)
+    got: dict[Cell, CachedCell] = {}
+    for cell in cells:
+        cached = await asyncio.to_thread(store.get_cell, region.id, key, cell)
+        if base != key and not (cached and started - cached.fetched_at < s.cache_fresh_s):
+            wider = await asyncio.to_thread(store.get_cell, region.id, base, cell)
+            if wider and not wider.capped and started - wider.fetched_at < s.cache_fresh_s:
+                cached = wider
+        if cached and deps.clock() - cached.fetched_at < s.cache_fresh_s:
+            got[cell] = cached
+            continue
+        fetched = await _fill(cell, run, deps)
+        if fetched is not None:
+            got[cell] = fetched
+    return got
+
+
+def cells_key(req: SearchRequest, deps: Deps) -> str:
+    """The cache key a request's cells are fetched under (two alerts share a fetch when theirs match)."""
+    _, adapters = deps.region_adapters(req.region, req.channel)
+    return filters_key(req.channel, req.filters, upstream(adapters[0].name, req.channel, req.filters.more)[1])
