@@ -147,6 +147,13 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           is sent, there are no accounts, and the server keeps its record of lookups for 14 days.
         </p>
       )}
+      {manifest.listings && (
+        <p>
+          Email alerts: if you ask to be emailed new homes, we keep your email address and that search (the area, renting or buying, your price, bedrooms and
+          filters) on our server while the alert runs, and delete both when you stop it or it ends, after 30 days unless you keep it. Postmark sends the emails
+          and keeps a copy for 45 days. We don’t track whether you open them.
+        </p>
+      )}
       <Feedback page="info" />
       <h3 id="info-sources" tabIndex={-1}>
         Data sources

@@ -76,7 +76,7 @@ export class HumanCheck {
     private readonly siteKey: string,
     private readonly scriptUrl = TURNSTILE_SCRIPT,
     /** what the check is for: a slow one before homes is counted (analytics.ts); the feedback form's isn't */
-    private readonly purpose: "homes" | "feedback" = "homes",
+    private readonly purpose: "homes" | "feedback" | "alerts" = "homes",
     private readonly now: () => number = () => Date.now(),
   ) {}
 

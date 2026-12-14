@@ -244,6 +244,7 @@ class Alerts:
         return {
             "status": alert.status,
             "region": alert.region,
+            "currency": (self.deps.regions.get(alert.region).currency if self.deps.regions.get(alert.region) else None),
             "channel": req.channel,
             "filters": req.filters.model_dump(exclude_none=True),
             "polygon": req.polygon,

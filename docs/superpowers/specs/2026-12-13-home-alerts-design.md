@@ -62,8 +62,8 @@ the Return-Path CNAME in Cloudflare DNS (homearea.info), plus an SPF include and
 with slots in use expect the **Basic plan, $15 a month** (10,000 emails). Key `POSTMARK_TOKEN` in
 `homearea-listings.env` on hf2 only. All sending sits behind one small `mailer.py` (send one message),
 so a later move to SES is one file. A fake mailer records messages in tests; no real email in tests.
-Postmark keeps message content 45 days by default: set the server's retention to the shortest it
-offers (7 days) and say so on the privacy page.
+Postmark keeps message content 45 days by default; a shorter period needs its paid Retention Add-on
+(checked 2026-12-14), so the privacy page says 45 days.
 
 ## Slots and budgets
 
@@ -225,7 +225,7 @@ for the sources, as the sheet shows them.
   password) and sets no cookie.
 - InfoSheet and `docs/ANALYTICS.md` gain: "If you set an email alert, we keep your email address and
   that search on our server while the alert runs, and delete both when you stop it or it ends (after
-  30 days unless you keep it). Emails are sent by Postmark, which keeps them for 7 days."
+  30 days unless you keep it). Postmark sends the emails and keeps a copy for 45 days."
 
 ## Analytics (Andrew OK'd these six, 2026-12-13)
 

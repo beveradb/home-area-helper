@@ -16,7 +16,7 @@ STYLE = (
     "color:#1f2430;max-width:560px;margin:0 auto;padding:16px"
 )
 BUTTON = (
-    "display:inline-block;background:#3f51b5;color:#ffffff;text-decoration:none;padding:12px 20px;"
+    "display:inline-block;background:#4338f0;color:#ffffff;text-decoration:none;padding:12px 20px;"
     "border-radius:8px;font-weight:600"
 )
 MUTED = "color:#5b6170;font-size:14px"
@@ -132,7 +132,7 @@ def new_homes(homes: list[Listing], total: int, channel: str, manage: str, link:
         )
         items_html.append(
             f'<div style="overflow:hidden;margin:0 0 16px">{photo}'
-            f'<a href="{escape(h.url)}" style="color:#3f51b5;font-weight:600">{escape(line)}</a></div>'
+            f'<a href="{escape(h.url)}" style="color:#4338f0;font-weight:600">{escape(line)}</a></div>'
         )
         items_text.append(f"- {line}\n  {h.url}")
     more = total - len(homes)

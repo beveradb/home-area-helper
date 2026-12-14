@@ -20,6 +20,7 @@ import { HomesStatus, statusWords } from "./Status";
 import { HumanCheck } from "./turnstile";
 import type { Listing, ListingFilters } from "./types";
 import { track } from "../analytics";
+import { AlertForm } from "../alerts/AlertForm";
 
 /** Rows of the list shown at first, and added by each "Show more". */
 const LIST_STEP = 20;
@@ -368,6 +369,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   // the go-ahead outlasts this sheet, so the sheet keeps saying so, next to the way to take it back
   const reminder = <p className="hint homes-reminder">{w.homesReminder}</p>;
   const statusBlock = <HomesStatus words={words} credit={credit} onRetry={() => ctl.retry()} />;
+  // "Email me new homes here": once homes show, where the region offers alerts (alerts/AlertForm.tsx)
+  const alertForm = <AlertForm service={LISTINGS_URL ?? listings.url} region={manifest.id} channel={channel} filters={filters} w={w} area={() => ctl.alertArea()} />;
   const card = home && (
     <HomeCard
       home={home}
@@ -431,6 +434,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           {!card && <FilterChips prefs={prefs} source={source} channel={channel} />}
           {!card && notes}
           {!card && reminder}
+          {!card && !panel && alertForm}
           {!card && (
             <div className="homes-bar">
               <button className="btn" aria-expanded={panel === "filters"} aria-controls="homes-panel" onClick={() => setPanel(panel === "filters" ? null : "filters")}>
@@ -470,6 +474,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           {card}
           {form}
           <HomeList homes={state.inView} w={w} onHot={setHot} />
+          {alertForm}
           {portals}
           {reminder}
           {hide}
