@@ -19,7 +19,8 @@ import { WhySheet } from "./components/WhySheet";
 import { RegionStep } from "./components/RegionStep";
 import { MapView } from "./map/MapView";
 import { OverviewMap } from "./components/OverviewMap";
-import { canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
+import { addressRegion, canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
+import NAMES from "./seo/names.json";
 import { cap } from "./words";
 import { FeedbackFrom } from "./feedback/FeedbackFrom";
 
@@ -105,6 +106,9 @@ export function App() {
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
   const regionId = useApp((s) => s.regionId);
   const regions = useApp((s) => s.regions);
+  // until its data has loaded, the region the address names (as its pre-rendered page shows it)
+  const early = useApp((s) => (!s.manifest && !s.regionError ? addressRegion() : null));
+  const earlyName = early ? (NAMES as Record<string, string>)[early] : undefined;
 
   useEffect(() => {
     void init();
@@ -151,12 +155,23 @@ export function App() {
         )}
         <h1>Home Area Helper</h1>
         {/* which region this is, on every screen, and the way to another (it used to hide in "How this works") */}
-        {canChoose && manifest && regionName && !asking && (
+        {canChoose && manifest && regionName && !asking ? (
           <button className="region-pill" onClick={askRegion} aria-label={`Showing ${regionName}. Change where you’re looking`}>
             {regionId && <Flag region={regionId} width={21} />}
             <span>{regionName}</span>
             <Icon name="down" size={18} />
           </button>
+        ) : (
+          early &&
+          earlyName &&
+          !asking && (
+            // the same pill, drawn before the list of regions it opens has loaded
+            <button className="region-pill" onClick={() => canChoose && askRegion()} aria-label={`Showing ${earlyName}. Change where you’re looking`}>
+              <Flag region={early} width={21} />
+              <span>{earlyName}</span>
+              <Icon name="down" size={18} />
+            </button>
+          )
         )}
         <button className="icon-btn" onClick={() => openSheet({ kind: "info" })} aria-label="How this works">
           <Icon name="info" />

@@ -5542,7 +5542,7 @@ was added on 2026-12-04):
 | `manifest.locale` | `en-GB` or `en-US` only | none | a non-English region needs translation work across the app |
 | `pipeline/hah/known_places.json`, `app/corpus/search/*.jsonl`, `thresholds.json`, `pipeline/scripts/make_search_corpus.py`, `app/src/search.data.test.ts`, `app/e2e/live/personas.spec.ts` | per-region checks, named cases, journeys and corpus builders (`gb()`, `us_sc()`, `us_nc()`; **done:** `us_addresses`, `us_zips` and `us_places` serve any state) | add the region's known places, a few lines for its corpus, floors, named cases and a journey | the same |
 | `pipeline/hah/address_points.py` | **done:** the `nena` reader selects only the fields a state's layer has, in its spelling | name the file, layer and held-out counties | a reader for the country's register, or the `openaddresses` schema |
-| `app/src/config.ts` `REGIONS`, `app/public/_redirects`, `app/src/components/Flag.tsx`, `app/src/examples.ts` | region path, blurb, flag, example | add | add |
+| `app/src/config.ts` `REGIONS`, `app/src/seo/regions.json` (`npm run region-snapshot`), `app/src/components/Flag.tsx`, `app/src/examples.ts` | region path, blurb, its page's facts, flag, example | add | add |
 | `app/src/data/region.ts`, `app/src/data/elsewhere.ts` | **done:** the region question lists a country's regions together, by name; where two regions' boxes overlap, a point belongs to the one it is deepest inside | none | none |
 | `listings/hah_listings/config.py` `REGIONS` | bbox, adapters, Redfin's `market` slug | add | portals differ entirely |
 | `engine/src/portals.ts` | GB portal link builders | — | new builders if a portal takes polygons |

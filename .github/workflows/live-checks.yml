@@ -35,6 +35,12 @@ jobs:
         run: npx vitest run src/search.data.test.ts
         env:
           HAH_DATA_URL: https://data.homearea.info
+      - name: Region pages' facts match the published data (src/seo/regions.live.test.ts)
+        if: always()
+        working-directory: app
+        run: npx vitest run src/seo/regions.live.test.ts
+        env:
+          HAH_DATA_URL: https://data.homearea.info
       - name: Scored corpus (src/search.corpus.test.ts)
         if: always()
         working-directory: app

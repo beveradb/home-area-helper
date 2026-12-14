@@ -335,8 +335,9 @@ and measuring search.
    pass only after publishing). Serve several builds for this without touching the main
    clone's `out/regions.json`: a scratch folder of symlinks to each `out/<region>`, served
    with `hah.serve.serve(folder, port)` on a port other than 8799 and 8797.
-7. **App:** the id, path (`/us/xx`) and blurb in `app/src/config.ts`; the path in
-   `app/public/_redirects`; the state flag in `app/src/components/Flag.tsx`; an example in
+7. **App:** the id, path (`/us/xx`) and blurb in `app/src/config.ts` (not `_redirects`: the
+   region's address is its own pre-rendered page); once it is published, `cd app && npm run
+   region-snapshot` and the sitemap (`UPDATE_SITEMAP=1 npx vitest run src/sitemap.test.ts`); the state flag in `app/src/components/Flag.tsx`; an example in
    `app/src/examples.ts` with its picture (`app/src/assets/README.md`). The state's name and
    abbreviation reach the search from the manifest (`geocode.state`, passed by the region
    module's `build_manifest`): nothing in `geocode.ts` names a state. The region question
@@ -378,7 +379,8 @@ non-English country needs in search: `DATA-SOURCES.md`, "A first non-English or 
    Find which `admin_level` names the country itself for `AdminAreas(home=…)`.
 3. **Addresses:** the national register (a schema in `address_points.py`: `bag`), two
    municipalities held out; postcodes made from it when no open postcode-to-point file exists.
-4. **App:** `config.ts` (path, blurb), `_redirects`, `Flag.tsx`, its shape on the overview map
+4. **App:** `config.ts` (path, blurb), then once published `npm run region-snapshot` and the
+   sitemap, `Flag.tsx`, its shape on the overview map
    (`make_overview_map.py`: a `regions` entry and its outline), `examples.ts` and its picture,
    `ZONE_REGIONS` in `data/region.ts` for its time zone.
 5. **Search:** the manifest's `geocode.postcode` and `geocode.language`, and their tests
@@ -435,10 +437,12 @@ What a country needs, in the order that works:
      drawn area), `listings={…}` (an adapter in the listings service), `home_links=[…]` (tested
      box or radius templates).
 4. **Tests** (`tests/test_<cc>.py`, every source stubbed), then `uv run hah build <cc>`.
-5. **The app**: `REGIONS` in `config.ts`, `_redirects`, the flag (`components/flags/countries.tsx`),
+5. **The app**: `REGIONS` in `config.ts`; once the region is published, `cd app && npm run
+   region-snapshot` (its page's text, `src/seo/regions.json`) and the sitemap
+   (`UPDATE_SITEMAP=1 npx vitest run src/sitemap.test.ts`); the flag (`components/flags/countries.tsx`),
    `COUNTRY_REGIONS` in `make_overview_map.py` (run it: the shape on the overview map and the
    region's outline), `ZONE_REGIONS` in `data/region.ts` (its clock), an example and its picture
-   (`node scripts/capture-example.mjs`), the portal's name in `HomesSheet.tsx`, and its
+   (`node scripts/capture-example.mjs`), the portal's name in `src/portalNames.ts`, and its
    explainer, `app/src/methodology/regions/<id>.ts` (section 4c; the test fails without it).
 6. **Search**: `known_places.json`; a line in `COUNTRIES` in `make_search_corpus.py`
    (`country_cases`: GeoNames' places and the built postcodes; a country with a register adds

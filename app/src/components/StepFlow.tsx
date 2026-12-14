@@ -1,21 +1,18 @@
 import type { RegionManifest } from "@homearea/engine";
 import { browserTimeZone, guessRegion } from "../data/region";
 import { EXAMPLES, exampleFor } from "../examples";
-import { isPending, readyToRun, type SearchKind, stepCount, toExtent, useApp, useWords } from "../state/store";
+import NAMES from "../seo/names.json";
+import { addressRegion, isPending, readyToRun, stepCount, toExtent, useApp, useWords } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
+import { FIRST_QUESTION, KINDS } from "../firstScreen";
 import { Icon } from "./Icon";
 import { HowItWorks, Pitch } from "./Intro";
+import { RegionAbout } from "./RegionAbout";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { RegionStep } from "./RegionStep";
 
-/** `detail` is left out where it names kinds of place, which differ by region (see words.ts). */
-const KINDS: { kind: SearchKind; label: string; detail?: string }[] = [
-  { kind: "one", label: "Yes, one place" },
-  { kind: "many", label: "Yes, two or more", detail: "Both our workplaces, for example" },
-  { kind: "none", label: "No, just a good area", detail: "Pick a town to look in" },
-];
 
 export function CombineChoice() {
   const combine = useApp((s) => s.search.combine);
@@ -68,7 +65,9 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const pitch = asking || (step === 1 && !wizard.region);
   const regions = useApp((s) => s.regions);
   const askRegion = useApp((s) => s.askRegion);
-  const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
+  // before its data has loaded, the region the address names (its pre-rendered page says it too)
+  const early = useApp((s) => (!s.manifest && !s.regionError ? addressRegion() : null));
+  const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name) ?? (early ? (NAMES as Record<string, string>)[early] : undefined);
   const showExample = useApp((s) => s.showExample);
   // while the region is asked the example is the likeliest region's, and pressing it goes there
   const guess = asking && regions ? guessRegion(regions, browserTimeZone()) : null;
@@ -103,15 +102,13 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
       {step === 1 && (
         <section className="card">
-          <h2>Is there somewhere you need to get to regularly?</h2>
-          <p className="lede">
-            A few quick questions and the map shows where you could live.
-          </p>
+          <h2>{FIRST_QUESTION.title}</h2>
+          <p className="lede">{FIRST_QUESTION.lede}</p>
           {/* the region was decided without asking (remembered, or the address): say so, and how to change it */}
-          {!wizard.region && regionName && (regions?.length ?? 0) > 1 && (
+          {!wizard.region && regionName && ((regions?.length ?? 0) > 1 || early) && (
             <p className="hint where">
               Looking in {regionName}.{" "}
-              <button className="link" onClick={askRegion}>
+              <button className="link" onClick={() => regions && askRegion()}>
                 Look somewhere else
               </button>
             </p>
@@ -134,13 +131,16 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
       {(step === 1 || guess) && example && (
         <button className="example" onClick={() => void (guess ? showExample(guess) : loadExample())}>
-          <img src={example.image} alt="" width={640} height={360} />
+          <img src={example.image} alt="" width={640} height={360} loading="lazy" decoding="async" />
           <span>
             <b>See an example first</b>
             <small>{example.caption}</small>
           </span>
         </button>
       )}
+
+      {/* last on the first screen: what the region's data is (and the text of its pre-rendered page) */}
+      {step === 1 && manifest && <RegionAbout manifest={manifest} />}
 
       {step > 1 && !manifest && <p className="lede">Loading map data…</p>}
 

@@ -17,10 +17,27 @@ test("public/sitemap.xml lists the home page and every region's address", () => 
   expect(new Set(locs).size).toBe(locs.length);
 });
 
-test("every sitemap address is served by _redirects (or is the home page)", () => {
-  const redirects = readFileSync(file("_redirects"), "utf8");
-  const served = new Set(redirects.split("\n").map((l) => l.trim().split(/\s+/)).filter((p) => p[2] === "200").map((p) => p[0]));
-  for (const r of Object.values(REGIONS)) expect(served, r.path).toContain(r.path);
+// Each region's address is its own pre-rendered page (scripts/prerender.mjs writes dist/gb.html…).
+// A rule in _redirects applies even where a file matches, so none may name one; the e2e test
+// region-pages.spec.ts checks each address answers with its own page.
+test("_redirects leaves every region's address to its own page", () => {
+  const rules = readFileSync(file("_redirects"), "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => l.split(/\s+/));
+  const regionPaths = new Set(Object.values(REGIONS).map((r) => r.path));
+  for (const [from] of rules) expect(regionPaths.has(from.replace(/\/$/, "")), from).toBe(false);
+  // the first Canadian region's old address still goes to Canada
+  expect(rules).toContainEqual(["/ca/on", "/ca", "301"]);
+  // home alerts open in the app
+  expect(rules).toContainEqual(["/alerts", "/", "200"]);
+});
+
+test("an alert's address is never indexed, nor in the sitemap", () => {
+  const headers = readFileSync(file("_headers"), "utf8");
+  expect(headers).toMatch(/^\/alerts\n\s+X-Robots-Tag: noindex$/m);
+  expect(sitemapXml()).not.toContain("/alerts");
 });
 
 test("robots.txt allows crawling and names the sitemap", () => {

@@ -22,6 +22,8 @@ pipeline/out*/
 bench/last-scores.json
 app/dist-e2e/
 app/dist-live/
+app/dist-ssr/
+app/.scratch/
 engine/bench/tune-*
 
 # osmium prefilter caches written next to source extracts

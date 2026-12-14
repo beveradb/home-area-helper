@@ -8,10 +8,10 @@ import { HomesFallback } from "./HomesFallback";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
 import { track } from "../analytics";
+import { andList, PORTAL_NAMES, portalNames } from "../portalNames";
 
-const PORTAL_NAMES: Record<PortalId, string> = { zoopla: "Zoopla", rightmove: "Rightmove", onthemarket: "OnTheMarket", funda: "Funda", finn: "FINN", immoweb: "Immoweb", fotocasa: "Fotocasa", athome: "athome.lu", boligsiden: "Boligsiden", immoscout: "ImmoScout24", bienici: "Bien'ici", imovirtual: "Imovirtual", otodom: "Otodom" , idealista: "idealista"};
 /** "Zoopla and OnTheMarket", "Funda" */
-const names = (ids: PortalId[]) => ids.map((p) => PORTAL_NAMES[p]).join(ids.length > 2 ? ", " : " and ").replace(/, ([^,]*)$/, " and $1");
+const names = (ids: PortalId[]) => andList(portalNames(ids));
 
 /** The property sites an area can be handed to, with its outline drawn in. */
 export function PortalLinks({ index }: { index: number }) {

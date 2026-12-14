@@ -22,7 +22,7 @@ export default defineConfig({
     { command: `node e2e/serve-data.mjs`, port: DATA_PORT, env: { PORT: String(DATA_PORT) }, reuseExistingServer: !process.env.CI },
     { command: `node e2e/stub-listings.mjs`, port: LISTINGS_PORT, env: { PORT: String(LISTINGS_PORT), STUB_DELAY_MS: "50" }, reuseExistingServer: !process.env.CI },
     {
-      command: `VITE_DATA_URL=http://localhost:${DATA_PORT} npx vite build --outDir dist-e2e && npx vite preview --outDir dist-e2e --port ${APP_PORT} --strictPort`,
+      command: `VITE_DATA_URL=http://localhost:${DATA_PORT} npx vite build --outDir dist-e2e && npx vite build --ssr && node scripts/prerender.mjs dist-e2e && npx vite preview --outDir dist-e2e --port ${APP_PORT} --strictPort`,
       port: APP_PORT,
       timeout: 120_000,
       reuseExistingServer: !process.env.CI,
