@@ -4,6 +4,7 @@ import type { AreaInfo, Mode, RegionManifest } from "@homearea/engine";
 import { DEFAULT_TRANSIT_TUNING } from "@homearea/engine";
 import { activeCriteria, chipText, type Criterion } from "./criteria";
 import type { AreaDraft, NeighbourhoodFilters, TargetDraft } from "./state/types";
+import { stationRide } from "./state/types";
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120];
 export const DEFAULT_MINUTES: Partial<Record<Mode, number>> = { walk: 20, cycle: 30, drive: 30, bus: 30, coach: 60, train: 45, transit: 45 };
@@ -146,7 +147,8 @@ export function targetChip(target: TargetDraft, manifest?: RegionManifest): stri
   const place = target.label || "a place";
   if (!modes.length) return place;
   const noun = t(manifest?.locale).modeNoun;
-  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}`;
+  const ride = stationRide(target);
+  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}${ride ? `, ${ride === "drive" ? "driving" : "cycling"} to the station` : ""}`;
 }
 
 /** A distance stored in miles, said in the region's units: "3 miles", "1 mile", "4.8 km". */

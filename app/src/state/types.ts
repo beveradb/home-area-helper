@@ -1,4 +1,4 @@
-import type { LngLat, Mode, PropertyPrefs } from "@homearea/engine";
+import type { LngLat, Mode, PropertyPrefs, StationAccess } from "@homearea/engine";
 
 export interface TargetDraft {
   id: string;
@@ -8,10 +8,21 @@ export interface TargetDraft {
   at: LngLat | null;
   /** minutes per mode (0 = off) */
   modes: Partial<Record<Mode, number>>;
+  /** public transport: how they'd get from home to the station (absent: on foot) */
+  toStation?: StationAccess;
   /** used when no travel mode is set (miles) */
   fallbackMiles: number;
   /** optional cap on distance (miles); 0 = none */
   maxMiles: number;
+}
+
+/** Ways of travelling that can start at a station someone rides or drives to; a bus stop is walked to. */
+export const FROM_STATION: Mode[] = ["coach", "train", "transit"];
+
+/** How they'd ride to the station, when the search has a journey that starts at one (null: on foot). */
+export function stationRide(t: Pick<TargetDraft, "modes" | "toStation">): "cycle" | "drive" | null {
+  if (t.toStation !== "cycle" && t.toStation !== "drive") return null;
+  return FROM_STATION.some((m) => (t.modes[m] ?? 0) > 0) ? t.toStation : null;
 }
 
 /** Where to look: needed when there's no commute target, optional otherwise. */

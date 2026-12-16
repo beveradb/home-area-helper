@@ -8,7 +8,7 @@ import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type Region
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
-import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
+import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft, stationRide } from "./types";
 import { type Phrases, t } from "../words";
 import { decodeSearch, encodeSearch, linkRegion } from "./url";
 import { track } from "../analytics";
@@ -196,6 +196,7 @@ export function toQuery(s: SearchState): Query {
         modes: t.modes,
         fallbackRadiusM: Math.max(0.05, t.fallbackMiles) * MILE_M,
         maxRadiusM: t.maxMiles > 0 ? t.maxMiles * MILE_M : null,
+        ...(stationRide(t) ? { toStation: stationRide(t)! } : {}),
       })),
     extent: toExtent(s.area),
     filters: { deprivation: s.filters.deprivation, ...(s.filters.walkability > 0 ? { walkability: s.filters.walkability } : {}) },

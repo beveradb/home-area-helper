@@ -6,7 +6,7 @@
 
 import type { Mode, PointFacts, RegionManifest } from "@homearea/engine";
 import { buildCriteria, getLevel, levelLabel } from "./criteria";
-import type { SearchState } from "./state/types";
+import { FROM_STATION, type SearchState, stationRide } from "./state/types";
 import { byMode, distance } from "./words";
 
 export interface ExplainRow {
@@ -25,7 +25,13 @@ export interface Explanation {
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** "12 min by bike to Work", or what it misses by. */
-function travelRow(f: PointFacts["targets"][number], label: string, locale?: string | null): ExplainRow {
+function travelRow(f: PointFacts["targets"][number], label: string, locale?: string | null, ride?: "cycle" | "drive" | null): ExplainRow {
+  const row = travelWords(f, label, locale);
+  const byStation = ride && f.modes.some((m) => FROM_STATION.includes(m.mode));
+  return byStation ? { ...row, text: `${row.text}, ${ride === "drive" ? "driving" : "cycling"} to the station` } : row;
+}
+
+function travelWords(f: PointFacts["targets"][number], label: string, locale?: string | null): ExplainRow {
   const modes = f.modes;
   if (!modes.length) return { met: f.ok, text: f.ok ? `Close enough to ${label}` : `Too far from ${label}` };
   if (f.beyondRadius) return { met: false, text: `Further from ${label} than the distance you set` };
@@ -51,7 +57,7 @@ export function explainPoint(facts: PointFacts, manifest: RegionManifest, search
   const placed = search.targets.filter((t) => t.at);
 
   // 1. Getting there
-  const travel = facts.targets.map((f, i) => travelRow(f, placed[i]?.label || f.label || "your place", manifest.locale));
+  const travel = facts.targets.map((f, i) => travelRow(f, placed[i]?.label || f.label || "your place", manifest.locale, placed[i] && stationRide(placed[i])));
   if (facts.combine === "any" && travel.length > 1) {
     // one is enough: met when any is, and said that way
     const anyOk = facts.targets.some((t) => t.ok);
