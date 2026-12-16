@@ -49,7 +49,7 @@ def cmd_build(args: argparse.Namespace) -> None:
         if step == "cities":
             from .cities import build as cities
 
-            fn = partial(cities.build_step, mod)
+            fn = partial(cities.build_step if args.only else cities.build_step_or_keep, mod)
         if fn is None:
             logging.warning("region %s has no %s step, skipping", args.region, step)
             continue

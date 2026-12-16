@@ -45,6 +45,9 @@ it alerts once, not daily.
 
 City Finder's towns (`cities.json`) are made by a whole refresh. A timetable refresh carries the
 file over from the live version and names it in the new manifest, so it is never lost between.
+When the cities step fails, or finds far fewer towns than are live, the build keeps the live
+version's towns and carries on; the run opens an issue, "City Finder not refreshed: <region>",
+which the region's next good whole refresh closes. (`hah build <id> --only cities` fails as usual.)
 
 ### What a whole refresh reads again (`--fresh`)
 

@@ -1,9 +1,10 @@
-"""One refresh job's result for refresh.yml's report: {region, kind, ok, version, detail}.
+"""One refresh job's result for refresh.yml's report: {region, kind, ok, version, detail, degraded}.
 
     python3 refresh_result.py <region> <transit|full> <exit code> <log> [build dir]
 
 ``version`` is the version that went live (``hah publish`` logs "live: <region> -> <region>/<v>");
-``detail`` is why it failed: the FAIL lines of validate or plausible, else the last error."""
+``detail`` is why it failed: the FAIL lines of validate or plausible, else the last error.
+``degraded``: what a build that went live had to leave as it was ("DEGRADED cities: …")."""
 
 import json
 import re
@@ -17,7 +18,9 @@ def result(region: str, kind: str, rc: int, log: str) -> dict:
     fails = [ln for ln in lines if ln.startswith("FAIL") or " BLOCK" in ln or ln.startswith("SystemExit")]
     errors = [ln for ln in lines if re.search(r"(Error|Exception|refuse|failed)\b", ln)]
     detail = "" if rc == 0 else " | ".join((fails or errors or lines[-3:])[-3:])
-    return {"region": region, "kind": kind, "ok": rc == 0, "version": live[-1] if live else None, "detail": detail[:500]}
+    degraded = " | ".join(re.findall(r"DEGRADED (.+)", log))
+    return {"region": region, "kind": kind, "ok": rc == 0, "version": live[-1] if live else None, "detail": detail[:500],
+            "degraded": degraded[:500]}
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import zlib
 from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
@@ -118,6 +119,56 @@ def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras:
     (out_dir / FILE).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     log.info("%s: %d towns, %d criteria, %.2f MB", FILE, len(towns), len(criteria), (out_dir / FILE).stat().st_size / 1e6)
     return doc
+
+
+def live_file(region_id: str) -> bytes | None:
+    """The live version's ``cities.json``, or None where it has none."""
+    import requests
+
+    from ..publish import PUBLIC_URL
+    from ..sources import USER_AGENT
+
+    with requests.Session() as s:
+        s.headers["User-Agent"] = USER_AGENT
+        index = s.get(f"{PUBLIC_URL}/regions.json", timeout=60)
+        index.raise_for_status()
+        entry = next((r for r in index.json()["regions"] if r["id"] == region_id), None)
+        if entry is None:
+            return None
+        r = s.get(f"{PUBLIC_URL}/{entry['path']}/{FILE}", timeout=120)
+        if r.status_code == 404:
+            return None
+        r.raise_for_status()
+        return r.content
+
+
+def build_step_or_keep(mod, out_dir: Path) -> None:
+    """The step inside a whole build: when it fails, or gives what ``hah validate`` would refuse,
+    the live version's towns stand in and the build goes on. A fault in City Finder mustn't hold
+    back a region's roads and timetables. The DEGRADED line becomes a GitHub issue (refresh.yml)."""
+    from ..validate import MAX_CITIES_BYTES, MAX_DROP
+
+    live: bytes | None = None
+    try:
+        live = live_file(mod.REGION["id"])
+    except Exception as e:  # noqa: BLE001 - only the fallback is lost
+        log.warning("couldn't read the live %s: %s", FILE, e)
+    try:
+        towns = len(build_step(mod, out_dir)["towns"])
+        before = len(json.loads(live)["towns"]) if live else 0
+        if not towns or towns < before * (1 - MAX_DROP):
+            raise ValueError(f"{towns} towns, {before} live")
+        size = len(zlib.compress((out_dir / FILE).read_bytes(), 9))
+        if size > MAX_CITIES_BYTES:
+            raise ValueError(f"{size:,} bytes compressed, limit {MAX_CITIES_BYTES:,}")
+    except Exception as e:  # noqa: BLE001 - whatever it was, the region is worth more than its towns
+        log.exception("the cities step failed")
+        (out_dir / FILE).unlink(missing_ok=True)
+        if live:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / FILE).write_bytes(live)
+        log.error("DEGRADED cities: %s; %s", str(e).splitlines()[0] if str(e) else type(e).__name__,
+                  "kept the live version's" if live else "published without City Finder")
 
 
 def build_step(mod, out_dir: Path) -> dict:

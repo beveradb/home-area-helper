@@ -95,7 +95,8 @@ def _fake_region(monkeypatch, calls):
     fake.REGION = {"id": "fake", "bbox": [0, 0, 1, 1]}
     fake.osm_pbf = lambda: Path("x.osm.pbf")
     monkeypatch.setitem(sys.modules, "hah.regions.fake", fake)
-    monkeypatch.setattr("hah.cities.build.build_cities", lambda region, pbf, out, **kw: calls.append("cities"))
+    monkeypatch.setattr("hah.cities.build.build_cities", lambda region, pbf, out, **kw: calls.append("cities") or {"towns": []})
+    monkeypatch.setattr("hah.cities.build.live_file", lambda region: None)  # never the network
     return fake
 
 
@@ -117,6 +118,55 @@ def test_a_timetable_refresh_keeps_city_finder(tmp_path, monkeypatch):
     m = json.loads((out / "manifest.json").read_text())
     assert m["cities"] == {"file": "cities.json", "count": 2}
     assert m["attribution"] == [{"text": "x"}, {"text": "GHSL"}]
+
+
+LIVE_CITIES = {"version": 1, "built": "2026-10-01", "towns": [{"id": str(i)} for i in range(10)], "attribution": []}
+
+
+def _broken_cities(monkeypatch, tmp_path, *, live, made=None, calls=None):
+    """A build whose cities step fails (or makes ``made``), over a live version holding ``live``."""
+    fake = _fake_region(monkeypatch, calls if calls is not None else [])
+
+    def step(region, pbf, out, **kw):
+        if made is None:
+            raise RuntimeError("the grids didn't answer")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "cities.json").write_text(json.dumps(made))
+        return made
+
+    monkeypatch.setattr("hah.cities.build.build_cities", step)
+    monkeypatch.setattr("hah.cities.build.live_file", lambda region: json.dumps(live).encode() if live else None)
+    return fake
+
+
+def test_a_cities_failure_keeps_the_live_towns_and_the_rest_of_the_build(tmp_path, monkeypatch, caplog):
+    calls = []
+    _broken_cities(monkeypatch, tmp_path, live=LIVE_CITIES, calls=calls)
+    cli.main(["build", "fake", "--out", str(tmp_path), "--skip-validate"])
+    assert calls[-1] == "manifest"
+    assert json.loads((tmp_path / "fake/cities.json").read_text()) == LIVE_CITIES
+    assert "DEGRADED cities: the grids didn't answer" in caplog.text
+
+
+def test_a_cities_failure_with_nothing_live_leaves_them_out(tmp_path, monkeypatch):
+    _broken_cities(monkeypatch, tmp_path, live=None)
+    cli.main(["build", "fake", "--out", str(tmp_path), "--skip-validate"])
+    assert not (tmp_path / "fake/cities.json").exists()
+
+
+@pytest.mark.parametrize("towns", [0, 3])
+def test_too_few_towns_counts_as_a_failure(tmp_path, monkeypatch, caplog, towns):
+    """Caught here, where the live towns can stand in; validate would refuse the whole region."""
+    _broken_cities(monkeypatch, tmp_path, live=LIVE_CITIES, made={**LIVE_CITIES, "built": "now", "towns": LIVE_CITIES["towns"][:towns]})
+    cli.main(["build", "fake", "--out", str(tmp_path), "--skip-validate"])
+    assert json.loads((tmp_path / "fake/cities.json").read_text()) == LIVE_CITIES
+    assert "DEGRADED cities" in caplog.text
+
+
+def test_building_only_the_cities_fails_out_loud(tmp_path, monkeypatch):
+    _broken_cities(monkeypatch, tmp_path, live=LIVE_CITIES)
+    with pytest.raises(RuntimeError, match="didn't answer"):
+        cli.main(["build", "fake", "--only", "cities", "--out", str(tmp_path)])
 
 
 def test_a_region_without_cities_says_nothing_of_them(tmp_path):

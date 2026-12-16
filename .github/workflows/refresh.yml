@@ -226,6 +226,17 @@ jobs:
         run: |
           for f in results/*.json; do
             r=$(jq -r .region "$f"); ok=$(jq -r .ok "$f")
+            # a region that went live with part of it left as it was has its own issue
+            part="City Finder not refreshed: $r"; why=$(jq -r '.degraded // ""' "$f")
+            pnum=$(gh issue list -R "$GITHUB_REPOSITORY" --label refresh --state open --search "\"$part\" in:title" --json number,title \
+                  -q ".[] | select(.title == \"$part\") | .number" | head -1)
+            if [ -n "$why" ]; then
+              pbody="The region was refreshed, but its towns were not: $why. Run: $RUN_URL"
+              if [ -n "$pnum" ]; then gh issue comment "$pnum" -R "$GITHUB_REPOSITORY" -b "$pbody"
+              else gh issue create -R "$GITHUB_REPOSITORY" --label refresh -t "$part" -b "$pbody"; fi
+            elif [ -n "$pnum" ] && [ "$ok" = true ] && [ "$(jq -r .kind "$f")" = full ]; then
+              gh issue close "$pnum" -R "$GITHUB_REPOSITORY" -c "Refreshed by $RUN_URL"
+            fi
             title="Data refresh failing: $r"
             num=$(gh issue list -R "$GITHUB_REPOSITORY" --label refresh --state open --search "\"$title\" in:title" --json number,title \
                   -q ".[] | select(.title == \"$title\") | .number" | head -1)
