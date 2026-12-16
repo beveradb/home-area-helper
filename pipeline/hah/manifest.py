@@ -146,6 +146,11 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         attribution = [*attribution, *_feed_credits(transit["feeds"], credited)]
     # a region's own credit line may say which feeds it credits (``"feeds"``): build-only, not published
     attribution = [{k: v for k, v in a.items() if k != "feeds"} for a in attribution]
+    # City Finder's file, made by this build or restored from the live version (a timetable refresh)
+    cities_file = out_dir / "cities.json"
+    cities = json.loads(cities_file.read_text()) if cities_file.exists() else None
+    if cities:
+        attribution = [*attribution, *(a for a in cities["attribution"] if a["text"] not in {b["text"] for b in attribution})]
     manifest = {
         "id": region["id"],
         "name": region["name"],
@@ -168,6 +173,7 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
                   # said beside a criterion in use, where the region's zone data stops at a border
                   **({"coverageNote": zones["coverageNote"]} if zones.get("coverageNote") else {})},
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
+        **({"cities": {"file": cities_file.name, "count": len(cities["towns"])}} if cities else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
                     # two-letter keys too big for one shard: looked up by a word's first three letters
                     **({"namesSplit": split} if (split := names_split(out_dir / "geocode" / "names")) else {}),

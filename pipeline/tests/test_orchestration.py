@@ -88,6 +88,42 @@ def test_cli_build_runs_requested_steps(tmp_path, monkeypatch):
     assert calls == [("zones", tmp_path / "fake"), ("manifest", tmp_path / "fake")]
 
 
+def _fake_region(monkeypatch, calls):
+    fake = types.ModuleType("hah.regions.fake")
+    for step in cli.STEPS:
+        setattr(fake, f"build_{step}", lambda out, step=step: calls.append(step))
+    fake.REGION = {"id": "fake", "bbox": [0, 0, 1, 1]}
+    fake.osm_pbf = lambda: Path("x.osm.pbf")
+    monkeypatch.setitem(sys.modules, "hah.regions.fake", fake)
+    monkeypatch.setattr("hah.cities.build.build_cities", lambda region, pbf, out, **kw: calls.append("cities"))
+    return fake
+
+
+def test_a_whole_build_makes_cities_before_the_manifest_that_names_them(tmp_path, monkeypatch):
+    calls = []
+    _fake_region(monkeypatch, calls)
+    cli.main(["build", "fake", "--out", str(tmp_path), "--skip-validate"])
+    assert calls[-2:] == ["cities", "manifest"]
+
+
+def test_a_timetable_refresh_keeps_city_finder(tmp_path, monkeypatch):
+    """The monthly refresh starts from the live version's files and makes a new manifest."""
+    out = tmp_path / "fake"
+    _write_meta(out)
+    (out / "cities.json").write_text(json.dumps({"version": 1, "towns": [{}, {}], "attribution": [{"text": "GHSL"}, {"text": "x"}]}))
+    fake = _fake_region(monkeypatch, [])
+    fake.build_manifest = lambda o: manifest.build_manifest(o, REGION, portals=[], attribution=[{"text": "x"}])
+    cli.main(["build", "fake", "--only", "transit", "manifest", "--out", str(tmp_path)])
+    m = json.loads((out / "manifest.json").read_text())
+    assert m["cities"] == {"file": "cities.json", "count": 2}
+    assert m["attribution"] == [{"text": "x"}, {"text": "GHSL"}]
+
+
+def test_a_region_without_cities_says_nothing_of_them(tmp_path):
+    _write_meta(tmp_path)
+    assert "cities" not in manifest.build_manifest(tmp_path, REGION, portals=[], attribution=[])
+
+
 def _write_meta(out: Path) -> None:
     (out / "roads").mkdir(parents=True)
     (out / "basemap").mkdir()

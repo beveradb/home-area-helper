@@ -120,6 +120,8 @@ def templates(m: dict) -> list[tuple[str, str]]:
            ("sprite", m["basemap"]["sprite"] + "{sprite}")]
     if m.get("walkability"):
         out.append(("walkability", m["walkability"]["file"]))
+    if m.get("cities"):
+        out.append(("cities", m["cities"]["file"]))
     g = m["geocode"]
     # a region with no postcodes at all (Hong Kong: "none") has no postcode files
     out += [*([("postcodes", g["postcodes"])] if g.get("postcode") != "none" else []), ("names", g["names"])]
@@ -337,6 +339,8 @@ def build_counts(region_dir: Path, m: dict) -> dict[str, int]:
             c["walkability.cellsWithData"] = stats["cellsWithData"]
         for k, v in stats.get("pois", {}).items():
             c[f"walkability.pois.{k}"] = v
+    if m.get("cities"):
+        c["cities.towns"] = len(_json(region_dir / m["cities"]["file"])["towns"])
     c["basemap.glyphs"] = resolve(region_dir, m["basemap"]["glyphs"])
     tm = region_dir / "transit-meta.json"
     if m.get("transit") and tm.exists():
@@ -730,6 +734,20 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
     report.add("PASS", "transit", f"{n:,} stops, {total:,} connections, {t['trips']:,} trips for {day}; modes {sorted(on)}")
 
 
+def check_cities(region_dir: Path, m: dict, report: Report) -> None:
+    """City Finder has towns to offer, and is light enough to open on a phone."""
+    if not m.get("cities"):
+        return
+    raw = (region_dir / m["cities"]["file"]).read_bytes()
+    towns, size = len(json.loads(raw)["towns"]), len(zlib.compress(raw, 9))
+    if not towns:
+        report.add("FAIL", "cities", "no towns: were the settlement grids read?")
+    elif size > MAX_CITIES_BYTES:
+        report.add("FAIL", "cities", f"{_mb(size)} compressed, limit {_mb(MAX_CITIES_BYTES)}")
+    else:
+        report.add("PASS", "cities", f"{towns:,} towns, {_mb(size)} compressed")
+
+
 def check_sizes(region_dir: Path, report: Report, *, limit: int = MAX_OBJECT_BYTES) -> None:
     sizes = []
     for p in region_dir.rglob("*"):
@@ -791,6 +809,7 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
         check_neighbours(region_dir, region, report)
         check_transit(region_dir, m, report)
         check_transit_feeds(region_dir, m, report)
+        check_cities(region_dir, m, report)
     check_shortfalls(region_dir, report)
     check_sizes(region_dir, report)
     if echo:

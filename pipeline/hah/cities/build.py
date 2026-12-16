@@ -1,0 +1,126 @@
+"""The ``cities`` step: ``cities.json``, the towns City Finder offers in a region and what it can
+filter them by. The file carries its own list of criteria, so the app shows whatever a region has
+(docs/DATA.md, "cities.json")."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+from collections.abc import Callable
+from pathlib import Path
+from typing import NamedTuple
+
+from .counts import COUNTED, band_shares, count_places, prefilter
+from .towns import GhslRasters, Town, find_towns, read_town_places
+
+log = logging.getLogger(__name__)
+
+FILE = "cities.json"
+OSM = {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"}
+GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R2023A, European Commission, "
+                "Joint Research Centre (CC BY 4.0), with town names and points from OpenStreetMap",
+        "url": "https://human-settlement.emergency.copernicus.eu/"}
+OURS = {"text": "homearea.info, from OpenStreetMap"}
+SHARES = [0.25, 0.5, 0.75]
+
+#: id, label, how it is counted, and the least a person can ask for
+COUNTS = [
+    ("coffee", "Independent cafés", "Cafés on OpenStreetMap, chains left out: any with a brand, or a name "
+     "found five times or more in the region. The map can’t tell which ones make a good pour-over.", [1, 3, 5, 10, 25]),
+    ("cafes", "Cafés", "Cafés and coffee shops on OpenStreetMap, chains included.", [1, 5, 10, 25, 50]),
+    ("eating", "Restaurants, pubs and bars", "Restaurants, takeaways, pubs and bars on OpenStreetMap.", [5, 10, 25, 50, 100]),
+    ("food", "Food shops", "Supermarkets, convenience shops, greengrocers and other food shops on OpenStreetMap.", [1, 5, 10, 25]),
+    ("health", "Doctors and pharmacies", "Doctors’ surgeries, clinics and pharmacies on OpenStreetMap.", [1, 3, 5, 10]),
+    ("schools", "Schools", "Schools of every age on OpenStreetMap.", [1, 5, 10, 25]),
+    ("parks", "Parks and gardens", "Public parks, gardens, playgrounds and commons on OpenStreetMap.", [1, 5, 10, 25]),
+    ("stations", "Train and metro stations", "Stations in use on OpenStreetMap. Tram and bus stops aren’t counted.", [1, 2, 5]),
+]
+assert {c[0] for c in COUNTS} == set(COUNTED)
+
+#: What some regions have and others don't: said as "not available" where it's missing.
+LABELS = {"walkable": "Very walkable streets", "better": "Better-off neighbourhoods", "price": "Typical house price", "fibre": "Full-fibre broadband"}
+
+
+class Extra(NamedTuple):
+    """A figure only some regions have. ``values`` gives one per town, None where there's none."""
+
+    id: str
+    label: str
+    kind: str  # count, share, money
+    unit: str | None
+    how: str
+    source: dict
+    levels: list
+    values: Callable[[list[Town]], list]
+
+
+def region_inputs(mod):
+    """``(region, a function giving its OSM extract, within)`` for any region module: a country's,
+    a US state's, or one written out by hand (``gb``, ``nl``)."""
+    owner = getattr(mod, "COUNTRY", None) or getattr(mod, "STATE", None) or mod
+    return mod.REGION, owner.osm_pbf, getattr(owner, "within", None)
+
+
+def _outline(town: Town) -> list[list[list[float]]]:
+    polys = getattr(town.outline, "geoms", [town.outline])
+    return [[[round(x, 4), round(y, 4)] for x, y in p.exterior.coords] for p in polys]
+
+
+def _better(region_dir: Path) -> tuple[str, dict]:
+    """How the neighbourhood share is worked out, in the region's own measure's words."""
+    m = json.loads((region_dir / "zones-meta.json").read_text())
+    ind = next((i for i in m["indicators"] if i["id"] == "overall"), {})
+    how = f"The share of people in small areas in the better half on “{ind.get('label', 'the overall measure')}”."
+    caution = (ind.get("words") or {}).get("caution")
+    return f"{how} {caution}" if caution else how, OURS
+
+
+def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras: list[Extra] | tuple = ()) -> dict:
+    pbf = prefilter(pbf)
+    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters())
+    counts = count_places(pbf, towns)
+    walkable, better = band_shares(out_dir, len(towns), cells)
+    better_how, better_source = _better(out_dir)
+    figures = [
+        *(Extra(i, label, "count", None, how, OSM, levels, lambda _, i=i: [c[i] for c in counts]) for i, label, how, levels in COUNTS),
+        Extra("walkable", LABELS["walkable"], "share", None, "The share of people living where the walkability score is 70 or more.",
+              OURS, SHARES, lambda _: walkable),
+        Extra("better", LABELS["better"], "share", None, better_how, better_source, SHARES, lambda _: better),
+        *extras,
+    ]
+    values: list[dict] = [{} for _ in towns]
+    criteria, credits = [], [GHSL]
+    for f in figures:
+        got = f.values(towns)
+        if len(got) != len(towns):
+            raise ValueError(f"{f.id}: {len(got)} figures for {len(towns)} towns")
+        if all(v is None for v in got):
+            continue
+        for v, into in zip(got, values):
+            if v is not None:
+                into[f.id] = v
+        criteria.append({"id": f.id, "label": f.label, "kind": f.kind, **({"unit": f.unit} if f.unit else {}),
+                         "how": f.how, "source": f.source, "levels": f.levels})
+        if f.source not in credits and f.source != OURS:
+            credits.append(f.source)
+    have = {c["id"] for c in criteria}
+    doc = {
+        "version": 1,
+        "built": dt.datetime.now(dt.UTC).date().isoformat(),
+        "criteria": criteria,
+        "missing": [{"id": i, "label": label} for i, label in LABELS.items() if i not in have],
+        "attribution": credits,
+        "towns": [{"id": t.id, "name": t.name, "point": [round(t.lon, 5), round(t.lat, 5)], "people": t.people,
+                   "outline": _outline(t), "values": v} for t, v in zip(towns, values)],
+    }
+    (out_dir / FILE).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    log.info("%s: %d towns, %d criteria, %.2f MB", FILE, len(towns), len(criteria), (out_dir / FILE).stat().st_size / 1e6)
+    return doc
+
+
+def build_step(mod, out_dir: Path) -> dict:
+    """The step for a region module; ``city_extras()`` on it gives the figures only it has."""
+    region, pbf, within = region_inputs(mod)
+    extras = mod.city_extras() if hasattr(mod, "city_extras") else ()
+    return build_cities(region, pbf(), out_dir, within=within, extras=extras)

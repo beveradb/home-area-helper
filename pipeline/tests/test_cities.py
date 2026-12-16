@@ -245,3 +245,81 @@ def test_a_region_without_walkability_has_no_share(tmp_path, monkeypatch):
     d = band_dir(tmp_path, ["overall"])
     (d / "walkability-meta.json").unlink()
     assert band_shares(d, 2, Cells(*CELLS))[0] == [None, None]
+
+
+# ---- the file, the step, the manifest -------------------------------------------------------------
+
+
+@pytest.fixture
+def built(tmp_path, monkeypatch):
+    """cities.json for a made-up region: towns A and B, as the step writes it."""
+    import json
+
+    from hah.cities import build
+    from hah.cities.towns import Cells
+
+    a, b = square_town("A", 0, 52), square_town("B", 1, 52)
+    monkeypatch.setattr(build, "prefilter", lambda pbf: pbf)
+    monkeypatch.setattr(build, "read_town_places", lambda pbf: [])
+    monkeypatch.setattr(build, "find_towns", lambda *args: ([a, b], Cells(*CELLS)))
+    monkeypatch.setattr(build, "count_places", lambda pbf, towns: [dict.fromkeys(build.COUNTED, 3), dict.fromkeys(build.COUNTED, 0)])
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None]))
+    band_dir(tmp_path, ["overall"])
+
+    def make(extras=()):
+        build.build_cities({"id": "x", "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
+        return json.loads((tmp_path / "cities.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
+
+    return make
+
+
+def test_the_file_names_each_town_and_what_it_holds(built):
+    doc = built()
+    a, b = doc["towns"]
+    assert (a["id"], a["name"], a["people"], a["point"]) == ("a", "A", 9000, [0.05, 52.05])
+    assert a["values"] == {"cafes": 3, "coffee": 3, "food": 3, "health": 3, "schools": 3, "parks": 3, "eating": 3, "stations": 3,
+                           "walkable": 0.5, "better": 0.7}
+    assert "better" not in b["values"]  # no figure, not a zero
+    assert b["values"]["cafes"] == 0
+    assert a["outline"][0][0] == a["outline"][0][-1]
+    assert [m["id"] for m in doc["missing"]] == ["price", "fibre"]
+    assert any("Global Human Settlement Layer" in s["text"] for s in doc["attribution"])
+    assert all(c["how"] and c["levels"] for c in doc["criteria"])
+
+
+def test_a_regions_own_figures_join_the_file(built):
+    from hah.cities.build import Extra
+
+    price = Extra("price", "Typical house price", "money", "GBP", "The middle price.", {"text": "Registry"}, [200_000, 300_000],
+                  lambda towns: [250_000, None])
+    doc = built([price])
+    assert doc["towns"][0]["values"]["price"] == 250_000
+    assert "price" not in doc["towns"][1]["values"]
+    assert [m["id"] for m in doc["missing"]] == ["fibre"]
+    assert next(c for c in doc["criteria"] if c["id"] == "price")["unit"] == "GBP"
+    assert {"text": "Registry"} in doc["attribution"]
+
+
+def test_a_measure_no_town_has_is_missing_not_offered(built, monkeypatch):
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([None, None], [None, None]))
+    doc = built()
+    assert {"walkable", "better"} <= {m["id"] for m in doc["missing"]}
+    assert not {"walkable", "better"} & {c["id"] for c in doc["criteria"]}
+
+
+def test_every_region_has_an_extract_to_count_from():
+    import importlib
+    import pkgutil
+
+    import hah.regions
+    from hah.cities.build import region_inputs
+
+    for m in pkgutil.iter_modules(hah.regions.__path__):
+        mod = importlib.import_module(f"hah.regions.{m.name}")
+        if not hasattr(mod, "REGION"):
+            continue
+        region, pbf, within = region_inputs(mod)
+        assert region["bbox"] and callable(pbf), m.name
+        assert (within is None) == ("area" not in region), m.name
