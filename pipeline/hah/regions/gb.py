@@ -193,3 +193,10 @@ def build_manifest(out_dir: Path) -> dict:
     tuning_file = Path(__file__).with_name("gb_tuning.json")
     tuning = _json.loads(tuning_file.read_text()) if tuning_file.exists() else {}
     return _build(out_dir, REGION, tuning=tuning, portals=PORTALS, attribution=ATTRIBUTION)
+
+
+def city_extras() -> list:
+    """What City Finder has here beyond every region's criteria (hah/cities/extras.py)."""
+    from ..cities.extras import land_registry_prices
+
+    return [land_registry_prices(CODEPOINT_OPEN)]

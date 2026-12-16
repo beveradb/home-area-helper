@@ -34,13 +34,17 @@ BETTER_HALF = 6
 
 def prefilter(pbf: Path) -> Path:
     """Only what City Finder reads, kept beside the extract (as the walkability step does)."""
+    if pbf.name.endswith(".cities.osm.pbf"):
+        return pbf
     out = pbf.with_name(pbf.name.replace(".osm.pbf", "") + ".cities.osm.pbf")
     if out.exists() and out.stat().st_mtime >= pbf.stat().st_mtime:
         return out
     if shutil.which("osmium") is None:
         raise RuntimeError("osmium-tool is required (brew install osmium-tool)")
-    subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(out), str(pbf), "nwr/amenity", "nwr/shop", "nwr/leisure",
+    tmp = out.with_name("partial-" + out.name)  # renamed once whole: a stopped run leaves nothing to trust
+    subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(tmp), str(pbf), "nwr/amenity", "nwr/shop", "nwr/leisure",
                     "nwr/healthcare", "nwr/railway=station,halt", "n/place=city,town,village,suburb"], check=True)
+    tmp.replace(out)
     return out
 
 

@@ -138,6 +138,7 @@ when the key is absent, and a 404 means the region has no City Finder yet.
   Layer's classes 22, 23 and 30, joined edge to edge. Its cells are shared between the OSM
   `place=city|town` points inside it: each goes to the place whose edge is nearest, the edge being
   a circle that holds the place's tagged population (10,000 without a tag) at the area's density.
+  Cells on another country's land (Natural Earth) are left out, so El Paso isn't Ciudad Juárez too.
   An area with neither takes its largest village's or suburb's name. People are summed from the
   100 m population grid (2025).
 - **`values`**: counts; shares of people from 0 to 1; money in the criterion's `unit`. A town with

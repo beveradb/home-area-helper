@@ -45,6 +45,14 @@ def _note(src: "Source", path: Path) -> Path:
                       "bytes": st.st_size}
     return path
 
+
+def note_read(key: str, url: str) -> None:
+    """Note a source read straight from its publisher, in windows, with no copy in the cache."""
+    import datetime as dt
+
+    _used[key] = {"url": url, "fetched": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "bytes": 0}
+
+
 USER_AGENT = "homearea.info data pipeline (+https://github.com/beveradb/home-area-helper)"
 
 

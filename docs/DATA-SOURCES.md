@@ -105,7 +105,7 @@ for the next session that automates them:
 | [ProxyEmpire](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: residential proxies the listings service fetches through | in use for Funda (2026-12-06) | paid by the GB; Andrew's account, approved 2026-12-06 |
 | [Firecrawl](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: a hosted browser the listings service fetches through | in use for Funda, last resort (2026-12-06) | paid in credits; Andrew's account, approved 2026-12-06 |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
-| [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
+| [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | City Finder: typical house price per town; answer key: real addresses | in use (2026-12-16) | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
 | [Census place gazetteer](#census-place-gazetteer) | us-nc, us-tx | answer key: cities, towns, villages, census-designated places | answer key | public domain |
 | [TravelTime isochrones (2019 cache)](#traveltime-isochrones) | gb | travel-time accuracy reference | answer key | commercial API; cached responses kept privately, not published |
@@ -1042,6 +1042,12 @@ Census TIGER are in the index, so neither may grade search.
   cases. A free, non-commercial hobby project reads as "non-commercial use", but publishing them in
   a public repo is a redistribution the passage doesn't name. **Andrew decided (2026-12-03) to keep
   them in the repo.** Never put Price Paid addresses in the index.
+- **City Finder (2026-12-16):** the middle price of category A sales (ordinary, full price) over the
+  twelve whole months before the newest month on file, per town, from 20 sales up, rounded to
+  £1,000. Read from the yearly files (`pp-2026.csv`, 93 MB; `pp-2025.csv`, 175 MB) on
+  `prod1.publicdata.landregistry.gov.uk`; the older `prod.` address redirects there. Postcodes place
+  each sale and aren't published. Showing typical prices is the use the address terms name
+  ("residential property price information services").
 - **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
   the door.
 
@@ -1432,8 +1438,14 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
 
 ### Broadband for City Finder
 
-- Ofcom Connected Nations (GB) and Ookla open performance tiles (CC BY-NC-SA, so check it fits
-  before using). Phase 06, not started.
+- **Ofcom Connected Nations 2026** (July 2026 data, published 2026-12-01): fixed coverage by
+  postcode and output area, `202607-fixed-broadband-coverage.zip`, linked from the "Data downloads
+  2026" page. The page and the file answer scripted requests with 403 (plain, and with a browser's
+  signature; tried once each, 2026-12-16): it has to be downloaded by hand in a browser, twice a
+  year. Not in use yet; licence to be read with the file.
+- **FCC National Broadband Map** (US): the summary by place needs an API token from a free account
+  (401 without one); the site refuses scripted page reads. Not in use yet.
+- **Ookla open tiles**: CC BY-NC-SA, speeds people measured rather than what can be bought. Not used.
 
 ### OpenFreeMap
 

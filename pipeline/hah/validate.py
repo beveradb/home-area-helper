@@ -734,6 +734,10 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
     report.add("PASS", "transit", f"{n:,} stops, {total:,} connections, {t['trips']:,} trips for {day}; modes {sorted(on)}")
 
 
+#: compressed: City Finder loads its towns in one go
+MAX_CITIES_BYTES = 1_000_000
+
+
 def check_cities(region_dir: Path, m: dict, report: Report) -> None:
     """City Finder has towns to offer, and is light enough to open on a phone."""
     if not m.get("cities"):

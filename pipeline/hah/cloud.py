@@ -310,12 +310,12 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
 def build_by_step(args: argparse.Namespace) -> tuple[str, int]:
     """``hah build`` one step a run, each run starting from the ones before (``--from``), so an
     interrupted spot builder loses one step, not the whole build. The last run validates."""
-    from .cli import STEPS
+    from .cli import BUILD_STEPS
 
     region = shlex.quote(args.region)
     done: list[str] = list(args.from_run or [])
     run, rc = "", 0
-    for step in (args.steps or STEPS):
+    for step in (args.steps or BUILD_STEPS):
         args.from_run = list(done)
         run, rc = start(args, f"uv run hah build {region} --only {step}")
         if rc:

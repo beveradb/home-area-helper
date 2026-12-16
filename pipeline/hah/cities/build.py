@@ -11,6 +11,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
+from ..area import land_abroad
 from .counts import COUNTED, band_shares, count_places, prefilter
 from .towns import GhslRasters, Town, find_towns, read_town_places
 
@@ -78,7 +79,7 @@ def _better(region_dir: Path) -> tuple[str, dict]:
 
 def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras: list[Extra] | tuple = ()) -> dict:
     pbf = prefilter(pbf)
-    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters())
+    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region))
     counts = count_places(pbf, towns)
     walkable, better = band_shares(out_dir, len(towns), cells)
     better_how, better_source = _better(out_dir)

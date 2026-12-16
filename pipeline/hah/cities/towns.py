@@ -28,6 +28,8 @@ from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.geometry.base import BaseGeometry
 
+from ..sources import note_read
+
 log = logging.getLogger(__name__)
 
 MIN_PEOPLE = 5000
@@ -108,6 +110,7 @@ class GhslRasters:
         import rasterio
         from rasterio.windows import Window, from_bounds
 
+        note_read(f"ghsl/{self.urls[which].rsplit('/', 1)[1]}", self.urls[which])
         with rasterio.Env(GDAL_HTTP_MAX_RETRY=5, GDAL_HTTP_RETRY_DELAY=5, GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
                           CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
             with rasterio.open(f"/vsicurl/{self.urls[which]}") as d:
@@ -209,15 +212,41 @@ def _outline(mask: np.ndarray, x0: float, y1: float, cell: float) -> BaseGeometr
     return shapely.transform(shapely.unary_union(parts), lambda c: np.column_stack(from_moll(c[:, 0], c[:, 1])))
 
 
-def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters) -> tuple[list[Town], Cells]:
+def _once(places: list[OsmPlace]) -> list[OsmPlace]:
+    """Sorted, so ids don't depend on the extract's order; a place mapped twice is kept once, with
+    its population if either has one."""
+    out: list[OsmPlace] = []
+    for p in sorted(places, key=lambda p: (p.name, p.kind, p.lon, p.lat, -(p.people or 0))):
+        last = out[-1] if out else None
+        if last and (last.name, last.kind) == (p.name, p.kind) and abs(last.lon - p.lon) < 0.005 and abs(last.lat - p.lat) < 0.005:
+            out[-1] = last._replace(people=last.people or p.people)
+        else:
+            out.append(p)
+    return out
+
+
+def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters,
+               abroad: BaseGeometry | None = None) -> tuple[list[Town], Cells]:
     """The region's towns and the cells their people live in. A town is the region's when its own
     point is (``bbox`` and, where the region has one, ``within``); the places beyond the edge
-    still take their share of an area that crosses it."""
-    places = sorted(places)  # ids don't depend on the order the extract gives
+    still take their share of an area that crosses it. Cells on ``abroad`` (other countries' land)
+    are nobody's: El Paso's streets run on into Ciudad Juárez, whose places the extract lacks."""
+    import shapely
+
+    if abroad is not None and places:
+        shapely.prepare(abroad)
+        over = shapely.contains_xy(abroad, [p.lon for p in places], [p.lat for p in places])
+        places = [p for p, o in zip(places, over) if not o]
+    places = _once(places)
     w, s, e, n = bbox
     ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))
     bounds = (ex.min() - MARGIN_M, ey.min() - MARGIN_M, ex.max() + MARGIN_M, ey.max() + MARGIN_M)
     smod, x0, y1, cell = rasters.smod(bounds)
+    if abroad is not None:
+        r, c = np.nonzero(np.isin(smod, BUILT))
+        over = shapely.contains_xy(abroad, *from_moll(x0 + (c + 0.5) * cell, y1 - (r + 0.5) * cell))
+        smod = smod.copy()
+        smod[r[over], c[over]] = 0
     xy = list(zip(*to_moll([p.lon for p in places], [p.lat for p in places]))) if places else []
     owner = split_cells(smod, (x0, y1), cell, places, xy, rasters.pop1k(bounds))
 

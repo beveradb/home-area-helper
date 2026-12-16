@@ -37,9 +37,9 @@ class FakeRasters:
 EVERYWHERE = (-1.5, 51.0, 2.0, 53.0)
 
 
-def towns(smod, people, places, bbox=EVERYWHERE, within=None):
+def towns(smod, people, places, bbox=EVERYWHERE, within=None, abroad=None):
     r = FakeRasters(smod, people)
-    return find_towns(bbox, within, [OsmPlace(n, k, *r.at(*rc), pop) for n, k, rc, pop in places], r)
+    return find_towns(bbox, within, [OsmPlace(n, k, *r.at(*rc), pop) for n, k, rc, pop in places], r, abroad)
 
 
 def test_touching_towns_are_split_by_size():
@@ -122,6 +122,41 @@ def test_ids_are_stable_whatever_order_places_come_in():
     assert ids(places) == ids(places[::-1]) == {("newport", 9000), ("newport-2", 7000), ("東區", 6000)}
 
 
+def test_a_border_town_does_not_take_in_the_city_across_the_border():
+    """El Paso, joined to Ciudad Juárez: the extract has no Mexican places to share the cells with."""
+    from shapely.geometry import box
+
+    r = FakeRasters(np.full((1, 10), 30), np.full((1, 10), 9000))
+    line = (r.at(0, 3)[0] + r.at(0, 4)[0]) / 2
+    places = [("El Paso", "city", (0, 1), 30_000), ("Over There", "city", (0, 8), None)]
+    got, cells = towns(np.full((1, 10), 30), np.full((1, 10), 9000), places, abroad=box(line, 50, 5, 54))
+    assert [(t.name, t.people) for t in got] == [("El Paso", 36_000)]
+    assert cells.lon.max() < line
+
+
+def test_one_place_mapped_twice_is_one_town():
+    got, _ = towns([[23]], [[9000]], [("A", "town", (0, 0), None), ("A", "town", (0, 0), 9000)])
+    assert [(t.id, t.people) for t in got] == [("a", 9000)]
+
+
+def test_every_region_knows_its_own_country():
+    import importlib
+    import pkgutil
+
+    import hah.regions
+    from hah.area import home_countries
+
+    for m in pkgutil.iter_modules(hah.regions.__path__):
+        region = getattr(importlib.import_module(f"hah.regions.{m.name}"), "REGION", None)
+        if region:
+            assert home_countries(region["id"]), m.name
+    assert home_countries("us-tx") == {"USA"}
+    assert home_countries("nir") == home_countries("gb") == {"GBR"}
+    assert home_countries("fi") == {"FIN", "ALD"}
+    with pytest.raises(ValueError, match="xx"):
+        home_countries("xx")
+
+
 def test_outline_covers_the_town():
     from shapely.geometry import Point
 
@@ -182,6 +217,24 @@ def test_counts_fall_in_the_right_town(tmp_path):
     a, b = count_places(pbf, [square_town("A", 0, 52), square_town("B", 1, 52)])
     assert a == {"cafes": 1, "coffee": 1, "food": 1, "health": 2, "schools": 1, "parks": 1, "eating": 0, "stations": 1}
     assert b == {"cafes": 0, "coffee": 0, "food": 0, "health": 0, "schools": 0, "parks": 0, "eating": 1, "stations": 0}
+
+
+def test_the_filtered_extract_is_made_once_and_whole(tmp_path, monkeypatch):
+    from hah.cities import counts
+
+    pbf = write_osm(tmp_path / "x.osm.pbf", [(0.05, 52.05, {"amenity": "cafe"})])
+    out = counts.prefilter(pbf)
+    assert counts.prefilter(out) == out  # already filtered
+
+    def killed(cmd, **kw):
+        tmp_path.joinpath(cmd[cmd.index("-o") + 1]).write_bytes(b"half")
+        raise counts.subprocess.CalledProcessError(137, cmd)
+
+    out.unlink()
+    monkeypatch.setattr(counts.subprocess, "run", killed)
+    with pytest.raises(counts.subprocess.CalledProcessError):
+        counts.prefilter(pbf)
+    assert not out.exists()
 
 
 def test_independent_leaves_out_chains_and_the_unnamed(tmp_path):
@@ -260,6 +313,7 @@ def built(tmp_path, monkeypatch):
 
     a, b = square_town("A", 0, 52), square_town("B", 1, 52)
     monkeypatch.setattr(build, "prefilter", lambda pbf: pbf)
+    monkeypatch.setattr(build, "land_abroad", lambda region: None)
     monkeypatch.setattr(build, "read_town_places", lambda pbf: [])
     monkeypatch.setattr(build, "find_towns", lambda *args: ([a, b], Cells(*CELLS)))
     monkeypatch.setattr(build, "count_places", lambda pbf, towns: [dict.fromkeys(build.COUNTED, 3), dict.fromkeys(build.COUNTED, 0)])
@@ -323,3 +377,45 @@ def test_every_region_has_an_extract_to_count_from():
         region, pbf, within = region_inputs(mod)
         assert region["bbox"] and callable(pbf), m.name
         assert (within is None) == ("area" not in region), m.name
+
+
+# ---- house prices (England and Wales) -------------------------------------------------------------
+
+
+def sale(price, date, postcode="AA1 1AA", category="A", status="A"):
+    return f'"{{id}}","{price}","{date} 00:00","{postcode}","T","N","F","8","","STREET","","TOWN","D","C","{category}","{status}"\n'
+
+
+def prices(tmp_path, rows, points=None):
+    from hah.cities.extras import town_prices
+
+    f = tmp_path / "pp.csv"
+    f.write_text("".join([*rows, sale(1, "2026-10-20", "ZZ9 9ZZ")]))  # October 2026 is the newest month
+    return town_prices([f], points or {"AA11AA": (0.05, 52.05), "BB11BB": (1.05, 52.05)}, [square_town("A", 0, 52), square_town("B", 1, 52)])
+
+
+def test_typical_price_is_the_middle_one_and_needs_20_sales(tmp_path):
+    rows = [sale(100_000 + 1000 * i, "2026-05-01") for i in range(21)] + [sale(500_000, "2026-05-01", "BB1 1BB")] * 19
+    assert prices(tmp_path, rows) == [110_000, None]
+
+
+def test_prices_are_of_the_last_twelve_whole_months(tmp_path):
+    """The newest month is still filling up (sales are registered weeks late), so it isn't used."""
+    old, good, new = [sale(1, "2025-09-30")] * 50, [sale(200_000, "2025-10-01")] * 20, [sale(9_000_000, "2026-10-02")] * 50
+    assert prices(tmp_path, old + good + new)[0] == 200_000
+
+
+def test_prices_leave_out_odd_sales_and_unknown_postcodes(tmp_path):
+    """Category B is repossessions, buy-to-lets and sales to companies; D is a deleted record."""
+    rows = [sale(250_000, "2026-05-01")] * 20 + [sale(1, "2026-05-01", category="B")] * 90 + [sale(1, "2026-05-01", status="D")] * 90
+    rows += [sale(1, "2026-05-01", "ZZ9 9ZZ"), sale(1, "2026-05-01", "")] * 50
+    assert prices(tmp_path, rows)[0] == 250_000
+
+
+def test_great_britain_offers_prices_with_the_credit_they_ask_for(monkeypatch):
+    from hah.regions import gb
+
+    price, = [e for e in gb.city_extras() if e.id == "price"]
+    assert (price.kind, price.unit) == ("money", "GBP")
+    assert "HM Land Registry data © Crown copyright" in price.source["text"]
+    assert "Scotland" in price.how
