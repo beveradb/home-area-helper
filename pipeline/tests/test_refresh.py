@@ -153,3 +153,18 @@ def test_failure_details_lose_credentials():
     from hah.refresh import scrub
 
     assert scrub("HTTP 403 for https://x/api?api_key=abc123&q=1 token=zz") == "HTTP 403 for https://x/api?api_key=…&q=1 token=…"
+
+
+def test_a_refresh_that_kept_old_towns_says_so():
+    import importlib.util
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parents[2] / ".github/scripts/refresh_result.py"
+    spec = importlib.util.spec_from_file_location("refresh_result", f)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    log = "x\n2026-12-16 1 ERROR DEGRADED cities: the grids didn't answer; kept the live version's\nlive: br -> br/2027-01-06\n"
+    r = mod.result("br", "full", 0, log)
+    assert r["ok"] and r["version"] == "2027-01-06"
+    assert r["degraded"] == "cities: the grids didn't answer; kept the live version's"
+    assert mod.result("br", "full", 0, "live: br -> br/1")["degraded"] == ""

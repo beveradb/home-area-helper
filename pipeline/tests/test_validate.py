@@ -302,6 +302,7 @@ def test_a_full_build_ends_with_validate(tmp_path, monkeypatch):
     fake = types.ModuleType("hah.regions.fake")
     fake.build_zones = lambda out: calls.append("zones")
     monkeypatch.setitem(sys.modules, "hah.regions.fake", fake)
+    monkeypatch.setattr("hah.cities.build.build_step", lambda mod, out: None)
     monkeypatch.setattr(v, "run", lambda out, region, **kw: calls.append(("validate", region)) or v.Report(
         lines=[("FAIL", "x", "y")], echo=False))
     with pytest.raises(SystemExit, match="failed validation"):
@@ -429,3 +430,33 @@ def test_a_region_holds_at_least_what_the_region_it_replaces_did(tmp_path, monke
     v.check_replaced("gb", {}, LIVE, report, fetch=fetch)
     v.check_replaced("zz", {}, None, report, fetch=fetch)
     assert report.lines == []
+
+
+def test_a_city_finder_with_no_towns_is_refused(tmp_path):
+    d = make_build(tmp_path) / "gb"
+    m = json.loads((d / "manifest.json").read_text())
+    m["cities"] = {"file": "cities.json", "count": 0}
+    _w(d / "manifest.json", m)
+    _w(d / "cities.json", {"version": 1, "towns": []})
+    r = v.run(tmp_path, "gb", against=None, known={}, echo=False)
+    assert any(check == "cities" for _, check, _ in r.failed)
+
+
+def test_towns_are_counted_so_a_drop_from_live_shows(tmp_path):
+    d = make_build(tmp_path) / "gb"
+    m = json.loads((d / "manifest.json").read_text())
+    _w(d / "cities.json", {"version": 1, "towns": [{}, {}, {}]})
+    assert v.build_counts(d, {**m, "cities": {"file": "cities.json", "count": 3}})["cities.towns"] == 3
+
+
+@pytest.mark.parametrize("outline,ok", [(b"", True), (None, False)])
+def test_city_finder_passes_with_towns_and_fails_when_too_heavy_for_a_phone(tmp_path, outline, ok):
+    import os
+
+    d = make_build(tmp_path) / "gb"
+    m = json.loads((d / "manifest.json").read_text())
+    m["cities"] = {"file": "cities.json", "count": 1}
+    _w(d / "manifest.json", m)
+    _w(d / "cities.json", {"version": 1, "towns": [{"name": "A", "x": os.urandom(1_200_000).hex() if outline is None else ""}]})
+    r = v.run(tmp_path, "gb", against=None, known={}, echo=False)
+    assert [s for s, check, _ in r.lines if check == "cities"] == ["PASS" if ok else "FAIL"]

@@ -52,18 +52,12 @@ class Area:
         return path
 
 
-def country_outline(codes: str, home: tuple[float, float, float, float], *, margin_deg: float = 0.02,
-                    tolerance_deg: float = 0.01) -> dict:
-    """A country's own land as a GeoJSON feature, a little wider than its coast (``margin_deg``):
-    what a basemap is cut to when the region's box or ring holds far more than the country
-    (Norway's ring takes in half of Sweden, and its basemap for the ring is three times the
-    500 MB a file may be). ``codes``: Natural Earth ADM0_A3 codes joined by "+" ("FIN+ALD");
-    ``home``: the box its home land is in (parts whose middle is outside are left out)."""
+def _countries():
+    """``(ADM0_A3 code, land)`` for every country, from Natural Earth's 1:10m borders."""
     import subprocess
 
     from shapely import make_valid
-    from shapely.geometry import mapping, shape
-    from shapely.ops import unary_union
+    from shapely.geometry import shape
 
     from .sources import Source, cache_dir, fetch
 
@@ -77,20 +71,60 @@ def country_outline(codes: str, home: tuple[float, float, float, float], *, marg
         subprocess.run(["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), f"/vsizip/{zipped}/{zipped.stem}.shp",
                         "-select", "ADM0_A3,NAME", "-lco", "COORDINATE_PRECISION=5"], check=True)
         tmp.replace(lines)
-    w, s, e, n = home
-    wanted, parts = set(codes.split("+")), []
     with open(lines, encoding="utf-8") as f:
         for line in f:
             line = line.strip().lstrip("\x1e")
-            if not line:
-                continue
-            feature = json.loads(line)
-            if feature["properties"]["ADM0_A3"] not in wanted:
-                continue
-            geom = make_valid(shape(feature["geometry"]))
-            for part in getattr(geom, "geoms", [geom]):
-                if w <= part.centroid.x <= e and s <= part.centroid.y <= n:
-                    parts.append(part)
+            if line:
+                feature = json.loads(line)
+                yield feature["properties"]["ADM0_A3"], make_valid(shape(feature["geometry"]))
+
+
+#: Natural Earth's code for each region's country (a state or province: the part before the dash).
+COUNTRY_CODES = {"at": "AUT", "au": "AUS", "be": "BEL", "br": "BRA", "ca": "CAN", "ch": "CHE", "cl": "CHL", "cz": "CZE", "de": "DEU",
+                 "dk": "DNK", "ee": "EST", "es": "ESP", "fi": "FIN+ALD", "fr": "FRA", "gb": "GBR", "hk": "HKG", "ie": "IRL",
+                 "isl": "ISL", "it": "ITA", "lu": "LUX", "mx": "MEX", "nir": "GBR", "nl": "NLD", "no": "NOR", "nz": "NZL",
+                 "pl": "POL", "pt": "PRT", "se": "SWE", "sg": "SGP", "us": "USA"}
+
+
+def home_countries(region_id: str) -> set[str]:
+    """The Natural Earth codes of the country a region is (or is part of)."""
+    code = COUNTRY_CODES.get(region_id) or COUNTRY_CODES.get(region_id.split("-")[0])
+    if not code:
+        raise ValueError(f"{region_id}: add its country to COUNTRY_CODES (hah/area.py)")
+    return set(code.split("+"))
+
+
+def land_abroad(region: dict):
+    """The land of every other country near a region, or None where there is none. The sea is
+    nobody's, so a harbour that the 1:10m coast cuts across stays the region's own."""
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+
+    home = home_countries(region["id"])
+    w, s, e, n = region["bbox"]
+    near = box(w - 1, s - 1, e + 1, n + 1)
+    parts = [g.intersection(near) for code, g in _countries() if code not in home and g.intersects(near)]
+    return unary_union(parts) if parts else None
+
+
+def country_outline(codes: str, home: tuple[float, float, float, float], *, margin_deg: float = 0.02,
+                    tolerance_deg: float = 0.01) -> dict:
+    """A country's own land as a GeoJSON feature, a little wider than its coast (``margin_deg``):
+    what a basemap is cut to when the region's box or ring holds far more than the country
+    (Norway's ring takes in half of Sweden, and its basemap for the ring is three times the
+    500 MB a file may be). ``codes``: Natural Earth ADM0_A3 codes joined by "+" ("FIN+ALD");
+    ``home``: the box its home land is in (parts whose middle is outside are left out)."""
+    from shapely.geometry import mapping
+    from shapely.ops import unary_union
+
+    w, s, e, n = home
+    wanted, parts = set(codes.split("+")), []
+    for code, geom in _countries():
+        if code not in wanted:
+            continue
+        for part in getattr(geom, "geoms", [geom]):
+            if w <= part.centroid.x <= e and s <= part.centroid.y <= n:
+                parts.append(part)
     if not parts:
         raise ValueError(f"no land for {codes} inside {home} in Natural Earth")
     outline = unary_union(parts).buffer(margin_deg).simplify(tolerance_deg)

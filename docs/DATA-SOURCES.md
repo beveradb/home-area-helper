@@ -105,7 +105,7 @@ for the next session that automates them:
 | [ProxyEmpire](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: residential proxies the listings service fetches through | in use for Funda (2026-12-06) | paid by the GB; Andrew's account, approved 2026-12-06 |
 | [Firecrawl](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: a hosted browser the listings service fetches through | in use for Funda, last resort (2026-12-06) | paid in credits; Andrew's account, approved 2026-12-06 |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
-| [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
+| [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | City Finder: typical house price per town; answer key: real addresses | in use (2026-12-16) | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
 | [Census place gazetteer](#census-place-gazetteer) | us-nc, us-tx | answer key: cities, towns, villages, census-designated places | answer key | public domain |
 | [TravelTime isochrones (2019 cache)](#traveltime-isochrones) | gb | travel-time accuracy reference | answer key | commercial API; cached responses kept privately, not published |
@@ -137,6 +137,7 @@ for the next session that automates them:
 | [Flix GTFS (FlixBus, Greyhound)](#transit-feeds) | us-* | intercity coaches | in use (2026-12-06) | ODbL 1.0 as catalogued |
 | [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within the free tier: **100 hits a month**, 120 a minute |
 | [Public transport travel times (datasets and APIs)](#public-transport-travel-times-datasets-and-apis) | gb, nl, us | ready-made travel times; live journey planners | researched 2026-12-06; none needed yet | see entry |
+| [Global Human Settlement Layer R2023A (GHS-SMOD, GHS-POP)](#global-human-settlement-layer) | every region | City Finder: which places are towns, their outlines and populations | in use (2026-12-16) | CC BY 4.0; yes, credited |
 | [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
 | [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
@@ -1041,6 +1042,12 @@ Census TIGER are in the index, so neither may grade search.
   cases. A free, non-commercial hobby project reads as "non-commercial use", but publishing them in
   a public repo is a redistribution the passage doesn't name. **Andrew decided (2026-12-03) to keep
   them in the repo.** Never put Price Paid addresses in the index.
+- **City Finder (2026-12-16):** the middle price of category A sales (ordinary, full price) over the
+  twelve whole months before the newest month on file, per town, from 20 sales up, rounded to
+  £1,000. Read from the yearly files (`pp-2026.csv`, 93 MB; `pp-2025.csv`, 175 MB) on
+  `prod1.publicdata.landregistry.gov.uk`; the older `prod.` address redirects there. Postcodes place
+  each sale and aren't published. Showing typical prices is the use the address terms name
+  ("residential property price information services").
 - **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
   the door.
 
@@ -1413,10 +1420,32 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
 | HERE Public Transit | all | A to B, 5,000 a month free; no public transport isolines | weak fit |
 | Navitia | France mostly | navitia.io now redirects to Hove; tokens through transport authorities | no |
 
+### Global Human Settlement Layer
+
+- **What:** the European Commission Joint Research Centre's R2023A grids for 2025: settlement
+  classes at 1 km (GHS-SMOD, V2-0) and population at 1 km and 100 m (GHS-POP, V1-0), worldwide.
+- **Where:** read in windows over HTTP from the JRC's public AWS bucket (`jrc-ghsl`), never
+  downloaded whole (the 100 m population file is 5.7 GB); Great Britain takes 16 s. The same files
+  are on the JRC's own server (`jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL`).
+- **Licence:** CC BY 4.0, from the `copyright.txt` beside the data (read 2026-12-16): credit, and
+  say what was changed. `cities.json` and the manifest carry the credit.
+- **Tested (2026-12-16):** the published idea of a town (every cell of class 21 and up, joined)
+  puts London, Slough, Reading and Stevenage in one, and Amsterdam with Rotterdam. Classes 22, 23
+  and 30, split between the OSM towns inside, match the census well: London 1.09, Slough 1.06,
+  Luton 0.92, Peterborough 0.84, Woking 0.78, Bradford 1.24, Stockport 1.45 (its streets run on
+  past the town's line).
+- **Refresh:** a new release every few years; change the two URLs in `pipeline/hah/cities/towns.py`.
+
 ### Broadband for City Finder
 
-- Ofcom Connected Nations (GB) and Ookla open performance tiles (CC BY-NC-SA, so check it fits
-  before using). Phase 06, not started.
+- **Ofcom Connected Nations 2026** (July 2026 data, published 2026-12-01): fixed coverage by
+  postcode and output area, `202607-fixed-broadband-coverage.zip`, linked from the "Data downloads
+  2026" page. The page and the file answer scripted requests with 403 (plain, and with a browser's
+  signature; tried once each, 2026-12-16): it has to be downloaded by hand in a browser, twice a
+  year. Not in use yet; licence to be read with the file.
+- **FCC National Broadband Map** (US): the summary by place needs an API token from a free account
+  (401 without one); the site refuses scripted page reads. Not in use yet.
+- **Ookla open tiles**: CC BY-NC-SA, speeds people measured rather than what can be bought. Not used.
 
 ### OpenFreeMap
 

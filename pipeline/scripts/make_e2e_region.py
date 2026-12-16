@@ -51,6 +51,38 @@ def write_index(out: Path) -> None:
     (out / "regions.json").write_text(json.dumps({"regions": regions}, indent=1))
 
 
+#: City Finder's towns for the tests: parts of Peterborough dressed as towns of their own, with
+#: made-up figures (name, point, people, values). Fletton has no price, as a Scottish town has none.
+CITIES = [
+    ("Peterborough", (-0.2428, 52.5731), 180_000, {"coffee": 12, "cafes": 40, "stations": 1, "walkable": 0.6, "better": 0.3, "price": 230_000, "fibre": 0.9}),
+    ("Woodston", (-0.2560, 52.5625), 16_000, {"coffee": 1, "cafes": 4, "stations": 0, "walkable": 0.4, "better": 0.5, "price": 210_000, "fibre": 0.4}),
+    ("Fletton", (-0.2370, 52.5610), 9_000, {"coffee": 0, "cafes": 1, "stations": 0, "walkable": 0.2, "better": 0.6, "fibre": 0.8}),
+    ("Westwood", (-0.2700, 52.5850), 30_000, {"coffee": 3, "cafes": 6, "stations": 0, "walkable": 0.1, "better": 0.8, "price": 310_000, "fibre": 0.1}),
+]
+
+
+def add_cities(region: Path) -> dict:
+    """cities.json as the ``cities`` step writes it; returns the manifest entry."""
+    from hah.cities.build import COUNTS, GHSL, LABELS, OSM, SHARES
+
+    used = {"coffee", "cafes", "stations"}
+    criteria = [{"id": i, "label": label, "kind": "count", "how": how, "source": OSM, "levels": levels} for i, label, how, levels in COUNTS if i in used]
+    criteria += [{"id": i, "label": LABELS[i], "kind": "share", "how": "Made up for the tests.", "source": OSM, "levels": SHARES}
+                 for i in ("walkable", "better", "fibre")]
+    criteria.append({"id": "price", "label": LABELS["price"], "kind": "money", "unit": "GBP", "how": "Made up for the tests.",
+                     "source": OSM, "levels": [200_000, 250_000, 300_000]})
+
+    def square(lon: float, lat: float, d: float = 0.005) -> list:
+        w, s, e, n = round(lon - d, 4), round(lat - d, 4), round(lon + d, 4), round(lat + d, 4)
+        return [[w, s], [e, s], [e, n], [w, n], [w, s]]
+
+    doc = {"version": 1, "built": "2026-12-16", "criteria": criteria, "missing": [], "attribution": [GHSL, OSM],
+           "towns": [{"id": name.lower(), "name": name, "point": list(at), "people": people, "outline": [square(*at)], "values": v}
+                     for name, at, people, v in CITIES]}
+    (region / "cities.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    return {"file": "cities.json", "count": len(CITIES)}
+
+
 def add_us_region(out: Path) -> None:
     """A second region from the first one's files: same roads, zones, places and walkability,
     with a US manifest (locale, ZIP codes, the hardship index's wording, no portals)."""
@@ -68,6 +100,8 @@ def add_us_region(out: Path) -> None:
     m["zones"] = {**{k: m["zones"][k] for k in ("file", "layer", "minzoom", "maxzoom")},
                   **{k: meta[k] for k in ("indicators", "nations", "decileNote", "coverageNote")}}
     m["geocode"]["postcode"] = "us-zip"
+    # as a version made before manifests named it: the app finds cities.json by its usual name
+    m.pop("cities", None)
     if m.get("transit"):  # the US words for its modes, as us_state.py gives a state
         for mode, label in {"coach": "Intercity bus", "train": "Train & light rail", "transit": "Any public transit"}.items():
             m["modes"][mode]["label"] = label
@@ -120,6 +154,7 @@ def main() -> None:
     ap.add_argument("--us-only", action="store_true", help="only (re)make the second, US-flavoured region from the existing first one")
     ap.add_argument("--near-only", action="store_true", help="only (re)build the places-by-cell files into the existing region")
     ap.add_argument("--transit-only", action="store_true", help="only (re)clip the timetables into the existing region (then the US one)")
+    ap.add_argument("--cities-only", action="store_true", help="only (re)write City Finder's towns into both regions")
     args = ap.parse_args()
     gb = Path(args.gb)
     out = Path(args.out)
@@ -127,6 +162,13 @@ def main() -> None:
     if args.us_only:
         add_us_region(out)
         print("added the US region to", out)
+        return
+    if args.cities_only:
+        m = json.loads((region / "manifest.json").read_text())
+        m["cities"] = add_cities(region)
+        (region / "manifest.json").write_text(json.dumps(m, indent=1))
+        add_us_region(out)
+        print("added towns to", region, "and the US region")
         return
     if args.walkability_only:
         m = json.loads((region / "manifest.json").read_text())
@@ -211,6 +253,7 @@ def main() -> None:
         "zones": {"file": "zones.pmtiles", **{k: gb_meta[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "decileNote")},
                   "nations": {"eng": {"name": "England", "zones": len(feats)}}},
         "walkability": add_walkability(region, gb),
+        "cities": add_cities(region),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json", "postcode": "uk", "near": NEAR_META},
         "basemap": {"file": "basemap/none.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13},
         "portals": ["zoopla", "rightmove", "onthemarket"],

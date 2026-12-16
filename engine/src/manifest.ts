@@ -89,6 +89,8 @@ export interface RegionManifest {
   };
   /** Optional: regions without it can't filter or shade by walkability. */
   walkability?: WalkabilityMeta;
+  /** Optional: City Finder's towns. Versions made before it had a key may still have the file, "cities.json". */
+  cities?: { file: string; count: number };
   /** `near`: places by map cell, for naming result areas (optional; older data lacks it) */
   geocode: {
     postcodes: string;
@@ -142,6 +144,39 @@ export interface RegionManifest {
   /** The in-site listings service, where the region has one. */
   listings?: { url: string; channels: ("buy" | "rent")[]; source?: string };
   attribution: { text: string; url?: string }[];
+}
+
+/** City Finder's file (pipeline/hah/cities/build.py): a region's towns and what they can be filtered by. */
+export interface CitiesFile {
+  version: 1;
+  built: string;
+  criteria: CityCriterion[];
+  /** criteria other regions have and this one doesn't */
+  missing: { id: string; label: string }[];
+  attribution: { text: string; url?: string }[];
+  towns: CityTown[];
+}
+export interface CityCriterion {
+  id: string;
+  label: string;
+  /** a number of things, a share of people from 0 to 1, or money in `unit` (a currency code) */
+  kind: "count" | "share" | "money";
+  unit?: string;
+  /** one or two sentences on how it is counted */
+  how: string;
+  source: { text: string; url?: string };
+  /** the choices its filter offers: the least a town may have (money: the most) */
+  levels: number[];
+}
+export interface CityTown {
+  id: string;
+  name: string;
+  point: [number, number];
+  people: number;
+  /** outer rings of [lon, lat] */
+  outline: [number, number][][];
+  /** by criterion id; a town with no figure for one has no entry */
+  values: Record<string, number>;
 }
 
 /** Top-level catalogue at the data root: which version of each region is live. */

@@ -110,7 +110,7 @@ def test_an_interrupted_spot_run_starts_again_on_spot_then_on_demand(monkeypatch
 
 
 def test_step_by_step_runs_each_step_on_top_of_the_ones_before(monkeypatch):
-    from hah.cli import STEPS
+    from hah.cli import BUILD_STEPS as STEPS
 
     calls = []
 

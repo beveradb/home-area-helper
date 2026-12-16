@@ -6,9 +6,14 @@ import argparse
 import importlib
 import logging
 import time
+from functools import partial
 from pathlib import Path
 
+#: The steps every region's module has its own function for, in order.
 STEPS = ["zones", "roads", "geocode", "basemap", "walkability", "transit", "manifest"]
+#: What a build runs: the same, and the towns (one step shared by every region, hah/cities), made
+#: from the steps before it and named by the manifest.
+BUILD_STEPS = [*STEPS[:-1], "cities", STEPS[-1]]
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "out"
 
 
@@ -38,9 +43,13 @@ def cmd_build(args: argparse.Namespace) -> None:
 
     mod = _region(args.region)
     out = Path(args.out) / args.region
-    steps = args.only or STEPS
+    steps = args.only or BUILD_STEPS
     for step in steps:
         fn = getattr(mod, f"build_{step}", None)
+        if step == "cities":
+            from .cities import build as cities
+
+            fn = partial(cities.build_step if args.only else cities.build_step_or_keep, mod)
         if fn is None:
             logging.warning("region %s has no %s step, skipping", args.region, step)
             continue
@@ -63,7 +72,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="build region data into OUT/<region>/")
     b.add_argument("region")
-    b.add_argument("--only", nargs="+", choices=STEPS)
+    b.add_argument("--only", nargs="+", choices=BUILD_STEPS)
     b.add_argument("--out", default=str(DEFAULT_OUT))
     b.add_argument("--skip-validate", action="store_true", help="don't run `hah validate` after a full build")
     b.set_defaults(func=cmd_build)

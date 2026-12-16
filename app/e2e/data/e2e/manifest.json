@@ -642,5 +642,9 @@
     ]
    }
   ]
+ },
+ "cities": {
+  "file": "cities.json",
+  "count": 4
  }
 }

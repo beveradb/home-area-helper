@@ -56,6 +56,7 @@
         "tuning": {"type": "object"}
       }
     },
+    "cities": {"type": "object", "required": ["file", "count"], "properties": {"file": {"type": "string"}, "count": {"type": "integer", "minimum": 0}}},
     "walkability": {
       "type": "object",
       "required": ["file", "layer", "minzoom", "maxzoom", "step", "note"],
