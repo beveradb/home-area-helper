@@ -137,6 +137,7 @@ for the next session that automates them:
 | [Flix GTFS (FlixBus, Greyhound)](#transit-feeds) | us-* | intercity coaches | in use (2026-12-06) | ODbL 1.0 as catalogued |
 | [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within the free tier: **100 hits a month**, 120 a minute |
 | [Public transport travel times (datasets and APIs)](#public-transport-travel-times-datasets-and-apis) | gb, nl, us | ready-made travel times; live journey planners | researched 2026-12-06; none needed yet | see entry |
+| [Global Human Settlement Layer R2023A (GHS-SMOD, GHS-POP)](#global-human-settlement-layer) | every region | City Finder: which places are towns, their outlines and populations | in use (2026-12-16) | CC BY 4.0; yes, credited |
 | [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
 | [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
@@ -1412,6 +1413,22 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
 | Mapbox Matrix API | all | `driving`, `walking`, `cycling`, `driving-traffic` only (`MAPBOX_ACCESS_TOKEN` works) | no public transport |
 | HERE Public Transit | all | A to B, 5,000 a month free; no public transport isolines | weak fit |
 | Navitia | France mostly | navitia.io now redirects to Hove; tokens through transport authorities | no |
+
+### Global Human Settlement Layer
+
+- **What:** the European Commission Joint Research Centre's R2023A grids for 2025: settlement
+  classes at 1 km (GHS-SMOD, V2-0) and population at 1 km and 100 m (GHS-POP, V1-0), worldwide.
+- **Where:** read in windows over HTTP from the JRC's public AWS bucket (`jrc-ghsl`), never
+  downloaded whole (the 100 m population file is 5.7 GB); Great Britain takes 16 s. The same files
+  are on the JRC's own server (`jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL`).
+- **Licence:** CC BY 4.0, from the `copyright.txt` beside the data (read 2026-12-16): credit, and
+  say what was changed. `cities.json` and the manifest carry the credit.
+- **Tested (2026-12-16):** the published idea of a town (every cell of class 21 and up, joined)
+  puts London, Slough, Reading and Stevenage in one, and Amsterdam with Rotterdam. Classes 22, 23
+  and 30, split between the OSM towns inside, match the census well: London 1.09, Slough 1.06,
+  Luton 0.92, Peterborough 0.84, Woking 0.78, Bradford 1.24, Stockport 1.45 (its streets run on
+  past the town's line).
+- **Refresh:** a new release every few years; change the two URLs in `pipeline/hah/cities/towns.py`.
 
 ### Broadband for City Finder
 

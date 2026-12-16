@@ -43,6 +43,9 @@ A day's run takes at most 12 timetable and 6 whole refreshes (`DAILY_LIMIT`), ol
 same day every month. A region whose refresh failed is held for 7 days (`FAILED_HOLD_DAYS`), so
 it alerts once, not daily.
 
+City Finder's towns (`cities.json`) are made by a whole refresh. A timetable refresh carries the
+file over from the live version and names it in the new manifest, so it is never lost between.
+
 ### What a whole refresh reads again (`--fresh`)
 
 The source cache keeps every file forever, and builds read a cached file whenever it exists. That

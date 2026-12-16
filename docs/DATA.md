@@ -117,6 +117,35 @@ Not used: the Walk Score API. It needs keys at runtime and its terms don't allow
 pre-computed scores. Ours is fully open (ODbL-derived) and can be built for any region with an
 OSM extract.
 
+## `cities.json` (City Finder, from 2026-12-16)
+
+The region's towns of 5,000 people or more and what City Finder can filter them by. Written by the
+shared `cities` step (`pipeline/hah/cities/`), after `zones` and `walkability`, whose tiles it
+reads. The manifest's optional `cities: {file, count}` names it; versions published before that
+key may still hold the file (it was added to live versions), so the app looks for `cities.json`
+when the key is absent, and a 404 means the region has no City Finder yet.
+
+```json
+{"version": 1, "built": "2026-12-16",
+ "criteria": [{"id": "coffee", "label": "Independent cafés", "kind": "count", "how": "…", "source": {"text": "…"}, "levels": [1, 3, 5]}],
+ "missing": [{"id": "price", "label": "Typical house price"}],
+ "attribution": [{"text": "…", "url": "…"}],
+ "towns": [{"id": "peterborough", "name": "Peterborough", "point": [-0.24, 52.57], "people": 180627,
+            "outline": [[[lon, lat], …]], "values": {"coffee": 12, "walkable": 0.51}}]}
+```
+
+- **Which places are towns.** A built-up area is the 1 km cells of the Global Human Settlement
+  Layer's classes 22, 23 and 30, joined edge to edge. Its cells are shared between the OSM
+  `place=city|town` points inside it: each goes to the place whose edge is nearest, the edge being
+  a circle that holds the place's tagged population (10,000 without a tag) at the area's density.
+  An area with neither takes its largest village's or suburb's name. People are summed from the
+  100 m population grid (2025).
+- **`values`**: counts; shares of people from 0 to 1; money in the criterion's `unit`. A town with
+  no figure has no entry (not a zero). `missing` lists what other regions have and this one doesn't.
+- **`coffee`** leaves out chains: a `brand` tag, or a name found five times or more in the region.
+- Checks: `hah validate` fails a file with no towns, one over 1 MB compressed, or a town count well
+  below the live version's. A timetable refresh restores the file and names it again.
+
 ## `roads/<mode>/<z>/<x>/<y>.bin` (HAHR v1)
 
 Road graph tiles: the graph nodes inside one Web Mercator tile and every edge whose
