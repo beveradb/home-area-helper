@@ -17,10 +17,10 @@
 - Publishing is additive; tell the lead before any cloud build, backfill or R2 upload.
 - `pipeline/hah/manifest.schema.json` and `engine/src/manifest.ts` change together.
 - Controls ≥ 44 px; indigo only on pressable things; no map library import outside `app/src/map/` or `homes/`.
-- No new analytics events (`cities/…`, `cities-pick/…`) until Andrew approves them.
+- Analytics events: `cities/<region>`, `cities-pick/<region>`, `cities-filter/<criterion>`; never a town, place or value; listed in `docs/ANALYTICS.md`.
 - Town minimum 5,000 people; journey cap 120 minutes; `cities.json` under 1 MB gzipped.
 - A missing criterion reads "Not available in <region>". Independent coffee says "counted from OpenStreetMap; chains left out".
-- Versions: one above `origin/main` at merge time. PR order: pipeline (Tasks 1–4), extras (5), backfill (6), app (7–10).
+- Versions: one above `origin/main` at merge time. PR order: pipeline (Tasks 1–4), extras (5), backfill (6), getting to the station (7A), app (7–10).
 
 ## Review Focus
 
@@ -143,6 +143,25 @@ export interface CityTown { id: string; name: string; point: LngLat; people: num
 - [ ] **Step 1: Failing tests:** agrees with `run` + `explain` at the same points; null beyond the limit; a point off the network takes the best cell within 250 m; leaves `areaWalkability()` and `explain()` of the last search unchanged.
 - [ ] **Steps 2–5:** red; implement from `runTarget`'s rasters without touching `last`/`lastRun`; green; commit.
 
+### Task 7A: Cycle or drive to the station (engine, then the area search's screens)
+
+**Files:** Modify `engine/src/transit.ts`, `engine/src/dijkstra.ts`, `engine/src/surface.ts`, `engine/src/query.ts`, `app/src/state/types.ts`, `app/src/state/url.ts`, `app/src/components/CommuteEditor.tsx`, `app/src/explain.ts`; Tests beside each; Docs `docs/ACCURACY.md`, `docs/ARCHITECTURE.md`
+
+**Interfaces — Produces:**
+```ts
+type StationAccess = "walk" | "cycle" | "drive";
+TargetQuery.toStation?: StationAccess;   TargetDraft.toStation?: StationAccess;   // absent = walk
+TransitReach.stationNeed: Float32Array;  // like `need`, boarding rail, metro, ferry or coach only
+SourceNode.baseS?: number;               // reverseDijkstra prunes where seconds - baseS > capS
+computeStationReach(ds, roads, mode: "cycle" | "drive", transit, limitS, tuning): Promise<Reach>
+STATION_ACCESS = { cycle: { capS: 1200, overheadS: 120 }, drive: { capS: 1800, overheadS: 300 } }
+```
+
+- [ ] **Step 1: Failing tests:** a home 8 min by car from a station whose train needs 40 min is inside 60 and outside 50 (8 + 5 + 40 = 53); a ride over the cap is out although the total fits; a bus stop is never driven to; walking results are unchanged when `toStation` is absent (existing fixtures, same areas); never slower than walking at any cell; a link without the field reads as walk, and the field survives a round trip; the choice shows only with a public transport mode ticked.
+- [ ] **Step 2:** Red, then the engine part, green.
+- [ ] **Step 3: Measure** bytes and seconds for 60 min to Kings Cross by train with drive access on live GB data, and write them in the spec. Over 40 MB or 10 s on a throttled phone profile: lower the caps and measure again.
+- [ ] **Step 4:** The screens: one labelled choice under the public transport modes, with "We can't tell whether a station has parking." when Drive is chosen. Local review, PR, tell the lead.
+
 ### Task 8: Cities in the app: data, filters, state, address
 
 **Files:** Create `app/src/cities/data.ts`, `app/src/cities/filter.ts`, `app/src/cities/state.ts` + tests; Modify `app/src/data/region.ts`, `app/src/state/store.ts`
@@ -151,7 +170,7 @@ export interface CityTown { id: string; name: string; point: LngLat; people: num
 ```ts
 loadCities(base: string, manifest: RegionManifest, fetchFn?): Promise<CitiesFile | null>   // null = 404
 hasCities(base, manifest, fetchFn?): Promise<boolean>                                       // key present, else HEAD
-interface CityFilters { people: number; min: Record<string, number>; maxPrice: number; journey: { label: string; at: LngLat; mode: Mode; minutes: number } | null }
+interface CityFilters { people: number; min: Record<string, number>; maxPrice: number; journey: { label: string; at: LngLat; mode: Mode; minutes: number; toStation?: StationAccess } | null }
 matchTowns(f: CitiesFile, flt: CityFilters, minutes: Record<string, number | null> | null): CityTown[]
 blockingFilter(...): { id: string; towns: number } | null   // the filter whose removal gives the most towns
 citiesPath(id: string): string | null                       // "/gb/cities"
@@ -165,7 +184,7 @@ citiesPath(id: string): string | null                       // "/gb/cities"
 
 **Files:** Create `app/src/cities/CitiesView.tsx`, `app/src/cities/CitiesView.test.tsx`; Modify `app/src/App.tsx`, `app/src/components/StepFlow.tsx` (button between the example and `RegionAbout`), `app/src/map/MapView.tsx` (towns source: dots, outline of the selected one), `app/src/styles.css`
 
-"Find areas here" sets `area` to the town's outline box (kind `bbox`, label the town), keeps the journey as the one target when set, and opens the neighbourhood question (step 3) so the person can narrow further. Copy: button "Not sure which town? Compare towns"; heading "Compare towns in <region>"; "38 towns fit"; "Find areas here".
+"Find areas here" sets `area` to the town's outline box (kind `bbox`, label the town), keeps the journey (with how they get to the station) as the one target when set, and opens the neighbourhood question (step 3) so the person can narrow further. Copy: button "Not sure which town? Compare towns"; heading "Compare towns in <region>"; "38 towns fit"; "Find areas here".
 
 - [ ] **Step 1: Failing tests:** the button is absent without cities; each row shows people plus only the filters in use; "How we count this" shows `how`; a missing criterion reads "Not available in <region>"; empty list names the blocking filter and loosens it on press; journey error keeps the list; stale journey answers dropped; Find areas here gives the expected `SearchState` with and without a journey.
 - [ ] **Steps 2–4:** red, implement (read `PRODUCT.md`, `DESIGN.md`, `LLM_UI_SMELLS.md` first), green.

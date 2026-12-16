@@ -131,6 +131,25 @@ region's modes, the 120 min cap), run once from the chosen place; each town's po
 in the resulting time raster. A town fits if its point is within N minutes; the row shows the time.
 The place picker is the app's existing place search. Nothing new in the pipeline.
 
+### Getting to the station (the engine, so the area search has it too)
+
+Andrew, 2026-12-16: people may drive or cycle to the station, then take the train. Today the
+engine only lets them walk from home to the stop, so a home ten minutes' drive from Peterborough
+station is left out.
+
+- A public transport journey gains **"Getting to the station: Walk / Cycle / Drive"** (walk by
+  default, so every existing search and link means what it did). It is the home end only; at the
+  other end people still walk.
+- It is one time limit, door to door: the ride to the station, parking, the wait and the train all
+  count towards "60 min". Parking and reaching the platform: 5 minutes by car, 2 by bike.
+- Cycling or driving applies to stations (rail, metro, ferry, coach), not ordinary bus stops;
+  walking to any stop always still counts. The ride is at most 20 minutes by bike, 30 by car (my
+  defaults), so "by train" can't quietly become driving most of the way.
+- How: the road search runs backwards from every usable station at once, each starting at the time
+  its train journey needs. Measure the download and time on a 60-minute London search before
+  building the screens; if it is too heavy for a phone, lower the ride caps.
+- The screens say what they can't know: whether the station has parking, or space in it.
+
 ### The file
 
 `<region>/<version>/cities.json` (gzip on R2 like other JSON):
@@ -205,13 +224,13 @@ The app builds its filters from `criteria` (data-driven, like `criteria.ts`). Si
   selects it on both. No filter on means all towns, sorted by population.
 - **Find areas here** goes to the normal search with "Where to look" set to the town (its outline's
   extent, or the place and a radius covering it, whichever the existing extent model fits).
-  **Open, put to Andrew 2026-12-14:** when the journey filter is on, the area search keeps that
-  journey as its target ("areas in Peterborough within 60 min of Central London"), and the person
-  can remove it there. Built this way as the default until he says otherwise; the alternative is
-  the whole town with no journey.
-- **Open, needs Andrew's OK:** two analytics events, `cities/<region>` (opened) and
-  `cities-pick/<region>` (pressed "Find areas here"), no towns or filters recorded. Not built
-  until he approves them.
+  With a journey filter on, the area search keeps that journey as its target ("areas in
+  Peterborough within 60 min of Central London"); the person can remove it there (Andrew,
+  2026-12-16).
+- **Analytics** (Andrew, 2026-12-16: whatever events seem reasonable, so behaviour can be analysed
+  later): `cities/<region>` (opened), `cities-pick/<region>` (pressed "Find areas here"),
+  `cities-filter/<criterion>` (a filter switched on, once per visit; `people` and `journey` count as
+  criteria). Never a town, a place or a value.
 - A filter that empties the list says which filter removed the most towns and offers to loosen it
   (the app's existing empty-result pattern).
 - "How we count this" for each criterion, and the sources credited in the region's methodology
