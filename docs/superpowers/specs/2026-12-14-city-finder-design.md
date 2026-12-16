@@ -76,17 +76,22 @@ Every count hangs off a town's outline, so this was the one real choice of how.
 
 ### Towns (pipeline)
 
-- A town is one **GHS-SMOD urban cluster or urban centre** (classes 21–23 "suburban/semi-dense"
-  and 30 "urban centre", and the clusters they form; the builder confirms which SMOD classes make
-  a cluster in R2023A's own documentation) that overlaps the region. A cluster cut by the region's
-  border is kept if most of its population is inside; its counts use only the part inside.
+- **Which cells (measured 2026-12-16 on GB and the Netherlands).** GHS-SMOD E2025 R2023A V2-0, 1 km.
+  Taking every cell of class 21 and up, joined at the corners, fuses London, Slough, Reading,
+  St Albans and Stevenage into one "town", and Amsterdam, Rotterdam and Delft into another: the
+  commuter towns this feature exists for would vanish. So a built-up area is the cells of class 22,
+  23 and 30 (semi-dense, dense, urban centre), joined edge to edge. That separates Slough, Reading,
+  Luton and Guildford from London, but still swallows Watford, Woking, Stockport, Bradford,
+  Worthing and Delft.
+- **So built-up areas are split between the towns inside them.** Each OSM `place=city|town` in the
+  area gets the cells nearest to it, distance divided by the square root of the place's population
+  (a place with no population tag counts as 10,000), so London keeps most of London and Watford
+  gets Watford. The outline and the people still come from GHSL. An area with no city or town
+  inside is named by its largest `village` or `suburb`, else left out. A town under 5,000 people
+  after the split is left out. A town is kept if its point is inside the region.
 - **Population:** the sum of GHS-POP (R2023A, epoch 2025, 100 m or 1 km) inside the outline.
   Rounded for display ("215,000"); the year shown in "how we count this".
-- **Name:** the largest OSM `place=city|town` (else `village`/`suburb`) inside the outline, by
-  OSM population, else by place rank; the region's geocode step already reads these. Where an
-  urban centre swallows several named towns (a conurbation such as Greater Manchester, the
-  Randstad), the name is the largest, and the row lists the next few ("Manchester, with Salford,
-  Stockport, …") so a person can find their town. Splitting conurbations is left for later.
+- **Name:** the OSM place the cells were given to.
 - **Point:** the named OSM place's point (used for the journey filter and the map dot).
 - **Outline:** simplified polygon (the 1 km cells merged), for the map and for "Find areas here".
 
@@ -137,7 +142,7 @@ The place picker is the app's existing place search. Nothing new in the pipeline
   "criteria": [ { "id", "label", "unit", "kind": "count|share|money|people",
                   "how": "one line", "source": "credit", "perPeople": bool } ],
   "missing": [ { "id", "label" } ],            // criteria this region lacks
-  "towns": [ { "id", "name", "also": [..], "point": [lon, lat], "people": n,
+  "towns": [ { "id", "name", "point": [lon, lat], "people": n,
                "outline": <encoded polygon>, "values": { criterionId: number } } ]
 }
 ```
@@ -221,7 +226,7 @@ is approved, a session record.
 
 ## Left to the builder
 
-The exact SMOD class rule and cluster merging; outline encoding and simplification; the chain-name
+Outline encoding and simplification; the chain-name
 threshold; which counts show per person; filter controls' levels (stepped like the existing
 criteria); sort options; how the journey filter's place picker reuses the search; postcode lookup
 for Price Paid and Ofcom; the backfill script's batching; runner vs AWS per region.
