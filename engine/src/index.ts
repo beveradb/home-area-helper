@@ -5,6 +5,9 @@ export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data"
 export { haversineM, LocalProjection, type LngLat } from "./geo";
 export {
   ALL_MODES,
+  type CitiesFile,
+  type CityCriterion,
+  type CityTown,
   type IndicatorMeta,
   type Mode,
   type ModeMeta,
@@ -30,6 +33,7 @@ export {
   type TargetResult,
 } from "./query";
 export type { RoadMode } from "./roads";
+export { type StationAccess, STATION_ACCESS } from "./station";
 export { NoNetworkNearby } from "./surface";
 export { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, rasterizeTransit, TransitData, type TransitMeta, type TransitReach, transitSecondsAt } from "./transit";
 export type { ZoneTileSource } from "./zones";

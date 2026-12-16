@@ -9,7 +9,7 @@
  */
 
 import type { DataSource } from "./data";
-import { type CostModel, edgeSeconds, reverseDijkstra, type SourceNode } from "./dijkstra";
+import { type CostModel, edgeSeconds, reverseDijkstra, type SourceNode, type ReachResult } from "./dijkstra";
 import { LocalProjection, type LngLat, haversineM, lonLatToTile, tileKey } from "./geo";
 import { type BBoxM, emptyBBox, extendBBox, type Grid } from "./grid";
 import { FOREIGN_BIT, type RoadMode, SLOT_SHIFT, TiledGraph } from "./roads";
@@ -106,6 +106,11 @@ export async function computeReach(
   const g = new TiledGraph(ds, mode, meta[mode].z);
   const sources = await snapToGraph(g, target, tuning);
   const res = await reverseDijkstra(g, sources, limitS, tuning.costs);
+  return reachFrom(g, res, mode, target, limitS, tuning);
+}
+
+/** A finished search as a reach around `target`, with the box everything reached lies in. */
+export function reachFrom(g: TiledGraph, res: ReachResult, mode: RoadMode, target: LngLat, limitS: number, tuning: ModeTuning): Reach {
   const proj = new LocalProjection(target);
   const bbox = emptyBBox();
   extendBBox(bbox, 0, 0);

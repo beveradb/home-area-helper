@@ -267,6 +267,29 @@ describe("QueryEngine on the fixture region", () => {
     expect((await e.explain([-0.2, 52.6]))!.extent!.inside).toBe(false);
   });
 
+  test("minutesAt agrees with explain, and leaves the last search's answer alone", async () => {
+    const e = engine();
+    const points: LngLat[] = [[-0.25, 52.572], [-0.25, 52.5705], [-0.1, 52.4]];
+    const t = { ...target, modes: { walk: 10 } };
+    await e.run({ targets: [t], combine: "all", filters: none });
+    const before = await e.explain(points[1]);
+    const got = await e.minutesAt({ ...t, label: "Elsewhere", modes: { walk: 10 } }, points);
+    expect(got[2]).toBeNull(); // far beyond ten minutes' walk
+    // the quickest street near the point: no slower than the point's own cell
+    expect(got[1]).toBeGreaterThan(0);
+    expect(got[1]!).toBeLessThanOrEqual(before!.targets[0].modes[0].minutes!);
+    await e.minutesAt({ ...target, at: [-0.252, 52.5705], modes: { walk: 3 } }, points);
+    expect(await e.explain(points[1])).toEqual(before);
+  });
+
+  test("a town whose own spot has no road is timed from the nearest street", async () => {
+    const off: LngLat = [-0.2525, 52.5705]; // about 170 m west of the street
+    const e = engine();
+    await e.run({ targets: [{ ...target, modes: { drive: 5 } }], combine: "all", filters: none });
+    const [m] = await e.minutesAt({ ...target, modes: { drive: 5 } }, [off]);
+    expect(m).not.toBeNull();
+  });
+
   test("explain reads walkability under the point", async () => {
     const e = engine();
     const extent = { kind: "circle" as const, at: [-0.25, 52.572] as LngLat, radiusM: 1500, label: "Peterborough" };

@@ -9,6 +9,8 @@ import { FOREIGN_BIT, SLOT_SHIFT, type TiledGraph } from "./roads";
 export interface SourceNode {
   id: number; // graph node id (slot * 2^22 + local)
   seconds: number; // time from this node to the target (e.g. the short walk to the exact pin)
+  /** with a ride cap: the part of `seconds` that comes after the ride (the train, the platform) */
+  baseS?: number;
 }
 
 /** Per-class multipliers on free-flow edge time (index = class & 0x7f, urban flag separately). */
@@ -30,15 +32,26 @@ export interface ReachResult {
   settled: number;
 }
 
+/**
+ * `capS`: the longest ride, where the sources are stations with journeys of their own after it.
+ * Each node keeps the `baseS` of the source its best time came from. (A node whose best time is
+ * over the cap but whose second best isn't is missed: it is on the edge of one station's ride.)
+ */
 export async function reverseDijkstra(
   g: TiledGraph,
   sources: SourceNode[],
   limitS: number,
   costs: CostModel = NEUTRAL_COSTS,
+  capS?: number,
 ): Promise<ReachResult> {
   const dist: Float32Array[] = [];
+  const base: Float32Array[] | null = capS === undefined ? null : [];
   const ensureDist = () => {
-    while (dist.length < g.tiles.length) dist.push(new Float32Array(g.tiles[dist.length].n).fill(Infinity));
+    while (dist.length < g.tiles.length) {
+      const n = g.tiles[dist.length].n;
+      dist.push(new Float32Array(n).fill(Infinity));
+      base?.push(new Float32Array(n));
+    }
   };
   ensureDist();
   const heap = new MinHeap();
@@ -50,13 +63,15 @@ export async function reverseDijkstra(
     const slot = Math.floor(s.id / SLOT_SHIFT);
     const local = s.id % SLOT_SHIFT;
     const sec = f32(s.seconds);
+    if (base && s.seconds - (s.baseS ?? 0) > capS!) continue;
     if (sec < dist[slot][local] && sec <= limitS) {
       dist[slot][local] = sec;
+      if (base) base[slot][local] = s.baseS ?? 0;
       heap.push(sec, s.id);
     }
   }
 
-  // Relaxations into tiles not loaded yet: tileKey -> [(local index, seconds)].
+  // Relaxations into tiles not loaded yet: tileKey -> [(local index, seconds, base)].
   let pending = new Map<number, number[]>();
   let settled = 0;
 
@@ -70,9 +85,11 @@ export async function reverseDijkstra(
       settled++;
       const t = g.tiles[slot];
       const ds = dist[slot];
+      const b = base ? base[slot][v] : 0;
+      const most = base ? Math.min(limitS, b + capS!) : limitS;
       for (let e = t.inOffset[v], end = t.inOffset[v + 1]; e < end; e++) {
         const nd = f32(d + edgeSeconds(t.costDs[e], t.cls[e], costs));
-        if (nd > limitS) continue;
+        if (nd > most) continue;
         const ref = t.srcRef[e];
         if (ref & FOREIGN_BIT) {
           const k = ref & ~FOREIGN_BIT;
@@ -83,16 +100,18 @@ export async function reverseDijkstra(
             if (!g.isKnown(key)) {
               let list = pending.get(key);
               if (!list) pending.set(key, (list = []));
-              list.push(u, nd);
+              list.push(u, nd, b);
             }
             continue;
           }
           if (nd < dist[uSlot][u]) {
             dist[uSlot][u] = nd;
+            if (base) base[uSlot][u] = b;
             heap.push(nd, uSlot * SLOT_SHIFT + u);
           }
         } else if (nd < ds[ref]) {
           ds[ref] = nd;
+          if (base) base[slot][ref] = b;
           heap.push(nd, slot * SLOT_SHIFT + ref);
         }
       }
@@ -107,11 +126,12 @@ export async function reverseDijkstra(
     for (const [key, list] of batch) {
       const uSlot = g.slotOf(key);
       if (uSlot === undefined) continue; // tile doesn't exist
-      for (let i = 0; i < list.length; i += 2) {
+      for (let i = 0; i < list.length; i += 3) {
         const u = list[i];
         const nd = list[i + 1];
         if (nd < dist[uSlot][u]) {
           dist[uSlot][u] = nd;
+          if (base) base[uSlot][u] = list[i + 2];
           heap.push(nd, uSlot * SLOT_SHIFT + u);
         }
       }

@@ -1,3 +1,4 @@
+import { type Conn, connTileBytes, stopsBytes } from "../test/transitdata";
 import { describe, expect, test } from "vitest";
 import { MapDataSource } from "./data";
 import { LocalProjection, type LngLat, lonLatToTile } from "./geo";
@@ -12,40 +13,6 @@ const at = (x: number, y: number) => proj.toLngLat(x, y);
 const STOPS: LngLat[] = [at(300, 0), at(10_000, 0), at(10_000, 300), at(20_000, 0), at(-40_000, 0)];
 const W0 = 7 * 3600; // window start: 07:00; arrive by 09:00 = 7200
 const hm = (h: number, m: number) => h * 3600 + m * 60 - W0;
-
-type Conn = [dep: number, arr: number, depT: number, arrT: number, trip: number, cat: number];
-
-function stopsBytes(stops: LngLat[]): Uint8Array {
-  const b = new Uint8Array(12 + stops.length * 8);
-  const dv = new DataView(b.buffer);
-  b.set([72, 65, 72, 83, 1]);
-  dv.setUint32(8, stops.length, true);
-  stops.forEach(([lon, lat], i) => {
-    dv.setInt32(12 + i * 4, Math.round(lon * 1e6), true);
-    dv.setInt32(12 + stops.length * 4 + i * 4, Math.round(lat * 1e6), true);
-  });
-  return b;
-}
-
-function tileBytes(layer: number, z: number, x: number, y: number, conns: Conn[]): Uint8Array {
-  const sorted = [...conns].sort((a, b) => b[3] - a[3] || b[2] - a[2]);
-  const m = sorted.length;
-  const b = new Uint8Array(20 + m * 17);
-  const dv = new DataView(b.buffer);
-  b.set([72, 65, 72, 84, 1, layer, z, 0]);
-  dv.setUint32(8, x, true);
-  dv.setUint32(12, y, true);
-  dv.setUint32(16, m, true);
-  sorted.forEach((c, i) => {
-    dv.setUint32(20 + i * 4, c[0], true);
-    dv.setUint32(20 + m * 4 + i * 4, c[1], true);
-    dv.setUint32(20 + m * 8 + i * 4, c[4], true);
-    dv.setUint16(20 + m * 12 + i * 2, c[2], true);
-    dv.setUint16(20 + m * 14 + i * 2, c[3], true);
-    b[20 + m * 16 + i] = c[5];
-  });
-  return b;
-}
 
 const LOCAL = { id: "local", z: 10, maxSpeedMs: 18, cats: [CAT.bus, CAT.metro, CAT.tram, CAT.other] as number[] };
 const FAST = { id: "fast", z: 7, maxSpeedMs: 75, cats: [CAT.rail, CAT.coach, CAT.ferry] as number[] };
@@ -63,7 +30,7 @@ function region(conns: Conn[]): TransitData {
     }
     for (const [k, cs] of byTile) {
       const [x, y] = k.split("/").map(Number);
-      files.set(`transit/${layer.id}/${layer.z}/${k}.bin`, tileBytes(layer.id === "local" ? 0 : 1, layer.z, x, y, cs));
+      files.set(`transit/${layer.id}/${layer.z}/${k}.bin`, connTileBytes(layer.id === "local" ? 0 : 1, layer.z, x, y, cs));
     }
   }
   const meta: TransitMeta = {
@@ -87,7 +54,7 @@ describe("transit files", () => {
     const s = parseStops(stopsBytes(STOPS));
     expect(s.n).toBe(5);
     expect(s.lon[1]).toBeCloseTo(STOPS[1][0], 5);
-    const t = parseConnTile(tileBytes(0, 10, 3, 4, [[1, 0, 100, 200, 0, CAT.bus], [2, 1, 50, 90, 1, CAT.bus]]));
+    const t = parseConnTile(connTileBytes(0, 10, 3, 4, [[1, 0, 100, 200, 0, CAT.bus], [2, 1, 50, 90, 1, CAT.bus]]));
     expect(t.m).toBe(2);
     expect([...t.arr]).toEqual([200, 90]); // latest arrival first
     expect([...t.trip]).toEqual([0, 1]);
@@ -95,7 +62,7 @@ describe("transit files", () => {
   });
 
   test("gather orders connections by arrival, then departure", () => {
-    const t = parseConnTile(tileBytes(0, 10, 0, 0, [[0, 1, 10, 50, 0, 1], [0, 1, 30, 50, 1, 1], [0, 1, 5, 20, 2, 1], [0, 1, 5, 20, 3, 2]]));
+    const t = parseConnTile(connTileBytes(0, 10, 0, 0, [[0, 1, 10, 50, 0, 1], [0, 1, 30, 50, 1, 1], [0, 1, 5, 20, 2, 1], [0, 1, 5, 20, 3, 2]]));
     const g = gather([t], new Set([1]), 0);
     expect(g.n).toBe(3); // the coach is not ridden by bus
     expect([...g.order].map((i) => [g.dep[i], g.arr[i]])).toEqual([[5, 20], [10, 50], [30, 50]]);
@@ -150,6 +117,18 @@ describe("reverse connection scan", () => {
     expect(r.need[3]).toBe(Infinity);
     // a home beside stop 2 walks the 300 m (x 1.3, at 1.34 m/s) to stop 1
     expect(transitSecondsAt(r, STOPS[2]) / 60).toBeCloseTo(41 + (300 * 1.3) / 1.34 / 60, 0);
+  });
+
+  test("stations are where a train, metro, ferry or coach is boarded, not a bus stop on the way to one", async () => {
+    // a bus from stop 3 to stop 1, then the train from stop 1
+    const d = region([
+      [1, 0, hm(8, 20), hm(8, 40), 0, CAT.rail],
+      [3, 1, hm(8, 0), hm(8, 10), 1, CAT.bus],
+    ]);
+    const r = await computeTransitReach(d, "transit", TARGET, 7200, egress);
+    expect(min(r.need[3])).toBe(61);
+    expect(min(r.stationNeed[1])).toBe(41);
+    expect(r.stationNeed[3]).toBe(Infinity);
   });
 
   test("a bus that arrives too late for the walk can't be used", async () => {
@@ -269,7 +248,7 @@ describe("boarding and alighting", () => {
   });
 
   test("gather keeps the flags and reads the category under them", () => {
-    const t = parseConnTile(tileBytes(0, 10, 0, 0, [[0, 1, 10, 50, 0, CAT.bus | NO_BOARD]]));
+    const t = parseConnTile(connTileBytes(0, 10, 0, 0, [[0, 1, 10, 50, 0, CAT.bus | NO_BOARD]]));
     const g = gather([t], new Set([CAT.bus]), 0);
     expect(g.n).toBe(1);
     expect(g.flags[0]).toBe(NO_BOARD);
