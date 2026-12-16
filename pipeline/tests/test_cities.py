@@ -127,3 +127,121 @@ def test_outline_covers_the_town():
 
     got, _ = towns([[23, 23]], [[5000, 5000]], [("A", "town", (0, 0), None)])
     assert got[0].outline.contains(Point(got[0].lon, got[0].lat))
+
+
+# ---- what is in a town ----------------------------------------------------------------------------
+
+
+def write_osm(path, nodes=(), ways=()):
+    """``nodes``: (lon, lat, tags); ``ways``: (ring of lon/lat, tags), closed here."""
+    import osmium
+    from osmium.osm import mutable
+
+    with osmium.SimpleWriter(str(path)) as w:
+        n = 0
+        rings = []
+        for lon, lat, tags in nodes:
+            n += 1
+            w.add_node(mutable.Node(id=n, location=(lon, lat), tags=tags))
+        for ring, tags in ways:
+            ids = []
+            for lon, lat in ring:
+                n += 1
+                w.add_node(mutable.Node(id=n, location=(lon, lat)))
+                ids.append(n)
+            rings.append(([*ids, ids[0]], tags))
+        for i, (ids, tags) in enumerate(rings, 1):
+            w.add_way(mutable.Way(id=i, nodes=ids, tags=tags))
+    return path
+
+
+def square_town(name, west, south, size=0.1):
+    from shapely.geometry import box
+
+    from hah.cities.towns import Town
+
+    return Town(name.lower(), name, west + size / 2, south + size / 2, 9000, box(west, south, west + size, south + size))
+
+
+def test_counts_fall_in_the_right_town(tmp_path):
+    from hah.cities.counts import count_places
+
+    ring = [(0.02, 52.02), (0.04, 52.02), (0.04, 52.04), (0.02, 52.04)]
+    pbf = write_osm(tmp_path / "x.osm.pbf", [
+        (0.05, 52.05, {"amenity": "cafe", "name": "Bean There"}),
+        (0.05, 52.06, {"amenity": "doctors", "healthcare": "doctor", "name": "Surgery"}),
+        (0.05, 52.07, {"healthcare": "pharmacy"}),
+        (0.06, 52.05, {"amenity": "school"}),
+        (0.06, 52.06, {"shop": "supermarket"}),
+        (0.06, 52.07, {"railway": "station", "name": "Central"}),
+        (0.0601, 52.0701, {"railway": "station", "name": "Central"}),  # the same one, mapped twice
+        (0.07, 52.07, {"railway": "station", "name": "Old", "disused": "yes"}),
+        (1.05, 52.05, {"amenity": "pub"}),
+        (5.0, 52.05, {"amenity": "cafe", "name": "Nowhere"}),
+    ], [(ring, {"leisure": "park"})])
+    a, b = count_places(pbf, [square_town("A", 0, 52), square_town("B", 1, 52)])
+    assert a == {"cafes": 1, "coffee": 1, "food": 1, "health": 2, "schools": 1, "parks": 1, "eating": 0, "stations": 1}
+    assert b == {"cafes": 0, "coffee": 0, "food": 0, "health": 0, "schools": 0, "parks": 0, "eating": 1, "stations": 0}
+
+
+def test_independent_leaves_out_chains_and_the_unnamed(tmp_path):
+    from hah.cities.counts import count_places
+
+    def cafe(i, **tags):
+        return (0.01 + i / 1000, 52.05, {"amenity": "cafe", **tags})
+
+    cafes = [cafe(0, name="Costa", brand="Costa"), cafe(1, name="Starbucks", **{"brand:wikidata": "Q37158"}), cafe(2)]
+    cafes += [cafe(3 + i, name="Esquires") for i in range(4)] + [cafe(9, name="ESQUIRES ")]  # five of a name: a chain
+    cafes += [cafe(10 + i, name="The Coffee House") for i in range(4)]  # four: a common name
+    got, = count_places(write_osm(tmp_path / "x.osm.pbf", cafes), [square_town("A", 0, 52)])
+    assert (got["cafes"], got["coffee"]) == (12, 4)
+
+
+def band_dir(tmp_path, indicators):
+    import json
+
+    (tmp_path / "walkability-meta.json").write_text(json.dumps({"file": "w.pmtiles", "maxzoom": 12}))
+    (tmp_path / "zones-meta.json").write_text(json.dumps({"layer": "zones", "maxzoom": 12, "indicators": [{"id": i} for i in indicators]}))
+    return tmp_path
+
+
+def bands(monkeypatch, walk, zones):
+    from shapely.geometry import box, mapping
+
+    from hah.cities import counts
+
+    feats = {"w.pmtiles": walk, "zones.pmtiles": zones}
+    monkeypatch.setattr(counts, "tile_features", lambda p, z: iter((props, mapping(box(*b))) for props, b in feats[p.name]))
+
+
+CELLS = (np.array([0.01, 0.03, 1.01]), np.full(3, 52.0), np.array([300.0, 100.0, 50.0]), np.array([0, 0, 1]))
+
+
+def test_shares_are_of_people_not_of_land(tmp_path, monkeypatch):
+    from hah.cities.counts import band_shares
+    from hah.cities.towns import Cells
+
+    west, east, both = (0, 51, 0.02, 53), (0.02, 51, 0.05, 53), (0, 51, 0.05, 53)
+    # tiles overlap at their edges, so one cell can be in two copies of a band
+    bands(monkeypatch, [({"s": 70}, west), ({"s": 90}, west), ({"s": 60}, both)], [({"overall": 6}, west), ({"overall": 5}, east)])
+    walkable, better = band_shares(band_dir(tmp_path, ["overall"]), 2, Cells(*CELLS))
+    assert walkable == [0.75, 0.0]
+    assert better == [0.75, None]  # town 1 has no neighbourhood data at all
+
+
+def test_a_region_without_the_overall_measure_has_no_share(tmp_path, monkeypatch):
+    from hah.cities.counts import band_shares
+    from hah.cities.towns import Cells
+
+    bands(monkeypatch, [], [({"crime": 9}, (0, 51, 2, 53))])
+    assert band_shares(band_dir(tmp_path, ["crime"]), 2, Cells(*CELLS))[1] == [None, None]
+
+
+def test_a_region_without_walkability_has_no_share(tmp_path, monkeypatch):
+    from hah.cities.counts import band_shares
+    from hah.cities.towns import Cells
+
+    bands(monkeypatch, [], [])
+    d = band_dir(tmp_path, ["overall"])
+    (d / "walkability-meta.json").unlink()
+    assert band_shares(d, 2, Cells(*CELLS))[0] == [None, None]
