@@ -1,0 +1,264 @@
+"""Which places are towns, where each one ends, and how many people live there.
+
+One rule for every region, from the EU Joint Research Centre's Global Human Settlement Layer
+(R2023A, epoch 2025, CC BY 4.0): a built-up area is the 1 km cells of settlement class 22, 23
+and 30 (semi-dense and dense urban cluster, urban centre) joined edge to edge. Looser cells
+(class 21) would join London to Slough, Reading and Stevenage.
+
+An area often holds several towns (London's still has Watford and Woking in it), so its cells are
+shared out between the OpenStreetMap cities and towns inside: each cell goes to the place whose
+edge is nearest. A place's edge is a circle big enough for its population at the area's own
+density, so Woking keeps the streets around it, while Wimbledon, well inside London's circle, is
+London. People are summed from the 100 m population grid. A town under ``MIN_PEOPLE`` is left out.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import NamedTuple, Protocol
+
+import numpy as np
+from pyproj import Transformer
+from shapely.geometry import shape
+from shapely.geometry.base import BaseGeometry
+
+log = logging.getLogger(__name__)
+
+MIN_PEOPLE = 5000
+BUILT = (22, 23, 30)
+UNTAGGED_PEOPLE = 10_000
+#: A place's point this many cells from its streets still names them (a harbour town's is on water).
+SNAP_CELLS = 2
+#: Population windows read at once (each is a small request, so a region is mostly waiting).
+READERS = 12
+#: Read this far past the region's box, so that a town at its edge is whole.
+MARGIN_M = 30_000.0
+
+GHSL = "https://jrc-ghsl.s3.amazonaws.com/"
+SMOD_URL = GHSL + "ghs-smod/r2023a/54009/1000m/2025/GHS_SMOD_E2025_GLOBE_R2023A_54009_1000_V2_0.tif"
+POP1K_URL = GHSL + "ghs-pop/r2023a/54009/1000m/2025/GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif"
+POP_URL = GHSL + "ghs-pop/r2023a/54009/100m/2025/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0.tif"
+MOLLWEIDE = "ESRI:54009"
+
+
+class OsmPlace(NamedTuple):
+    name: str
+    kind: str  # city, town, village, suburb
+    lon: float
+    lat: float
+    people: int | None  # its population tag
+
+
+@dataclass
+class Town:
+    id: str
+    name: str
+    lon: float
+    lat: float
+    people: int
+    outline: BaseGeometry  # lon/lat
+
+
+class Cells(NamedTuple):
+    """The 100 m cells someone lives in, in a town; ``town`` indexes the list of towns."""
+
+    lon: np.ndarray
+    lat: np.ndarray
+    people: np.ndarray
+    town: np.ndarray
+
+
+class Rasters(Protocol):
+    """Windows of the grids (``pop1k``: people per settlement cell, the same window as ``smod``), ``bounds`` (west, south, east, north) in Mollweide metres: the
+    array (row 0 north), its west and north edges, and its cell size."""
+
+    def smod(self, bounds) -> tuple[np.ndarray, float, float, float]: ...
+    def pop1k(self, bounds) -> np.ndarray: ...
+    def pop(self, bounds) -> tuple[np.ndarray, float, float, float]: ...
+
+
+@lru_cache(maxsize=2)
+def _transformer(forward: bool) -> Transformer:
+    a, b = ("EPSG:4326", MOLLWEIDE) if forward else (MOLLWEIDE, "EPSG:4326")
+    return Transformer.from_crs(a, b, always_xy=True)
+
+
+def to_moll(lon, lat):
+    return _transformer(True).transform(lon, lat)
+
+
+def from_moll(x, y):
+    return _transformer(False).transform(x, y)
+
+
+class GhslRasters:
+    """The published grids, read in windows over HTTP: the population file is 5.7 GB, and a
+    region needs a few MB of it."""
+
+    def __init__(self, smod: str = SMOD_URL, pop1k: str = POP1K_URL, pop: str = POP_URL) -> None:
+        self.urls = {"smod": smod, "pop1k": pop1k, "pop": pop}
+
+    def _read(self, which: str, bounds):
+        import rasterio
+        from rasterio.windows import Window, from_bounds
+
+        with rasterio.Env(GDAL_HTTP_MAX_RETRY=5, GDAL_HTTP_RETRY_DELAY=5, GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
+                          CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
+            with rasterio.open(f"/vsicurl/{self.urls[which]}") as d:
+                w = from_bounds(*bounds, d.transform).round_offsets().round_lengths()
+                w = w.intersection(Window(0, 0, d.width, d.height))
+                a = d.read(1, window=w)
+                t = d.window_transform(w)
+        return a, t.c, t.f, t.a
+
+    def smod(self, bounds):
+        return self._read("smod", bounds)
+
+    def pop1k(self, bounds):
+        return np.maximum(self._read("pop1k", bounds)[0], 0)
+
+    def pop(self, bounds):
+        a, x0, y1, cell = self._read("pop", bounds)
+        return np.maximum(a, 0), x0, y1, cell  # nodata is -200
+
+
+def read_town_places(pbf: Path) -> list[OsmPlace]:
+    """Cities, towns, villages and suburbs, each with its population tag where it has one. (The
+    gazetteer's rank mixes populations with made-up ranks, so it can't weigh one town against
+    another.)"""
+    import osmium
+
+    kinds = ("city", "town", "village", "suburb")
+    out = []
+    fp = osmium.FileProcessor(str(pbf), osmium.osm.NODE).with_filter(osmium.filter.TagFilter(*(("place", k) for k in kinds)))
+    for o in fp:
+        name = o.tags.get("name")
+        if not name or not o.location.valid():
+            continue
+        people = re.sub(r"[,.  ]", "", o.tags.get("population", ""))
+        out.append(OsmPlace(name, o.tags["place"], o.location.lon, o.location.lat,
+                            int(people) if people.isascii() and people.isdigit() and int(people) > 0 else None))
+    return out
+
+
+def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, places: list[OsmPlace],
+                xy: list[tuple[float, float]], people: np.ndarray) -> np.ndarray:
+    """Which place each cell belongs to (an index into ``places``, -1 for none). ``corner`` is the
+    grid's north-west corner and ``xy`` the places' points, in metres; ``people`` is how many live in each cell."""
+    from scipy.ndimage import label
+
+    areas, n = label(np.isin(smod, BUILT))  # joined edge to edge
+    owner = np.full(smod.shape, -1, dtype=np.int32)
+    h, w = smod.shape
+    inside: dict[int, list[int]] = {}
+    for i, (x, y) in enumerate(xy):
+        c, r = int((x - corner[0]) // cell), int((corner[1] - y) // cell)
+        if not (0 <= c < w and 0 <= r < h):
+            continue
+        k = int(areas[r, c])
+        if not k:
+            r0, c0 = max(0, r - SNAP_CELLS), max(0, c - SNAP_CELLS)
+            rr, cc = np.nonzero(areas[r0:r + SNAP_CELLS + 1, c0:c + SNAP_CELLS + 1])
+            if not len(rr):
+                continue
+            j = int(np.argmin((rr + r0 - r) ** 2 + (cc + c0 - c) ** 2))
+            k = int(areas[rr[j] + r0, cc[j] + c0])
+        inside.setdefault(k, []).append(i)
+    rows, cols = np.nonzero(areas)
+    by_area = np.argsort(areas[rows, cols], kind="stable")
+    starts = np.searchsorted(areas[rows, cols][by_area], np.arange(1, n + 2))
+    for k, here in inside.items():
+        keep = [i for i in here if places[i].kind in ("city", "town")]
+        if not keep:  # a place too small for a town of its own names the whole area
+            rank = {"village": 1, "suburb": 0}
+            keep = [max(here, key=lambda i: (rank[places[i].kind], places[i].people or 0))]
+        cells = by_area[starts[k - 1]:starts[k]]
+        r, c = rows[cells], cols[cells]
+        cx, cy = corner[0] + (c + 0.5) * cell, corner[1] - (r + 0.5) * cell
+        area_people = float(people[r, c].sum())
+        if area_people < MIN_PEOPLE:
+            continue
+        per_m2 = area_people / (len(cells) * cell**2)
+        best = np.full(len(cells), np.inf)
+        mine = np.empty(len(cells), dtype=np.int32)
+        for i in keep:
+            d = np.hypot(cx - xy[i][0], cy - xy[i][1]) - np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2))
+            closer = d < best
+            best[closer] = d[closer]
+            mine[closer] = i
+        owner[r, c] = mine
+    return owner
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^\w]+", "-", name.casefold()).strip("-") or "town"
+
+
+def _outline(mask: np.ndarray, x0: float, y1: float, cell: float) -> BaseGeometry:
+    import rasterio.features
+    import shapely
+    from affine import Affine
+
+    parts = [shape(g) for g, _ in rasterio.features.shapes(mask.astype(np.uint8), mask=mask, transform=Affine(cell, 0, x0, 0, -cell, y1))]
+    return shapely.transform(shapely.unary_union(parts), lambda c: np.column_stack(from_moll(c[:, 0], c[:, 1])))
+
+
+def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters) -> tuple[list[Town], Cells]:
+    """The region's towns and the cells their people live in. A town is the region's when its own
+    point is (``bbox`` and, where the region has one, ``within``); the places beyond the edge
+    still take their share of an area that crosses it."""
+    places = sorted(places)  # ids don't depend on the order the extract gives
+    w, s, e, n = bbox
+    ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))
+    bounds = (ex.min() - MARGIN_M, ey.min() - MARGIN_M, ex.max() + MARGIN_M, ey.max() + MARGIN_M)
+    smod, x0, y1, cell = rasters.smod(bounds)
+    xy = list(zip(*to_moll([p.lon for p in places], [p.lat for p in places]))) if places else []
+    owner = split_cells(smod, (x0, y1), cell, places, xy, rasters.pop1k(bounds))
+
+    rows, cols = np.nonzero(owner >= 0)
+    own = owner[rows, cols]
+    order = np.argsort(own, kind="stable")
+    rows, cols, own = rows[order], cols[order], own[order]
+    towns: list[Town] = []
+    lon, lat, people, town = [], [], [], []
+    used: dict[str, int] = {}
+
+    def window(i: int):
+        a, b = np.searchsorted(own, [i, i + 1])
+        r0, r1, c0, c1 = rows[a:b].min(), rows[a:b].max() + 1, cols[a:b].min(), cols[a:b].max() + 1
+        west, north = x0 + c0 * cell, y1 - r0 * cell
+        return owner[r0:r1, c0:c1] == i, west, north, rasters.pop((west, y1 - r1 * cell, x0 + c1 * cell, north))
+
+    here = [int(i) for i in np.unique(own) if w <= places[i].lon <= e and s <= places[i].lat <= n
+            and (within is None or within(places[i].lon, places[i].lat))]
+    with ThreadPoolExecutor(READERS) as pool:
+        windows = pool.map(window, here)
+    for i, (mask, west, north, (pop, px, py, pc)) in zip(here, windows):
+        p = places[i]
+        pr, pk = np.nonzero(pop > 0)
+        cx, cy = px + (pk + 0.5) * pc, py - (pr + 0.5) * pc
+        rr, cc = ((north - cy) // cell).astype(int), ((cx - west) // cell).astype(int)
+        ok = (rr >= 0) & (cc >= 0) & (rr < mask.shape[0]) & (cc < mask.shape[1])
+        ok[ok] = mask[rr[ok], cc[ok]]
+        count = int(round(float(pop[pr[ok], pk[ok]].sum())))
+        if count < MIN_PEOPLE:
+            continue
+        slug = _slug(p.name)
+        used[slug] = used.get(slug, 0) + 1
+        lo, la = from_moll(cx[ok], cy[ok])
+        lon.append(lo)
+        lat.append(la)
+        people.append(pop[pr[ok], pk[ok]].astype(np.float32))
+        town.append(np.full(len(lo), len(towns), dtype=np.int32))
+        towns.append(Town(slug if used[slug] == 1 else f"{slug}-{used[slug]}", p.name, p.lon, p.lat, count,
+                          _outline(mask, west, north, cell)))
+    none = np.zeros(0)
+    cells = Cells(*(np.concatenate(v) if v else none for v in (lon, lat, people, town)))
+    log.info("%d towns of %d people or more, from %d places; %d inhabited cells", len(towns), MIN_PEOPLE, len(places), len(cells.lon))
+    return towns, cells

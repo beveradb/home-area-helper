@@ -83,10 +83,14 @@ Every count hangs off a town's outline, so this was the one real choice of how.
   23 and 30 (semi-dense, dense, urban centre), joined edge to edge. That separates Slough, Reading,
   Luton and Guildford from London, but still swallows Watford, Woking, Stockport, Bradford,
   Worthing and Delft.
-- **So built-up areas are split between the towns inside them.** Each OSM `place=city|town` in the
-  area gets the cells nearest to it, distance divided by the square root of the place's population
-  (a place with no population tag counts as 10,000), so London keeps most of London and Watford
-  gets Watford. The outline and the people still come from GHSL. An area with no city or town
+- **So built-up areas are split between the towns inside them.** Each cell goes to the OSM
+  `place=city|town` whose *edge* is nearest, the edge being a circle that holds the place's
+  population (10,000 where it has no population tag) at the area's own density. A town at the rim
+  of a city keeps its outskirts; a district well inside one (Wimbledon, Ealing) is part of it.
+  Measured on GB (2026-12-16): 1,209 towns in 16 s; against the census, London 9.5m (1.09),
+  Watford 158k (1.20), Woking 82k (0.78), Slough 168k (1.06), Bradford 414k (1.24), Peterborough
+  181k (0.84), Luton 206k (0.92), Stockport 170k (1.45, its streets run on past the town's line).
+  The outline and the people still come from GHSL. An area with no city or town
   inside is named by its largest `village` or `suburb`, else left out. A town under 5,000 people
   after the split is left out. A town is kept if its point is inside the region.
 - **Population:** the sum of GHS-POP (R2023A, epoch 2025, 100 m or 1 km) inside the outline.
