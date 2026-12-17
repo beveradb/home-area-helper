@@ -6,6 +6,7 @@ import { earlyRegion, isPending, readyToRun, stepCount, toExtent, useApp, useWor
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
+import { CompareTowns } from "../cities/CitiesView";
 import { FIRST_QUESTION, KINDS } from "../firstScreen";
 import { Icon } from "./Icon";
 import { HowItWorks, Pitch } from "./Intro";
@@ -69,6 +70,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const early = useApp(earlyRegion);
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name) ?? (early ? (NAMES as Record<string, string>)[early] : undefined);
   const showExample = useApp((s) => s.showExample);
+  const base = useApp((s) => s.regionBase);
   // while the region is asked the example is the likeliest region's, and pressing it goes there
   const guess = asking && regions ? guessRegion(regions, browserTimeZone()) : null;
   // before the data is in, the address's region's example (as its pre-rendered page shows it)
@@ -139,6 +141,8 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
           </span>
         </button>
       )}
+
+      {step === 1 && manifest && <CompareTowns manifest={manifest} base={base} />}
 
       {/* last on the first screen: what the region's data is (and the text of its pre-rendered page) */}
       {step === 1 && manifest && <RegionAbout manifest={manifest} />}

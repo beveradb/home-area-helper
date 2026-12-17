@@ -16,6 +16,8 @@ import { type Box, placeEdgeLabels, type EdgeShape } from "./edgeLabels";
 import { reachLayers } from "./whyLayers";
 import { PATHS } from "../components/Icon";
 import { areaChip } from "../words";
+import { useCities } from "../cities/state";
+import { townAt, useCityLayer } from "./cityLayer";
 import { initialBounds } from "./initialView";
 
 let protocolAdded = false;
@@ -113,6 +115,8 @@ export function MapView() {
   const beforeCheck = useRef<{ center: maplibregl.LngLat; zoom: number } | null>(null);
   const [ready, setReady] = useState(false);
 
+  useCityLayer(mapRef, ready, ms);
+
   // the region's outline, once its map is ready (a small bundled file per region, loaded with it)
   const regionId = manifest?.id;
   useEffect(() => {
@@ -194,6 +198,11 @@ export function MapView() {
     });
     map.on("click", (e: MapMouseEvent) => {
       const st = useApp.getState();
+      if (st.view === "cities") {
+        const id = townAt(map, e);
+        useCities.getState().select(id === useCities.getState().selected?.id ? null : id, "map");
+        return;
+      }
       // An unplaced "around a place" area takes the click first: in a search without a
       // commute there's always an empty target, which would otherwise claim it.
       const a = st.search.area;

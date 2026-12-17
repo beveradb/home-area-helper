@@ -166,7 +166,7 @@ export function distance(miles: number, imperial: boolean): string {
 }
 
 export function areaChip(a: AreaDraft, imperial: boolean): string {
-  if (a.kind === "bbox") return "In the map area";
+  if (a.kind === "bbox") return a.label && a.label !== "the map view" ? `In ${a.label}` : "In the map area";
   return `Within ${distance(a.miles, imperial)} of ${a.label || "a place"}`;
 }
 

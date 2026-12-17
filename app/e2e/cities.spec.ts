@@ -1,0 +1,66 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// The test region's towns are parts of Peterborough (pipeline/scripts/make_e2e_region.py, CITIES):
+// Peterborough 180,000, Westwood 30,000, Woodston 16,000, Fletton 9,000 (no price).
+const rows = (p: Page) => p.locator(".town b").allTextContents();
+
+test("compare towns: filter, add a journey, and go on to the areas of one", async ({ page }) => {
+  await page.goto("/gb");
+  await page.getByRole("button", { name: "Not sure which town? Compare towns" }).click();
+  await expect(page).toHaveURL(/\/gb\/cities$/);
+  await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
+  expect(await rows(page)).toEqual(["Peterborough", "Westwood", "Woodston", "Fletton"]);
+
+  await page.getByLabel("Independent cafés", { exact: true }).selectOption("3");
+  await expect(page.getByRole("heading", { name: "2 towns fit" })).toBeVisible();
+  await expect(page.locator(".town").first()).toContainText(/180,000 people\s*12 independent cafés/);
+
+  await page.getByLabel("Typical house price", { exact: true }).selectOption("250000");
+  expect(await rows(page)).toEqual(["Peterborough"]);
+
+  // a journey on the test region's streets
+  await page.getByLabel("Near enough to somewhere you need to get to?").fill("PE1 1QL");
+  await page.getByRole("option").first().click();
+  await page.getByLabel("Travelling", { exact: true }).selectOption("drive");
+  await expect(page.locator(".town").first()).toContainText(/min by car to/);
+
+  await page.getByRole("button", { name: "Find areas in Peterborough" }).click();
+  await expect(page).toHaveURL(/\/gb$/);
+  await expect(page.getByRole("heading", { name: /What should the neighbourhood be like/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Show \d+ areas?$/ }).click();
+  await expect(page.locator(".chips")).toContainText("drive to PE1 1QL");
+  await expect(page.locator(".chips")).toContainText("In Peterborough");
+
+  // the browser's Back returns to the towns as they were left
+  await page.goBack();
+  await expect(page).toHaveURL(/\/gb\/cities$/);
+  expect(await rows(page)).toEqual(["Peterborough"]);
+});
+
+test("the towns have an address, and Back from it is the region's first question", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await expect(page.getByRole("heading", { name: /Compare towns in/ })).toBeVisible();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page).toHaveURL(/\/gb$/);
+  await expect(page.getByRole("heading", { name: "Is there somewhere you need to get to regularly?" })).toBeVisible();
+});
+
+test("a version without the manifest's word for it is found; one with no towns offers nothing", async ({ page }) => {
+  await page.goto("/us/sc"); // its manifest doesn't name cities.json, which is there
+  await expect(page.getByRole("button", { name: /Compare towns/ })).toBeVisible();
+  await page.route("**/us-sc/cities.json", (r) => r.fulfill({ status: 404 }));
+  await page.goto("/us/sc");
+  await expect(page.getByRole("button", { name: "Yes, one place" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Compare towns/ })).toHaveCount(0);
+  await page.goto("/us/sc/cities");
+  await expect(page.getByText(/Comparing towns isn’t ready for South Carolina/)).toBeVisible();
+});
+
+test("nothing fits: the one choice in the way is named, and dropping it brings towns back", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await page.getByLabel("Independent cafés", { exact: true }).selectOption("10");
+  await page.getByLabel("Typical house price", { exact: true }).selectOption("200000");
+  await expect(page.getByRole("heading", { name: "No town fits all of that" })).toBeVisible();
+  await page.getByRole("button", { name: /^Drop “Typical house price: up to £200,000” to see 1 town$/ }).click();
+  expect(await rows(page)).toEqual(["Peterborough"]);
+});

@@ -110,6 +110,11 @@ button:disabled { cursor: not-allowed; }
   margin: 0.5rem 0.875rem 0.75rem; border-radius: var(--r-card); overflow: hidden; background: #fbf4ec;
   box-shadow: 0 6px 18px -10px rgba(42, 34, 51, 0.35);
 }
+/* comparing towns: the map stays in sight, so a town tapped in the list is seen on it */
+@media (max-width: 899px) {
+  .shell[data-view="cities"] .map-wrap { display: block; position: sticky; top: 8px; z-index: 5; box-shadow: 0 6px 18px -10px rgba(42, 34, 51, 0.35); height: 28dvh; min-height: 180px; margin: 0.25rem 0.875rem 0.75rem; border-radius: var(--r-card); overflow: hidden; background: #fbf4ec; }
+}
+.shell[data-view="cities"] .area-label, .shell[data-view="cities"] .target-pin:not(.journey-pin) { display: none; }
 /* on a phone the map joins the questions once it has something to show */
 @media (max-width: 899px) {
   .shell[data-view="search"][data-live] .map-wrap {
@@ -626,3 +631,27 @@ details.homes-filters > summary .hint { font-weight: 600; }
 .homes-fallback h3 { margin: 0 0 0.35rem; font-size: 1rem; }
 .homes-fallback p { margin: 0 0 0.6rem; }
 
+
+/* ---------- comparing towns (cities/CitiesView.tsx) ---------- */
+.compare-towns { justify-content: space-between; text-align: left; }
+.steps > .compare-towns { background: #fff; min-height: 60px; padding: 0.75rem 1.1rem; }
+.compare-towns .icon { color: var(--action); }
+.city-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.9rem 0.75rem; align-items: end; }
+.city-grid select { width: 100%; min-width: 0; }
+.cities .card { display: flex; flex-direction: column; gap: 1rem; }
+.city-journey { display: flex; flex-direction: column; gap: 0.75rem; }
+.city-journey .btn { align-self: flex-start; }
+.town-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin: 0.5rem 0.35rem 0; }
+.town-head h3 { font-size: var(--t4); font-weight: 800; }
+.town-sort { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.town-sort select { font-weight: 400; max-width: 14rem; }
+.town.on { box-shadow: 0 0 0 3px var(--action); }
+.town-main { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.35rem 0.5rem; border: 0; border-radius: 14px; background: none; text-align: left; }
+.town-main b { font-size: var(--t3); font-weight: 800; }
+.town-main small { font-size: var(--t1); color: var(--ink-2); }
+.town .btn { flex: none; background: var(--ground); }
+.town-sources { display: flex; flex-direction: column; font-size: var(--t1); color: var(--ink-2); }
+.town-sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.counted { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.5rem 0; }
+.counted dt { font-weight: 700; }
+.counted dd { margin: 0; color: var(--ink-2); font-size: var(--t1); }
