@@ -128,6 +128,24 @@ Peterborough station to King's Cross is 53 minutes (it was 78); Leeds from York 
 
 The journeys in the table above this section were timed by the old rule.
 
+**Is it the wait, or the luckiest train?** Nearly all of it is the wait. Measured minute by minute on
+live data (areas in km² at 60 minutes; "same trip" is the journey someone would take to be there
+by 09:00, without its wait; "typical" the median over arrivals from 08:30 to 09:00):
+
+| To | Old rule | Same trip, wait dropped | Typical | Best | What ships |
+|---|---|---|---|---|---|
+| King's Cross, train | 810 | 1043 | 1064 | 1113 | 999 |
+| Leeds station, train | 134 | 214 | 210 | 222 | 193 |
+| Leeds station, bus | 218 | 349 | 364 | 381 | |
+| Utrecht, any transit | 1030 | 1560 | 1515 | 1689 | |
+| Grand Central, train | 360 | 514 | 511 | 547 | 494 |
+| Praça da Sé, any transit | 647 | 782 | 812 | 854 | 790 |
+
+Picking the best adds 4 to 8% to dropping the wait in most of these (9% at worst). What ships looks
+every five minutes, so it still counts up to five minutes of waiting, which roughly cancels that: it
+comes out near or a little under the typical trip. Peterborough station to King's Cross: 78 minutes
+by the old rule, 53 for the same trip and the typical one, 51 for the best, 53 as shipped.
+
 ## United States (unmeasured)
 
 South Carolina (`us-sc`) and North Carolina (`us-nc`) are built with the `us` road profile (`pipeline/hah/roads/profiles.py`):
