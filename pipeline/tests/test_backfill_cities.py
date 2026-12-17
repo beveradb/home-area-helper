@@ -1,4 +1,4 @@
-"""scripts/backfill_cities.py: cities.json into versions already live, and nothing else."""
+"""scripts/backfill_cities.py: towns.json into versions already live, and nothing else."""
 
 import gzip
 import importlib.util
@@ -21,7 +21,6 @@ class Site:
     def __init__(self, files):
         self.files = {"regions.json": {"regions": [{"id": "lu", "version": "v1", "path": "lu/v1"}, {"id": "gb", "version": "v1", "path": "gb/v1"}]}, **files}
         self.uploads = []
-        self.replaced = []
 
     def get(self, path):
         f = self.files.get(path)
@@ -29,10 +28,6 @@ class Site:
 
     def upload(self, folder, dest):
         self.uploads.append((dest, {p.name: p.read_bytes() for p in Path(folder).rglob("*") if p.is_file()}))
-
-    def replace(self, folder, dest):
-        assert [p.name for p in Path(folder).iterdir()] == ["cities.json"]
-        self.replaced.append(dest)
 
 
 def site(**extra):
@@ -50,7 +45,7 @@ def step(monkeypatch):
     def build(mod, out):
         seen[out.name] = {p.name: p.read_bytes() for p in out.iterdir()}
         doc = {"version": 1, "towns": [{"id": "a", "name": "A", "people": 5000}]}
-        (out / "cities.json").write_text(json.dumps(doc))
+        (out / "towns.json").write_text(json.dumps(doc))
         return doc
 
     monkeypatch.setattr(bf, "build_step", build)
@@ -61,8 +56,8 @@ def test_only_the_towns_go_up_gzipped(tmp_path, step):
     s = site()
     assert bf.backfill(["lu"], s, tmp_path, upload=True) == {"lu": "added: 1 towns"}
     (dest, files), = s.uploads
-    assert dest == "lu/v1" and list(files) == ["cities.json"]
-    assert json.loads(gzip.decompress(files["cities.json"]))["towns"][0]["id"] == "a"
+    assert dest == "lu/v1" and list(files) == ["towns.json"]
+    assert json.loads(gzip.decompress(files["towns.json"]))["towns"][0]["id"] == "a"
 
 
 def test_the_step_reads_the_live_versions_own_tiles(tmp_path, step):
@@ -76,12 +71,12 @@ def test_the_step_reads_the_live_versions_own_tiles(tmp_path, step):
 
 def test_a_dry_run_uploads_nothing(tmp_path, step):
     s = site()
-    assert bf.backfill(["lu"], s, tmp_path, upload=False) == {"lu": "would add lu/v1/cities.json: 1 towns"}
+    assert bf.backfill(["lu"], s, tmp_path, upload=False) == {"lu": "would add lu/v1/towns.json: 1 towns"}
     assert s.uploads == []
 
 
 def test_a_version_that_has_towns_is_left_alone(tmp_path, step):
-    s = site(**{"lu/v1/cities.json": {"towns": []}})
+    s = site(**{"lu/v1/towns.json": {"towns": []}})
     assert bf.backfill(["lu"], s, tmp_path, upload=True) == {"lu": "has towns already"}
     assert s.uploads == [] and step == {}
 
@@ -115,7 +110,7 @@ def test_one_regions_failure_does_not_stop_the_rest(tmp_path, step, monkeypatch)
 
 def test_a_region_with_no_towns_is_a_failure_not_an_empty_file(tmp_path, monkeypatch):
     def empty(mod, out):
-        (out / "cities.json").write_text('{"towns": []}')
+        (out / "towns.json").write_text('{"towns": []}')
         return {"towns": []}
 
     monkeypatch.setattr(bf, "build_step", empty)
@@ -137,7 +132,7 @@ def test_the_biggest_towns_are_listed_to_be_looked_at(tmp_path, monkeypatch, cap
     """Files that parse can still be wrong: Charleston once came out at 38,000 people."""
     def build(mod, out):
         doc = {"towns": [{"id": str(i), "name": f"T{i}", "people": i * 1000} for i in range(5, 20)]}
-        (out / "cities.json").write_text(json.dumps(doc))
+        (out / "towns.json").write_text(json.dumps(doc))
         return doc
 
     monkeypatch.setattr(bf, "build_step", build)
@@ -165,21 +160,11 @@ def test_only_the_regions_own_places_are_compared():
     assert (names("lu"), names("us-sc"), names("gb"), names("nir")) == (["Luxembourg"], ["Columbia"], ["Leeds"], ["Derry"])
 
 
-def test_one_replacement_needs_its_exact_key_named(tmp_path, step):
-    old = {"lu/v1/cities.json": {"towns": []}, "gb/v1/cities.json": {"towns": []}}
-    s = site(**old)
-    got = bf.backfill(["lu", "gb"], s, tmp_path, upload=True, replace={"lu/v1/cities.json"})
-    assert got == {"lu": "replaced: 1 towns", "gb": "has towns already"}
-    assert s.replaced == ["lu/v1"] and s.uploads == []
-
-
-def test_replacing_names_one_file_and_no_other(monkeypatch, tmp_path):
-    calls = []
-    monkeypatch.setattr(bf, "rclone_env", dict)
-    monkeypatch.setattr(bf.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
-    bf.Live().replace(tmp_path, "lu/v1")
-    cmd, = calls
-    assert cmd[:2] == ["rclone", "copyto"] and cmd[2].endswith("/cities.json") and cmd[3].endswith("/lu/v1/cities.json")
+def test_the_faulty_first_files_are_neither_read_nor_counted_as_done(tmp_path, step):
+    """Six versions hold a cities.json from 2026-12-17 without American suburbs, which the edge
+    caches for a year: the towns have had another name since."""
+    s = site(**{"lu/v1/cities.json": {"towns": []}})
+    assert bf.backfill(["lu"], s, tmp_path, upload=True) == {"lu": "added: 1 towns"}
 
 
 def test_the_biggest_countries_go_last():
@@ -194,6 +179,6 @@ def test_a_missing_file_is_asked_for_past_the_cdns_memory(monkeypatch):
         status_code = 404
 
     monkeypatch.setattr(bf.requests, "get", lambda url, **kw: urls.append(url) or R())
-    assert bf.Live().get("lu/v1/cities.json") is None
-    bf.Live().get("lu/v1/cities.json")
-    assert urls[0].startswith("https://data.homearea.info/lu/v1/cities.json?") and urls[0] != urls[1]
+    assert bf.Live().get("lu/v1/towns.json") is None
+    bf.Live().get("lu/v1/towns.json")
+    assert urls[0].startswith("https://data.homearea.info/lu/v1/towns.json?") and urls[0] != urls[1]

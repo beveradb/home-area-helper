@@ -9,6 +9,7 @@ from pathlib import Path
 import jsonschema
 
 from .find import FIND_META
+from .cities.build import FILE as TOWNS_FILE
 from .geocode import NEAR_META, names_split
 
 SCHEMA = json.loads((Path(__file__).parent / "manifest.schema.json").read_text())
@@ -147,7 +148,7 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
     # a region's own credit line may say which feeds it credits (``"feeds"``): build-only, not published
     attribution = [{k: v for k, v in a.items() if k != "feeds"} for a in attribution]
     # City Finder's file, made by this build or restored from the live version (a timetable refresh)
-    cities_file = out_dir / "cities.json"
+    cities_file = out_dir / TOWNS_FILE
     cities = json.loads(cities_file.read_text()) if cities_file.exists() else None
     if cities:
         attribution = [*attribution, *(a for a in cities["attribution"] if a["text"] not in {b["text"] for b in attribution})]

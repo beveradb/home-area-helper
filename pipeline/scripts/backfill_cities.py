@@ -1,4 +1,4 @@
-"""Add City Finder's towns (``cities.json``) to versions that are already live (2026-12).
+"""Add City Finder's towns (``towns.json``) to versions that are already live (2026-12).
 
 New whole builds make the file themselves; this gives it to the versions published before the
 ``cities`` step existed, without rebuilding them. For each region it reads the live manifest and
@@ -11,9 +11,7 @@ published again while this ran is skipped. Run it on a builder, which has every 
     hah cloud run --no-save -- "uv run python scripts/backfill_cities.py --upload lu"   # and add it
     … --upload --all
 
-``--keep`` leaves each file in pipeline/out (saved with the run, `hah cloud fetch`). ``--replace
-lu/2026-12-13/cities.json`` is the one exception to adding only: that exact file, already live, is
-written again. It was needed once, for six files made before towns took in their suburbs (2026-12-17).
+``--keep`` leaves each file in pipeline/out (saved with the run, `hah cloud fetch`).
 """
 
 from __future__ import annotations
@@ -61,12 +59,6 @@ class Live:
 
     def upload(self, folder: Path, dest: str) -> None:
         subprocess.run(["rclone", "copy", str(folder), f"hahr2:{BUCKET}/{dest}", "--ignore-existing", "--s3-no-check-bucket",
-                        "--header-upload", f"Cache-Control: {IMMUTABLE}", "--header-upload", "Content-Encoding: gzip"],
-                       check=True, env=rclone_env())
-
-    def replace(self, folder: Path, dest: str) -> None:
-        """Write the one file again, over what is live."""
-        subprocess.run(["rclone", "copyto", str(folder / FILE), f"hahr2:{BUCKET}/{dest}/{FILE}", "--ignore-times", "--s3-no-check-bucket",
                         "--header-upload", f"Cache-Control: {IMMUTABLE}", "--header-upload", "Content-Encoding: gzip"],
                        check=True, env=rclone_env())
 
@@ -122,13 +114,12 @@ def live_regions(site) -> dict[str, dict]:
     return {r["id"]: r for r in json.loads(site.get("regions.json"))["regions"]}
 
 
-def one(region: str, site, work: Path, upload: bool, replace: set[str], keep: Path | None) -> str:
+def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
     entry = live_regions(site).get(region)
     if entry is None:
         raise RuntimeError("isn't live")
     path = entry["path"]
-    again = f"{path}/{FILE}" in replace
-    if upload and not again and site.get(f"{path}/{FILE}") is not None:
+    if upload and site.get(f"{path}/{FILE}") is not None:
         return "has towns already"
     out = work / region
     shutil.rmtree(out, ignore_errors=True)
@@ -166,16 +157,16 @@ def one(region: str, site, work: Path, upload: bool, replace: set[str], keep: Pa
         return f"skipped: {now.split('/')[-1]} is live now"
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / FILE).write_bytes(gzip.compress(body, compresslevel=9, mtime=0))
-        (site.replace if again else site.upload)(Path(tmp), path)
-    return f"{'replaced' if again else 'added'}: {towns} towns"
+        site.upload(Path(tmp), path)
+    return f"added: {towns} towns"
 
 
-def backfill(regions: list[str], site, work: Path, *, upload: bool, replace: set[str] = frozenset(), keep: Path | None = None) -> dict[str, str]:
+def backfill(regions: list[str], site, work: Path, *, upload: bool, keep: Path | None = None) -> dict[str, str]:
     done = {}
     for region in regions:
         t0 = time.time()
         try:
-            done[region] = one(region, site, work, upload, replace, keep)
+            done[region] = one(region, site, work, upload, keep)
         except Exception as e:  # noqa: BLE001 - the other regions still get theirs
             log.exception("%s", region)
             done[region] = f"FAILED: {e}"
@@ -190,7 +181,6 @@ def main() -> int:
     ap.add_argument("regions", nargs="*")
     ap.add_argument("--all", action="store_true", help="every live region")
     ap.add_argument("--upload", action="store_true", help="add the file to the live version (else only build it)")
-    ap.add_argument("--replace", action="append", default=[], metavar="KEY", help="write this exact live file again (region/version/cities.json)")
     ap.add_argument("--keep", action="store_true", help="leave each file in pipeline/out/<region>")
     args = ap.parse_args()
     site = Live()
@@ -198,7 +188,7 @@ def main() -> int:
     if not regions:
         ap.error("name regions, or --all")
     with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as tmp:
-        done = backfill(regions, site, Path(tmp), upload=args.upload, replace=set(args.replace), keep=DEFAULT_OUT if args.keep else None)
+        done = backfill(regions, site, Path(tmp), upload=args.upload, keep=DEFAULT_OUT if args.keep else None)
     bad = [r for r, what in done.items() if what.startswith("FAILED")]
     print(f"BACKFILL {len(done)} regions, {len(bad)} failed{': ' + ', '.join(bad) if bad else ''}")
     return 1 if bad else 0

@@ -1,6 +1,6 @@
-"""The ``cities`` step: ``cities.json``, the towns City Finder offers in a region and what it can
+"""The ``cities`` step: ``towns.json``, the towns City Finder offers in a region and what it can
 filter them by. The file carries its own list of criteria, so the app shows whatever a region has
-(docs/DATA.md, "cities.json")."""
+(docs/DATA.md, "towns.json")."""
 
 from __future__ import annotations
 
@@ -18,7 +18,9 @@ from .towns import GhslRasters, Town, find_towns, read_town_places
 
 log = logging.getLogger(__name__)
 
-FILE = "cities.json"
+#: Not "cities.json": six versions hold one of those without American suburbs (2026-12-17), and the
+#: CDN keeps whatever it first serves under an address for a year.
+FILE = "towns.json"
 OSM = {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"}
 GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R2023A, European Commission, "
                 "Joint Research Centre (CC BY 4.0), with town names and points from OpenStreetMap",
@@ -131,7 +133,7 @@ def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras:
 
 
 def live_file(region_id: str) -> bytes | None:
-    """The live version's ``cities.json``, or None where it has none."""
+    """The live version's ``towns.json``, or None where it has none."""
     import requests
 
     from ..publish import PUBLIC_URL

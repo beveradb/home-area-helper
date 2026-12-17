@@ -117,13 +117,15 @@ Not used: the Walk Score API. It needs keys at runtime and its terms don't allow
 pre-computed scores. Ours is fully open (ODbL-derived) and can be built for any region with an
 OSM extract.
 
-## `cities.json` (City Finder, from 2026-12-16)
+## `towns.json` (City Finder, from 2026-12-16)
 
 The region's towns of 5,000 people or more and what City Finder can filter them by. Written by the
 shared `cities` step (`pipeline/hah/cities/`), after `zones` and `walkability`, whose tiles it
 reads. The manifest's optional `cities: {file, count}` names it; versions published before that
-key may still hold the file (it was added to live versions), so the app looks for `cities.json`
-when the key is absent, and a 404 means the region has no City Finder yet.
+key may still hold the file (it was added to live versions), so the app looks for `towns.json`
+when the key is absent, and a 404 means the region has no City Finder yet. (Six versions also hold a `cities.json`, an earlier try
+without American suburbs that nothing reads; the CDN keeps an address's first answer for a year,
+hence the new name.)
 
 ```json
 {"version": 1, "built": "2026-12-16",

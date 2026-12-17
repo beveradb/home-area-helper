@@ -62,7 +62,7 @@ CITIES = [
 
 
 def add_cities(region: Path) -> dict:
-    """cities.json as the ``cities`` step writes it; returns the manifest entry."""
+    """towns.json as the ``cities`` step writes it; returns the manifest entry."""
     from hah.cities.build import COUNTS, GHSL, LABELS, OSM, SHARES
 
     used = {"coffee", "cafes", "stations"}
@@ -79,8 +79,8 @@ def add_cities(region: Path) -> dict:
     doc = {"version": 1, "built": "2026-12-16", "criteria": criteria, "missing": [], "attribution": [GHSL, OSM],
            "towns": [{"id": name.lower(), "name": name, "point": list(at), "people": people, "outline": [square(*at)], "values": v}
                      for name, at, people, v in CITIES]}
-    (region / "cities.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
-    return {"file": "cities.json", "count": len(CITIES)}
+    (region / "towns.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    return {"file": "towns.json", "count": len(CITIES)}
 
 
 def add_us_region(out: Path) -> None:
@@ -100,7 +100,7 @@ def add_us_region(out: Path) -> None:
     m["zones"] = {**{k: m["zones"][k] for k in ("file", "layer", "minzoom", "maxzoom")},
                   **{k: meta[k] for k in ("indicators", "nations", "decileNote", "coverageNote")}}
     m["geocode"]["postcode"] = "us-zip"
-    # as a version made before manifests named it: the app finds cities.json by its usual name
+    # as a version made before manifests named it: the app finds towns.json by its usual name
     m.pop("cities", None)
     if m.get("transit"):  # the US words for its modes, as us_state.py gives a state
         for mode, label in {"coach": "Intercity bus", "train": "Train & light rail", "transit": "Any public transit"}.items():

@@ -1428,7 +1428,7 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
   downloaded whole (the 100 m population file is 5.7 GB); Great Britain takes 16 s. The same files
   are on the JRC's own server (`jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL`).
 - **Licence:** CC BY 4.0, from the `copyright.txt` beside the data (read 2026-12-16): credit, and
-  say what was changed. `cities.json` and the manifest carry the credit.
+  say what was changed. `towns.json` and the manifest carry the credit.
 - **Tested (2026-12-16/17):** the published idea of a town (every cell of class 21 and up, joined)
   puts London, Slough, Reading and Stevenage in one, and Amsterdam with Rotterdam, so joined areas
   are split between the OSM towns inside. Leaving class 21 out instead (tried first) works in Great

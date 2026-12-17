@@ -315,7 +315,7 @@ def test_a_region_without_walkability_has_no_share(tmp_path, monkeypatch):
 
 @pytest.fixture
 def built(tmp_path, monkeypatch):
-    """cities.json for a made-up region: towns A and B, as the step writes it."""
+    """towns.json for a made-up region: towns A and B, as the step writes it."""
     import json
 
     from hah.cities import build
@@ -332,7 +332,7 @@ def built(tmp_path, monkeypatch):
 
     def make(extras=()):
         build.build_cities({"id": "x", "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
-        return json.loads((tmp_path / "cities.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
+        return json.loads((tmp_path / "towns.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
 
     return make
 
