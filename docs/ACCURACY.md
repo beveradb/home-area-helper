@@ -124,7 +124,9 @@ must still give the old rule's scores. Live data, old to new, in km²:
 | Praça da Sé, São Paulo, any transit | 97 → 114 | 647 → 790 | 471 → 605 ms |
 
 Peterborough station to King's Cross is 53 minutes (it was 78); Leeds from York 41 (52).
-(Times on a Mac, data already loaded; the search downloads the same files.)
+(Times on a Mac, data already loaded; the search downloads the same files. On a
+simulated mid-range phone on 9 Mbit/s, opening a link to its answer: King's Cross 13.0 s before and
+after, São Paulo 13.8 and 14.1 s.)
 
 The journeys in the table above this section were timed by the old rule.
 
