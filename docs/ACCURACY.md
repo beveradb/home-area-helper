@@ -158,10 +158,27 @@ A public transport search may start with a ride to a station (`engine/src/statio
 search runs backwards from every station that has a train, metro, ferry or coach in time, each
 starting at what its journey needs plus time at the station (5 minutes by car, 2 by bike). The ride
 is at most 30 minutes by car, 20 by bike. Walking to any stop always counts as well, and a bus stop is
-never ridden to. There is no reference to score it against. King's Cross by train in 60 minutes
-(live data): 816 km² on foot, 2,577 by bike, 4,755 by car. It downloads the roads round every station:
-27 MB by bike and 24 by car against 11 on foot, the same at any ride limit; on a simulated mid-range
-phone at 9 Mbit/s the first answer takes 28 and 26 s against 13.
+never ridden to. There is no reference to score it against.
+
+Each junction keeps every way on that is quicker or a shorter ride than the others there
+(`engine/src/ride.ts`). Keeping only the quickest lost whole towns: a fast station 25 minutes off
+hid the local one, and drivers further out found the first too far and the second forgotten
+(Rotherham, Maltby and Penistone to Leeds). Checked against every station searched alone, on random
+networks (`ride.test.ts`).
+
+Live data, 60 minutes, areas in km² (search time on a Mac, files already fetched):
+
+| To | On foot | By bike | By car |
+|---|---|---|---|
+| King's Cross, train | 999 | 3,644 (1.4 s) | 6,239 (1.6 s) |
+| Leeds station, train | 193 | 2,031 (0.6 s) | 4,609 (1.0 s) |
+| Utrecht Centraal, any transit | 1,462 | 2,626 (1.0 s) | 7,759 (1.8 s) |
+| Grand Central, train | 494 | 1,308 (0.8 s) | 3,508 (3.3 s) |
+
+It downloads the roads round every station: for King's Cross 27 MB by bike and 24 by car against 11
+on foot, much the same at any ride limit. On a simulated mid-range phone at 9 Mbit/s the first
+answer took 28 and 26 s against 13 (measured before the exact search, which adds up to a second or
+so on a Mac).
 
 ## United States (unmeasured)
 
