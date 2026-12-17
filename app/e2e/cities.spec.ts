@@ -69,7 +69,7 @@ test("a town is found by looking it up, in or out of the list", async ({ page })
   await page.goto("/gb/cities");
   await page.getByLabel("Independent cafés", { exact: true }).selectOption("3");
   await page.getByLabel("Looking for one town?").fill("Woodston");
-  await page.getByRole("option").first().click();
+  await page.getByRole("listbox").getByRole("option", { name: /Woodston/ }).first().click();
   const found = page.getByRole("region", { name: "The town you looked up" });
   await expect(found).toContainText("Woodston");
   await expect(found).toContainText("Doesn’t fit “Independent cafés: 3 or more”");

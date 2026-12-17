@@ -4,6 +4,7 @@ import { Icon } from "../components/Icon";
 import { PlaceSearch } from "../components/PlaceSearch";
 import { useApp } from "../state/store";
 import { arrivalWindow, clock, DEFAULT_MINUTES, listWords, MINUTE_CHOICES, modeLabel, stationModes } from "../words";
+import { hasCities } from "./data";
 import { blockingFilter, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint } from "./filter";
 import { useCities } from "./state";
 import { facts, filterName, level, people, townsFit } from "./words";
@@ -320,7 +321,7 @@ export function CompareTowns({ manifest, base }: { manifest: RegionManifest; bas
   const open = useCities((s) => s.open);
   useEffect(() => {
     let live = true;
-    if (base) void import("./data").then((d) => d.hasCities(base, manifest)).then((h) => live && setHas(h));
+    if (base) void hasCities(base, manifest).then((h) => live && setHas(h));
     return () => {
       live = false;
     };
