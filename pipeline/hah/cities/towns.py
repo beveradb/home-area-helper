@@ -185,6 +185,13 @@ def _official_at(p: OsmPlace) -> list[list]:
     return [o for o in _official_by_name().get(_plain(p.name), []) if abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1]
 
 
+def _officially_in(p: OsmPlace, country: str) -> bool:
+    """Whether the official list has ``p`` in ``country``, under its name or a shorter form of it
+    ("Nogales" for Heroica Nogales)."""
+    words = f" {_plain(p.name)} "
+    return any(o[4] == country and abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1 and f" {_plain(o[0])} " in words for o in official_places())
+
+
 def with_official(places: list[OsmPlace]) -> list[OsmPlace]:
     """Places with no population on the map, given the official one where a place of that name is
     within about 10 km: it decides how much of a joined-up area is theirs, not what is shown."""
@@ -321,7 +328,7 @@ def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list
         # the world map's borders are good to a kilometre or two: a town just over the line is kept
         # where the official list has it in this country (Nogales, not Johor Bahru). Its cells over
         # the line aren't
-        places = [p for p, o in zip(places, over) if not o or (country and any(x[4] == country for x in _official_at(p)))]
+        places = [p for p, o in zip(places, over) if not o or (country and _officially_in(p, country))]
     places = with_official(_once(places))
     w, s, e, n = bbox
     ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))

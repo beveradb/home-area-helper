@@ -172,7 +172,7 @@ def test_a_town_at_the_border_is_still_its_own_countrys(monkeypatch):
     line = (r.at(0, 3)[0] + r.at(0, 4)[0]) / 2
     lon, lat = r.at(0, 3)
     monkeypatch.setattr(T, "official_places", lambda: [["Nogales", lon, lat, 200_000, "MX", "26"], ["Johor", lon, lat, 900_000, "MY", "01"]])
-    for name, found in (("Nogales", [("Nogales", 54_000)]), ("Johor", []), ("Unheard Of", [])):
+    for name, found in (("Nogales", [("Nogales", 54_000)]), ("Heroica Nogales", [("Heroica Nogales", 54_000)]), ("Johor", []), ("Unheard Of", [])):
         places = [OsmPlace(name, "city", lon, lat, 200_000)]
         got, _ = find_towns(EVERYWHERE, None, places, r, box(-5, 50, line, 54), "MX")
         assert [(t.name, t.people) for t in got] == found, name
