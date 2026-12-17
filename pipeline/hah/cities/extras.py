@@ -72,6 +72,52 @@ def town_prices(files: list[Path], points: dict[str, tuple[float, float]], towns
     return out
 
 
+OFCOM = Source(
+    key="broadband/gb/202607-fixed-broadband-coverage.zip",
+    url="https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/"
+        "connected-nations-2026/202607-fixed-broadband-coverage.zip?v=429140",
+    licence="Reproduced free of charge with acknowledgement (Ofcom copyright page)",
+    attribution="Ofcom, Connected Nations 2026",
+    manual="Ofcom's site refuses scripted downloads. Open its \"Data downloads\" page for the newest Connected Nations "
+           "in a browser, download \"Fixed broadband coverage\", and `hah cloud cache push broadband/gb`.",
+)
+
+
+def town_gigabit(coverage: Path, points: dict[str, tuple[float, float]], towns: list[Town]) -> list[float | None]:
+    """The share of each town's premises where a gigabit connection can be ordered: the mean of its
+    postcodes (about 17 premises each; Ofcom gives no count to weigh them by)."""
+    import shapely
+    from shapely import STRtree
+
+    at, share = [], []
+    with zipfile.ZipFile(coverage) as outer:
+        name = next(n for n in outer.namelist() if "postcode_coverage" in n)
+        with zipfile.ZipFile(io.BytesIO(outer.read(name))) as z:
+            for f in z.namelist():
+                if not f.endswith(".csv"):
+                    continue
+                for r in csv.DictReader(io.TextIOWrapper(z.open(f), encoding="utf-8-sig")):
+                    v, p = r["Gigabit availability (% premises)"], points.get(r["postcode"])
+                    if v and p:
+                        at.append(p)
+                        share.append(float(v) / 100)
+    which, where = STRtree([t.outline for t in towns]).query(shapely.points(at), predicate="within")
+    total = np.bincount(where, weights=np.array(share)[which], minlength=len(towns))
+    n = np.bincount(where, minlength=len(towns))
+    log.info("gigabit: %d postcodes, %d of %d towns have a figure", len(at), int((n > 0).sum()), len(towns))
+    return [round(float(a / b), 3) if b else None for a, b in zip(total, n)]
+
+
+def ofcom_gigabit(codepoint: Source) -> Extra:
+    return Extra(
+        "gigabit", LABELS["gigabit"], "share", None,
+        "The share of homes and businesses that could order a connection of 1,000 megabits a second, in July 2026. "
+        "Most of it is full fibre; it also counts Virgin Media’s cable, which Ofcom doesn’t separate below a whole council.",
+        {"text": "Broadband: © Ofcom, Connected Nations 2026, fixed broadband coverage by postcode",
+         "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026"},
+        [0.5, 0.75, 0.9], lambda towns: town_gigabit(fetch(OFCOM), postcode_points(fetch(codepoint)), towns))
+
+
 def land_registry_prices(codepoint: Source) -> Extra:
     def values(towns: list[Town]) -> list[int | None]:
         year = dt.date.today().year

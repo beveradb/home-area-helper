@@ -197,6 +197,6 @@ def build_manifest(out_dir: Path) -> dict:
 
 def city_extras() -> list:
     """What City Finder has here beyond every region's criteria (hah/cities/extras.py)."""
-    from ..cities.extras import land_registry_prices
+    from ..cities.extras import land_registry_prices, ofcom_gigabit
 
-    return [land_registry_prices(CODEPOINT_OPEN)]
+    return [land_registry_prices(CODEPOINT_OPEN), ofcom_gigabit(CODEPOINT_OPEN)]

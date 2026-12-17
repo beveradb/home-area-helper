@@ -346,7 +346,7 @@ def test_the_file_names_each_town_and_what_it_holds(built):
     assert "better" not in b["values"]  # no figure, not a zero
     assert b["values"]["cafes"] == 0
     assert a["outline"][0][0] == a["outline"][0][-1]
-    assert [m["id"] for m in doc["missing"]] == ["price", "fibre"]
+    assert [m["id"] for m in doc["missing"]] == ["price", "gigabit"]
     assert any("Global Human Settlement Layer" in s["text"] for s in doc["attribution"])
     assert all(c["how"] and c["levels"] for c in doc["criteria"])
 
@@ -359,7 +359,7 @@ def test_a_regions_own_figures_join_the_file(built):
     doc = built([price])
     assert doc["towns"][0]["values"]["price"] == 250_000
     assert "price" not in doc["towns"][1]["values"]
-    assert [m["id"] for m in doc["missing"]] == ["fibre"]
+    assert [m["id"] for m in doc["missing"]] == ["gigabit"]
     assert next(c for c in doc["criteria"] if c["id"] == "price")["unit"] == "GBP"
     assert {"text": "Registry"} in doc["attribution"]
 
@@ -445,3 +445,41 @@ def test_great_britain_offers_prices_with_the_credit_they_ask_for(monkeypatch):
     assert (price.kind, price.unit) == ("money", "GBP")
     assert "HM Land Registry data © Crown copyright" in price.source["text"]
     assert "Scotland" in price.how
+
+
+# ---- gigabit broadband (Great Britain) ------------------------------------------------------------
+
+
+def ofcom_zip(path, rows):
+    """Ofcom's download: a zip of CSVs by postcode area inside a zip, with a byte order mark."""
+    import io
+    import zipfile
+
+    head = "\ufeffpostcode,postcode_space,postcode area,UFBB availability (% premises),Gigabit availability (% premises)\n"
+    inner = io.BytesIO()
+    with zipfile.ZipFile(inner, "w") as z:
+        z.writestr("postcode_files/", "")
+        for area in {r[0][:2] for r in rows}:
+            z.writestr(f"postcode_files/202607_fixed_pc_coverage_r1_{area}.csv", head + "".join(f"{pc},{pc},{area},50.0,{v}\n" for pc, v in rows if pc[:2] == area))
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("202607_fixed_laua_coverage_r1.csv", "x")
+        z.writestr("202607_fixed_postcode_coverage_r1.zip", inner.getvalue())
+    return path
+
+
+def test_gigabit_is_the_share_of_a_towns_homes_that_can_have_it(tmp_path):
+    from hah.cities.extras import town_gigabit
+
+    f = ofcom_zip(tmp_path / "o.zip", [("AA11AA", "100.0"), ("AA11AB", "50.0"), ("BB11BB", "0.0"), ("ZZ99ZZ", "100.0"), ("AA11AC", "")])
+    points = {"AA11AA": (0.05, 52.05), "AA11AB": (0.06, 52.05), "AA11AC": (0.06, 52.06), "BB11BB": (1.05, 52.05)}
+    towns = [square_town("A", 0, 52), square_town("B", 1, 52), square_town("C", 2, 52)]
+    assert town_gigabit(f, points, towns) == [0.75, 0.0, None]
+
+
+def test_great_britain_calls_it_gigabit_not_full_fibre():
+    """Ofcom's figures below a council count cable as well: "full fibre" would overstate it."""
+    from hah.regions import gb
+
+    g, = [e for e in gb.city_extras() if e.id == "gigabit"]
+    assert (g.label, g.kind) == ("Gigabit broadband", "share")
+    assert "cable" in g.how and "Ofcom" in g.source["text"] and "Connected Nations 2026" in g.source["text"]

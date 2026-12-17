@@ -46,7 +46,7 @@ COUNTS = [
 assert {c[0] for c in COUNTS} == set(COUNTED)
 
 #: What some regions have and others don't: said as "not available" where it's missing.
-LABELS = {"walkable": "Very walkable streets", "better": "Better-off neighbourhoods", "price": "Typical house price", "fibre": "Full-fibre broadband"}
+LABELS = {"walkable": "Very walkable streets", "better": "Better-off neighbourhoods", "price": "Typical house price", "gigabit": "Gigabit broadband"}
 
 
 class Extra(NamedTuple):

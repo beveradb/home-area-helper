@@ -154,6 +154,18 @@ station is left out.
   building the screens; if it is too heavy for a phone, lower the ride caps.
 - The screens say what they can't know: whether the station has parking, or space in it.
 
+### What counts as the journey
+
+Andrew, 2026-12-16: count the journey itself, not the wait between arriving and 09:00, in City
+Finder and the area search alike. "It captures what people generally mean. The specific journey
+times are going to vary from day to day, route to route … the point of the tool is to help people
+find places to live which plausibly could be a commuter town to a given destination." So a public
+transport time is the quickest door-to-door trip arriving between 08:30 and 09:00 (Peterborough to
+King's Cross: 59 minutes, where counting the wait said 83). Its own PR; the page says "arriving
+between 08:30 and 09:00".
+
+Full fibre: Ofcom gives it only by council, so Great Britain's criterion is gigabit broadband.
+
 ### The file
 
 `<region>/<version>/cities.json` (gzip on R2 like other JSON):

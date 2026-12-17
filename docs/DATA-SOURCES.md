@@ -138,7 +138,7 @@ for the next session that automates them:
 | [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within the free tier: **100 hits a month**, 120 a minute |
 | [Public transport travel times (datasets and APIs)](#public-transport-travel-times-datasets-and-apis) | gb, nl, us | ready-made travel times; live journey planners | researched 2026-12-06; none needed yet | see entry |
 | [Global Human Settlement Layer R2023A (GHS-SMOD, GHS-POP)](#global-human-settlement-layer) | every region | City Finder: which places are towns, their outlines and populations | in use (2026-12-16) | CC BY 4.0; yes, credited |
-| [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
+| [Ofcom Connected Nations 2026](#broadband-for-city-finder) | gb | City Finder: gigabit broadband per town | in use (2026-12-17), downloaded in a browser twice a year | reproduced free with acknowledgement; yes, credited |
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
 | [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
 | [European candidates](#european-candidates) | NL, IE, FR, BE, DK | future regions | researched, not tried | see playbook |
@@ -1442,11 +1442,15 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
 
 ### Broadband for City Finder
 
-- **Ofcom Connected Nations 2026** (July 2026 data, published 2026-12-01): fixed coverage by
-  postcode and output area, `202607-fixed-broadband-coverage.zip`, linked from the "Data downloads
-  2026" page. The page and the file answer scripted requests with 403 (plain, and with a browser's
-  signature; tried once each, 2026-12-16): it has to be downloaded by hand in a browser, twice a
-  year. Not in use yet; licence to be read with the file.
+- **Ofcom Connected Nations 2026** (July 2026 data, published 2026-12-01): "Fixed broadband
+  coverage", 32 MB, from the "Data downloads 2026" page. The site answers scripts with 403; its
+  check passes by itself in an ordinary browser, so a session with Playwright's Chrome can fetch it
+  (done 2026-12-17). Cached as `broadband/gb/202607-fixed-broadband-coverage.zip` and kept in S3.
+  New data each spring and December: download, push, change `OFCOM` in `hah/cities/extras.py`.
+  **By postcode and output area it gives gigabit availability, not full fibre**; full fibre is only
+  by council, which would give every town in a county the same figure. So the criterion is
+  "Gigabit broadband" and says it includes cable. Terms (Ofcom's copyright page, read 2026-12-17):
+  may be reproduced free of charge, accurately, acknowledged as Ofcom copyright with its title.
 - **FCC National Broadband Map** (US): the summary by place needs an API token from a free account
   (401 without one); the site refuses scripted page reads. Not in use yet.
 - **Ookla open tiles**: CC BY-NC-SA, speeds people measured rather than what can be bought. Not used.
