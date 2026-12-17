@@ -92,7 +92,7 @@ export const methodology: Methodology = {
       "Timetables come from the National Transport Authority's national feed: Dublin Bus, Bus Éireann, Go-Ahead " +
       "Ireland, Irish Rail with the DART, the Luas, TFI Local Link, private coach companies, and cross-border " +
       "services to Belfast and Derry. They are read for an ordinary Tuesday away from public holidays, for " +
-      "journeys arriving by 9am, with up to 15 minutes' walk at each end. Translink's services inside Northern " +
+      "journeys arriving by 9am, with up to 15 minutes' walk at each end (or a ride to the station, where you choose one). Translink's services inside Northern " +
       "Ireland aren't included. The feed lists coaches as buses, so there's no separate coach option.",
   },
   search:

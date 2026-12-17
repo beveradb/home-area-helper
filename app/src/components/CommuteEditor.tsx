@@ -1,7 +1,7 @@
 import { ALL_MODES, type Mode, type RegionManifest, STATION_ACCESS } from "@homearea/engine";
 import { useApp } from "../state/store";
-import { FROM_STATION, stationRide, type TargetDraft } from "../state/types";
-import { clock, modesNotHere, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t, timetableNote } from "../words";
+import { stationRide, type TargetDraft } from "../state/types";
+import { clock, modesNotHere, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, stationModes, t, timetableNote } from "../words";
 import { Icon } from "./Icon";
 import { PlaceSearch } from "./PlaceSearch";
 
@@ -14,6 +14,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
   const modes = ALL_MODES.filter((m) => manifest.modes[m]?.enabled);
   const missing = modesNotHere(manifest);
   const w = t(manifest.locale);
+  const stations = stationModes(manifest).some((m) => (target.modes[m] ?? 0) > 0);
   const anyMode = Object.values(target.modes).some((v) => (v ?? 0) > 0);
 
   return (
@@ -61,7 +62,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
             </div>
           );
         })}
-        {FROM_STATION.some((m) => (target.modes[m] ?? 0) > 0 && manifest.modes[m]?.enabled) && (
+        {stations && (
           <label className="to-station">
             Getting to the station
             <select value={target.toStation ?? "walk"} onChange={(e) => updateTarget(target.id, { toStation: e.target.value as TargetDraft["toStation"] })}>
@@ -71,7 +72,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
             </select>
           </label>
         )}
-        {stationRide(target) && (
+        {stations && stationRide(target) && (
           <p className="hint">
             Your limit covers the whole journey from home
             {target.toStation === "drive"

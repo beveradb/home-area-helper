@@ -88,7 +88,7 @@ export const methodology: Methodology = {
     publicTransport:
       "Timetables for every Dutch operator (NS and international trains, buses, trams, metros and ferries) come " +
       "from OVapi's national feed, which is made from the operators' own data. They are read for an ordinary " +
-      "Tuesday away from public holidays, for journeys arriving by 9am, with up to 15 minutes' walk at each end. " +
+      "Tuesday away from public holidays, for journeys arriving by 9am, with up to 15 minutes' walk at each end (or a ride to the station, where you choose one). " +
       "Checked against a commercial routing service for 20 places, the areas reached by bus, train or any public " +
       "transport overlapped its areas by about three-quarters, and were typically within 5% of the same size. There is no separate coach option.",
   },

@@ -35,6 +35,6 @@ export {
 export type { RoadMode } from "./roads";
 export { type StationAccess, STATION_ACCESS } from "./station";
 export { NoNetworkNearby } from "./surface";
-export { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, rasterizeTransit, TransitData, type TransitMeta, type TransitReach, transitSecondsAt } from "./transit";
+export { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, STATION_CATS, rasterizeTransit, TransitData, type TransitMeta, type TransitReach, transitSecondsAt } from "./transit";
 export type { ZoneTileSource } from "./zones";
 export { simplifyRing } from "./simplify";

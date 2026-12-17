@@ -67,6 +67,24 @@ describe("getting to the station", () => {
     for (const [at, s] of one) expect(two.get(at)).toBeCloseTo(s - 1200, 0);
   });
 
+  test("a far, fast station never hides a near, slower one whose ride is within the cap", async () => {
+    // every junction, every cap and every head start against the two stations searched alone
+    const NEAR: LngLat = [-0.25, 52.5705];
+    const alone = async (at: LngLat) => new Map([...byNode(await computeStationReach(ds(), META, "drive", trains([[at, 600]]), 3600, DEFAULT_TUNING.drive, { capS: 3000, overheadS: 0 }))].map(([k, s]) => [k, s - 600]));
+    const [a, b] = [await alone(STATION), await alone(NEAR)];
+    for (const capS of [30, 60, 90, 130, 170, 220, 280]) for (const later of [0, 20, 60, 150, 400]) {
+      const got = byNode(await computeStationReach(ds(), META, "drive", trains([[STATION, 600], [NEAR, 600 + later]]), 3600, DEFAULT_TUNING.drive, { capS, overheadS: 0 }));
+      for (const at of new Set([...a.keys(), ...b.keys()])) {
+        const ra = a.get(at) ?? Infinity;
+        const rb = b.get(at) ?? Infinity;
+        const best = Math.min(ra <= capS ? 600 + ra : Infinity, rb <= capS ? 600 + later + rb : Infinity);
+        const s = got.get(at) ?? Infinity;
+        if (best === Infinity) expect(s).toBe(Infinity);
+        else expect(Math.abs(s - best)).toBeLessThan(1);
+      }
+    }
+  });
+
   test("no station in reach, or none near a road, is an empty answer and not an error", async () => {
     const none = await computeStationReach(ds(), META, "drive", trains([[STATION, Infinity]]), 3600, DEFAULT_TUNING.drive);
     const sea = await computeStationReach(ds(), META, "drive", trains([[[-30, 40], 600]]), 3600, DEFAULT_TUNING.drive);

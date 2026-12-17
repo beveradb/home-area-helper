@@ -1,5 +1,5 @@
 /** Cycling or driving to the station: the choice, the words, the link and the query. */
-import type { RegionManifest } from "@homearea/engine";
+import type { PointFacts, RegionManifest } from "@homearea/engine";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -7,7 +7,8 @@ import { CommuteEditor } from "./components/CommuteEditor";
 import { toQuery, useApp } from "./state/store";
 import { DEFAULT_PREFS, newTarget, noFilters, type SearchState, type TargetDraft } from "./state/types";
 import { decodeSearch, encodeSearch } from "./state/url";
-import { targetChip } from "./words";
+import { explainPoint } from "./explain";
+import { stationModes, targetChip } from "./words";
 
 const mode = (label: string, enabled = true) => ({ label, enabled });
 const manifest = {
@@ -59,6 +60,22 @@ describe("getting to the station", () => {
     expect(back({ modes: { train: 60 } })).toBeUndefined();
     expect(encodeSearch(search({ modes: { train: 60 }, toStation: "walk" }))).toBe(encodeSearch(search({ modes: { train: 60 } })));
     expect(back({ modes: { train: 60 }, toStation: "constructor" as never })).toBeUndefined();
+  });
+
+  test("a region whose public transport is only buses isn't asked", async () => {
+    const buses = { ...manifest, modes: { ...manifest.modes, train: mode("Train", false), coach: mode("Coach", false) }, transit: { date: "2026-12-15", modes: { bus: [1], transit: [1, 5] } } } as unknown as RegionManifest;
+    expect(stationModes(buses)).toEqual([]);
+    expect(stationModes({ ...buses, transit: { date: "", modes: { transit: [1, 3] } } } as unknown as RegionManifest)).toEqual(["transit"]);
+    expect(targetChip(newTarget({ label: "Work", modes: { walk: 20, train: 60 }, toStation: "drive" }), buses)).toBe("20 min walk to Work");
+    expect(toQuery(search({ modes: { transit: 60 }, toStation: "drive" })).targets[0].toStation).toBe("drive"); // the engine answers it as on foot
+  });
+
+  test("a checked spot names the ride only for the journey that could have one", () => {
+    const facts = (modes: object[], more = {}) => ({ at: [0, 52], inResult: false, combine: "all", targets: [{ label: "Work", ok: true, modes, ...more }], extent: null, zone: null, walkability: null, filters: { deprivation: {} } }) as unknown as PointFacts;
+    const say = (f: PointFacts) => explainPoint(f, { ...manifest, zones: { indicators: [], nations: {} } } as unknown as RegionManifest, search({ label: "Work", modes: { drive: 30, train: 60 }, toStation: "drive" })).rows[0].text;
+    expect(say(facts([{ mode: "drive", limitMin: 30, minutes: 20 }, { mode: "train", limitMin: 60, minutes: 50 }]))).toBe("20 min by car to Work (up to 30 is fine)");
+    expect(say(facts([{ mode: "train", limitMin: 60, minutes: 50 }]))).toBe("50 min by train (walking or driving to the station) to Work (up to 60 is fine)");
+    expect(say(facts([{ mode: "train", limitMin: 60, minutes: 50 }], { ok: false, beyondRadius: true }))).toBe("Further from Work than the distance you set");
   });
 
   test("the search's own words say it", () => {

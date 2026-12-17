@@ -34,7 +34,7 @@ export const NO_BOARD = 0x40;
 export const NO_ALIGHT = 0x80;
 const CAT_MASK = 0x3f;
 /** What leaves from a station someone would cycle or drive to; buses and trams leave from the street. */
-const FROM_STATIONS = new Set<number>([CAT.coach, CAT.rail, CAT.metro, CAT.ferry]);
+export const STATION_CATS: ReadonlySet<number> = new Set<number>([CAT.coach, CAT.rail, CAT.metro, CAT.ferry]);
 
 export interface TransitLayerMeta {
   id: string;
@@ -376,7 +376,7 @@ export async function computeTransitReach(
         const cand = c.dep[i] - tuning.boardS;
         if (cand < from) continue;
         if (cand > board[u]) board[u] = cand;
-        if (cand > stationBoard[u] && FROM_STATIONS.has(c.cat[i])) stationBoard[u] = cand;
+        if (cand > stationBoard[u] && STATION_CATS.has(c.cat[i])) stationBoard[u] = cand;
         if (cand <= tau[u]) continue;
         tau[u] = cand;
         data.near(stops, u, tuning.transferM, nearBuf);

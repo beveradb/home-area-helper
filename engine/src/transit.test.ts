@@ -125,10 +125,14 @@ describe("reverse connection scan", () => {
       [1, 0, hm(8, 20), hm(8, 40), 0, CAT.rail],
       [3, 1, hm(8, 0), hm(8, 10), 1, CAT.bus],
     ]);
-    const r = await computeTransitReach(d, "transit", TARGET, 7200, egress);
+    const r = await computeTransitReach(d, "transit", TARGET, 7200, egress, ON_THE_HOUR);
     expect(min(r.need[3])).toBe(61);
     expect(min(r.stationNeed[1])).toBe(41);
     expect(r.stationNeed[3]).toBe(Infinity);
+    // and by the journey alone: there at 08:44, so 26 minutes to a quarter to nine
+    const journey = await computeTransitReach(d, "transit", TARGET, 7200, egress);
+    expect(min(journey.stationNeed[1])).toBe(26);
+    expect(journey.stationNeed[1]).toBe(journey.need[1]);
   });
 
   test("a bus that arrives too late for the walk can't be used", async () => {

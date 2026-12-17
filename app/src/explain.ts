@@ -26,22 +26,18 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** "12 min by bike to Work", or what it misses by. */
 function travelRow(f: PointFacts["targets"][number], label: string, locale?: string | null, ride?: "cycle" | "drive" | null): ExplainRow {
-  const row = travelWords(f, label, locale);
-  const byStation = ride && f.modes.some((m) => FROM_STATION.includes(m.mode));
-  return byStation ? { ...row, text: `${row.text}, ${ride === "drive" ? "driving" : "cycling"} to the station` } : row;
-}
-
-function travelWords(f: PointFacts["targets"][number], label: string, locale?: string | null): ExplainRow {
+  // the quickest start may have been the walk or the ride: the times don't say which
+  const by = (m: Mode) => `${byMode(m, locale)}${ride && FROM_STATION.includes(m) ? ` (walking or ${ride === "drive" ? "driving" : "cycling"} to the station)` : ""}`;
   const modes = f.modes;
   if (!modes.length) return { met: f.ok, text: f.ok ? `Close enough to ${label}` : `Too far from ${label}` };
   if (f.beyondRadius) return { met: false, text: `Further from ${label} than the distance you set` };
   const within = modes.filter((m) => m.minutes !== null && m.minutes <= m.limitMin).sort((a, b) => a.minutes! - b.minutes!);
   if (f.ok && within.length) {
     const m = within[0];
-    return { met: true, text: `${m.minutes} min ${byMode(m.mode, locale)} to ${label} (up to ${m.limitMin} is fine)` };
+    return { met: true, text: `${m.minutes} min ${by(m.mode)} to ${label} (up to ${m.limitMin} is fine)` };
   }
   if (f.ok) return { met: true, text: `Within reach of ${label}: it’s surrounded by places that are` };
-  const one = (m: (typeof modes)[number]) => (m.minutes !== null ? `${m.minutes} min ${byMode(m.mode, locale)}` : `more than ${m.limitMin} min ${byMode(m.mode as Mode, locale)}`);
+  const one = (m: (typeof modes)[number]) => (m.minutes !== null ? `${m.minutes} min ${by(m.mode)}` : `more than ${m.limitMin} min ${by(m.mode as Mode)}`);
   const up = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   if (modes.length === 1) {
     const m = modes[0];

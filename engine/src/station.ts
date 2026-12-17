@@ -8,8 +8,9 @@
  */
 
 import type { DataSource } from "./data";
-import { reverseDijkstra, type SourceNode } from "./dijkstra";
+import type { SourceNode } from "./dijkstra";
 import { haversineM, lonLatToTile, tileKey } from "./geo";
+import { cappedRides } from "./ride";
 import { SLOT_SHIFT, TiledGraph } from "./roads";
 import { type ModeTuning, reachFrom, type Reach, type RoadsMeta, SNAP_NEAREST, WALK_MS } from "./surface";
 import type { TransitReach } from "./transit";
@@ -87,6 +88,6 @@ export async function computeStationReach(
       if (k < SNAP_NEAREST || m <= tuning.snapRadiusM) sources.push({ id, seconds: st.need + m / WALK_MS, baseS: st.need });
     });
   }
-  const res = await reverseDijkstra(g, sources, limitS, tuning.costs, access.capS);
-  return reachFrom(g, res, mode, transit.target, limitS, tuning);
+  const res = await cappedRides(g, sources, limitS, tuning.costs, access.capS);
+  return { ...reachFrom(g, res, mode, transit.target, limitS, tuning), left: res.left };
 }

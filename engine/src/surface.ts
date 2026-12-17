@@ -59,6 +59,8 @@ export interface Reach {
   limitS: number;
   graph: TiledGraph;
   seconds: Float32Array[];
+  /** a ride to a station: how much longer each junction's ride could have been, so roads stop where it must */
+  left?: Float32Array[];
   tuning: ModeTuning;
   /** Bounding box of everything reachable, in metres around the target (includes walking cap). */
   bbox: BBoxM;
@@ -151,6 +153,7 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
     for (let v = 0; v < t.n; v++) {
       const tv = sec[v];
       if (tv > limitS) continue;
+      const spare = reach.left ? reach.left[s][v] : Infinity;
       const vLL: LngLat = [t.lonE6[v] / 1e6, t.latE6[v] / 1e6];
       const [vx, vy] = proj.toXY(vLL);
       if (t.flags[v] & 1) put(vx, vy, tv);
@@ -176,7 +179,7 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
         for (let k = 1; k < n; k++) {
           const f = k / n;
           const tp = tv + c * (1 - f);
-          if (tp > limitS) continue;
+          if (tp > limitS || c * (1 - f) > spare) continue;
           put(ux + (vx - ux) * f, uy + (vy - uy) * f, tp);
         }
       }
