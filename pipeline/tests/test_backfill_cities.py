@@ -203,3 +203,33 @@ def test_populations_far_from_official_are_not_uploaded(tmp_path, monkeypatch):
     assert s.uploads == []
     monkeypatch.setattr(bf, "build_step", build(1.1))
     assert bf.backfill(["lu"], s, tmp_path, upload=True)["lu"] == "added: 6 towns"
+
+
+def test_checked_files_are_uploaded_as_they_are(tmp_path, step):
+    """What was looked at is what goes up: nothing is built again in between."""
+    made = tmp_path / "made"
+    (made / "lu").mkdir(parents=True)
+    body = json.dumps({"version": 1, "towns": [{"id": "x", "name": "X", "point": [6, 49.6], "people": 7000}]})
+    (made / "lu/towns.json").write_text(body)
+    s = site()
+    assert bf.backfill(["lu", "gb"], s, tmp_path / "w", upload=True, prebuilt=made) == {"lu": "added: 1 towns", "gb": "FAILED: no checked file for gb"}
+    assert gzip.decompress(s.uploads[0][1]["towns.json"]).decode() == body and step == {}
+
+
+def test_a_states_small_extract_is_filtered_before_it_is_merged(tmp_path, monkeypatch):
+    """Merging and clipping whole states takes twenty minutes each; towns need a fraction of them."""
+    import types
+
+    from test_cities import write_osm
+
+    a = write_osm(tmp_path / "a-latest.osm.pbf", [(-80.0, 34.0, {"amenity": "cafe", "name": "A"}), (-80.1, 34.0, {"highway": "stop"})])
+    b = write_osm(tmp_path / "b-latest.osm.pbf", [(-81.0, 34.0, {"place": "town", "name": "B"})])
+    monkeypatch.setattr(bf, "fetch", lambda src: src)
+    monkeypatch.setattr(bf, "cache_dir", lambda: tmp_path)
+    state = types.SimpleNamespace(id="us-zz", osm_extracts=[a, b])
+    out = bf.small_extract(state)
+    assert out.name.endswith(".cities.osm.pbf")
+    import osmium
+
+    tags = [dict(o.tags) for o in osmium.FileProcessor(str(out)) if len(o.tags)]
+    assert {t["name"] for t in tags} == {"A", "B"} and len(tags) == 2

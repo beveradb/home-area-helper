@@ -11,7 +11,8 @@ published again while this ran is skipped. Run it on a builder, which has every 
     hah cloud run --no-save -- "uv run python scripts/backfill_cities.py --upload lu"   # and add it
     … --upload --all
 
-``--keep`` leaves each file in pipeline/out (saved with the run, `hah cloud fetch`).
+``--keep`` leaves each file in pipeline/out (saved with the run, `hah cloud fetch`); ``--prebuilt
+DIR --upload`` then adds those very files, once someone has looked at them.
 """
 
 from __future__ import annotations
@@ -36,9 +37,10 @@ from pathlib import Path
 import requests
 
 from hah.cli import DEFAULT_OUT
-from hah.cities.build import FILE, build_step
+from hah.cities.build import FILE, build_cities, build_step
+from hah.cities.counts import prefilter
 from hah.publish import BUCKET, IMMUTABLE, PUBLIC_URL, rclone_env
-from hah.sources import USER_AGENT
+from hah.sources import USER_AGENT, cache_dir, fetch
 from hah.validate import MAX_CITIES_BYTES
 
 log = logging.getLogger("backfill_cities")
@@ -118,7 +120,25 @@ def live_regions(site) -> dict[str, dict]:
     return {r["id"]: r for r in json.loads(site.get("regions.json"))["regions"]}
 
 
-def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
+def small_extract(state) -> Path:
+    """A US state's and its neighbours' extracts, each cut to what towns need and then merged. (The
+    whole build merges them whole and clips, about twenty minutes a state.) Not clipped: only what
+    is inside a town is counted."""
+    parts = [prefilter(fetch(s)) for s in state.osm_extracts]
+    out = cache_dir() / f"us/{state.id}-small.cities.osm.pbf"
+    subprocess.run(["osmium", "merge", "--overwrite", "-o", str(out), *map(str, parts)], check=True)
+    return out
+
+
+def make(region: str, out: Path) -> dict:
+    mod = importlib.import_module(f"hah.regions.{region.replace('-', '_')}")
+    state = getattr(mod, "STATE", None)
+    if state is not None and not (cache_dir() / f"us/{state.id}-buffered.osm.pbf").exists():
+        return build_cities(mod.REGION, small_extract(state), out, within=state.within)
+    return build_step(mod, out)
+
+
+def one(region: str, site, work: Path, upload: bool, keep: Path | None, prebuilt: Path | None = None) -> str:
     entry = live_regions(site).get(region)
     if entry is None:
         raise RuntimeError("isn't live")
@@ -131,7 +151,7 @@ def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
     manifest = json.loads(site.get(f"{path}/manifest.json"))
     for key in ("zones", "walkability"):
         part = manifest.get(key)
-        if not part:
+        if not part or prebuilt:
             continue
         # the step reads the builds' own *-meta.json, which versions before 2026-12-13 don't carry
         (out / f"{key}-meta.json").write_text(json.dumps(part))
@@ -139,7 +159,14 @@ def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
         if data is None:
             raise RuntimeError(f"{path}/{part['file']} is missing")
         (out / part["file"]).write_bytes(data)
-    found = build_step(importlib.import_module(f"hah.regions.{region.replace('-', '_')}"), out)["towns"]
+    if prebuilt:
+        made = prebuilt / region / FILE
+        if not made.exists():
+            raise RuntimeError(f"no checked file for {region}")
+        shutil.copy(made, out / FILE)
+        found = json.loads(made.read_text())["towns"]
+    else:
+        found = make(region, out)["towns"]
     towns = len(found)
     # a file that parses can still hold the wrong towns: these are for someone to read
     print(f"TOWNS {region}: " + "; ".join(f"{t['name']} {t['people']:,}" for t in sorted(found, key=lambda t: -t["people"])[:12]), flush=True)
@@ -169,12 +196,12 @@ def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
     return f"added: {towns} towns"
 
 
-def backfill(regions: list[str], site, work: Path, *, upload: bool, keep: Path | None = None) -> dict[str, str]:
+def backfill(regions: list[str], site, work: Path, *, upload: bool, keep: Path | None = None, prebuilt: Path | None = None) -> dict[str, str]:
     done = {}
     for region in regions:
         t0 = time.time()
         try:
-            done[region] = one(region, site, work, upload, keep)
+            done[region] = one(region, site, work, upload, keep, prebuilt)
         except Exception as e:  # noqa: BLE001 - the other regions still get theirs
             log.exception("%s", region)
             done[region] = f"FAILED: {e}"
@@ -190,13 +217,14 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="every live region")
     ap.add_argument("--upload", action="store_true", help="add the file to the live version (else only build it)")
     ap.add_argument("--keep", action="store_true", help="leave each file in pipeline/out/<region>")
+    ap.add_argument("--prebuilt", help="add these files (DIR/<region>/towns.json, made with --keep and looked at) instead of building")
     args = ap.parse_args()
     site = Live()
     regions = in_order(live_regions(site)) if args.all else args.regions
     if not regions:
         ap.error("name regions, or --all")
     with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as tmp:
-        done = backfill(regions, site, Path(tmp), upload=args.upload, keep=DEFAULT_OUT if args.keep else None)
+        done = backfill(regions, site, Path(tmp), upload=args.upload, keep=DEFAULT_OUT if args.keep else None, prebuilt=Path(args.prebuilt) if args.prebuilt else None)
     bad = [r for r, what in done.items() if what.startswith("FAILED")]
     print(f"BACKFILL {len(done)} regions, {len(bad)} failed{': ' + ', '.join(bad) if bad else ''}")
     return 1 if bad else 0
