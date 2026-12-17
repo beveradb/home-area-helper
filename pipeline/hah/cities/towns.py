@@ -40,6 +40,8 @@ UNTAGGED_PEOPLE = 10_000
 SNAP_CELLS = 2
 #: A place mapped as a city with this many people is never just a part of a bigger one beside it.
 OWN_GROUND = 50_000
+#: A place with more than this part of its own circle in bigger places is counted with them.
+SWALLOWED = 0.6
 #: Population windows read at once (each is a small request, so a region is mostly waiting).
 READERS = 12
 #: Read this far past the region's box, so that a town at its edge is whole.
@@ -170,16 +172,26 @@ def _plain(name: str) -> str:
     return re.sub(r"[^\w]+", " ", "".join(c for c in folded if not unicodedata.combining(c))).strip()
 
 
-def with_official(places: list[OsmPlace]) -> list[OsmPlace]:
-    """Places with no population on the map, given the official one where a place of that name is
-    within about 10 km: it decides how much of a joined-up area is theirs, not what is shown."""
+@lru_cache(maxsize=1)
+def _official_by_name() -> dict[str, list[list]]:
     by_name: dict[str, list[list]] = {}
     for o in official_places():
         by_name.setdefault(_plain(o[0]), []).append(o)
+    return by_name
+
+
+def _official_at(p: OsmPlace) -> list[list]:
+    """The official places of ``p``'s name within about 10 km of it."""
+    return [o for o in _official_by_name().get(_plain(p.name), []) if abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1]
+
+
+def with_official(places: list[OsmPlace]) -> list[OsmPlace]:
+    """Places with no population on the map, given the official one where a place of that name is
+    within about 10 km: it decides how much of a joined-up area is theirs, not what is shown."""
     out = []
     for p in places:
         if p.people is None and p.kind in ("city", "town"):
-            near = [o[3] for o in by_name.get(_plain(p.name), []) if abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1]
+            near = [o[3] for o in _official_at(p)]
             p = p._replace(people=max(near) if near else None)
         out.append(p)
     return out
@@ -232,6 +244,12 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
             mine = _nearest(keep, reach, far, places)
             # a place whose own middle went to another is part of it: no sliver of it is left at the rim
             swallowed = [i for i in keep if mine[int(np.argmin(far[i]))] != i]
+            # nor is one most of whose own circle went to bigger places (Gatineau, across the river
+            # from the middle of Ottawa): what is left would be listed at a fraction of its size
+            for i in set(keep) - set(swallowed):
+                theirs = mine[far[i] < reach[i]]
+                if len(theirs) and np.mean([reach[j] > reach[i] for j in theirs]) > SWALLOWED:
+                    swallowed.append(i)
             if not swallowed or len(swallowed) == len(keep):
                 break
             keep = [i for i in keep if i not in swallowed]
@@ -290,7 +308,7 @@ def _once(places: list[OsmPlace]) -> list[OsmPlace]:
 
 
 def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters,
-               abroad: BaseGeometry | None = None) -> tuple[list[Town], Cells]:
+               abroad: BaseGeometry | None = None, country: str | None = None) -> tuple[list[Town], Cells]:
     """The region's towns and the cells their people live in. A town is the region's when its own
     point is (``bbox`` and, where the region has one, ``within``); the places beyond the edge
     still take their share of an area that crosses it. Cells on ``abroad`` (other countries' land)
@@ -299,11 +317,11 @@ def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list
 
     if abroad is not None and places:
         shapely.prepare(abroad)
-        # the world map's borders are good to a kilometre or two: a town at the line is kept, and the
-        # cells over it aren't
-        well_over = abroad.buffer(-0.02)
-        over = shapely.contains_xy(well_over, [p.lon for p in places], [p.lat for p in places])
-        places = [p for p, o in zip(places, over) if not o]
+        over = shapely.contains_xy(abroad, [p.lon for p in places], [p.lat for p in places])
+        # the world map's borders are good to a kilometre or two: a town just over the line is kept
+        # where the official list has it in this country (Nogales, not Johor Bahru). Its cells over
+        # the line aren't
+        places = [p for p, o in zip(places, over) if not o or (country and any(x[4] == country for x in _official_at(p)))]
     places = with_official(_once(places))
     w, s, e, n = bbox
     ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))

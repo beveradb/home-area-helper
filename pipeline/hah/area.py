@@ -94,6 +94,12 @@ def home_countries(region_id: str) -> set[str]:
     return set(code.split("+"))
 
 
+def country_code(region_id: str) -> str:
+    """A region's country in two letters, as GeoNames writes it."""
+    first = region_id.split("-")[0]
+    return {"isl": "IS", "nir": "GB"}.get(first, first.upper())
+
+
 def land_abroad(region: dict):
     """The land of every other country near a region, or None where there is none. The sea is
     nobody's, so a harbour that the 1:10m coast cuts across stays the region's own."""

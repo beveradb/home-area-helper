@@ -37,6 +37,7 @@ from pathlib import Path
 import requests
 
 from hah.cli import DEFAULT_OUT
+from hah.area import country_code
 from hah.cities.build import FILE, build_cities, build_step
 from hah.cities.counts import prefilter
 from hah.publish import BUCKET, IMMUTABLE, PUBLIC_URL, rclone_env
@@ -77,7 +78,7 @@ def official() -> list[list]:
 def own(region: str, official: list[list]) -> list[list]:
     """GeoNames' rows for the region itself, by its country and (a US state) its first division."""
     country, _, state = region.partition("-")
-    code = {"isl": "IS", "nir": "GB"}.get(country, country.upper())
+    code = country_code(region)
     rows = [r for r in official if r[4] == code]
     if country == "us":
         return [r for r in rows if r[5] == state.upper()]

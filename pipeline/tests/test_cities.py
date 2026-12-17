@@ -3,9 +3,18 @@
 import numpy as np
 import pytest
 
+from hah.cities import towns as _towns
 from hah.cities.towns import OsmPlace, find_towns, from_moll, split_cells, to_moll
 
 KM = 1000.0
+
+
+@pytest.fixture(autouse=True)
+def _official_afresh():
+    """A test that brings its own official places mustn't leave them for the next."""
+    _towns._official_by_name.cache_clear()
+    yield
+    _towns._official_by_name.cache_clear()
 
 
 class FakeRasters:
@@ -153,14 +162,20 @@ def test_a_border_town_does_not_take_in_the_city_across_the_border():
     assert cells.lon.max() < line
 
 
-def test_a_town_at_the_border_is_still_its_own_countrys():
+def test_a_town_at_the_border_is_still_its_own_countrys(monkeypatch):
     """Nogales: the world map's border is drawn to a kilometre or so, and put its centre in Arizona."""
     from shapely.geometry import box
 
+    from hah.cities import towns as T
+
     r = FakeRasters(np.full((1, 10), 30), np.full((1, 10), 9000))
     line = (r.at(0, 3)[0] + r.at(0, 4)[0]) / 2
-    got, _ = towns(np.full((1, 10), 30), np.full((1, 10), 9000), [("Nogales", "city", (0, 3), 200_000)], abroad=box(-5, 50, line, 54))
-    assert [(t.name, t.people) for t in got] == [("Nogales", 54_000)]
+    lon, lat = r.at(0, 3)
+    monkeypatch.setattr(T, "official_places", lambda: [["Nogales", lon, lat, 200_000, "MX", "26"], ["Johor", lon, lat, 900_000, "MY", "01"]])
+    for name, found in (("Nogales", [("Nogales", 54_000)]), ("Johor", []), ("Unheard Of", [])):
+        places = [OsmPlace(name, "city", lon, lat, 200_000)]
+        got, _ = find_towns(EVERYWHERE, None, places, r, box(-5, 50, line, 54), "MX")
+        assert [(t.name, t.people) for t in got] == found, name
 
 
 def test_a_town_swallowed_by_a_bigger_one_leaves_no_sliver():
@@ -169,6 +184,23 @@ def test_a_town_swallowed_by_a_bigger_one_leaves_no_sliver():
     got, _ = towns(np.full((1, 16), 30), np.full((1, 16), 5000), places)
     centre = next(t for t in got if t.name == "Big")
     assert centre.people == 80_000 or {t.name: t.people for t in got}["Inside"] >= 25_000
+
+
+def test_a_city_across_the_river_from_a_giants_centre_counts_with_it():
+    """Gatineau's middle is 2 km from Ottawa's: what was left of it read "12,857 people"."""
+    grid = np.full((40, 40), 30), np.full((40, 40), 3000)
+    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("Across", "city", (18, 20), 290_000)])
+    assert [t.name for t in got] == ["Giant"]
+    # the same two well apart are two
+    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("Across", "city", (8, 20), 290_000)])
+    assert {t.name for t in got} == {"Giant", "Across"}
+
+
+def test_the_biggest_place_is_never_the_one_swallowed():
+    """Canberra, mapped as a small middle among districts that are towns: still listed."""
+    places = [("Capital", "city", (0, 10), 450_000), ("North", "town", (0, 6), 100_000), ("South", "town", (0, 14), 100_000)]
+    got, _ = towns(np.full((1, 24), 30), np.full((1, 24), 9000), places)
+    assert "Capital" in {t.name for t in got}
 
 
 def test_a_place_with_no_population_on_the_map_takes_the_official_one(monkeypatch):

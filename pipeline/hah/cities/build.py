@@ -13,7 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
-from ..area import land_abroad, state_land
+from ..area import country_code, land_abroad, state_land
 from .counts import COUNTED, band_shares, count_places, prefilter
 from .towns import GhslRasters, Town, find_towns, read_town_places
 
@@ -100,7 +100,7 @@ def own_towns(region: dict, towns: list[Town], covered: list[float]) -> list[int
 
 def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras: list[Extra] | tuple = ()) -> dict:
     pbf = prefilter(pbf)
-    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region))
+    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region), country_code(region["id"]))
     counts = count_places(pbf, towns)
     walkable, better, covered = band_shares(out_dir, len(towns), cells)
     better = [b if c >= MIN_COVERED else None for b, c in zip(better, covered)]
