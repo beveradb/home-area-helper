@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { startAnalytics } from "./analytics";
 import { REGIONS } from "./config";
+import { isCitiesPath } from "./data/region";
 
 // homearea.info/alerts#<token>: an email alert's own page (alerts/AlertPage.tsx), without the map
 const ALERTS_PATH = "/alerts";
@@ -25,7 +26,7 @@ createRoot(document.getElementById("root")!).render(
 
 // counts visits on homearea.info only, no cookies (analytics.ts); the alert's token is in the fragment, never counted
 const regionPaths = new Set(Object.values(REGIONS).map((r) => r.path));
-startAnalytics((p) => regionPaths.has(p) || p === ALERTS_PATH);
+startAnalytics((p) => regionPaths.has(p) || isCitiesPath(p) || p === ALERTS_PATH);
 
 if (import.meta.env.DEV) {
   // dev-only handle for debugging in the browser console

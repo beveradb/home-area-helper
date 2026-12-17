@@ -8,7 +8,7 @@ import { citiesPath, isCitiesPath, regionFromPath } from "../data/region";
 import { canRun, toQuery, useApp } from "../state/store";
 import { hasCities, loadCities } from "./data";
 import { facts } from "./words";
-import { blockingFilter, matchTowns, misses, noCityFilters, sortTowns, townAtPoint } from "./filter";
+import { blockingFilter, matchTowns, leftOut, misses, noCityFilters, sortTowns, townAtPoint, townNames, unknown } from "./filter";
 import { useCities } from "./state";
 
 const crit = (id: string, kind: "count" | "share" | "money", levels: number[]) => ({ id, label: id, kind, how: "Counted.", source: { text: "x" }, levels });
@@ -98,6 +98,21 @@ describe("filters", () => {
     expect(misses(file, f, { big: 20 }, file.towns[0])).toEqual([]);
   });
 
+  test("a figure a town hasn't got is not the same as one that doesn't fit", () => {
+    const f = { ...none(), values: { price: 300_000, coffee: 1 } };
+    expect(misses(file, f, null, file.towns[2])).toEqual(["coffee"]);
+    expect(unknown(file, f, file.towns[2])).toEqual(["price"]);
+    expect(unknown(file, f, file.towns[0])).toEqual([]);
+    // and how many towns a filter leaves out for that reason alone
+    expect(leftOut(file, { ...none(), values: { price: 900_000 } }, null)).toEqual([{ id: "price", towns: 1 }]);
+    expect(leftOut(file, { ...none(), people: 100_000, values: { price: 900_000 } }, null)).toEqual([]); // too small anyway
+  });
+
+  test("towns of one name are told apart by the bigger town near them", () => {
+    const two = { ...file, towns: [town("cardiff", 400_000, {}), { ...town("n1", 70_000, {}, 0.2), name: "Newport" }, { ...town("n2", 20_000, {}, 9), name: "Newport" }, town("solo", 8_000, {}, 0.3)] };
+    expect(townNames(two)).toEqual({ cardiff: "CARDIFF", n1: "Newport, near CARDIFF", n2: "Newport", solo: "SOLO" });
+  });
+
   test("sorting is by one plain number; towns without it go last", () => {
     expect(ids(sortTowns(file.towns, "price", file, null))).toEqual(["mid", "big", "scot"]);
     expect(ids(sortTowns(file.towns, "coffee", file, null))).toEqual(["big", "mid", "scot"]);
@@ -144,6 +159,32 @@ describe("state", () => {
     expect(useApp.getState().view).toBe("search");
     expect(location.pathname).toBe("/gb");
     expect(useApp.getState().notice?.text).toBe("Comparing towns isn’t ready for Great Britain yet.");
+  });
+
+  test("a changed choice lets go of the town that was picked, so the map can follow", async () => {
+    await useCities.getState().open();
+    for (const change of [() => useCities.getState().setPeople(10_000), () => useCities.getState().setValue("coffee", 1), () => void useCities.getState().setJourney(null), () => useCities.getState().clearFilters()]) {
+      useCities.getState().select("big");
+      change();
+      expect(useCities.getState().selected).toBeNull();
+    }
+  });
+
+  test("leaving goes to the first question, which is where it was opened from, with the search kept", async () => {
+    await useCities.getState().open();
+    useCities.getState().findAreas(file.towns[0]);
+    history.pushState(null, "", "/gb/cities");
+    await useCities.getState().open({ replace: true });
+    useCities.getState().leave();
+    const s = useApp.getState();
+    expect([s.view, s.wizard.active, s.wizard.step, location.pathname]).toEqual(["search", true, 1, "/gb"]);
+    expect(s.search.area).toMatchObject({ label: "BIG" });
+  });
+
+  test("a search loaded from here takes the region's own address, so its link is an ordinary one", async () => {
+    await useCities.getState().open();
+    await useApp.getState().load({ targets: [], area: { kind: "circle", label: "York", at: [-1, 53.9], miles: 3 } } as never);
+    expect(location.pathname).toBe("/gb");
   });
 
   test("a connection that failed can be tried again, and isn't called missing", async () => {
@@ -201,4 +242,12 @@ describe("state", () => {
     await useApp.getState().notice!.undo!();
     expect(useApp.getState().search.area).toMatchObject({ label: "York" });
   });
+});
+
+test("an American region reads the file's words in its own English", async () => {
+  const body = { ...file, criteria: [{ ...file.criteria[0], label: "Better-off neighbourhoods", how: "Doctors’ surgeries and takeaways." }], missing: [{ id: "x", label: "Neighbourhood parks" }] };
+  const read = (locale: string) => loadCities("b", { locale } as unknown as RegionManifest, vi.fn(async () => new Response(JSON.stringify(body))));
+  const us = (await read("en-US"))!;
+  expect([us.criteria[0].label, us.criteria[0].how, us.missing[0].label]).toEqual(["Better-off neighborhoods", "Doctors’ offices and takeout.", "Neighborhood parks"]);
+  expect((await read("en-GB"))!.criteria[0].label).toBe("Better-off neighbourhoods");
 });

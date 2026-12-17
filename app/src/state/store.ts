@@ -367,7 +367,8 @@ export const useApp = create<AppState>((set, get) => {
     result: null,
     error: null,
     resultFor: null,
-    view: "search",
+    // an address that names the towns shows them from the start, not the first question on the way
+    view: typeof location !== "undefined" && isCitiesPath(location.pathname) ? "cities" : "search",
     wizard: { active: true, step: 1, kind: null },
     sheet: null,
     selectedArea: null,
@@ -397,7 +398,7 @@ export const useApp = create<AppState>((set, get) => {
       const hash = location.hash;
       const path = regionFromPath(location.pathname);
       const id = decideRegion(regions, { link: regionOfLink(hash), path, remembered: rememberedRegion() });
-      set({ regions, regionPending: false });
+      set({ regions, regionPending: false, ...(get().view === "cities" && id !== path ? { view: "search" as const } : {}) });
       if (!id) {
         // nothing decides it and there's a choice: ask, as the first of four questions
         set({ regionAsk: { from: "first", view: "search" }, regionLevel: null, wizard: { ...get().wizard, region: true } });
@@ -461,7 +462,7 @@ export const useApp = create<AppState>((set, get) => {
               set({ notice: null });
               rememberRegion(regionId);
               runSeq++;
-              set({ ...blank(), regionAsk: null });
+              set({ ...blank(), regionAsk: null, view: before.view });
               if (await enterRegion(regionId)) set(rest); // the search runs again by itself
             },
           },
@@ -695,6 +696,10 @@ export const useApp = create<AppState>((set, get) => {
         view: "areas",
         sheet: null,
       });
+      // loaded from the towns: the address goes back to being the region's, so its link is this search
+      const id = get().regionId;
+      const path = id && pathFor(id);
+      if (path && isCitiesPath(location.pathname)) history.replaceState(null, "", `${path}${location.hash}`);
       const undo = prior
         ? () => {
             runSeq++;

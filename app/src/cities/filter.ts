@@ -26,9 +26,16 @@ export const PEOPLE_LEVELS = [10_000, 25_000, 50_000, 100_000, 250_000];
 /** Minutes to the journey's place by town id; null: too far, or no way there. Null as a whole: not known yet. */
 export type TownMinutes = Record<string, number | null> | null;
 
+interface Test {
+  id: string;
+  ok: (t: CityTown) => boolean;
+  /** the town has no figure to test */
+  blank?: (t: CityTown) => boolean;
+}
+
 /** One test for each filter in use, by the id it is named by ("people", "journey", or a criterion's). */
-function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): { id: string; ok: (t: CityTown) => boolean }[] {
-  const out: { id: string; ok: (t: CityTown) => boolean }[] = [];
+function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): Test[] {
+  const out: Test[] = [];
   if (f.journey && minutes) {
     const most = f.journey.minutes;
     out.push({ id: "journey", ok: (t) => (minutes[t.id] ?? Infinity) <= most });
@@ -39,6 +46,7 @@ function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): { id: st
     if (!(want > 0)) continue;
     out.push({
       id: c.id,
+      blank: (t) => t.values[c.id] === undefined,
       ok: (t) => {
         const v = t.values[c.id];
         return v !== undefined && (c.kind === "money" ? v <= want : v >= want);
@@ -48,10 +56,42 @@ function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): { id: st
   return out;
 }
 
-/** The filters a town doesn't meet, by id (none: it fits). */
-export const misses = (file: CitiesFile, f: CityFilters, minutes: TownMinutes, t: CityTown): string[] => tests(file, f, minutes).filter((x) => !x.ok(t)).map((x) => x.id);
+/** The filters a town doesn't meet, by id. One it has no figure for is `unknown`, not missed. */
+export const misses = (file: CitiesFile, f: CityFilters, minutes: TownMinutes, t: CityTown): string[] => tests(file, f, minutes).filter((x) => !x.ok(t) && !x.blank?.(t)).map((x) => x.id);
 
-const inRing = ([x, y]: LngLat, ring: [number, number][]): boolean => {
+/** The filters that can't be told for a town, by id: it has no figure for them. */
+export const unknown = (file: CitiesFile, f: CityFilters, t: CityTown): string[] => tests(file, f, null).filter((x) => x.blank?.(t)).map((x) => x.id);
+
+/** How many towns are out of the list only for want of a figure, by the filter that needs it. */
+export function leftOut(file: CitiesFile, f: CityFilters, minutes: TownMinutes): { id: string; towns: number }[] {
+  const all = tests(file, f, minutes);
+  const only = file.towns.filter((t) => all.some((x) => x.blank?.(t)) && all.every((x) => x.ok(t) || x.blank?.(t)));
+  return all.map((x) => ({ id: x.id, towns: only.filter((t) => x.blank?.(t)).length })).filter((x) => x.towns > 0);
+}
+
+/** A bigger town this close (metres) says which of two towns of one name is meant. */
+const BESIDE_M = 40_000;
+/** How well known a town is likely to be, by its size: a name people can place beats a nearer one they can't. */
+const known = (people: number) => (people >= 100_000 ? 2 : people >= 50_000 ? 1 : 0);
+
+/** What to call each town, by id. Towns of one name are told apart by the bigger town near them: "Newport, near Cardiff". */
+export function townNames(file: CitiesFile): Record<string, string> {
+  const count = new Map<string, number>();
+  for (const t of file.towns) count.set(t.name, (count.get(t.name) ?? 0) + 1);
+  return Object.fromEntries(
+    file.towns.map((t) => {
+      if (count.get(t.name) === 1) return [t.id, t.name];
+      const near = file.towns
+        .filter((x) => x.people > t.people && x.name !== t.name)
+        .map((x) => ({ x, m: haversineM(t.point, x.point) }))
+        .filter(({ m }) => m <= BESIDE_M)
+        .sort((a, b) => known(b.x.people) - known(a.x.people) || a.m - b.m)[0];
+      return [t.id, near ? `${t.name}, near ${near.x.name}` : t.name];
+    }),
+  );
+}
+
+export const inRing = ([x, y]: LngLat, ring: [number, number][]): boolean => {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [xi, yi] = ring[i];

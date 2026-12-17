@@ -62,4 +62,10 @@ export function filterName(id: string, f: CityFilters, criteria: CityCriterion[]
   return c ? `${c.label}: ${lower(level(c, f.values[id]))}` : id;
 }
 
+/** "12 towns have no figure for typical house price, so they aren’t in the list." */
+export function leftOutText(id: string, towns: number, criteria: CityCriterion[]): string {
+  const what = lower(criteria.find((c) => c.id === id)?.label ?? id);
+  return towns === 1 ? `1 town has no figure for ${what}, so it isn’t in the list.` : `${number(towns)} towns have no figure for ${what}, so they aren’t in the list.`;
+}
+
 export const townsFit = (n: number): string => (n === 0 ? "No town fits all of that" : n === 1 ? "1 town fits" : `${number(n)} towns fit`);

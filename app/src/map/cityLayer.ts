@@ -2,15 +2,22 @@
 
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap, MapMouseEvent } from "maplibre-gl";
+import type { LngLat } from "@homearea/engine";
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { matchTowns } from "../cities/filter";
 import { useCities } from "../cities/state";
 import { useApp } from "../state/store";
+import { type Box, leastZoom } from "./bounds";
 import { ACTION } from "./colours";
 
 const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection;
 /** The answer's own layers, out of the way while towns are compared. */
 const ANSWER = ["extent-line", "excluded-fill", "modes-fill", "result-fill", "result-edge", "excluded-line", "modes-line"];
+/** Room round the towns, so a dot at the edge is whole. */
+const FIT_PX = 32;
+
+const around = (pts: LngLat[]): maplibregl.LngLatBounds => pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds());
+
 /** A finger is wider than a small town's dot. */
 const TAP_PX = 14;
 
@@ -69,13 +76,29 @@ export function useCityLayer(mapRef: RefObject<MLMap | null>, ready: boolean, ms
     );
   }, [mapRef, ready, towns, chosen]);
 
+  // the map is held near its region, which on a short screen cuts the ends off a tall country: not
+  // while its towns are compared, where they wouldn't all fit (elsewhere the basemap's edge would show)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !on || !file?.towns.length) return;
+    map.resize();
+    const held = map.getMaxBounds();
+    const { clientWidth, clientHeight } = map.getContainer();
+    const zoom = map.cameraForBounds(around(file.towns.map((t) => t.point)), { padding: FIT_PX })?.zoom;
+    if (!held || zoom === undefined || zoom >= leastZoom(held.toArray().flat() as Box, clientWidth, clientHeight)) return;
+    map.setMaxBounds(null);
+    return () => {
+      if (mapRef.current === map) map.setMaxBounds(held);
+    };
+  }, [mapRef, ready, on, file]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     for (const id of ANSWER) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "none" : "visible");
   }, [mapRef, ready, on]);
 
-  // the towns that fit, and where the journey goes, in view; all of them is the whole region. Not
+  // the towns that fit, and where the journey goes, in view. Not
   // while one town is being looked at
   const bbox = useApp((s) => s.manifest?.bbox);
   const goal = filters.journey?.at;
@@ -84,12 +107,8 @@ export function useCityLayer(mapRef: RefObject<MLMap | null>, ready: boolean, ms
     const map = mapRef.current;
     if (!map || !on || !ready || !bbox || looking) return;
     map.resize(); // the map has only now been shown, or changed its height
-    const b = new maplibregl.LngLatBounds();
-    if (towns.length && towns.length < (file?.towns.length ?? 0)) {
-      for (const t of towns) b.extend(t.point);
-      if (goal) b.extend(goal);
-    }
-    map.fitBounds(b.isEmpty() ? bbox : b, { padding: 32, maxZoom: 9, duration: ms(400) });
+    const b = towns.length ? around([...towns.map((t) => t.point), ...(goal ? [goal] : [])]) : bbox;
+    map.fitBounds(b, { padding: FIT_PX, maxZoom: 9, duration: ms(400) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapRef, ready, on, bbox, towns, goal, file]);
 

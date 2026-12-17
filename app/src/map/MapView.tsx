@@ -17,6 +17,7 @@ import { reachLayers } from "./whyLayers";
 import { PATHS } from "../components/Icon";
 import { areaChip } from "../words";
 import { useCities } from "../cities/state";
+import { resultBox } from "./bounds";
 import { townAt, useCityLayer } from "./cityLayer";
 import { initialBounds } from "./initialView";
 
@@ -28,25 +29,6 @@ const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureColl
 const MAX_LABELS = 6;
 /** half the room a place's pin takes on the map, with a little air: no "why" label goes over it */
 const PIN_R = 20;
-
-/**
- * Everything a result should keep in view: the answer (or what stands in for it) and the pins. A
- * search limited to one place shows that place: the pin it travels to may be an hour away, and
- * would leave the answer a speck.
- */
-function resultBounds(result: QueryResult | null): maplibregl.LngLatBounds | null {
-  if (!result) return null;
-  const pts: LngLat[] = [];
-  const add = (g: GeoJSON.MultiPolygon) => g.coordinates.forEach((p) => p[0].forEach((c) => pts.push(c as LngLat)));
-  if (result.extent) add(result.extent);
-  else if (result.result.coordinates.length) add(result.result);
-  else result.targets.forEach((t) => Object.values(t.modes).forEach((g) => g && add(g)));
-  if (!result.extent) result.targets.forEach((t) => pts.push(t.at));
-  if (!pts.length) return null;
-  const b = new maplibregl.LngLatBounds(pts[0], pts[0]);
-  pts.forEach((p) => b.extend(p));
-  return b;
-}
 
 /** Grey diagonal hatching for "ruled out", drawn once into an image the map can repeat. */
 function hatch(): { width: number; height: number; data: Uint8Array } {
@@ -280,7 +262,7 @@ export function MapView() {
     const map = mapRef.current;
     if (!map) return;
     map.resize();
-    const b = resultBounds(useApp.getState().result);
+    const b = resultBox(useApp.getState().result);
     if (b && view === "areas") map.fitBounds(b, { padding: window.innerWidth < 900 ? 28 : 60, maxZoom: 15, duration: 0 });
   }, [view, ready]);
 
@@ -427,7 +409,7 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !result) return;
-    const b = resultBounds(result);
+    const b = resultBox(result);
     if (!b) return;
     map.resize();
     map.fitBounds(b, { padding: window.innerWidth < 900 ? 28 : 60, maxZoom: 15, duration: ms(600) });

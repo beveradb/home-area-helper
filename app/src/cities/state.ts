@@ -3,7 +3,7 @@
 import type { CitiesFile, CityTown } from "@homearea/engine";
 import { create } from "zustand";
 import { track } from "../analytics";
-import { citiesPath } from "../data/region";
+import { citiesPath, isCitiesPath, pathFor } from "../data/region";
 import { canRun, useApp } from "../state/store";
 import { DEFAULT_PREFS, newTarget, noFilters } from "../state/types";
 import { engineWorker } from "../worker/client";
@@ -33,6 +33,8 @@ interface CitiesState {
   clearFilters(): void;
   /** Look for areas in a town, keeping the journey that was asked for. */
   findAreas(town: CityTown): void;
+  /** Back to the region's first question, where this was opened from. */
+  leave(): void;
   reset(): void;
 }
 
@@ -53,7 +55,7 @@ export const useCities = create<CitiesState>((set, get) => ({
     if (location.pathname !== path) history[replace ? "replaceState" : "pushState"](null, "", path);
     useApp.setState({ view: "cities", sheet: null });
     track("cities", regionId);
-    if (get().status !== "ready") await get().load();
+    if (get().status !== "ready" && get().status !== "loading") await get().load();
   },
 
   async load() {
@@ -81,18 +83,18 @@ export const useCities = create<CitiesState>((set, get) => ({
 
   setPeople(people) {
     if (people) track("cities-filter", "people");
-    set({ filters: { ...get().filters, people } });
+    set({ filters: { ...get().filters, people }, selected: null });
   },
   setValue(id, v) {
     if (v) track("cities-filter", id);
-    set({ filters: { ...get().filters, values: { ...get().filters.values, [id]: v } } });
+    set({ filters: { ...get().filters, values: { ...get().filters.values, [id]: v } }, selected: null });
   },
 
   async setJourney(journey) {
     const seq = ++journeySeq;
     const { file, filters, sort } = get();
     set({
-      filters: { ...filters, journey }, minutes: null, journeyError: null, journeyStatus: journey ? "running" : "idle",
+      filters: { ...filters, journey }, selected: null, minutes: null, journeyError: null, journeyStatus: journey ? "running" : "idle",
       // someone who asks about a journey wants the nearest first; without one there is no such order
       sort: journey && sort === "people" ? "journey" : !journey && sort === "journey" ? "people" : sort,
     });
@@ -113,7 +115,7 @@ export const useCities = create<CitiesState>((set, get) => ({
   select: (id, from = "list") => set({ selected: id ? { id, from } : null }),
   clearFilters() {
     journeySeq++;
-    set({ filters: noCityFilters(), minutes: null, journeyStatus: "idle", journeyError: null, sort: "people" });
+    set({ filters: noCityFilters(), minutes: null, journeyStatus: "idle", journeyError: null, sort: "people", selected: null });
   },
 
   findAreas(town) {
@@ -146,6 +148,14 @@ export const useCities = create<CitiesState>((set, get) => ({
       sheet: null,
       notice: prior ? { text: "Your search was replaced.", undo: () => useApp.setState({ ...prior, result: null, resultFor: null, notice: null }) } : null,
     });
+  },
+
+  leave() {
+    const { regionId, setView, wizard } = useApp.getState();
+    const path = regionId && pathFor(regionId);
+    if (path && isCitiesPath(location.pathname)) history.pushState(null, "", path);
+    useApp.setState({ wizard: { ...wizard, active: true, step: 1 } });
+    setView("search");
   },
 
   reset() {

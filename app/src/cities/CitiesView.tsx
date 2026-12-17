@@ -5,9 +5,9 @@ import { PlaceSearch } from "../components/PlaceSearch";
 import { useApp } from "../state/store";
 import { arrivalWindow, clock, DEFAULT_MINUTES, listWords, MINUTE_CHOICES, modeLabel, stationModes } from "../words";
 import { hasCities } from "./data";
-import { blockingFilter, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint } from "./filter";
+import { blockingFilter, leftOut, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint, townNames, unknown } from "./filter";
 import { useCities } from "./state";
-import { facts, filterName, level, people, townsFit } from "./words";
+import { facts, filterName, leftOutText, level, people, townsFit } from "./words";
 
 /** Shown without opening "More filters": the ones most people start from, where the region has them. */
 const UP_FRONT = ["coffee", "price", "gigabit", "walkable"];
@@ -47,10 +47,13 @@ function Journey({ manifest }: { manifest: RegionManifest }) {
   const error = useCities((s) => s.journeyError);
   const modes = ALL_MODES.filter((m) => manifest.modes[m]?.enabled);
   const first: Mode = (["train", "transit", "drive"] as Mode[]).find((m) => modes.includes(m)) ?? modes[0];
+  const trip = manifest.locale === "en-US" ? "trip" : "journey";
+  // taken away, the search starts afresh; picking a place must not, or the keyboard would lose it
+  const [cleared, setCleared] = useState(0);
   return (
     <div className="city-journey">
       <PlaceSearch
-        key={journey ? "set" : "unset"}
+        key={cleared}
         label="Near enough to somewhere you need to get to?"
         value={journey?.label ?? ""}
         placed={!!journey}
@@ -82,16 +85,30 @@ function Journey({ manifest }: { manifest: RegionManifest }) {
               </Choice>
             )}
           </div>
+          {stationModes(manifest).includes(journey.mode) && journey.toStation === "drive" && <p className="hint">We can’t tell whether a station has parking, or space in it.</p>}
           <p className={status === "error" ? "hint warn" : "hint"} role="status">
             {status === "running"
-              ? "Working out the journeys…"
+              ? `Working out the ${trip}s…`
               : status === "error"
-                ? `${error} The list isn’t limited by this journey.`
-                : `From the best spot within ${manifest.units === "imperial" ? "half a mile" : "800 m"} of each town’s middle, ${TRANSIT.includes(journey.mode) ? `the quickest journey that gets in between ${arrivalWindow(manifest)}` : `arriving by ${clock(manifest.arriveBy, manifest.locale)}`} on a weekday.`}
+                ? `${error} The list isn’t limited by this ${trip}.`
+                : `From the best spot within ${manifest.units === "imperial" ? "half a mile" : "800 m"} of each town’s middle, ${TRANSIT.includes(journey.mode) ? `the quickest ${trip} that gets in between ${arrivalWindow(manifest)}` : `arriving by ${clock(manifest.arriveBy, manifest.locale)}`} on a weekday.`}
           </p>
-          <button className="btn" onClick={() => void setJourney(null)}>
-            Remove this journey
-          </button>
+          <div className="btn-row">
+            {status === "error" && (
+              <button className="btn" onClick={() => void setJourney(journey)}>
+                Try again
+              </button>
+            )}
+            <button
+              className="btn"
+              onClick={() => {
+                setCleared(cleared + 1);
+                void setJourney(null);
+              }}
+            >
+              Remove this {trip}
+            </button>
+          </div>
         </>
       )}
     </div>
@@ -123,17 +140,19 @@ function TownRow({ town, lines, name }: { town: CityTown; lines: string[]; name:
 }
 
 /** One town, by any name it goes by: shown whether or not it fits, with what it misses. */
-function LookUp({ manifest, sort }: { manifest: RegionManifest; sort: string }) {
+function LookUp({ manifest, sort, names }: { manifest: RegionManifest; sort: string; names: Record<string, string> }) {
   const { file, filters, minutes } = useCities();
   const select = useCities((s) => s.select);
   const [looked, setLooked] = useState<{ label: string; town: CityTown | null } | null>(null);
+  const [cleared, setCleared] = useState(0);
   if (!file) return null;
   const { town } = looked ?? { town: null };
   const missing = town ? misses(file, filters, minutes, town) : [];
+  const blank = town ? unknown(file, filters, town) : [];
   return (
     <div className="town-lookup">
       <PlaceSearch
-        key={looked?.label ?? ""}
+        key={cleared}
         label="Looking for one town?"
         value={looked?.label ?? ""}
         placed={!!looked}
@@ -149,14 +168,21 @@ function LookUp({ manifest, sort }: { manifest: RegionManifest; sort: string }) 
           {town ? (
             <>
               {missing.length > 0 && <p className="hint">Doesn’t fit {listWords(missing.map((id) => `“${filterName(id, filters, file.criteria, manifest.locale)}”`))}.</p>}
+              {blank.length > 0 && <p className="hint">Not in the list: there’s no figure here for {listWords(blank.map((id) => (file.criteria.find((c) => c.id === id)?.label ?? id).toLowerCase()))}.</p>}
               <ul className="area-list">
-                <TownRow town={town} name={town.name} lines={facts(town, filters, file.criteria, minutes, sort, manifest.locale)} />
+                <TownRow town={town} name={names[town.id]} lines={facts(town, filters, file.criteria, minutes, sort, manifest.locale)} />
               </ul>
             </>
           ) : (
             <p className="hint">There’s no town of 5,000 people or more near {looked.label}.</p>
           )}
-          <button className="btn" onClick={() => setLooked(null)}>
+          <button
+            className="btn"
+            onClick={() => {
+              setCleared(cleared + 1);
+              setLooked(null);
+            }}
+          >
             Clear
           </button>
         </section>
@@ -169,6 +195,12 @@ function LookUp({ manifest, sort }: { manifest: RegionManifest; sort: string }) 
 export function CitiesView({ manifest }: { manifest: RegionManifest }) {
   const { file, status, filters, minutes, journeyStatus, sort, selected } = useCities();
   const load = useCities((s) => s.load);
+  // the towns on screen are always this region's: Undo, or a region changed from here, brings another's
+  const base = useCities((s) => s.base);
+  const regionBase = useApp((s) => s.regionBase);
+  useEffect(() => {
+    if (regionBase && base !== regionBase) void useCities.getState().open({ replace: true });
+  }, [base, regionBase]);
   const setPeople = useCities((s) => s.setPeople);
   const setValue = useCities((s) => s.setValue);
   const setJourney = useCities((s) => s.setJourney);
@@ -177,6 +209,8 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name) ?? manifest.name;
   const [all, setAll] = useState(false);
   const towns = useMemo(() => (file ? sortTowns(matchTowns(file, filters, minutes), sort, file, minutes) : []), [file, filters, minutes, sort]);
+  const names = useMemo(() => (file ? townNames(file) : {}), [file]);
+  const without = useMemo(() => (file ? leftOut(file, filters, minutes) : []), [file, filters, minutes]);
   const title = <h2 className="view-title">Compare towns in {regionName}</h2>;
 
   if (status === "error")
@@ -189,7 +223,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
         </button>
       </div>
     );
-  if (!file)
+  if (!file || base !== regionBase)
     return (
       <div className="areas">
         {title}
@@ -248,7 +282,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
         )}
       </section>
 
-      <LookUp manifest={manifest} sort={sort} />
+      <LookUp manifest={manifest} sort={sort} names={names} />
       <div className="town-head">
         <div role="status">
           <h3>{journeyStatus === "running" ? "Working it out…" : townsFit(towns.length)}</h3>
@@ -258,7 +292,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
             Order
             <select aria-label="Order of the towns" value={sort} onChange={(e) => setSort(e.target.value)}>
               <option value="people">Most people</option>
-              {filters.journey && <option value="journey">Shortest journey</option>}
+              {filters.journey && <option value="journey">Shortest {manifest.locale === "en-US" ? "trip" : "journey"}</option>}
               {file.criteria.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.kind === "money" ? `Lowest ${c.label.toLowerCase()}` : `Most ${c.label.toLowerCase()}`}
@@ -268,6 +302,12 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
           </label>
         )}
       </div>
+      {journeyStatus !== "running" &&
+        without.map((x) => (
+          <p key={x.id} className="hint">
+            {leftOutText(x.id, x.towns, file.criteria)}
+          </p>
+        ))}
       {towns.length === 0 &&
         (block ? (
           <button className="btn" onClick={() => drop(block.id)}>
@@ -278,7 +318,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
         ))}
       <ul className="area-list">
         {shown.map((t) => (
-          <TownRow key={t.id} town={t} name={t.name} lines={facts(t, filters, file.criteria, minutes, sort, manifest.locale)} />
+          <TownRow key={t.id} town={t} name={names[t.id]} lines={facts(t, filters, file.criteria, minutes, sort, manifest.locale)} />
         ))}
       </ul>
       {shown.length < towns.length && (
@@ -315,13 +355,20 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
   );
 }
 
+/** The region versions known to have towns: the first screen asks once, however often it is shown. */
+const offered = new Set<string>();
+
 /** The way in, on a region's first screen. Nothing where the region has no towns to compare. */
 export function CompareTowns({ manifest, base }: { manifest: RegionManifest; base: string | null }) {
-  const [has, setHas] = useState(!!manifest.cities?.count);
+  const [has, setHas] = useState(!!manifest.cities?.count || (!!base && offered.has(base)));
   const open = useCities((s) => s.open);
   useEffect(() => {
     let live = true;
-    if (base) void hasCities(base, manifest).then((h) => live && setHas(h));
+    if (base && !offered.has(base))
+      void hasCities(base, manifest).then((h) => {
+        if (h) offered.add(base);
+        if (live) setHas(h);
+      });
     return () => {
       live = false;
     };

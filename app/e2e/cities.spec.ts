@@ -38,6 +38,14 @@ test("compare towns: filter, add a journey, and go on to the areas of one", asyn
   await page.goBack();
   await expect(page).toHaveURL(/\/gb\/cities$/);
   expect(await rows(page)).toEqual(["Peterborough"]);
+
+  // Forward is the answer again, and its area is called by the town's name until the map replaces it
+  await page.goForward();
+  await expect(page.locator(".chips")).toContainText("In Peterborough");
+  await page.locator(".chips").getByRole("button", { name: /In Peterborough/ }).click();
+  await expect(page.getByText("Looking in Peterborough")).toBeVisible();
+  await page.getByRole("button", { name: "Use the map as it is now" }).click();
+  await expect(page.getByText("Looking in the area the map showed")).toBeVisible();
 });
 
 test("the towns have an address, and Back from it is the region's first question", async ({ page }) => {
@@ -78,4 +86,32 @@ test("a town is found by looking it up, in or out of the list", async ({ page })
   await expect(found).toContainText("Doesn’t fit “Independent cafés: 3 or more”");
   await found.getByRole("button", { name: "Find areas in Woodston" }).click();
   await expect(page).toHaveURL(/\/gb$/);
+});
+
+test("another region's towns never stay on screen: Undo after changing region reads its own again", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await page.getByRole("button", { name: "Find areas in Westwood" }).click();
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
+  await page.getByRole("button", { name: /Change where you’re looking/ }).click();
+  await page.getByRole("button", { name: /United States|South Carolina/ }).first().click();
+  const sc = page.getByRole("button", { name: /^South Carolina/ });
+  if (await sc.isVisible().catch(() => false)) await sc.click();
+  await expect(page).toHaveURL(/\/us\/sc$/);
+  await page.getByRole("button", { name: /Compare towns/ }).click();
+  await expect(page.getByRole("heading", { name: /Compare towns in South Carolina/ })).toBeVisible();
+  const read = page.waitForRequest(/\/e2e\/towns\.json/);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await read;
+  await expect(page.getByRole("heading", { name: /Compare towns in Peterborough|Compare towns in Great Britain/ })).toBeVisible();
+});
+
+test("a place picked keeps the keyboard where it was", async ({ page }) => {
+  await page.goto("/gb/cities");
+  const box = page.getByRole("combobox", { name: "Near enough to somewhere you need to get to?" });
+  await box.fill("PE1 1QL");
+  await expect(page.getByRole("option", { name: /PE1 1QL/ }).first()).toBeVisible(); // past "Searching…"
+  await box.press("Enter");
+  await expect(page.getByRole("button", { name: "Remove this journey" })).toBeVisible();
+  await expect(box).toBeFocused();
 });
