@@ -152,6 +152,16 @@ Picking the best adds 4 to 8% to dropping the wait in most of these (9% at worst
 every five minutes, so it still counts up to five minutes of waiting, which roughly cancels that: it
 comes out near or a little under the typical trip. Peterborough station to King's Cross: 78 minutes
 by the old rule, 53 for the same trip and the typical one, 51 for the best, 53 as shipped.
+### Cycling or driving to the station (2026-12-17, unmeasured)
+
+A public transport search may start with a ride to a station (`engine/src/station.ts`): the road
+search runs backwards from every station that has a train, metro, ferry or coach in time, each
+starting at what its journey needs plus time at the station (5 minutes by car, 2 by bike). The ride
+is at most 30 minutes by car, 20 by bike. Walking to any stop always counts as well, and a bus stop is
+never ridden to. There is no reference to score it against. King's Cross by train in 60 minutes
+(live data): 816 km² on foot, 2,577 by bike, 4,755 by car. It downloads the roads round every station:
+27 MB by bike and 24 by car against 11 on foot, the same at any ride limit; on a simulated mid-range
+phone at 9 Mbit/s the first answer takes 28 and 26 s against 13.
 
 ## United States (unmeasured)
 
