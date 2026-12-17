@@ -2,16 +2,16 @@ import { ALL_MODES, type CityCriterion, type CityTown, type Mode, type RegionMan
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { PlaceSearch } from "../components/PlaceSearch";
-import { FROM_STATION } from "../state/types";
 import { useApp } from "../state/store";
-import { clock, DEFAULT_MINUTES, listWords, MINUTE_CHOICES, modeLabel } from "../words";
-import { blockingFilter, matchTowns, PEOPLE_LEVELS, sortTowns } from "./filter";
+import { arrivalWindow, clock, DEFAULT_MINUTES, listWords, MINUTE_CHOICES, modeLabel, stationModes } from "../words";
+import { blockingFilter, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint } from "./filter";
 import { useCities } from "./state";
 import { facts, filterName, level, people, townsFit } from "./words";
 
 /** Shown without opening "More filters": the ones most people start from, where the region has them. */
 const UP_FRONT = ["coffee", "price", "fibre", "walkable"];
 const FIRST = 40;
+const TRANSIT: Mode[] = ["bus", "coach", "train", "transit"];
 
 function Choice({ label, value, onChange, children }: { label: string; value: string | number; onChange(v: string): void; children: React.ReactNode }) {
   return (
@@ -73,7 +73,7 @@ function Journey({ manifest }: { manifest: RegionManifest }) {
                 </option>
               ))}
             </Choice>
-            {FROM_STATION.includes(journey.mode) && (
+            {stationModes(manifest).includes(journey.mode) && (
               <Choice label="Getting to the station" value={journey.toStation ?? "walk"} onChange={(h) => void setJourney({ ...journey, toStation: h as StationAccess })}>
                 <option value="walk">On foot</option>
                 {manifest.modes.cycle?.enabled && <option value="cycle">By bike, up to {STATION_ACCESS.cycle.capS / 60} min</option>}
@@ -86,7 +86,7 @@ function Journey({ manifest }: { manifest: RegionManifest }) {
               ? "Working out the journeys…"
               : status === "error"
                 ? `${error} The list isn’t limited by this journey.`
-                : `From the middle of each town, arriving by ${clock(manifest.arriveBy, manifest.locale)} on a weekday.`}
+                : `From the middle of each town, ${TRANSIT.includes(journey.mode) ? `the quickest journey that gets in between ${arrivalWindow(manifest)}` : `arriving by ${clock(manifest.arriveBy, manifest.locale)}`} on a weekday.`}
           </p>
           <button className="btn" onClick={() => void setJourney(null)}>
             Remove this journey
@@ -118,6 +118,49 @@ function TownRow({ town, lines, name }: { town: CityTown; lines: string[]; name:
         Find areas here
       </button>
     </li>
+  );
+}
+
+/** One town, by any name it goes by: shown whether or not it fits, with what it misses. */
+function LookUp({ manifest, sort }: { manifest: RegionManifest; sort: string }) {
+  const { file, filters, minutes } = useCities();
+  const select = useCities((s) => s.select);
+  const [looked, setLooked] = useState<{ label: string; town: CityTown | null } | null>(null);
+  if (!file) return null;
+  const { town } = looked ?? { town: null };
+  const missing = town ? misses(file, filters, minutes, town) : [];
+  return (
+    <div className="town-lookup">
+      <PlaceSearch
+        key={looked?.label ?? ""}
+        label="Looking for one town?"
+        value={looked?.label ?? ""}
+        placed={!!looked}
+        role="check"
+        onPick={(r) => {
+          const found = townAtPoint(file, r.at);
+          setLooked({ label: r.label, town: found });
+          if (found) select(found.id);
+        }}
+      />
+      {looked && (
+        <section aria-label="The town you looked up">
+          {town ? (
+            <>
+              {missing.length > 0 && <p className="hint">Doesn’t fit {listWords(missing.map((id) => `“${filterName(id, filters, file.criteria, manifest.locale)}”`))}.</p>}
+              <ul className="area-list">
+                <TownRow town={town} name={town.name} lines={facts(town, filters, file.criteria, minutes, sort, manifest.locale)} />
+              </ul>
+            </>
+          ) : (
+            <p className="hint">There’s no town of 5,000 people or more near {looked.label}.</p>
+          )}
+          <button className="btn" onClick={() => setLooked(null)}>
+            Clear
+          </button>
+        </section>
+      )}
+    </div>
   );
 }
 
@@ -204,6 +247,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
         )}
       </section>
 
+      <LookUp manifest={manifest} sort={sort} />
       <div className="town-head">
         <div role="status">
           <h3>{journeyStatus === "running" ? "Working it out…" : townsFit(towns.length)}</h3>
@@ -243,7 +287,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
       )}
       <details className="more">
         <summary>How these are counted</summary>
-        <p className="hint">Towns are places of 5,000 people or more. Where towns have grown together, each has the streets nearest to it. A town that runs over the line into a neighbouring region is counted whole; one that meets another country stops at the border.</p>
+        <p className="hint">Towns are places of 5,000 people or more. Where towns have grown together, each has the streets nearest to it. Populations are for a town’s built-up area, so they can differ from the official count. A town that runs over the line into a neighbouring region is counted whole; one that meets another country stops at the border.</p>
         <dl className="counted">
           {file.criteria.map((c) => (
             <div key={c.id}>

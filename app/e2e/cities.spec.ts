@@ -46,9 +46,9 @@ test("the towns have an address, and Back from it is the region's first question
 });
 
 test("a version without the manifest's word for it is found; one with no towns offers nothing", async ({ page }) => {
-  await page.goto("/us/sc"); // its manifest doesn't name cities.json, which is there
+  await page.goto("/us/sc"); // its manifest doesn't name towns.json, which is there
   await expect(page.getByRole("button", { name: /Compare towns/ })).toBeVisible();
-  await page.route("**/us-sc/cities.json", (r) => r.fulfill({ status: 404 }));
+  await page.route("**/us-sc/towns.json", (r) => r.fulfill({ status: 404 }));
   await page.goto("/us/sc");
   await expect(page.getByRole("button", { name: "Yes, one place" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Compare towns/ })).toHaveCount(0);
@@ -63,4 +63,16 @@ test("nothing fits: the one choice in the way is named, and dropping it brings t
   await expect(page.getByRole("heading", { name: "No town fits all of that" })).toBeVisible();
   await page.getByRole("button", { name: /^Drop “Typical house price: up to £200,000” to see 1 town$/ }).click();
   expect(await rows(page)).toEqual(["Peterborough"]);
+});
+
+test("a town is found by looking it up, in or out of the list", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await page.getByLabel("Independent cafés", { exact: true }).selectOption("3");
+  await page.getByLabel("Looking for one town?").fill("Woodston");
+  await page.getByRole("option").first().click();
+  const found = page.getByRole("region", { name: "The town you looked up" });
+  await expect(found).toContainText("Woodston");
+  await expect(found).toContainText("Doesn’t fit “Independent cafés: 3 or more”");
+  await found.getByRole("button", { name: "Find areas in Woodston" }).click();
+  await expect(page).toHaveURL(/\/gb$/);
 });

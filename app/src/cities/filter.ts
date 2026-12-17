@@ -1,6 +1,6 @@
 /** Which towns fit, and in what order. Towns are never scored: each filter and each order is one plain number. */
 
-import type { CitiesFile, CityTown, LngLat, Mode, StationAccess } from "@homearea/engine";
+import { type CitiesFile, type CityTown, haversineM, type LngLat, type Mode, type StationAccess } from "@homearea/engine";
 
 export interface CityJourney {
   label: string;
@@ -46,6 +46,32 @@ function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): { id: st
     });
   }
   return out;
+}
+
+/** The filters a town doesn't meet, by id (none: it fits). */
+export const misses = (file: CitiesFile, f: CityFilters, minutes: TownMinutes, t: CityTown): string[] => tests(file, f, minutes).filter((x) => !x.ok(t)).map((x) => x.id);
+
+const inRing = ([x, y]: LngLat, ring: [number, number][]): boolean => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+
+/** A place someone looked up this far from a town's middle (metres) still means that town. */
+const NEAR_TOWN_M = 10_000;
+
+/**
+ * The town a place is in, or the nearest one close by. Places are looked up with the app's own
+ * search, which knows their other names, so "Vienna" finds Wien.
+ */
+export function townAtPoint(file: CitiesFile, at: LngLat): CityTown | null {
+  const inside = file.towns.filter((t) => t.outline.some((r) => inRing(at, r)));
+  const near = (inside.length ? inside : file.towns).map((t) => ({ t, m: haversineM(at, t.point) })).sort((a, b) => a.m - b.m)[0];
+  return near && (inside.length || near.m <= NEAR_TOWN_M) ? near.t : null;
 }
 
 export function matchTowns(file: CitiesFile, f: CityFilters, minutes: TownMinutes): CityTown[] {

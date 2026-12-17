@@ -119,13 +119,18 @@ export function clock(hhmm: string, locale?: string | null): string {
   return `${h % 12 || 12}${min ? `:${String(min).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
 }
 
-/** Which journey a public transport time is: the engine's rule (`arriveSpanS`), in words. */
-export function journeyCounted(manifest: RegionManifest): string {
+/** "08:30 and 09:00": when a public transport journey has to get in. */
+export function arrivalWindow(manifest: RegionManifest): string {
   const [h, m] = manifest.arriveBy.split(":").map(Number);
   const first = h * 60 + m - DEFAULT_TRANSIT_TUNING.arriveSpanS / 60;
   const from = `${String(Math.floor(first / 60)).padStart(2, "0")}:${String(first % 60).padStart(2, "0")}`;
+  return `${clock(from, manifest.locale)} and ${clock(manifest.arriveBy, manifest.locale)}`;
+}
+
+/** Which journey a public transport time is: the engine's rule (`arriveSpanS`), in words. */
+export function journeyCounted(manifest: RegionManifest): string {
   const us = t(manifest.locale).locale === "en-US";
-  return `the quickest ${us ? "trip" : "journey"} that gets in between ${clock(from, manifest.locale)} and ${clock(manifest.arriveBy, manifest.locale)}, with the walks and any wait for a connection. Waiting after you arrive isn’t counted.`;
+  return `the quickest ${us ? "trip" : "journey"} that gets in between ${arrivalWindow(manifest)}, with the walks and any wait for a connection. Waiting after you arrive isn’t counted.`;
 }
 
 // the same in every locale so far

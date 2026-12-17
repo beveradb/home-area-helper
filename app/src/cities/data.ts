@@ -1,9 +1,9 @@
-/** City Finder's towns for a region: one file beside its manifest (docs/DATA.md, "cities.json"). */
+/** City Finder's towns for a region: one file beside its manifest (docs/DATA.md, "towns.json"). */
 
 import type { CitiesFile, RegionManifest } from "@homearea/engine";
 
 /** A version made before manifests named the file may still have it, under its usual name. */
-const fileFor = (m: RegionManifest): string => m.cities?.file ?? "cities.json";
+const fileFor = (m: RegionManifest): string => m.cities?.file ?? "towns.json";
 
 /** The region's towns, or null where it has none yet. Throws when they couldn't be read. */
 export async function loadCities(base: string, manifest: RegionManifest, fetchFn: typeof fetch = fetch): Promise<CitiesFile | null> {

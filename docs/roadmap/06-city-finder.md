@@ -1,7 +1,7 @@
 # Phase: City Finder
 
 **Status:** built 2026-12-17 for every region. Design:
-`docs/superpowers/specs/2026-12-14-city-finder-design.md`; data: `docs/DATA.md`, "cities.json".
+`docs/superpowers/specs/2026-12-14-city-finder-design.md`; data: `docs/DATA.md`, "towns.json".
 What is left: full-fibre coverage (Ofcom's file has to be downloaded by hand; the FCC's needs a free
 account), house prices beyond England and Wales, pages for search engines. The sketch below is
 the original one.

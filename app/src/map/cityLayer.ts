@@ -33,7 +33,8 @@ export function useCityLayer(mapRef: RefObject<MLMap | null>, ready: boolean, ms
   const { file, filters, minutes, selected } = useCities();
   const pin = useRef<maplibregl.Marker | null>(null);
   const towns = useMemo(() => (on && file ? matchTowns(file, filters, minutes) : []), [on, file, filters, minutes]);
-  const chosen = on ? towns.find((t) => t.id === selected?.id) : undefined;
+  // looked up by name, it may be a town that does not fit
+  const chosen = on ? file?.towns.find((t) => t.id === selected?.id) : undefined;
 
   useEffect(() => {
     const map = mapRef.current;

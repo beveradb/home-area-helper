@@ -7,7 +7,7 @@ vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: 
 import { citiesPath, isCitiesPath, regionFromPath } from "../data/region";
 import { canRun, toQuery, useApp } from "../state/store";
 import { hasCities, loadCities } from "./data";
-import { blockingFilter, matchTowns, noCityFilters, sortTowns } from "./filter";
+import { blockingFilter, matchTowns, misses, noCityFilters, sortTowns, townAtPoint } from "./filter";
 import { useCities } from "./state";
 
 const crit = (id: string, kind: "count" | "share" | "money", levels: number[]) => ({ id, label: id, kind, how: "Counted.", source: { text: "x" }, levels });
@@ -41,18 +41,18 @@ describe("the file", () => {
   test("is found by its usual name when the manifest is older than it, and absent is not an error", async () => {
     const f = at(200);
     expect((await loadCities("https://d/gb/1", m(), f))!.towns).toHaveLength(3);
-    expect(f.mock.calls[0]).toEqual(["https://d/gb/1/cities.json"]);
+    expect(f.mock.calls[0]).toEqual(["https://d/gb/1/towns.json"]);
     expect(await loadCities("https://d/gb/1", m(), at(404))).toBeNull();
     await expect(loadCities("https://d/gb/1", m(), at(500))).rejects.toThrow("500");
   });
 
   test("whether a region has towns: the manifest says, else one small question; no answer means no button", async () => {
     const never = at(404);
-    expect(await hasCities("b", m({ file: "cities.json", count: 3 }), never)).toBe(true);
+    expect(await hasCities("b", m({ file: "towns.json", count: 3 }), never)).toBe(true);
     expect(never).not.toHaveBeenCalled();
     const ask = at(200);
     expect(await hasCities("b", m(), ask)).toBe(true);
-    expect(ask.mock.calls[0]).toEqual(["b/cities.json", { method: "HEAD" }]);
+    expect(ask.mock.calls[0]).toEqual(["b/towns.json", { method: "HEAD" }]);
     expect(await hasCities("b", m(), at(404))).toBe(false);
     expect(await hasCities("b", m(), vi.fn(async () => Promise.reject(new TypeError("offline"))))).toBe(false);
   });
@@ -85,6 +85,18 @@ describe("filters", () => {
     expect(blockingFilter(file, { ...none(), people: 1e9, values: { coffee: 99 } }, null)).toBeNull(); // no one filter does it
   });
 
+  test("a looked-up place is the town whose streets it is in, else one close by", () => {
+    expect(townAtPoint(file, [1.06, 52.05])?.id).toBe("mid"); // inside its outline
+    expect(townAtPoint(file, [2.0, 51.95])?.id).toBe("scot"); // a few km from its middle
+    expect(townAtPoint(file, [9, 40])).toBeNull();
+  });
+
+  test("a town that isn't in the list says what it misses", () => {
+    const f = { ...none(), people: 100_000, values: { coffee: 1, fibre: 0.5 }, journey: { label: "L", at: [0, 51] as [number, number], mode: "train" as const, minutes: 60 } };
+    expect(misses(file, f, { scot: 90 }, file.towns[2])).toEqual(["journey", "people", "coffee"]);
+    expect(misses(file, f, { big: 20 }, file.towns[0])).toEqual([]);
+  });
+
   test("sorting is by one plain number; towns without it go last", () => {
     expect(ids(sortTowns(file.towns, "price", file, null))).toEqual(["mid", "big", "scot"]);
     expect(ids(sortTowns(file.towns, "coffee", file, null))).toEqual(["big", "mid", "scot"]);
@@ -93,7 +105,7 @@ describe("filters", () => {
 });
 
 describe("state", () => {
-  const manifest = { id: "gb", bbox: [-6, 49, 2, 59], units: "imperial", cities: { file: "cities.json", count: 3 }, modes: {}, zones: { indicators: [] } } as unknown as RegionManifest;
+  const manifest = { id: "gb", bbox: [-6, 49, 2, 59], units: "imperial", cities: { file: "towns.json", count: 3 }, modes: {}, zones: { indicators: [] } } as unknown as RegionManifest;
   const journey = { label: "London", at: [-0.12, 51.5] as [number, number], mode: "train" as const, minutes: 60 };
   beforeEach(() => {
     minutesAt.mockReset();
