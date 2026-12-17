@@ -39,8 +39,8 @@ How the lanes share the repo: [2026-12-13-coordination.md](../handoff/2026-12-13
 
 1. **[Driving accuracy](04-driving-accuracy.md).** Median IoU 0.54 against TravelTime, gate
    0.75; untouched since November. Measured in Great Britain only; US driving is unmeasured.
-2. **[City Finder](06-city-finder.md).** Designed, not built: choose a city by criteria, then
-   hand it to the area tool.
+2. **[City Finder](06-city-finder.md).** Built 2026-12-17 ("Compare towns", every region). Next for
+   it: full fibre, house prices beyond England and Wales, pages for search engines.
 3. **[Public transport, the rest](02-public-transport.md).** Built everywhere but Northern
    Ireland. Open: Great Britain's rail from Network Rail's own timetable, walking legs on the
    walk graph, a range of arrival times, the CodeRabbit follow-ups listed there.

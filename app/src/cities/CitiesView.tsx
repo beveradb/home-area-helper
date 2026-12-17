@@ -190,6 +190,8 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
             ))}
           </div>
         </details>
+        {/* a measure's caution belongs where it is used (DESIGN.md, "Neighbourhood criteria") */}
+        {(filters.values.better ?? 0) > 0 && <p className="hint">{file.criteria.find((c) => c.id === "better")?.how}</p>}
         {file.missing.length > 0 && (
           <p className="hint">
             Not available in {regionName}: {listWords(file.missing.map((m) => m.label.toLowerCase()))}.
@@ -241,7 +243,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
       )}
       <details className="more">
         <summary>How these are counted</summary>
-        <p className="hint">Towns are places of 5,000 people or more. Where towns have grown together, each has the streets nearest to it.</p>
+        <p className="hint">Towns are places of 5,000 people or more. Where towns have grown together, each has the streets nearest to it. A town that runs over the line into a neighbouring region is counted whole; one that meets another country stops at the border.</p>
         <dl className="counted">
           {file.criteria.map((c) => (
             <div key={c.id}>
