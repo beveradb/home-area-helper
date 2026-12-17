@@ -19,6 +19,11 @@ means nothing in the code or history says it was done; check before starting.
 - **Partly done. Superseded searches keep running in the worker** (there's no cancellation). The
   store now ignores a superseded result (`runSeq` in `state/store.ts`), but the worker still
   finishes it. Add an abort flag checked between targets and modes.
+- **Open. A long train search is slow on a phone.** King's Cross within 60 minutes by train took 13.0 s on
+  a simulated Pixel 7 (4x CPU slowdown, 9 Mbit/s), first search, on 2026-12-17. It was the same before and
+  after the journey-time change (2.65.0); São Paulo went from 13.8 to 14.1 s. Getting to the station by
+  bike took 28 s and by car 26 s, mostly for the extra 13 to 16 MB of roads around every station. Those
+  two were measured before 2.66.0's exact route search: measure again first. Not tried on a real phone.
 - **Open. "Merge nearby parts" setting** from spec §6.4 isn't implemented (the UI suggests widening the
   search instead).
 - **Done 2026-12-13 (app 2.63.0). Bundle size:** the map (MapLibre, the basemap style, pmtiles) is its own

@@ -28,7 +28,7 @@ test("compare towns: filter, add a journey, and go on to the areas of one", asyn
   await expect(page.locator(".town").first()).toContainText(/min by car to/);
 
   await page.getByRole("button", { name: "Find areas in Peterborough" }).click();
-  await expect(page).toHaveURL(/\/gb$/);
+  await expect(page).toHaveURL(/\/gb(#|$)/);
   await expect(page.getByRole("heading", { name: /What should the neighbourhood be like/ })).toBeVisible();
   await page.getByRole("button", { name: /^Show \d+ areas?$/ }).click();
   await expect(page.locator(".chips")).toContainText("drive to PE1 1QL");
@@ -52,7 +52,7 @@ test("the towns have an address, and Back from it is the region's first question
   await page.goto("/gb/cities");
   await expect(page.getByRole("heading", { name: /Compare towns in/ })).toBeVisible();
   await page.getByRole("button", { name: "Back" }).click();
-  await expect(page).toHaveURL(/\/gb$/);
+  await expect(page).toHaveURL(/\/gb(#|$)/);
   await expect(page.getByRole("heading", { name: "Is there somewhere you need to get to regularly?" })).toBeVisible();
 });
 
@@ -85,7 +85,7 @@ test("a town is found by looking it up, in or out of the list", async ({ page })
   await expect(found).toContainText("Woodston");
   await expect(found).toContainText("Doesn’t fit “Independent cafés: 3 or more”");
   await found.getByRole("button", { name: "Find areas in Woodston" }).click();
-  await expect(page).toHaveURL(/\/gb$/);
+  await expect(page).toHaveURL(/\/gb(#|$)/);
 });
 
 test("another region's towns never stay on screen: Undo after changing region reads its own again", async ({ page }) => {
