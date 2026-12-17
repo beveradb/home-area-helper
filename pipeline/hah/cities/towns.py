@@ -13,8 +13,10 @@ London. People are summed from the 100 m population grid. A town under ``MIN_PEO
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+import unicodedata
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -151,6 +153,38 @@ def read_town_places(pbf: Path) -> list[OsmPlace]:
     return out
 
 
+#: GeoNames' places of 15,000 people or more: ``[name, lon, lat, people, country, division]``
+OFFICIAL = Path(__file__).resolve().parents[3] / "engine/plausible/towns.json"
+
+
+@lru_cache(maxsize=1)
+def official_places() -> list[list]:
+    if not OFFICIAL.exists():
+        log.warning("no %s: places without a population on the map count as %d people", OFFICIAL, UNTAGGED_PEOPLE)
+        return []
+    return json.loads(OFFICIAL.read_text())
+
+
+def _plain(name: str) -> str:
+    folded = unicodedata.normalize("NFKD", name.casefold())
+    return re.sub(r"[^\w]+", " ", "".join(c for c in folded if not unicodedata.combining(c))).strip()
+
+
+def with_official(places: list[OsmPlace]) -> list[OsmPlace]:
+    """Places with no population on the map, given the official one where a place of that name is
+    within about 10 km: it decides how much of a joined-up area is theirs, not what is shown."""
+    by_name: dict[str, list[list]] = {}
+    for o in official_places():
+        by_name.setdefault(_plain(o[0]), []).append(o)
+    out = []
+    for p in places:
+        if p.people is None and p.kind in ("city", "town"):
+            near = [o[3] for o in by_name.get(_plain(p.name), []) if abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1]
+            p = p._replace(people=max(near) if near else None)
+        out.append(p)
+    return out
+
+
 def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, places: list[OsmPlace],
                 xy: list[tuple[float, float]], people: np.ndarray) -> np.ndarray:
     """Which place each cell belongs to (an index into ``places``, -1 for none). ``corner`` is the
@@ -192,26 +226,41 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
         # the density its people live at (each cell counted by its people): the plain average of an
         # area with wide thin suburbs would draw a city's circle over the towns next to it
         per_m2 = float((here_people.astype(np.float64) ** 2).sum()) / area_people / cell**2
-        best = np.full(len(cells), np.inf)
-        mine = np.empty(len(cells), dtype=np.int32)
-        for i in keep:
-            d = np.hypot(cx - xy[i][0], cy - xy[i][1]) - np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2))
-            closer = d < best
-            best[closer] = d[closer]
-            mine[closer] = i
-        # Jersey City lies well inside the circle New York needs. A city keeps the cells in its own
-        # circle that are, for the two cities' sizes, nearer to it: the line falls between them
-        reach = {i: np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2)) for i in keep}
-        near = np.array([np.hypot(x - xy[i][0], y - xy[i][1]) / reach[i] for x, y, i in zip(cx, cy, mine)])
-        for i in keep:
-            if places[i].kind != "city" or (places[i].people or 0) < OWN_GROUND:
-                continue
-            d = np.hypot(cx - xy[i][0], cy - xy[i][1]) / reach[i]
-            ours = (d < 1) & (d < near)
-            near[ours] = d[ours]
-            mine[ours] = i
+        reach = {i: float(np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2))) for i in keep}
+        far = {i: np.hypot(cx - xy[i][0], cy - xy[i][1]) for i in keep}
+        while True:
+            mine = _nearest(keep, reach, far, places)
+            # a place whose own middle went to another is part of it: no sliver of it is left at the rim
+            swallowed = [i for i in keep if mine[int(np.argmin(far[i]))] != i]
+            if not swallowed or len(swallowed) == len(keep):
+                break
+            keep = [i for i in keep if i not in swallowed]
         owner[r, c] = mine
     return owner
+
+
+def _nearest(keep: list[int], reach: dict[int, float], far: dict[int, np.ndarray], places: list[OsmPlace]) -> np.ndarray:
+    """Each cell's place: the one whose edge is nearest."""
+    best = np.full(len(far[keep[0]]), np.inf)
+    mine = np.empty(len(best), dtype=np.int32)
+    for i in keep:
+        d = far[i] - reach[i]
+        closer = d < best
+        best[closer] = d[closer]
+        mine[closer] = i
+    # Jersey City lies well inside the circle New York needs. A city keeps the cells in its own
+    # circle that are, for the two cities' sizes, nearer to it: the line falls between them
+    near = np.empty(len(best))
+    for i in keep:
+        near[mine == i] = far[i][mine == i] / reach[i]
+    for i in keep:
+        if places[i].kind != "city" or (places[i].people or 0) < OWN_GROUND:
+            continue
+        d = far[i] / reach[i]
+        ours = (d < 1) & (d < near)
+        near[ours] = d[ours]
+        mine[ours] = i
+    return mine
 
 
 def _slug(name: str) -> str:
@@ -250,9 +299,12 @@ def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list
 
     if abroad is not None and places:
         shapely.prepare(abroad)
-        over = shapely.contains_xy(abroad, [p.lon for p in places], [p.lat for p in places])
+        # the world map's borders are good to a kilometre or two: a town at the line is kept, and the
+        # cells over it aren't
+        well_over = abroad.buffer(-0.02)
+        over = shapely.contains_xy(well_over, [p.lon for p in places], [p.lat for p in places])
         places = [p for p, o in zip(places, over) if not o]
-    places = _once(places)
+    places = with_official(_once(places))
     w, s, e, n = bbox
     ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))
     bounds = (ex.min() - MARGIN_M, ey.min() - MARGIN_M, ex.max() + MARGIN_M, ey.max() + MARGIN_M)

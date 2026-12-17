@@ -145,6 +145,8 @@ hence the new name.)
   100 m population grid (2025).
 - A place mapped as a city with 50,000 people or more keeps its own ground beside a bigger one: the
   line falls between them in proportion to their sizes, so Jersey City isn't New York.
+- A place with no population tag takes GeoNames' figure (by name, within about 10 km) for its circle.
+  A town whose own middle falls to a bigger one is part of it, and no sliver of it is listed.
 - **Whose town it is.** The map reaches past a region's border. A US state has the towns whose own
   point is inside it (Charlotte isn't South Carolina's); a country, every town not on another
   country's land; Great Britain and Northern Ireland, the towns their own small areas cover. A

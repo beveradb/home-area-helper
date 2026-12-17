@@ -153,6 +153,33 @@ def test_a_border_town_does_not_take_in_the_city_across_the_border():
     assert cells.lon.max() < line
 
 
+def test_a_town_at_the_border_is_still_its_own_countrys():
+    """Nogales: the world map's border is drawn to a kilometre or so, and put its centre in Arizona."""
+    from shapely.geometry import box
+
+    r = FakeRasters(np.full((1, 10), 30), np.full((1, 10), 9000))
+    line = (r.at(0, 3)[0] + r.at(0, 4)[0]) / 2
+    got, _ = towns(np.full((1, 10), 30), np.full((1, 10), 9000), [("Nogales", "city", (0, 3), 200_000)], abroad=box(-5, 50, line, 54))
+    assert [(t.name, t.people) for t in got] == [("Nogales", 54_000)]
+
+
+def test_a_town_swallowed_by_a_bigger_one_leaves_no_sliver():
+    """West Bromwich, whose centre is inside Birmingham's circle, came out as 10,000 people at its rim."""
+    places = [("Big", "city", (0, 0), 1_000_000), ("Inside", "town", (0, 9), 150_000)]
+    got, _ = towns(np.full((1, 16), 30), np.full((1, 16), 5000), places)
+    centre = next(t for t in got if t.name == "Big")
+    assert centre.people == 80_000 or {t.name: t.people for t in got}["Inside"] >= 25_000
+
+
+def test_a_place_with_no_population_on_the_map_takes_the_official_one(monkeypatch):
+    """Gatineau, 290,000 people and no population tag, counted as 10,000 beside Ottawa."""
+    from hah.cities import towns as T
+
+    monkeypatch.setattr(T, "official_places", lambda: [["Gatineau", 0.5, 45.5, 290_000, "CA", "10"], ["Elsewhere", 9.0, 45.5, 50_000, "CA", "10"]])
+    tagged = T.with_official([OsmPlace("Gatineau", "city", 0.51, 45.49, None), OsmPlace("Gatineau", "city", 0.51, 45.49, 5), OsmPlace("Elsewhere", "town", 0.5, 45.5, None)])
+    assert [p.people for p in tagged] == [290_000, 5, None]
+
+
 def test_one_place_mapped_twice_is_one_town():
     got, _ = towns([[23]], [[9000]], [("A", "town", (0, 0), None), ("A", "town", (0, 0), 9000)])
     assert [(t.id, t.people) for t in got] == [("a", 9000)]

@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 FILE = "towns.json"
 OSM = {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"}
 GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R2023A, European Commission, "
-                "Joint Research Centre (CC BY 4.0), with town names and points from OpenStreetMap",
+                "Joint Research Centre (CC BY 4.0), shared between the towns of OpenStreetMap (some sizes from GeoNames, CC BY 4.0)",
         "url": "https://human-settlement.emergency.copernicus.eu/"}
 OURS = {"text": "homearea.info, from OpenStreetMap"}
 SHARES = [0.25, 0.5, 0.75]
