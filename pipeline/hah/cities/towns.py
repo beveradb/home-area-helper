@@ -36,6 +36,8 @@ BUILT = (21, 22, 23, 30)
 UNTAGGED_PEOPLE = 10_000
 #: A place's point this many cells from its streets still names them (a harbour town's is on water).
 SNAP_CELLS = 2
+#: A place mapped as a city with this many people is never just a part of a bigger one beside it.
+OWN_GROUND = 50_000
 #: Population windows read at once (each is a small request, so a region is mostly waiting).
 READERS = 12
 #: Read this far past the region's box, so that a town at its edge is whole.
@@ -197,6 +199,17 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
             closer = d < best
             best[closer] = d[closer]
             mine[closer] = i
+        # Jersey City lies well inside the circle New York needs. A city keeps the cells in its own
+        # circle that are, for the two cities' sizes, nearer to it: the line falls between them
+        reach = {i: np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2)) for i in keep}
+        near = np.array([np.hypot(x - xy[i][0], y - xy[i][1]) / reach[i] for x, y, i in zip(cx, cy, mine)])
+        for i in keep:
+            if places[i].kind != "city" or (places[i].people or 0) < OWN_GROUND:
+                continue
+            d = np.hypot(cx - xy[i][0], cy - xy[i][1]) / reach[i]
+            ours = (d < 1) & (d < near)
+            near[ours] = d[ours]
+            mine[ours] = i
         owner[r, c] = mine
     return owner
 

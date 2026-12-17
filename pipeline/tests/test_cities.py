@@ -57,6 +57,16 @@ def test_a_district_well_inside_a_city_is_part_of_it():
     assert [(t.name, t.people) for t in got] == [("City", 150_000)]
 
 
+def test_a_city_of_its_own_beside_a_giant_stays_a_city():
+    """Jersey City, across the river from Manhattan and well inside the circle New York would need."""
+    places = [("Giant", "city", (0, 0), 8_000_000), ("Jersey", "city", (0, 8), 290_000), ("Borough", "town", (0, 4), 300_000), ("Old City", "city", (0, 2), 8_000)]
+    got, _ = towns(np.full((1, 40), 30), np.full((1, 40), 9000), places)
+    by = {t.name: t.people for t in got}
+    assert set(by) == {"Giant", "Jersey"}  # a borough, and the City of London, are the giant's
+    assert 27_000 <= by["Jersey"] <= 90_000
+    assert by["Giant"] > by["Jersey"]
+
+
 def test_a_commuter_town_keeps_its_own_outskirts():
     """Woking, 38 km from London and joined to it: the streets a few km round it are Woking's,
     even where the map gives it no population."""
@@ -330,8 +340,8 @@ def built(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.9]))
     band_dir(tmp_path, ["overall"])
 
-    def make(extras=()):
-        build.build_cities({"id": "x", "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
+    def make(extras=(), region="ca"):
+        build.build_cities({"id": region, "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
         return json.loads((tmp_path / "towns.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
 
     return make
@@ -364,20 +374,33 @@ def test_a_regions_own_figures_join_the_file(built):
     assert {"text": "Registry"} in doc["attribution"]
 
 
-def test_a_town_over_the_line_is_not_the_regions(built, monkeypatch):
-    """South Carolina's map reaches 30 miles past the state: Charlotte and Savannah aren't its towns."""
+def test_a_states_towns_are_the_ones_inside_it(built, monkeypatch):
+    """By where the town itself is: Louisville isn't Indiana's though a fifth of its people are, and
+    a town whose small areas have no figures (Brentwood, New York) is its state's all the same."""
+    from shapely.geometry import box
+
     from hah.cities import build
 
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [0.6, 0.05]))
-    assert [t["name"] for t in built()["towns"]] == ["A"]
+    monkeypatch.setattr(build, "state_land", lambda region: box(0.9, 51, 1.2, 53))  # B's state
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, 0.4], [0.9, 0.1]))
+    doc = built(region="us-xx")
+    assert [t["name"] for t in doc["towns"]] == ["B"]
+    assert "better" not in doc["towns"][0]["values"]  # a tenth of its people is no basis for a share
 
 
-def test_a_region_whose_data_covers_no_town_is_an_error(built, monkeypatch):
+def test_a_country_keeps_every_town_not_abroad(built, monkeypatch):
+    """Whitehorse: no neighbourhood data in the territories, and still Canada."""
     from hah.cities import build
 
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [None, None], [0.0, 0.0]))
-    with pytest.raises(ValueError, match="no town"):
-        built()
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.0]))
+    assert [t["name"] for t in built(region="ca")["towns"]] == ["A", "B"]
+
+
+def test_great_britain_and_northern_ireland_share_a_country(built, monkeypatch):
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.0]))
+    assert [t["name"] for t in built(region="gb")["towns"]] == ["A"]
 
 
 def test_a_measure_no_town_has_is_missing_not_offered(built, monkeypatch):
@@ -461,6 +484,8 @@ def ofcom_zip(path, rows):
         z.writestr("postcode_files/", "")
         for area in {r[0][:2] for r in rows}:
             z.writestr(f"postcode_files/202607_fixed_pc_coverage_r1_{area}.csv", head + "".join(f"{pc},{pc},{area},50.0,{v}\n" for pc, v in rows if pc[:2] == area))
+            # the same postcodes again, counting homes alone: not to be averaged in
+            z.writestr(f"postcode_res_files/202607_fixed_pc_res_coverage_r1_{area}.csv", head + "".join(f"{pc},{pc},{area},0.0,0.0\n" for pc, _ in rows if pc[:2] == area))
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("202607_fixed_laua_coverage_r1.csv", "x")
         z.writestr("202607_fixed_postcode_coverage_r1.zip", inner.getvalue())

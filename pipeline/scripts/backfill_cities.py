@@ -68,6 +68,10 @@ def _plain(name: str) -> str:
     return re.sub(r"[^\w]+", " ", "".join(c for c in folded if not unicodedata.combining(c))).strip()
 
 
+def official() -> list[list]:
+    return json.loads(OFFICIAL.read_text())
+
+
 def own(region: str, official: list[list]) -> list[list]:
     """GeoNames' rows for the region itself, by its country and (a US state) its first division."""
     country, _, state = region.partition("-")
@@ -139,8 +143,12 @@ def one(region: str, site, work: Path, upload: bool, keep: Path | None) -> str:
     towns = len(found)
     # a file that parses can still hold the wrong towns: these are for someone to read
     print(f"TOWNS {region}: " + "; ".join(f"{t['name']} {t['people']:,}" for t in sorted(found, key=lambda t: -t["people"])[:12]), flush=True)
-    if OFFICIAL.exists() and manifest.get("bbox"):
-        print(f"CHECK {region}: " + json.dumps(compare(found, own(region, json.loads(OFFICIAL.read_text())), manifest["bbox"]), ensure_ascii=False), flush=True)
+    if manifest.get("bbox"):
+        against = compare(found, own(region, official()), manifest["bbox"])
+        print(f"CHECK {region}: " + json.dumps(against, ensure_ascii=False), flush=True)
+        # the edge keeps the file for a year: a region that is wrong as a whole isn't sent
+        if against["matched"] >= 5 and not 0.5 <= against["median"] <= 2:
+            raise RuntimeError(f"towns are {against['median']} of their official size (the middle of {against['matched']})")
     body = (out / FILE).read_bytes()
     if keep:
         (keep / region).mkdir(parents=True, exist_ok=True)

@@ -143,8 +143,13 @@ hence the new name.)
   Cells on another country's land (Natural Earth) are left out, so El Paso isn't Ciudad Juárez too.
   An area with neither takes its largest village's or suburb's name. People are summed from the
   100 m population grid (2025).
-- A town is the region's when at least a fifth of its people live in the region's own small areas:
-  the map reaches past the border, and Charlotte isn't one of South Carolina's towns.
+- A place mapped as a city with 50,000 people or more keeps its own ground beside a bigger one: the
+  line falls between them in proportion to their sizes, so Jersey City isn't New York.
+- **Whose town it is.** The map reaches past a region's border. A US state has the towns whose own
+  point is inside it (Charlotte isn't South Carolina's); a country, every town not on another
+  country's land; Great Britain and Northern Ireland, the towns their own small areas cover. A
+  state's town is counted whole, people over the line included. `better` is left out for a town
+  where fewer than a fifth of the people live in an area with a figure.
 - **`values`**: counts; shares of people from 0 to 1; money in the criterion's `unit`. A town with
   no figure has no entry (not a zero). `missing` lists what other regions have and this one doesn't.
 - **`coffee`** leaves out chains: a `brand` tag, or a name found five times or more in the region.

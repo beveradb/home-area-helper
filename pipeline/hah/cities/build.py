@@ -7,12 +7,13 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import secrets
 import zlib
 from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
-from ..area import land_abroad
+from ..area import land_abroad, state_land
 from .counts import COUNTED, band_shares, count_places, prefilter
 from .towns import GhslRasters, Town, find_towns, read_town_places
 
@@ -27,8 +28,7 @@ GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R202
         "url": "https://human-settlement.emergency.copernicus.eu/"}
 OURS = {"text": "homearea.info, from OpenStreetMap"}
 SHARES = [0.25, 0.5, 0.75]
-#: A town is the region's when this share of its people live in the region's small areas (some have
-#: no figures published, so not all need to).
+#: A share of a town's people is worked out only where at least this part of them has a figure.
 MIN_COVERED = 0.2
 
 #: id, label, how it is counted, and the least a person can ask for
@@ -83,15 +83,30 @@ def _better(region_dir: Path) -> tuple[str, dict]:
     return f"{how} {caution}" if caution else how, OURS
 
 
+def own_towns(region: dict, towns: list[Town], covered: list[float]) -> list[int]:
+    """Which towns are the region's own: its map reaches past its border. Towns abroad are already
+    gone (``land_abroad``), so this is about lines inside a country: a US state has the towns whose
+    own point is inside it; Great Britain and Northern Ireland, one country to a world map, the
+    towns their own small areas cover."""
+    import shapely
+
+    if region["id"].startswith("us-"):
+        land = state_land(region)
+        return [i for i, t in enumerate(towns) if land.contains(shapely.Point(t.lon, t.lat))]
+    if region["id"] in ("gb", "nir"):
+        return [i for i, c in enumerate(covered) if c >= MIN_COVERED]
+    return list(range(len(towns)))
+
+
 def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras: list[Extra] | tuple = ()) -> dict:
     pbf = prefilter(pbf)
     towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region))
     counts = count_places(pbf, towns)
     walkable, better, covered = band_shares(out_dir, len(towns), cells)
-    # a region's map reaches past its border; the towns there belong to the region next door
-    home = [i for i, c in enumerate(covered) if c >= MIN_COVERED]
+    better = [b if c >= MIN_COVERED else None for b, c in zip(better, covered)]
+    home = own_towns(region, towns, covered)
     if not home:
-        raise ValueError(f"no town of {len(towns)} is in the region's neighbourhood data")
+        raise ValueError(f"no town of {len(towns)} is in the region")
     log.info("%d of %d towns are the region's own", len(home), len(towns))
     towns, counts, walkable, better = ([x[i] for i in home] for x in (towns, counts, walkable, better))
     better_how, better_source = _better(out_dir)
@@ -146,7 +161,8 @@ def live_file(region_id: str) -> bytes | None:
         entry = next((r for r in index.json()["regions"] if r["id"] == region_id), None)
         if entry is None:
             return None
-        r = s.get(f"{PUBLIC_URL}/{entry['path']}/{FILE}", timeout=120)
+        # asked past the CDN, which would keep a 404 for the plain address
+        r = s.get(f"{PUBLIC_URL}/{entry['path']}/{FILE}", params={"fresh": secrets.token_hex(6)}, timeout=120)
         if r.status_code == 404:
             return None
         r.raise_for_status()

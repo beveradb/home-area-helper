@@ -182,3 +182,24 @@ def test_a_missing_file_is_asked_for_past_the_cdns_memory(monkeypatch):
     assert bf.Live().get("lu/v1/towns.json") is None
     bf.Live().get("lu/v1/towns.json")
     assert urls[0].startswith("https://data.homearea.info/lu/v1/towns.json?") and urls[0] != urls[1]
+
+
+def test_populations_far_from_official_are_not_uploaded(tmp_path, monkeypatch):
+    """The file would stay at the edge for a year: a whole region wrong stops here."""
+    rows = [[f"T{i}", 6.0 + i / 10, 49.6, 40_000, "LU", "LU"] for i in range(6)]
+    monkeypatch.setattr(bf, "official", lambda: rows)
+
+    def build(scale):
+        def made(mod, out):
+            doc = {"towns": [{"id": r[0], "name": r[0], "point": r[1:3], "people": int(r[3] * scale)} for r in rows]}
+            (out / "towns.json").write_text(json.dumps(doc))
+            return doc
+        return made
+
+    files = {"lu/v1/manifest.json": {**MANIFEST, "bbox": [5, 49, 7, 51]}}
+    s = site(**files)
+    monkeypatch.setattr(bf, "build_step", build(0.25))
+    assert bf.backfill(["lu"], s, tmp_path, upload=True)["lu"].startswith("FAILED: towns are 0.25 of their official size")
+    assert s.uploads == []
+    monkeypatch.setattr(bf, "build_step", build(1.1))
+    assert bf.backfill(["lu"], s, tmp_path, upload=True)["lu"] == "added: 6 towns"

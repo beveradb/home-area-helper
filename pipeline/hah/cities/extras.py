@@ -94,7 +94,8 @@ def town_gigabit(coverage: Path, points: dict[str, tuple[float, float]], towns: 
         name = next(n for n in outer.namelist() if "postcode_coverage" in n)
         with zipfile.ZipFile(io.BytesIO(outer.read(name))) as z:
             for f in z.namelist():
-                if not f.endswith(".csv"):
+                # (postcode_res_files/ holds the same postcodes again, counting homes alone)
+                if not (f.startswith("postcode_files/") and f.endswith(".csv")):
                     continue
                 for r in csv.DictReader(io.TextIOWrapper(z.open(f), encoding="utf-8-sig")):
                     v, p = r["Gigabit availability (% premises)"], points.get(r["postcode"])
