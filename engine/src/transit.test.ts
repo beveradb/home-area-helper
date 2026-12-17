@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { MapDataSource } from "./data";
 import { LocalProjection, type LngLat, lonLatToTile } from "./geo";
 import { gridForBBox } from "./grid";
-import { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, gather, NO_ALIGHT, NO_BOARD, parseConnTile, parseStops, rasterizeTransit, TransitData, type TransitMeta, transitSecondsAt } from "./transit";
+import { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, gather, NO_ALIGHT, NO_BOARD, parseConnTile, parseStops, rasterizeTransit, TransitData, type TransitMeta, type TransitTuning, transitSecondsAt } from "./transit";
 
 const TARGET: LngLat = [5.11, 52.09];
 const proj = new LocalProjection(TARGET);
@@ -102,11 +102,46 @@ describe("transit files", () => {
   });
 });
 
+/** One arrival time, 09:00: what the scan itself is tested with. */
+const ON_THE_HOUR: TransitTuning = { ...DEFAULT_TRANSIT_TUNING, arriveSpanS: 0 };
+
+describe("the journey, not the wait after it", () => {
+  // stop 1 at 08:10 -> stop 0 at 08:36, then a 4 minute walk: there at 08:40
+  const early: Conn[] = [[1, 0, hm(8, 10), hm(8, 36), 0, CAT.rail]];
+
+  test("a train that gets in at 08:40 is a 31 minute journey, not 51 until nine", async () => {
+    const r = await computeTransitReach(region(early), "train", TARGET, 7200, egress);
+    expect(min(r.need[1])).toBe(31); // 08:09 to 08:40
+    const wait = await computeTransitReach(region(early), "train", TARGET, 7200, egress, ON_THE_HOUR);
+    expect(min(wait.need[1])).toBe(51);
+  });
+
+  test("so it is within half an hour or so, where the wait put it out of reach", async () => {
+    expect((await computeTransitReach(region(early), "train", TARGET, 35 * 60, egress)).need[1]).toBe(31 * 60);
+    expect((await computeTransitReach(region(early), "train", TARGET, 35 * 60, egress, ON_THE_HOUR)).need[1]).toBe(Infinity);
+  });
+
+  test("a quicker train that gets in before half past eight doesn't count", async () => {
+    const r = await computeTransitReach(region([[1, 0, hm(8, 10), hm(8, 20), 0, CAT.rail]]), "train", TARGET, 7200, egress);
+    expect(min(r.need[1])).toBe(21); // 08:09 to 08:30: it waits until half past, the earliest arrival that counts
+  });
+
+  test("the best of several trains, whichever gets in when", async () => {
+    const r = await computeTransitReach(region([...early, [1, 0, hm(7, 40), hm(8, 50), 1, CAT.rail]]), "train", TARGET, 7200, egress);
+    expect(min(r.need[1])).toBe(31);
+  });
+
+  test("never longer than it was: a train that gets in on the hour is timed as before", async () => {
+    const onTime: Conn[] = [[1, 0, hm(8, 20), hm(8, 56), 0, CAT.rail]];
+    for (const t of [undefined, ON_THE_HOUR]) expect(min((await computeTransitReach(region(onTime), "train", TARGET, 7200, egress, t)).need[1])).toBe(41);
+  });
+});
+
 describe("reverse connection scan", () => {
   test("a direct bus: leave the stop a minute before it does", async () => {
     // bus trip 0: stop 1 at 08:20 -> stop 0 at 08:40; then a 4 minute walk
     const d = region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]);
-    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress, ON_THE_HOUR);
     expect(min(r.need[1])).toBe(41); // 08:19 to 09:00
     // areas are drawn from where someone boards: not the stop by the target (that's walking), nor
     // stop 2, 300 m from stop 1 (the walk from a home to stop 1 keeps to the access cap)
@@ -119,7 +154,7 @@ describe("reverse connection scan", () => {
 
   test("a bus that arrives too late for the walk can't be used", async () => {
     const d = region([[1, 0, hm(8, 40), hm(8, 57), 0, CAT.bus]]);
-    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress, ON_THE_HOUR);
     expect(r.need[1]).toBe(Infinity);
   });
 
@@ -132,7 +167,7 @@ describe("reverse connection scan", () => {
       [4, 3, hm(7, 50), hm(7, 59), 2, CAT.bus],
       [4, 2, hm(7, 30), hm(7, 55), 3, CAT.bus],
     ]);
-    const r = await computeTransitReach(d, "bus", TARGET, 7200, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 7200, egress, ON_THE_HOUR);
     expect(min(r.need[3])).toBe(61); // 07:59 -> 09:00, through trip 1
     expect(min(r.need[1])).toBe(46);
     // from stop 4: trip 2 reaches stop 3 at 07:59, just in time to board trip 1 there (07:59),
@@ -142,11 +177,11 @@ describe("reverse connection scan", () => {
 
   test("a mode rides only its own vehicles, and the limit is kept", async () => {
     const conns: Conn[] = [[4, 0, hm(8, 10), hm(8, 40), 5, CAT.rail]];
-    const bus = await computeTransitReach(region(conns), "bus", TARGET, 3600, egress);
+    const bus = await computeTransitReach(region(conns), "bus", TARGET, 3600, egress, ON_THE_HOUR);
     expect(bus.need[4]).toBe(Infinity);
-    const train = await computeTransitReach(region(conns), "train", TARGET, 3600, egress);
+    const train = await computeTransitReach(region(conns), "train", TARGET, 3600, egress, ON_THE_HOUR);
     expect(min(train.need[4])).toBe(51);
-    const short = await computeTransitReach(region(conns), "train", TARGET, 1800, egress);
+    const short = await computeTransitReach(region(conns), "train", TARGET, 1800, egress, ON_THE_HOUR);
     expect(short.need[4]).toBe(Infinity); // leaving at 08:09 is more than 30 minutes before 09:00
   });
 
@@ -154,14 +189,14 @@ describe("reverse connection scan", () => {
     // a train from 40 km west, then from there a bus from a stop 300 m away is only in a far tile
     const far: LngLat = [STOPS[4][0], STOPS[4][1]];
     const d = region([[4, 0, hm(8, 10), hm(8, 40), 5, CAT.rail]]);
-    const r = await computeTransitReach(d, "transit", TARGET, 1800 * 2, egress);
+    const r = await computeTransitReach(d, "transit", TARGET, 1800 * 2, egress, ON_THE_HOUR);
     expect(r.passes).toBeGreaterThanOrEqual(1);
     expect(r.bbox.minX).toBeLessThan(proj.toXY(far)[0]);
   });
 
   test("rasterised: walk from the stop, capped", async () => {
     const d = region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]);
-    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress, ON_THE_HOUR);
     const grid = gridForBBox(proj, r.bbox, { minCellM: 50, maxCells: 100_000 });
     const secs = rasterizeTransit(r, grid, 3600);
     const c1 = grid.cellAt(...proj.toXY(STOPS[1]));
@@ -208,7 +243,7 @@ describe("robustness", () => {
   });
 
   test("a search that reaches every tile it needs isn't truncated", async () => {
-    const r = await computeTransitReach(region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]), "bus", TARGET, 3600, egress);
+    const r = await computeTransitReach(region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]), "bus", TARGET, 3600, egress, ON_THE_HOUR);
     expect(r.truncated).toBe(false);
   });
 });
@@ -221,7 +256,7 @@ describe("boarding and alighting", () => {
       [3, 1, hm(8, 0), hm(8, 15), 7, CAT.bus],
       [1, 0, hm(8, 15), hm(8, 30), 7, CAT.bus | NO_BOARD],
     ]);
-    const r = await computeTransitReach(d, "bus", TARGET, 7200, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 7200, egress, ON_THE_HOUR);
     expect(r.need[1]).toBe(Infinity);
     expect(min(r.need[3])).toBe(61); // boarded at stop 3, through stop 1
   });
@@ -229,7 +264,7 @@ describe("boarding and alighting", () => {
   test("no one gets off where the timetable says no drop off", async () => {
     // trip 8 sets down only at stop 1, not at stop 0 by the target
     const d = region([[1, 0, hm(8, 20), hm(8, 40), 8, CAT.bus | NO_ALIGHT]]);
-    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
+    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress, ON_THE_HOUR);
     expect(r.need[1]).toBe(Infinity);
   });
 

@@ -128,3 +128,10 @@ describe("every region has a 'How the scores are made' module", () => {
     }
   });
 });
+
+test("the explainer says which journey a public transport time is, where there is any", async () => {
+  const { travelParagraphs } = await import("./shared");
+  const m = { arriveBy: "09:00", locale: "en-GB", units: "imperial" } as unknown as RegionManifest;
+  expect(travelParagraphs(m).join(" ")).not.toContain("08:30");
+  expect(travelParagraphs({ ...m, transit: { date: "2026-12-15" } } as unknown as RegionManifest).join(" ")).toContain("gets in between 08:30 and 09:00");
+});

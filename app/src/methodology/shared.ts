@@ -10,7 +10,7 @@
  */
 
 import type { RegionManifest } from "@homearea/engine";
-import { clock, t } from "../words";
+import { journeyCounted, clock, t } from "../words";
 
 /** What "our own index" means, said once beside every region whose measure is one. */
 export function ownIndex(m: RegionManifest): string[] {
@@ -56,6 +56,7 @@ export function travelParagraphs(m: RegionManifest): string[] {
   const imperial = m.units === "imperial";
   return [
     `For each place you need to get to, we work out where you could set off from and still arrive by ${clock(m.arriveBy, m.locale)} on a weekday, for each way of ${m.locale === "en-US" ? "traveling" : "travelling"} you choose. It is worked out in your browser, from the same data for everyone.`,
+    ...(m.transit ? [`${m.locale === "en-US" ? "A transit time" : "A public transport time"} is ${journeyCounted(m)}`] : []),
     `Walking is taken at ${imperial ? "3 mph" : "4.8 km/h"} and cycling at about ${imperial ? "10 mph" : "16 km/h"}, on the streets and paths each may use. There is no live traffic, so times are for a typical day, not today.`,
   ];
 }

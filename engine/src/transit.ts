@@ -14,8 +14,11 @@
  * and so can stops a short walk from it. Tiles are loaded as far out as each layer could carry
  * someone in the time left, and the scan is run again while that reaches new tiles.
  *
- * Travel time is measured as a journey that must arrive by the arrive-by time: leaving later than
- * the target's time less the limit isn't allowed, and waiting at the end counts.
+ * Travel time is the journey itself, door to door: the quickest that arrives in the last half hour
+ * before the arrive-by time (Andrew, 2026-12-16: "what people generally mean"). Timing every journey
+ * to the arrive-by time itself counted the wait after it: Peterborough to King's Cross, 59 minutes
+ * on a train that gets in at 08:35, read 83. So the search is run for arrival times five minutes
+ * apart and each stop keeps its shortest; waiting before and between vehicles always counts.
  */
 
 import type { DataSource } from "./data";
@@ -52,6 +55,10 @@ export interface TransitTuning {
   fillHolesM2: number;
   /** longest journey made on foot alone that a public transport mode counts (seconds; TravelTime counts 15 minutes) */
   walkOnlyCapS: number;
+  /** a journey may arrive this long before the arrive-by time and not count the wait until it (seconds) */
+  arriveSpanS: number;
+  /** the arrival times tried in that span are this far apart: at most this much waiting is still counted */
+  arriveStepS: number;
 }
 
 export const DEFAULT_TRANSIT_TUNING: TransitTuning = {
@@ -62,6 +69,8 @@ export const DEFAULT_TRANSIT_TUNING: TransitTuning = {
   closeRadiusM: 80,
   fillHolesM2: 40_000,
   walkOnlyCapS: 900,
+  arriveSpanS: 1800,
+  arriveStepS: 300,
 };
 
 export interface TransitMeta {
@@ -234,7 +243,7 @@ export interface TransitReach {
   mode: TransitMode;
   target: LngLat;
   limitS: number;
-  /** per stop: seconds from being at the stop to arriving at the target (Infinity: can't in time) */
+  /** per stop: seconds from being at the stop to arriving at the target, on the quickest journey that counts (Infinity: none) */
   need: Float32Array;
   stops: Stops;
   tuning: TransitTuning;
@@ -250,7 +259,7 @@ const NEVER = -1e9;
 const MAX_PASSES = 4;
 
 /**
- * Stops' latest departures for one mode. `egress(lon, lat)` gives the walk from a point to the
+ * Each stop's shortest journey by one mode. `egress(lon, lat)` gives the walk from a point to the
  * target in seconds (Infinity when it's further than a walk), from the walk graph's search.
  */
 export async function computeTransitReach(
@@ -265,8 +274,12 @@ export async function computeTransitReach(
   const cats = new Set(meta.modes[mode] ?? []);
   const layers = meta.layers.filter((l) => l.cats.some((c) => cats.has(c)));
   const stops = await data.stops();
-  const A = meta.windowS; // the arrive-by time, in the tiles' clock
-  const earliest = A - Math.min(limitS, meta.windowS);
+  // the arrival times tried, in the tiles' clock: the arrive-by time, then earlier ones
+  const arrivals: number[] = [];
+  for (let off = 0; off <= tuning.arriveSpanS && off < meta.windowS; off += tuning.arriveStepS) arrivals.push(meta.windowS - off);
+  const A = arrivals[0];
+  const earliestFor = (by: number) => by - Math.min(limitS, by);
+  const earliest = earliestFor(arrivals[arrivals.length - 1]); // of all of them: what the tiles are read for
   const accessCap = Math.min(tuning.accessCapS, limitS);
 
   // stops a walk from the target
@@ -284,7 +297,7 @@ export async function computeTransitReach(
 
   const loaded = new Set<string>();
   const tiles: ConnTile[] = [];
-  const want = (reached: Int32Array | null): { layer: TransitLayerMeta; x: number; y: number }[] => {
+  const want = (reached: Int32Array | null, from = earliest): { layer: TransitLayerMeta; x: number; y: number }[] => {
     const out: { layer: TransitLayerMeta; x: number; y: number }[] = [];
     const add = (layer: TransitLayerMeta, at: LngLat, leftS: number) => {
       if (leftS <= 0) return;
@@ -305,7 +318,7 @@ export async function computeTransitReach(
       const seen = new Set<number>();
       for (let s = 0; s < stops.n; s++) {
         if (reached[s] === NEVER) continue;
-        const left = reached[s] - earliest;
+        const left = reached[s] - from;
         const r = left * layer.maxSpeedMs;
         const t = lonLatToTile(stops.lon[s], stops.lat[s], layer.z);
         const key = tileKey(t.x, t.y) * 64 + Math.min(63, Math.floor(r / 5000));
@@ -326,49 +339,58 @@ export async function computeTransitReach(
   // the latest time someone can board a vehicle at each stop (what areas are drawn from: a walk to a
   // stop near where you board, then on to it, is the first walk and keeps to its cap)
   const board = new Int32Array(stops.n);
+  const need = new Float32Array(stops.n).fill(Infinity);
   while (todo.length && passes < MAX_PASSES) {
     const got = await Promise.all(todo.map((t) => data.tile(t.layer, t.x, t.y)));
     for (const t of got) if (t) tiles.push(t);
     passes++;
+    todo = [];
+    scanned = 0;
+    // sorted once: the order is the same whenever the journey has to arrive
     const c = gather(tiles, cats, earliest);
-    tau.set(tauStart);
-    board.fill(NEVER);
-    tripOK.fill(0);
-    for (let j = c.n - 1; j >= 0; j--) {
-      const i = c.order[j];
-      const trip = c.trip[i];
-      const flags = c.flags[i];
-      if (!tripOK[trip]) {
-        // getting off here: allowed, and in time to go on from where it arrives
-        if (flags & NO_ALIGHT || c.arr[i] > tau[c.arrStop[i]]) continue;
-        tripOK[trip] = 1;
+    need.fill(Infinity);
+    for (const by of arrivals) {
+      const from = earliestFor(by);
+      for (let s = 0; s < stops.n; s++) tau[s] = tauStart[s] === NEVER ? NEVER : tauStart[s] - (A - by);
+      board.fill(NEVER);
+      tripOK.fill(0);
+      for (let j = c.n - 1; j >= 0; j--) {
+        const i = c.order[j];
+        const trip = c.trip[i];
+        const flags = c.flags[i];
+        if (!tripOK[trip]) {
+          // getting off here: allowed, and in time to go on from where it arrives
+          if (flags & NO_ALIGHT || c.arr[i] > tau[c.arrStop[i]]) continue;
+          tripOK[trip] = 1;
+        }
+        if (flags & NO_BOARD) continue; // ride through, but no one gets on here
+        const u = c.depStop[i];
+        const cand = c.dep[i] - tuning.boardS;
+        if (cand < from) continue;
+        if (cand > board[u]) board[u] = cand;
+        if (cand <= tau[u]) continue;
+        tau[u] = cand;
+        data.near(stops, u, tuning.transferM, nearBuf);
+        for (const { stop: w, m } of nearBuf) {
+          const t = Math.floor(cand - m * walkFactor);
+          if (t > tau[w] && t >= from) tau[w] = t;
+        }
       }
-      if (flags & NO_BOARD) continue; // ride through, but no one gets on here
-      const u = c.depStop[i];
-      const cand = c.dep[i] - tuning.boardS;
-      if (cand < earliest) continue;
-      if (cand > board[u]) board[u] = cand;
-      if (cand <= tau[u]) continue;
-      tau[u] = cand;
-      data.near(stops, u, tuning.transferM, nearBuf);
-      for (const { stop: w, m } of nearBuf) {
-        const c = Math.floor(cand - m * walkFactor);
-        if (c > tau[w] && c >= earliest) tau[w] = c;
+      scanned += c.n;
+      for (let s = 0; s < stops.n; s++) {
+        if (board[s] === NEVER) continue; // walking alone is the walk mode's area, added by the query
+        const n = by - board[s];
+        if (n <= limitS && n < need[s]) need[s] = n;
       }
+      todo.push(...want(tau, from));
     }
-    scanned = c.n;
-    todo = want(tau);
   }
 
-  const need = new Float32Array(stops.n).fill(Infinity);
   const bbox = emptyBBox();
   extendBBox(bbox, 0, 0);
   for (let s = 0; s < stops.n; s++) {
-    if (board[s] === NEVER) continue; // walking alone is the walk mode's area, added by the query
-    const n = A - board[s];
-    if (n > limitS) continue;
-    need[s] = n;
-    const pad = Math.min(accessCap, limitS - n) * (WALK_MS / tuning.detour);
+    if (need[s] === Infinity) continue;
+    const pad = Math.min(accessCap, limitS - need[s]) * (WALK_MS / tuning.detour);
     const [x, y] = proj.toXY([stops.lon[s], stops.lat[s]]);
     extendBBox(bbox, x - pad, y - pad);
     extendBBox(bbox, x + pad, y + pad);

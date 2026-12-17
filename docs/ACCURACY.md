@@ -95,6 +95,39 @@ the wait at the end; the timetabled ride in brackets, from the operators' own ti
 | UT Austin | Downtown Austin / Mueller | 20 / 29 min | ~10–15 / ~20 |
 | Market St, San Francisco | Oakland 12th St / Palo Alto | 22 / 79 min | ~15 / ~45–60 + Muni |
 
+### Counting the journey, not the wait after it (2026-12-17)
+
+Until 2026-12-17 a public transport time ran from setting off to 09:00 itself, so a train that got
+in at 08:35 counted 25 minutes of standing about. Andrew chose to count the journey alone
+(2026-12-16: "it captures what people generally mean … places to live which plausibly could be a
+commuter town"): each stop keeps its quickest journey arriving between 08:30 and 09:00
+(`arriveSpanS`, tried every 5 minutes, `arriveStepS`). Set `arriveSpanS` to 0 for the old rule.
+
+**TravelTime counts that wait, so this is a different question from its, and the scores above are
+the old rule's.** On the same references (`bench/transit-accuracy.ts`, Netherlands):
+
+| Mode | Old rule: median IoU, area ratio | New rule: median IoU, area ratio |
+|---|---|---|
+| bus | 0.77, 1.04 | 0.59, 1.53 |
+| train | 0.75, 1.05 | 0.62, 1.34 |
+| transit | 0.77, 1.04 | 0.55, 1.69 |
+
+To check the search itself against TravelTime, run the bench with `--tuning '{"arriveSpanS":0}'`: it
+must still give the old rule's scores. Live data, old to new, in km²:
+
+| To | 30 minutes | 60 minutes | Search time, 60 min |
+|---|---|---|---|
+| King's Cross, train | 119 → 145 | 816 → 999 | 320 → 414 ms |
+| Leeds station, train | 20 → 46 | 133 → 193 | 322 → 315 ms |
+| Utrecht Centraal, train | 44 → 67 | 330 → 418 | 314 → 345 ms |
+| Grand Central, train | 60 → 77 | 360 → 494 | 336 → 367 ms |
+| Praça da Sé, São Paulo, any transit | 97 → 114 | 647 → 790 | 471 → 605 ms |
+
+Peterborough station to King's Cross is 53 minutes (it was 78); Leeds from York 41 (52).
+(Times on a Mac, data already loaded; the search downloads the same files.)
+
+The journeys in the table above this section were timed by the old rule.
+
 ## United States (unmeasured)
 
 South Carolina (`us-sc`) and North Carolina (`us-nc`) are built with the `us` road profile (`pipeline/hah/roads/profiles.py`):
