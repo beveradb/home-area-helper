@@ -197,9 +197,15 @@ export function timetableNote(manifest: RegionManifest, modes: Partial<Record<Mo
   const d = new Date(`${tr.date}T12:00:00Z`);
   const us = t(manifest.locale).locale === "en-US";
   const day = d.toLocaleDateString(us ? "en-US" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  // timetables hold a morning: a limit that could start before it finds only the later arrivals
+  const longest = Math.max(...TRANSIT_MODES.map((m) => modes[m] ?? 0));
+  const starts = tr.windowStartS;
+  const early = starts !== undefined && longest * 60 > tr.windowS - DEFAULT_TRANSIT_TUNING.arriveSpanS
+    ? ` Only ${us ? "trips" : "journeys"} setting off after ${clock(`${String(Math.floor(starts / 3600)).padStart(2, "0")}:${String((starts / 60) % 60).padStart(2, "0")}`, manifest.locale)} are included.`
+    : "";
   return us
-    ? `Transit times follow the schedule for ${day}: ${journeyCounted(manifest)}`
-    : `Public transport times follow the timetable for ${day}: ${journeyCounted(manifest)}`;
+    ? `Transit times follow the schedule for ${day}: ${journeyCounted(manifest)}${early}`
+    : `Public transport times follow the timetable for ${day}: ${journeyCounted(manifest)}${early}`;
 }
 
 /** "walkability and deprivation", "walkability and hardship": what the region's criteria are about. */

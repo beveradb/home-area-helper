@@ -130,6 +130,11 @@ after, São Paulo 13.8 and 14.1 s.)
 
 The journeys in the table above this section were timed by the old rule.
 
+**Above 90 minutes the rule fades out**: timetables are read from 07:00, so a 110 minute journey
+counts only if it arrives from 08:50, and at a 120 minute limit the old rule and the new one are
+nearly the same (King's Cross gains 9 stops of 2,425). Nothing is worse than before; the app says
+"Only journeys setting off after 07:00 are included". Reading from 06:30 would fix it, at a rebuild.
+
 **Is it the wait, or the luckiest train?** Nearly all of it is the wait. Measured minute by minute on
 live data (areas in km² at 60 minutes; "same trip" is the journey someone would take to be there
 by 09:00, without its wait; "typical" the median over arrivals from 08:30 to 09:00):

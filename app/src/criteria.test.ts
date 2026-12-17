@@ -298,6 +298,11 @@ describe("public transport words", () => {
   test("the timetable's day is said once a public transport mode is chosen", () => {
     expect(timetableNote(withTransit, { walk: 20 })).toBeNull();
     expect(timetableNote(withTransit, { bus: 30 })).toBe("Public transport times follow the timetable for Tuesday 15 December: the quickest journey that gets in between 08:30 and 09:00, with the walks and any wait for a connection. Waiting after you arrive isn’t counted.");
+    // the timetables start at 07:00: a limit long enough to set off before then finds only later arrivals
+    const timed = { ...withTransit, transit: { date: "2026-12-15", windowStartS: 25200, windowS: 7200 } } as unknown as RegionManifest;
+    expect(timetableNote(timed, { bus: 90 })).not.toContain("07:00");
+    expect(timetableNote(timed, { bus: 30, train: 100 })).toMatch(/isn’t counted\. Only journeys setting off after 07:00 are included\.$/);
+    expect(timetableNote({ ...timed, locale: "en-US" } as unknown as RegionManifest, { train: 120 })).toMatch(/Only trips setting off after 7 am are included\.$/);
     const us = { ...withTransit, locale: "en-US" } as unknown as RegionManifest;
     expect(timetableNote(us, { transit: 45 })).toMatch(/^Transit times follow the schedule for Tuesday, December 15: the quickest trip that gets in between 8:30 am and 9 am,/);
     expect(timetableNote(base as unknown as RegionManifest, { bus: 30 })).toBeNull();
