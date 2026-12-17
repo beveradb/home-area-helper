@@ -135,10 +135,11 @@ def tile_features(path: Path, zoom: int) -> Iterator[tuple[dict, dict]]:
         raise RuntimeError(f"tippecanoe-decode couldn't read {path}")
 
 
-def band_shares(region_dir: Path, n_towns: int, cells: Cells) -> tuple[list[float | None], list[float | None]]:
+def band_shares(region_dir: Path, n_towns: int, cells: Cells) -> tuple[list[float | None], list[float | None], list[float]]:
     """Per town, the share of its people in very walkable streets (score 70 or more), and in small
     areas in the better half on the region's overall measure. None where there is nothing to
-    count from; the second is a share of the people whose area has a figure."""
+    count from; the second is a share of the people whose area has a figure. Last, the share whose
+    home is in any of the region's small areas: a town over its border has next to none."""
     import shapely
     from shapely import STRtree
     from shapely.geometry import shape
@@ -166,9 +167,10 @@ def band_shares(region_dir: Path, n_towns: int, cells: Cells) -> tuple[list[floa
         m = json.loads(wm.read_text())
         walkable = share(people(inside(region_dir / m["file"], m["maxzoom"], lambda p: p["s"] >= VERY_WALKABLE)), people())
     m = json.loads((region_dir / "zones-meta.json").read_text())
+    covered = share(people(inside(region_dir / "zones.pmtiles", m["maxzoom"], lambda p: True)), people())
     if any(i["id"] == "overall" for i in m["indicators"]):
         f, z = region_dir / "zones.pmtiles", m["maxzoom"]
         good = inside(f, z, lambda p: (p.get("overall") or 0) >= BETTER_HALF)
         rest = inside(f, z, lambda p: 0 < (p.get("overall") or 0) < BETTER_HALF)
         better = share(people(good), people(good | rest))
-    return walkable, better
+    return walkable, better, [c or 0.0 for c in covered]

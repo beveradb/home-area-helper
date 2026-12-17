@@ -135,12 +135,14 @@ when the key is absent, and a 404 means the region has no City Finder yet.
 ```
 
 - **Which places are towns.** A built-up area is the 1 km cells of the Global Human Settlement
-  Layer's classes 22, 23 and 30, joined edge to edge. Its cells are shared between the OSM
+  Layer's class 21 (suburban) and up, joined edge to edge. Its cells are shared between the OSM
   `place=city|town` points inside it: each goes to the place whose edge is nearest, the edge being
-  a circle that holds the place's tagged population (10,000 without a tag) at the area's density.
+  a circle that holds the place's tagged population (10,000 without a tag) at the area's density its people live at.
   Cells on another country's land (Natural Earth) are left out, so El Paso isn't Ciudad Juárez too.
   An area with neither takes its largest village's or suburb's name. People are summed from the
   100 m population grid (2025).
+- A town is the region's when at least a fifth of its people live in the region's own small areas:
+  the map reaches past the border, and Charlotte isn't one of South Carolina's towns.
 - **`values`**: counts; shares of people from 0 to 1; money in the criterion's `unit`. A town with
   no figure has no entry (not a zero). `missing` lists what other regions have and this one doesn't.
 - **`coffee`** leaves out chains: a `brand` tag, or a name found five times or more in the region.

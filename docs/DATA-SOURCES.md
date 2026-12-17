@@ -1429,11 +1429,15 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
   are on the JRC's own server (`jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL`).
 - **Licence:** CC BY 4.0, from the `copyright.txt` beside the data (read 2026-12-16): credit, and
   say what was changed. `cities.json` and the manifest carry the credit.
-- **Tested (2026-12-16):** the published idea of a town (every cell of class 21 and up, joined)
-  puts London, Slough, Reading and Stevenage in one, and Amsterdam with Rotterdam. Classes 22, 23
-  and 30, split between the OSM towns inside, match the census well: London 1.09, Slough 1.06,
-  Luton 0.92, Peterborough 0.84, Woking 0.78, Bradford 1.24, Stockport 1.45 (its streets run on
-  past the town's line).
+- **Tested (2026-12-16/17):** the published idea of a town (every cell of class 21 and up, joined)
+  puts London, Slough, Reading and Stevenage in one, and Amsterdam with Rotterdam, so joined areas
+  are split between the OSM towns inside. Leaving class 21 out instead (tried first) works in Great
+  Britain and the Netherlands but loses American suburbs: Charleston and Charlotte came out at a
+  quarter of their size. With it, against the census (median of the towns sampled): Great Britain
+  1.09 (London 0.94, Peterborough 0.91, Woking 0.84, Stockport 1.43), California 1.05, South
+  Carolina 1.05, the Netherlands 1.11. Widest misses are where a city's official line is drawn
+  tightly (Spartanburg 2.06) or water cuts it up (Charleston 0.28: its western half counts with
+  its own suburbs).
 - **Refresh:** a new release every few years; change the two URLs in `pipeline/hah/cities/towns.py`.
 
 ### Broadband for City Finder

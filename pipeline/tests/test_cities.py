@@ -72,9 +72,18 @@ def test_areas_that_touch_only_at_a_corner_are_separate():
     assert owner.tolist() == [[0, -1], [-1, -1]]
 
 
-def test_sparse_cells_belong_to_no_town():
+def test_suburbs_belong_to_a_town_and_countryside_to_none():
+    """Class 21 is where most Americans live: without it Charleston came out at a quarter of its size."""
     owner = split_cells(np.array([[23, 21, 13]]), (0.0, KM), KM, [OsmPlace("A", "town", 0, 0, 9000)], [(500.0, 500.0)], np.full((1, 3), 9000.0))
-    assert owner.tolist() == [[0, -1, -1]]
+    assert owner.tolist() == [[0, 0, -1]]
+
+
+def test_thin_suburbs_do_not_stretch_a_city_over_its_neighbours():
+    """A city's reach is drawn at the density its people live at, not at the average of every cell."""
+    people = np.array([[9000.0] * 10 + [300.0] * 30])
+    smod = np.array([[30] * 10 + [21] * 30])
+    got, _ = towns(smod, people, [("City", "city", (0, 4), 90_000), ("Next", "town", (0, 24), 10_000)])
+    assert {t.name for t in got} == {"City", "Next"}
 
 
 def test_a_village_names_an_area_with_no_town():
@@ -277,9 +286,10 @@ def test_shares_are_of_people_not_of_land(tmp_path, monkeypatch):
     west, east, both = (0, 51, 0.02, 53), (0.02, 51, 0.05, 53), (0, 51, 0.05, 53)
     # tiles overlap at their edges, so one cell can be in two copies of a band
     bands(monkeypatch, [({"s": 70}, west), ({"s": 90}, west), ({"s": 60}, both)], [({"overall": 6}, west), ({"overall": 5}, east)])
-    walkable, better = band_shares(band_dir(tmp_path, ["overall"]), 2, Cells(*CELLS))
+    walkable, better, covered = band_shares(band_dir(tmp_path, ["overall"]), 2, Cells(*CELLS))
     assert walkable == [0.75, 0.0]
     assert better == [0.75, None]  # town 1 has no neighbourhood data at all
+    assert covered == [1.0, 0.0]
 
 
 def test_a_region_without_the_overall_measure_has_no_share(tmp_path, monkeypatch):
@@ -317,7 +327,7 @@ def built(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "read_town_places", lambda pbf: [])
     monkeypatch.setattr(build, "find_towns", lambda *args: ([a, b], Cells(*CELLS)))
     monkeypatch.setattr(build, "count_places", lambda pbf, towns: [dict.fromkeys(build.COUNTED, 3), dict.fromkeys(build.COUNTED, 0)])
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None]))
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.9]))
     band_dir(tmp_path, ["overall"])
 
     def make(extras=()):
@@ -354,10 +364,26 @@ def test_a_regions_own_figures_join_the_file(built):
     assert {"text": "Registry"} in doc["attribution"]
 
 
+def test_a_town_over_the_line_is_not_the_regions(built, monkeypatch):
+    """South Carolina's map reaches 30 miles past the state: Charlotte and Savannah aren't its towns."""
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [0.6, 0.05]))
+    assert [t["name"] for t in built()["towns"]] == ["A"]
+
+
+def test_a_region_whose_data_covers_no_town_is_an_error(built, monkeypatch):
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [None, None], [0.0, 0.0]))
+    with pytest.raises(ValueError, match="no town"):
+        built()
+
+
 def test_a_measure_no_town_has_is_missing_not_offered(built, monkeypatch):
     from hah.cities import build
 
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([None, None], [None, None]))
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([None, None], [None, None], [1.0, 1.0]))
     doc = built()
     assert {"walkable", "better"} <= {m["id"] for m in doc["missing"]}
     assert not {"walkable", "better"} & {c["id"] for c in doc["criteria"]}

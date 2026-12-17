@@ -88,7 +88,10 @@ def one(region: str, site, work: Path, upload: bool) -> str:
         if data is None:
             raise RuntimeError(f"{path}/{part['file']} is missing")
         (out / part["file"]).write_bytes(data)
-    towns = len(build_step(importlib.import_module(f"hah.regions.{region.replace('-', '_')}"), out)["towns"])
+    found = build_step(importlib.import_module(f"hah.regions.{region.replace('-', '_')}"), out)["towns"]
+    towns = len(found)
+    # a file that parses can still hold the wrong towns: these are for someone to read
+    print(f"TOWNS {region}: " + "; ".join(f"{t['name']} {t['people']:,}" for t in sorted(found, key=lambda t: -t["people"])[:12]), flush=True)
     body = (out / FILE).read_bytes()
     size = len(zlib.compress(body, 9))
     if not towns:

@@ -25,6 +25,9 @@ GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R202
         "url": "https://human-settlement.emergency.copernicus.eu/"}
 OURS = {"text": "homearea.info, from OpenStreetMap"}
 SHARES = [0.25, 0.5, 0.75]
+#: A town is the region's when this share of its people live in the region's small areas (some have
+#: no figures published, so not all need to).
+MIN_COVERED = 0.2
 
 #: id, label, how it is counted, and the least a person can ask for
 COUNTS = [
@@ -82,7 +85,13 @@ def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras:
     pbf = prefilter(pbf)
     towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region))
     counts = count_places(pbf, towns)
-    walkable, better = band_shares(out_dir, len(towns), cells)
+    walkable, better, covered = band_shares(out_dir, len(towns), cells)
+    # a region's map reaches past its border; the towns there belong to the region next door
+    home = [i for i, c in enumerate(covered) if c >= MIN_COVERED]
+    if not home:
+        raise ValueError(f"no town of {len(towns)} is in the region's neighbourhood data")
+    log.info("%d of %d towns are the region's own", len(home), len(towns))
+    towns, counts, walkable, better = ([x[i] for i in home] for x in (towns, counts, walkable, better))
     better_how, better_source = _better(out_dir)
     figures = [
         *(Extra(i, label, "count", None, how, OSM, levels, lambda _, i=i: [c[i] for c in counts]) for i, label, how, levels in COUNTS),

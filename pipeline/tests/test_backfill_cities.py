@@ -44,7 +44,7 @@ def step(monkeypatch):
 
     def build(mod, out):
         seen[out.name] = {p.name: p.read_bytes() for p in out.iterdir()}
-        doc = {"version": 1, "towns": [{"id": "a"}]}
+        doc = {"version": 1, "towns": [{"id": "a", "name": "A", "people": 5000}]}
         (out / "cities.json").write_text(json.dumps(doc))
         return doc
 
@@ -57,7 +57,7 @@ def test_only_the_towns_go_up_gzipped(tmp_path, step):
     assert bf.backfill(["lu"], s, tmp_path, upload=True) == {"lu": "added: 1 towns"}
     (dest, files), = s.uploads
     assert dest == "lu/v1" and list(files) == ["cities.json"]
-    assert json.loads(gzip.decompress(files["cities.json"]))["towns"] == [{"id": "a"}]
+    assert json.loads(gzip.decompress(files["cities.json"]))["towns"][0]["id"] == "a"
 
 
 def test_the_step_reads_the_live_versions_own_tiles(tmp_path, step):
@@ -126,6 +126,18 @@ def test_uploads_never_replace_a_published_file(monkeypatch, tmp_path):
     bf.Live().upload(tmp_path, "lu/v1")
     cmd, = calls
     assert cmd[:2] == ["rclone", "copy"] and "--ignore-existing" in cmd and cmd[3].endswith("/lu/v1")
+
+
+def test_the_biggest_towns_are_listed_to_be_looked_at(tmp_path, monkeypatch, capsys):
+    """Files that parse can still be wrong: Charleston once came out at 38,000 people."""
+    def build(mod, out):
+        doc = {"towns": [{"id": str(i), "name": f"T{i}", "people": i * 1000} for i in range(5, 20)]}
+        (out / "cities.json").write_text(json.dumps(doc))
+        return doc
+
+    monkeypatch.setattr(bf, "build_step", build)
+    bf.backfill(["lu"], site(), tmp_path, upload=False)
+    assert "TOWNS lu: T19 19,000; T18 18,000;" in capsys.readouterr().out
 
 
 def test_the_biggest_countries_go_last():

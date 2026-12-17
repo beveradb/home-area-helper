@@ -1,14 +1,13 @@
 """Which places are towns, where each one ends, and how many people live there.
 
 One rule for every region, from the EU Joint Research Centre's Global Human Settlement Layer
-(R2023A, epoch 2025, CC BY 4.0): a built-up area is the 1 km cells of settlement class 22, 23
-and 30 (semi-dense and dense urban cluster, urban centre) joined edge to edge. Looser cells
-(class 21) would join London to Slough, Reading and Stevenage.
+(R2023A, epoch 2025, CC BY 4.0): a built-up area is the 1 km cells of settlement class 21 and up
+(suburban, semi-dense and dense urban cluster, urban centre) joined edge to edge.
 
-An area often holds several towns (London's still has Watford and Woking in it), so its cells are
-shared out between the OpenStreetMap cities and towns inside: each cell goes to the place whose
-edge is nearest. A place's edge is a circle big enough for its population at the area's own
-density, so Woking keeps the streets around it, while Wimbledon, well inside London's circle, is
+An area often holds many towns (London's runs on to Slough, Reading and Stevenage), so its cells
+are shared out between the OpenStreetMap cities and towns inside: each cell goes to the place whose
+edge is nearest. A place's edge is a circle big enough for its population at the density the area's
+people live at, so Woking keeps the streets around it, while Wimbledon, well inside London's circle, is
 London. People are summed from the 100 m population grid. A town under ``MIN_PEOPLE`` is left out.
 """
 
@@ -33,7 +32,7 @@ from ..sources import note_read
 log = logging.getLogger(__name__)
 
 MIN_PEOPLE = 5000
-BUILT = (22, 23, 30)
+BUILT = (21, 22, 23, 30)
 UNTAGGED_PEOPLE = 10_000
 #: A place's point this many cells from its streets still names them (a harbour town's is on water).
 SNAP_CELLS = 2
@@ -184,10 +183,13 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
         cells = by_area[starts[k - 1]:starts[k]]
         r, c = rows[cells], cols[cells]
         cx, cy = corner[0] + (c + 0.5) * cell, corner[1] - (r + 0.5) * cell
-        area_people = float(people[r, c].sum())
+        here_people = people[r, c]
+        area_people = float(here_people.sum())
         if area_people < MIN_PEOPLE:
             continue
-        per_m2 = area_people / (len(cells) * cell**2)
+        # the density its people live at (each cell counted by its people): the plain average of an
+        # area with wide thin suburbs would draw a city's circle over the towns next to it
+        per_m2 = float((here_people.astype(np.float64) ** 2).sum()) / area_people / cell**2
         best = np.full(len(cells), np.inf)
         mine = np.empty(len(cells), dtype=np.int32)
         for i in keep:
