@@ -251,8 +251,8 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
             mine = _nearest(keep, reach, far, places)
             # a place whose own middle went to another is part of it: no sliver of it is left at the rim
             swallowed = [i for i in keep if mine[int(np.argmin(far[i]))] != i]
-            # nor is one most of whose own circle went to bigger places (Gatineau, across the river
-            # from the middle of Ottawa): what is left would be listed at a fraction of its size
+            # nor is one most of whose own circle went to bigger places: what is left would be listed
+            # at a fraction of its size
             for i in set(keep) - set(swallowed):
                 theirs = mine[far[i] < reach[i]]
                 if len(theirs) and np.mean([reach[j] > reach[i] for j in theirs]) > SWALLOWED:
@@ -273,17 +273,17 @@ def _nearest(keep: list[int], reach: dict[int, float], far: dict[int, np.ndarray
         closer = d < best
         best[closer] = d[closer]
         mine[closer] = i
-    # Jersey City lies well inside the circle New York needs. A city keeps the cells in its own
-    # circle that are, for the two cities' sizes, nearer to it: the line falls between them
+    # Jersey City lies well inside the circle New York needs. A city keeps what is in its own circle
+    # and nearer to its middle than to the other's: between twins either side of a river, that line
+    # is about the river
     near = np.empty(len(best))
     for i in keep:
-        near[mine == i] = far[i][mine == i] / reach[i]
+        near[mine == i] = far[i][mine == i]
     for i in keep:
         if places[i].kind != "city" or (places[i].people or 0) < OWN_GROUND:
             continue
-        d = far[i] / reach[i]
-        ours = (d < 1) & (d < near)
-        near[ours] = d[ours]
+        ours = (far[i] < reach[i]) & (far[i] < near)
+        near[ours] = far[i][ours]
         mine[ours] = i
     return mine
 

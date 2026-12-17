@@ -186,14 +186,21 @@ def test_a_town_swallowed_by_a_bigger_one_leaves_no_sliver():
     assert centre.people == 80_000 or {t.name: t.people for t in got}["Inside"] >= 25_000
 
 
-def test_a_city_across_the_river_from_a_giants_centre_counts_with_it():
-    """Gatineau's middle is 2 km from Ottawa's: what was left of it read "12,857 people"."""
+@pytest.mark.parametrize("apart", [2, 5, 8])
+def test_a_city_across_the_river_from_a_giant_keeps_its_own_side(apart):
+    """Gatineau's middle is 2 km from Ottawa's, Jersey City's 6 km from New York's: each was once a
+    sliver of itself, or gone."""
+    grid = np.full((20, 20), 30), np.full((20, 20), 3000)  # 1.2 million people, about what the two have
+    got, _ = towns(*grid, [("Giant", "city", (10, 10), 1_000_000), ("Across", "city", (10 - apart, 10), 290_000)])
+    by = {t.name: t.people for t in got}
+    assert 0.5 * 290_000 <= by["Across"] <= 1.5 * 290_000
+    assert by["Giant"] > 1.5 * by["Across"]
+
+
+def test_a_town_mostly_inside_bigger_ones_is_counted_with_them():
     grid = np.full((40, 40), 30), np.full((40, 40), 3000)
-    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("Across", "city", (18, 20), 290_000)])
+    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("District", "town", (14, 20), 290_000)])
     assert [t.name for t in got] == ["Giant"]
-    # the same two well apart are two
-    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("Across", "city", (8, 20), 290_000)])
-    assert {t.name for t in got} == {"Giant", "Across"}
 
 
 def test_the_biggest_place_is_never_the_one_swallowed():
