@@ -44,11 +44,14 @@ export type EventName =
   | "alert-confirmed" // an alert confirmed from its email
   | "alert-kept" // an alert kept for 30 more days
   | "alert-stopped" // an alert stopped and deleted from its page
+  | "cities" // City Finder opened (2026-12-16: these three, Andrew's OK)
+  | "cities-filter" // one of its filters switched on; the detail is the filter's id, never its value
+  | "cities-pick" // "Find areas here" pressed on a town (never which)
   | "help" // How this works, How the scores are made or Why these areas? opened
   | "error"; // data-load, script, homes
 
 /** Sent every time: each is a person's click. The rest are sent once per page load for each detail. */
-const EVERY_TIME = new Set<EventName>(["listing", "portal", "saved", "shared"]);
+const EVERY_TIME = new Set<EventName>(["listing", "portal", "saved", "shared", "cities-pick"]);
 
 type Transport = (url: string) => void;
 

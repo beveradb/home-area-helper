@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { HttpDataSource, type LngLat, NoNetworkNearby, PMTilesZoneSource, type PointFacts, type Query, QueryEngine, type RegionManifest } from "@homearea/engine";
+import { HttpDataSource, type LngLat, NoNetworkNearby, PMTilesZoneSource, type PointFacts, type Query, QueryEngine, type RegionManifest, type TargetQuery } from "@homearea/engine";
 import { expose } from "comlink";
 import { PMTiles } from "pmtiles";
 
@@ -26,6 +26,17 @@ const api = {
       if (e instanceof NoNetworkNearby) return { ok: false, error: `${e.message}. Move the pin closer to a road or path.` };
       console.error(e);
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+  /** Minutes from each point to a place, for comparing towns; the last search's answer stays as it is. */
+  async minutesAt(t: TargetQuery, points: LngLat[]): Promise<{ ok: true; minutes: (number | null)[] } | { ok: false; error: string }> {
+    if (!engine) return { ok: false, error: "The search engine hasn’t loaded yet." };
+    try {
+      return { ok: true, minutes: await engine.minutesAt(t, points) };
+    } catch (e) {
+      if (e instanceof NoNetworkNearby) return { ok: false, error: `${e.message}. Choose a place closer to a road.` };
+      console.error(e);
+      return { ok: false, error: "The journey times couldn’t be worked out. Try again." };
     }
   },
   /** How one point measures up against the last search ("why not here?"); null before any search. */

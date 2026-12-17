@@ -35,9 +35,18 @@ export async function loadManifest(entry: RegionEntry, dataUrl = DATA_URL, fetch
   return { manifest: await getJSON<RegionManifest>(`${base}/manifest.json`, fetchFn), base };
 }
 
-/** The region an address names: "/us/sc" is "us-sc". Null for the bare site or anything else. */
+const CITIES = "/cities";
+const tidy = (pathname: string) => pathname.toLowerCase().replace(/\/+$/, "");
+
+/** "/us/sc/cities": a region's towns side by side (City Finder). */
+export const citiesPath = (id: string): string | null => (REGIONS[id]?.path ? `${REGIONS[id].path}${CITIES}` : null);
+
+export const isCitiesPath = (pathname: string): boolean => tidy(pathname).endsWith(CITIES) && regionFromPath(pathname) !== null;
+
+/** The region an address names: "/us/sc" is "us-sc", and so is "/us/sc/cities". Null for the bare site or anything else. */
 export function regionFromPath(pathname: string): string | null {
-  const path = pathname.toLowerCase().replace(/\/+$/, "");
+  const whole = tidy(pathname);
+  const path = whole.endsWith(CITIES) ? whole.slice(0, -CITIES.length) : whole;
   return Object.keys(REGIONS).find((id) => REGIONS[id].path === path) ?? null;
 }
 
