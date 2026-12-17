@@ -94,6 +94,12 @@ def home_countries(region_id: str) -> set[str]:
     return set(code.split("+"))
 
 
+def country_code(region_id: str) -> str:
+    """A region's country in two letters, as GeoNames writes it."""
+    first = region_id.split("-")[0]
+    return {"isl": "IS", "nir": "GB"}.get(first, first.upper())
+
+
 def land_abroad(region: dict):
     """The land of every other country near a region, or None where there is none. The sea is
     nobody's, so a harbour that the 1:10m coast cuts across stays the region's own."""
@@ -105,6 +111,32 @@ def land_abroad(region: dict):
     near = box(w - 1, s - 1, e + 1, n + 1)
     parts = [g.intersection(near) for code, g in _countries() if code not in home and g.intersects(near)]
     return unary_union(parts) if parts else None
+
+
+def state_land(region: dict):
+    """A US state's own land (Census cartographic boundary, 1:500,000), a little wider than its line."""
+    import subprocess
+
+    from shapely import make_valid
+    from shapely.geometry import shape
+
+    from .sources import Source, cache_dir, fetch
+
+    zipped = fetch(Source(key="us/cb_2024_us_state_500k.zip", url="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip",
+                          licence="Public domain (U.S. Census Bureau)", attribution="U.S. Census Bureau, 2024 Cartographic Boundary Files (states)"))
+    lines = cache_dir() / "us/cb_2024_us_state_500k.by-code.geojsonseq"
+    if not lines.exists() or lines.stat().st_size == 0:
+        tmp = lines.with_name(lines.name + ".partial")
+        tmp.unlink(missing_ok=True)
+        subprocess.run(["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), f"/vsizip/{zipped}/{zipped.stem}.shp", "-select", "STUSPS",
+                        "-t_srs", "EPSG:4326", "-lco", "COORDINATE_PRECISION=5"], check=True)
+        tmp.replace(lines)
+    code = region["id"].split("-")[1].upper()
+    for line in lines.read_text(encoding="utf-8").splitlines():
+        f = json.loads(line.strip().lstrip("\x1e")) if line.strip() else None
+        if f and f["properties"]["STUSPS"] == code:
+            return make_valid(shape(f["geometry"])).buffer(0.002)  # about 200 m: a harbour's point is often on the water
+    raise ValueError(f"no state {code} in the Census boundaries")
 
 
 def country_outline(codes: str, home: tuple[float, float, float, float], *, margin_deg: float = 0.02,

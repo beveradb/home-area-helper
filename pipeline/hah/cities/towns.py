@@ -1,21 +1,22 @@
 """Which places are towns, where each one ends, and how many people live there.
 
 One rule for every region, from the EU Joint Research Centre's Global Human Settlement Layer
-(R2023A, epoch 2025, CC BY 4.0): a built-up area is the 1 km cells of settlement class 22, 23
-and 30 (semi-dense and dense urban cluster, urban centre) joined edge to edge. Looser cells
-(class 21) would join London to Slough, Reading and Stevenage.
+(R2023A, epoch 2025, CC BY 4.0): a built-up area is the 1 km cells of settlement class 21 and up
+(suburban, semi-dense and dense urban cluster, urban centre) joined edge to edge.
 
-An area often holds several towns (London's still has Watford and Woking in it), so its cells are
-shared out between the OpenStreetMap cities and towns inside: each cell goes to the place whose
-edge is nearest. A place's edge is a circle big enough for its population at the area's own
-density, so Woking keeps the streets around it, while Wimbledon, well inside London's circle, is
+An area often holds many towns (London's runs on to Slough, Reading and Stevenage), so its cells
+are shared out between the OpenStreetMap cities and towns inside: each cell goes to the place whose
+edge is nearest. A place's edge is a circle big enough for its population at the density the area's
+people live at, so Woking keeps the streets around it, while Wimbledon, well inside London's circle, is
 London. People are summed from the 100 m population grid. A town under ``MIN_PEOPLE`` is left out.
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+import unicodedata
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -33,10 +34,14 @@ from ..sources import note_read
 log = logging.getLogger(__name__)
 
 MIN_PEOPLE = 5000
-BUILT = (22, 23, 30)
+BUILT = (21, 22, 23, 30)
 UNTAGGED_PEOPLE = 10_000
 #: A place's point this many cells from its streets still names them (a harbour town's is on water).
 SNAP_CELLS = 2
+#: A place mapped as a city with this many people is never just a part of a bigger one beside it.
+OWN_GROUND = 50_000
+#: A place with more than this part of its own circle in bigger places is counted with them.
+SWALLOWED = 0.6
 #: Population windows read at once (each is a small request, so a region is mostly waiting).
 READERS = 12
 #: Read this far past the region's box, so that a town at its edge is whole.
@@ -150,6 +155,55 @@ def read_town_places(pbf: Path) -> list[OsmPlace]:
     return out
 
 
+#: GeoNames' places of 15,000 people or more: ``[name, lon, lat, people, country, division]``
+OFFICIAL = Path(__file__).resolve().parents[3] / "engine/plausible/towns.json"
+
+
+@lru_cache(maxsize=1)
+def official_places() -> list[list]:
+    if not OFFICIAL.exists():
+        log.warning("no %s: places without a population on the map count as %d people", OFFICIAL, UNTAGGED_PEOPLE)
+        return []
+    return json.loads(OFFICIAL.read_text())
+
+
+def _plain(name: str) -> str:
+    folded = unicodedata.normalize("NFKD", name.casefold())
+    return re.sub(r"[^\w]+", " ", "".join(c for c in folded if not unicodedata.combining(c))).strip()
+
+
+@lru_cache(maxsize=1)
+def _official_by_name() -> dict[str, list[list]]:
+    by_name: dict[str, list[list]] = {}
+    for o in official_places():
+        by_name.setdefault(_plain(o[0]), []).append(o)
+    return by_name
+
+
+def _official_at(p: OsmPlace) -> list[list]:
+    """The official places of ``p``'s name within about 10 km of it."""
+    return [o for o in _official_by_name().get(_plain(p.name), []) if abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1]
+
+
+def _officially_in(p: OsmPlace, country: str) -> bool:
+    """Whether the official list has ``p`` in ``country``, under its name or a shorter form of it
+    ("Nogales" for Heroica Nogales)."""
+    words = f" {_plain(p.name)} "
+    return any(o[4] == country and abs(o[1] - p.lon) < 0.15 and abs(o[2] - p.lat) < 0.1 and f" {_plain(o[0])} " in words for o in official_places())
+
+
+def with_official(places: list[OsmPlace]) -> list[OsmPlace]:
+    """Places with no population on the map, given the official one where a place of that name is
+    within about 10 km: it decides how much of a joined-up area is theirs, not what is shown."""
+    out = []
+    for p in places:
+        if p.people is None and p.kind in ("city", "town"):
+            near = [o[3] for o in _official_at(p)]
+            p = p._replace(people=max(near) if near else None)
+        out.append(p)
+    return out
+
+
 def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, places: list[OsmPlace],
                 xy: list[tuple[float, float]], people: np.ndarray) -> np.ndarray:
     """Which place each cell belongs to (an index into ``places``, -1 for none). ``corner`` is the
@@ -184,19 +238,54 @@ def split_cells(smod: np.ndarray, corner: tuple[float, float], cell: float, plac
         cells = by_area[starts[k - 1]:starts[k]]
         r, c = rows[cells], cols[cells]
         cx, cy = corner[0] + (c + 0.5) * cell, corner[1] - (r + 0.5) * cell
-        area_people = float(people[r, c].sum())
+        here_people = people[r, c]
+        area_people = float(here_people.sum())
         if area_people < MIN_PEOPLE:
             continue
-        per_m2 = area_people / (len(cells) * cell**2)
-        best = np.full(len(cells), np.inf)
-        mine = np.empty(len(cells), dtype=np.int32)
-        for i in keep:
-            d = np.hypot(cx - xy[i][0], cy - xy[i][1]) - np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2))
-            closer = d < best
-            best[closer] = d[closer]
-            mine[closer] = i
+        # the density its people live at (each cell counted by its people): the plain average of an
+        # area with wide thin suburbs would draw a city's circle over the towns next to it
+        per_m2 = float((here_people.astype(np.float64) ** 2).sum()) / area_people / cell**2
+        reach = {i: float(np.sqrt((places[i].people or UNTAGGED_PEOPLE) / (np.pi * per_m2))) for i in keep}
+        far = {i: np.hypot(cx - xy[i][0], cy - xy[i][1]) for i in keep}
+        while True:
+            mine = _nearest(keep, reach, far, places)
+            # a place whose own middle went to another is part of it: no sliver of it is left at the rim
+            swallowed = [i for i in keep if mine[int(np.argmin(far[i]))] != i]
+            # nor is one most of whose own circle went to bigger places: what is left would be listed
+            # at a fraction of its size
+            for i in set(keep) - set(swallowed):
+                theirs = mine[far[i] < reach[i]]
+                if len(theirs) and np.mean([reach[j] > reach[i] for j in theirs]) > SWALLOWED:
+                    swallowed.append(i)
+            if not swallowed or len(swallowed) == len(keep):
+                break
+            keep = [i for i in keep if i not in swallowed]
         owner[r, c] = mine
     return owner
+
+
+def _nearest(keep: list[int], reach: dict[int, float], far: dict[int, np.ndarray], places: list[OsmPlace]) -> np.ndarray:
+    """Each cell's place: the one whose edge is nearest."""
+    best = np.full(len(far[keep[0]]), np.inf)
+    mine = np.empty(len(best), dtype=np.int32)
+    for i in keep:
+        d = far[i] - reach[i]
+        closer = d < best
+        best[closer] = d[closer]
+        mine[closer] = i
+    # Jersey City lies well inside the circle New York needs. A city keeps what is in its own circle
+    # and nearer to its middle than to the other's: between twins either side of a river, that line
+    # is about the river
+    near = np.empty(len(best))
+    for i in keep:
+        near[mine == i] = far[i][mine == i]
+    for i in keep:
+        if places[i].kind != "city" or (places[i].people or 0) < OWN_GROUND:
+            continue
+        ours = (far[i] < reach[i]) & (far[i] < near)
+        near[ours] = far[i][ours]
+        mine[ours] = i
+    return mine
 
 
 def _slug(name: str) -> str:
@@ -226,7 +315,7 @@ def _once(places: list[OsmPlace]) -> list[OsmPlace]:
 
 
 def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters,
-               abroad: BaseGeometry | None = None) -> tuple[list[Town], Cells]:
+               abroad: BaseGeometry | None = None, country: str | None = None) -> tuple[list[Town], Cells]:
     """The region's towns and the cells their people live in. A town is the region's when its own
     point is (``bbox`` and, where the region has one, ``within``); the places beyond the edge
     still take their share of an area that crosses it. Cells on ``abroad`` (other countries' land)
@@ -236,8 +325,11 @@ def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list
     if abroad is not None and places:
         shapely.prepare(abroad)
         over = shapely.contains_xy(abroad, [p.lon for p in places], [p.lat for p in places])
-        places = [p for p, o in zip(places, over) if not o]
-    places = _once(places)
+        # the world map's borders are good to a kilometre or two: a town just over the line is kept
+        # where the official list has it in this country (Nogales, not Johor Bahru). Its cells over
+        # the line aren't
+        places = [p for p, o in zip(places, over) if not o or (country and _officially_in(p, country))]
+    places = with_official(_once(places))
     w, s, e, n = bbox
     ex, ey = to_moll(*(a.ravel() for a in np.meshgrid(np.linspace(w, e, 60), np.linspace(s, n, 60))))
     bounds = (ex.min() - MARGIN_M, ey.min() - MARGIN_M, ex.max() + MARGIN_M, ey.max() + MARGIN_M)

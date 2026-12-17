@@ -89,7 +89,7 @@ export interface RegionManifest {
   };
   /** Optional: regions without it can't filter or shade by walkability. */
   walkability?: WalkabilityMeta;
-  /** Optional: City Finder's towns. Versions made before it had a key may still have the file, "cities.json". */
+  /** Optional: City Finder's towns. Versions made before it had a key may still have the file, "towns.json". */
   cities?: { file: string; count: number };
   /** `near`: places by map cell, for naming result areas (optional; older data lacks it) */
   geocode: {

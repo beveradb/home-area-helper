@@ -644,7 +644,7 @@
   ]
  },
  "cities": {
-  "file": "cities.json",
+  "file": "towns.json",
   "count": 4
  }
 }

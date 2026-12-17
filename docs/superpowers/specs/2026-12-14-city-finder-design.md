@@ -154,9 +154,21 @@ station is left out.
   building the screens; if it is too heavy for a phone, lower the ride caps.
 - The screens say what they can't know: whether the station has parking, or space in it.
 
+### What counts as the journey
+
+Andrew, 2026-12-16: count the journey itself, not the wait between arriving and 09:00, in City
+Finder and the area search alike. "It captures what people generally mean. The specific journey
+times are going to vary from day to day, route to route … the point of the tool is to help people
+find places to live which plausibly could be a commuter town to a given destination." So a public
+transport time is the quickest door-to-door trip arriving between 08:30 and 09:00 (Peterborough to
+King's Cross: 59 minutes, where counting the wait said 83). Its own PR; the page says "arriving
+between 08:30 and 09:00".
+
+Full fibre: Ofcom gives it only by council, so Great Britain's criterion is gigabit broadband.
+
 ### The file
 
-`<region>/<version>/cities.json` (gzip on R2 like other JSON):
+`<region>/<version>/towns.json` (gzip on R2 like other JSON):
 
 ```
 {
@@ -178,19 +190,19 @@ The app builds its filters from `criteria` (data-driven, like `criteria.ts`). Si
 - A new step **`cities`** in `STEPS` between `transit` and `manifest`, in the shared region base so
   every region gets it. Inputs: the region's OSM extract (via the POI prefilter), its walkability
   grid, its zones and indicator values, GHSL tiles for its bbox (cached in the S3 source cache),
-  and the per-country extras. Writes `cities.json`, `cities-meta.json` and its `sources.json` entry.
-- **Manifest:** an optional `cities` key (`{ "file": "cities.json", "count": n }`), written by the
-  manifest step when `cities.json` exists in the build folder. Schema changed on both sides.
+  and the per-country extras. Writes `towns.json`, `cities-meta.json` and its `sources.json` entry.
+- **Manifest:** an optional `cities` key (`{ "file": "towns.json", "count": n }`), written by the
+  manifest step when `towns.json` exists in the build folder. Schema changed on both sides.
 - **The refresh keeps it:** a timetable-only refresh restores the live version (`hah refresh
-  restore`, which mirrors the whole version, `cities.json` included) and reruns `transit manifest`,
+  restore`, which mirrors the whole version, `towns.json` included) and reruns `transit manifest`,
   so the manifest step must re-add the key from the restored file. A whole refresh runs the step.
-  A pipeline test covers both: restored folder with `cities.json` → manifest keeps the key; build
+  A pipeline test covers both: restored folder with `towns.json` → manifest keeps the key; build
   with the step → file and key present.
 - **Rollout without republishing 80 manifests (chosen):** the app looks for
-  `<version>/cities.json` by convention when the manifest has no `cities` key; a 404 means "City
+  `<version>/towns.json` by convention when the manifest has no `cities` key; a 404 means "City
   Finder isn't ready for <region> yet". A backfill (`scripts/backfill_cities.py`, after
   `backfill_build_meta.py`'s pattern) runs the step against each live version and uploads only
-  `cities.json` and `cities-meta.json` into that version (additive). The key arrives with each
+  `towns.json` and `cities-meta.json` into that version (additive). The key arrives with each
   region's next refresh. Each batch is announced to the lead first.
 - **What the backfill reads (builder's call):** a live version doesn't carry the step's inputs
   (the walkability grid is never published, and the largest regions never write one). The backfill

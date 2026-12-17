@@ -9,7 +9,7 @@ lifestyle; "at least three specialty coffee shops" (he loves a pour-over).
 
 ## Sketch
 
-- Pipeline: per region, `cities.json`. Each city has a polygon (OSM `place=city|town` boundaries
+- Pipeline: per region, `towns.json`. Each city has a polygon (OSM `place=city|town` boundaries
   or urban-area polygons) and metrics:
   - population;
   - POI counts per category (from the same POI layer as walkability, phase 03);

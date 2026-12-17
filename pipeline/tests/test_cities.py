@@ -3,9 +3,18 @@
 import numpy as np
 import pytest
 
+from hah.cities import towns as _towns
 from hah.cities.towns import OsmPlace, find_towns, from_moll, split_cells, to_moll
 
 KM = 1000.0
+
+
+@pytest.fixture(autouse=True)
+def _official_afresh():
+    """A test that brings its own official places mustn't leave them for the next."""
+    _towns._official_by_name.cache_clear()
+    yield
+    _towns._official_by_name.cache_clear()
 
 
 class FakeRasters:
@@ -57,6 +66,16 @@ def test_a_district_well_inside_a_city_is_part_of_it():
     assert [(t.name, t.people) for t in got] == [("City", 150_000)]
 
 
+def test_a_city_of_its_own_beside_a_giant_stays_a_city():
+    """Jersey City, across the river from Manhattan and well inside the circle New York would need."""
+    places = [("Giant", "city", (0, 0), 8_000_000), ("Jersey", "city", (0, 8), 290_000), ("Borough", "town", (0, 4), 300_000), ("Old City", "city", (0, 2), 8_000)]
+    got, _ = towns(np.full((1, 40), 30), np.full((1, 40), 9000), places)
+    by = {t.name: t.people for t in got}
+    assert set(by) == {"Giant", "Jersey"}  # a borough, and the City of London, are the giant's
+    assert 27_000 <= by["Jersey"] <= 90_000
+    assert by["Giant"] > by["Jersey"]
+
+
 def test_a_commuter_town_keeps_its_own_outskirts():
     """Woking, 38 km from London and joined to it: the streets a few km round it are Woking's,
     even where the map gives it no population."""
@@ -72,9 +91,18 @@ def test_areas_that_touch_only_at_a_corner_are_separate():
     assert owner.tolist() == [[0, -1], [-1, -1]]
 
 
-def test_sparse_cells_belong_to_no_town():
+def test_suburbs_belong_to_a_town_and_countryside_to_none():
+    """Class 21 is where most Americans live: without it Charleston came out at a quarter of its size."""
     owner = split_cells(np.array([[23, 21, 13]]), (0.0, KM), KM, [OsmPlace("A", "town", 0, 0, 9000)], [(500.0, 500.0)], np.full((1, 3), 9000.0))
-    assert owner.tolist() == [[0, -1, -1]]
+    assert owner.tolist() == [[0, 0, -1]]
+
+
+def test_thin_suburbs_do_not_stretch_a_city_over_its_neighbours():
+    """A city's reach is drawn at the density its people live at, not at the average of every cell."""
+    people = np.array([[9000.0] * 10 + [300.0] * 30])
+    smod = np.array([[30] * 10 + [21] * 30])
+    got, _ = towns(smod, people, [("City", "city", (0, 4), 90_000), ("Next", "town", (0, 24), 10_000)])
+    assert {t.name for t in got} == {"City", "Next"}
 
 
 def test_a_village_names_an_area_with_no_town():
@@ -134,6 +162,63 @@ def test_a_border_town_does_not_take_in_the_city_across_the_border():
     assert cells.lon.max() < line
 
 
+def test_a_town_at_the_border_is_still_its_own_countrys(monkeypatch):
+    """Nogales: the world map's border is drawn to a kilometre or so, and put its centre in Arizona."""
+    from shapely.geometry import box
+
+    from hah.cities import towns as T
+
+    r = FakeRasters(np.full((1, 10), 30), np.full((1, 10), 9000))
+    line = (r.at(0, 3)[0] + r.at(0, 4)[0]) / 2
+    lon, lat = r.at(0, 3)
+    monkeypatch.setattr(T, "official_places", lambda: [["Nogales", lon, lat, 200_000, "MX", "26"], ["Johor", lon, lat, 900_000, "MY", "01"]])
+    for name, found in (("Nogales", [("Nogales", 54_000)]), ("Heroica Nogales", [("Heroica Nogales", 54_000)]), ("Johor", []), ("Unheard Of", [])):
+        places = [OsmPlace(name, "city", lon, lat, 200_000)]
+        got, _ = find_towns(EVERYWHERE, None, places, r, box(-5, 50, line, 54), "MX")
+        assert [(t.name, t.people) for t in got] == found, name
+
+
+def test_a_town_swallowed_by_a_bigger_one_leaves_no_sliver():
+    """West Bromwich, whose centre is inside Birmingham's circle, came out as 10,000 people at its rim."""
+    places = [("Big", "city", (0, 0), 1_000_000), ("Inside", "town", (0, 9), 150_000)]
+    got, _ = towns(np.full((1, 16), 30), np.full((1, 16), 5000), places)
+    centre = next(t for t in got if t.name == "Big")
+    assert centre.people == 80_000 or {t.name: t.people for t in got}["Inside"] >= 25_000
+
+
+@pytest.mark.parametrize("apart", [2, 5, 8])
+def test_a_city_across_the_river_from_a_giant_keeps_its_own_side(apart):
+    """Gatineau's middle is 2 km from Ottawa's, Jersey City's 6 km from New York's: each was once a
+    sliver of itself, or gone."""
+    grid = np.full((20, 20), 30), np.full((20, 20), 3000)  # 1.2 million people, about what the two have
+    got, _ = towns(*grid, [("Giant", "city", (10, 10), 1_000_000), ("Across", "city", (10 - apart, 10), 290_000)])
+    by = {t.name: t.people for t in got}
+    assert 0.5 * 290_000 <= by["Across"] <= 1.5 * 290_000
+    assert by["Giant"] > 1.5 * by["Across"]
+
+
+def test_a_town_mostly_inside_bigger_ones_is_counted_with_them():
+    grid = np.full((40, 40), 30), np.full((40, 40), 3000)
+    got, _ = towns(*grid, [("Giant", "city", (20, 20), 1_000_000), ("District", "town", (14, 20), 290_000)])
+    assert [t.name for t in got] == ["Giant"]
+
+
+def test_the_biggest_place_is_never_the_one_swallowed():
+    """Canberra, mapped as a small middle among districts that are towns: still listed."""
+    places = [("Capital", "city", (0, 10), 450_000), ("North", "town", (0, 6), 100_000), ("South", "town", (0, 14), 100_000)]
+    got, _ = towns(np.full((1, 24), 30), np.full((1, 24), 9000), places)
+    assert "Capital" in {t.name for t in got}
+
+
+def test_a_place_with_no_population_on_the_map_takes_the_official_one(monkeypatch):
+    """Gatineau, 290,000 people and no population tag, counted as 10,000 beside Ottawa."""
+    from hah.cities import towns as T
+
+    monkeypatch.setattr(T, "official_places", lambda: [["Gatineau", 0.5, 45.5, 290_000, "CA", "10"], ["Elsewhere", 9.0, 45.5, 50_000, "CA", "10"]])
+    tagged = T.with_official([OsmPlace("Gatineau", "city", 0.51, 45.49, None), OsmPlace("Gatineau", "city", 0.51, 45.49, 5), OsmPlace("Elsewhere", "town", 0.5, 45.5, None)])
+    assert [p.people for p in tagged] == [290_000, 5, None]
+
+
 def test_one_place_mapped_twice_is_one_town():
     got, _ = towns([[23]], [[9000]], [("A", "town", (0, 0), None), ("A", "town", (0, 0), 9000)])
     assert [(t.id, t.people) for t in got] == [("a", 9000)]
@@ -167,13 +252,13 @@ def test_outline_covers_the_town():
 # ---- what is in a town ----------------------------------------------------------------------------
 
 
-def write_osm(path, nodes=(), ways=()):
+def write_osm(path, nodes=(), ways=(), first=0):
     """``nodes``: (lon, lat, tags); ``ways``: (ring of lon/lat, tags), closed here."""
     import osmium
     from osmium.osm import mutable
 
     with osmium.SimpleWriter(str(path)) as w:
-        n = 0
+        n = first  # two files to be merged need ids of their own
         rings = []
         for lon, lat, tags in nodes:
             n += 1
@@ -277,9 +362,10 @@ def test_shares_are_of_people_not_of_land(tmp_path, monkeypatch):
     west, east, both = (0, 51, 0.02, 53), (0.02, 51, 0.05, 53), (0, 51, 0.05, 53)
     # tiles overlap at their edges, so one cell can be in two copies of a band
     bands(monkeypatch, [({"s": 70}, west), ({"s": 90}, west), ({"s": 60}, both)], [({"overall": 6}, west), ({"overall": 5}, east)])
-    walkable, better = band_shares(band_dir(tmp_path, ["overall"]), 2, Cells(*CELLS))
+    walkable, better, covered = band_shares(band_dir(tmp_path, ["overall"]), 2, Cells(*CELLS))
     assert walkable == [0.75, 0.0]
     assert better == [0.75, None]  # town 1 has no neighbourhood data at all
+    assert covered == [1.0, 0.0]
 
 
 def test_a_region_without_the_overall_measure_has_no_share(tmp_path, monkeypatch):
@@ -305,7 +391,7 @@ def test_a_region_without_walkability_has_no_share(tmp_path, monkeypatch):
 
 @pytest.fixture
 def built(tmp_path, monkeypatch):
-    """cities.json for a made-up region: towns A and B, as the step writes it."""
+    """towns.json for a made-up region: towns A and B, as the step writes it."""
     import json
 
     from hah.cities import build
@@ -317,12 +403,12 @@ def built(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "read_town_places", lambda pbf: [])
     monkeypatch.setattr(build, "find_towns", lambda *args: ([a, b], Cells(*CELLS)))
     monkeypatch.setattr(build, "count_places", lambda pbf, towns: [dict.fromkeys(build.COUNTED, 3), dict.fromkeys(build.COUNTED, 0)])
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None]))
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.9]))
     band_dir(tmp_path, ["overall"])
 
-    def make(extras=()):
-        build.build_cities({"id": "x", "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
-        return json.loads((tmp_path / "cities.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
+    def make(extras=(), region="ca"):
+        build.build_cities({"id": region, "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
+        return json.loads((tmp_path / "towns.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
 
     return make
 
@@ -336,7 +422,7 @@ def test_the_file_names_each_town_and_what_it_holds(built):
     assert "better" not in b["values"]  # no figure, not a zero
     assert b["values"]["cafes"] == 0
     assert a["outline"][0][0] == a["outline"][0][-1]
-    assert [m["id"] for m in doc["missing"]] == ["price", "fibre"]
+    assert [m["id"] for m in doc["missing"]] == ["price", "gigabit"]
     assert any("Global Human Settlement Layer" in s["text"] for s in doc["attribution"])
     assert all(c["how"] and c["levels"] for c in doc["criteria"])
 
@@ -349,15 +435,44 @@ def test_a_regions_own_figures_join_the_file(built):
     doc = built([price])
     assert doc["towns"][0]["values"]["price"] == 250_000
     assert "price" not in doc["towns"][1]["values"]
-    assert [m["id"] for m in doc["missing"]] == ["fibre"]
+    assert [m["id"] for m in doc["missing"]] == ["gigabit"]
     assert next(c for c in doc["criteria"] if c["id"] == "price")["unit"] == "GBP"
     assert {"text": "Registry"} in doc["attribution"]
+
+
+def test_a_states_towns_are_the_ones_inside_it(built, monkeypatch):
+    """By where the town itself is: Louisville isn't Indiana's though a fifth of its people are, and
+    a town whose small areas have no figures (Brentwood, New York) is its state's all the same."""
+    from shapely.geometry import box
+
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "state_land", lambda region: box(0.9, 51, 1.2, 53))  # B's state
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, 0.4], [0.9, 0.1]))
+    doc = built(region="us-xx")
+    assert [t["name"] for t in doc["towns"]] == ["B"]
+    assert "better" not in doc["towns"][0]["values"]  # a tenth of its people is no basis for a share
+
+
+def test_a_country_keeps_every_town_not_abroad(built, monkeypatch):
+    """Whitehorse: no neighbourhood data in the territories, and still Canada."""
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.0]))
+    assert [t["name"] for t in built(region="ca")["towns"]] == ["A", "B"]
+
+
+def test_great_britain_and_northern_ireland_share_a_country(built, monkeypatch):
+    from hah.cities import build
+
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([0.5, 0.25], [0.7, None], [1.0, 0.0]))
+    assert [t["name"] for t in built(region="gb")["towns"]] == ["A"]
 
 
 def test_a_measure_no_town_has_is_missing_not_offered(built, monkeypatch):
     from hah.cities import build
 
-    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([None, None], [None, None]))
+    monkeypatch.setattr(build, "band_shares", lambda d, n, cells: ([None, None], [None, None], [1.0, 1.0]))
     doc = built()
     assert {"walkable", "better"} <= {m["id"] for m in doc["missing"]}
     assert not {"walkable", "better"} & {c["id"] for c in doc["criteria"]}
@@ -419,3 +534,43 @@ def test_great_britain_offers_prices_with_the_credit_they_ask_for(monkeypatch):
     assert (price.kind, price.unit) == ("money", "GBP")
     assert "HM Land Registry data © Crown copyright" in price.source["text"]
     assert "Scotland" in price.how
+
+
+# ---- gigabit broadband (Great Britain) ------------------------------------------------------------
+
+
+def ofcom_zip(path, rows):
+    """Ofcom's download: a zip of CSVs by postcode area inside a zip, with a byte order mark."""
+    import io
+    import zipfile
+
+    head = "\ufeffpostcode,postcode_space,postcode area,UFBB availability (% premises),Gigabit availability (% premises)\n"
+    inner = io.BytesIO()
+    with zipfile.ZipFile(inner, "w") as z:
+        z.writestr("postcode_files/", "")
+        for area in {r[0][:2] for r in rows}:
+            z.writestr(f"postcode_files/202607_fixed_pc_coverage_r1_{area}.csv", head + "".join(f"{pc},{pc},{area},50.0,{v}\n" for pc, v in rows if pc[:2] == area))
+            # the same postcodes again, counting homes alone: not to be averaged in
+            z.writestr(f"postcode_res_files/202607_fixed_pc_res_coverage_r1_{area}.csv", head + "".join(f"{pc},{pc},{area},0.0,0.0\n" for pc, _ in rows if pc[:2] == area))
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("202607_fixed_laua_coverage_r1.csv", "x")
+        z.writestr("202607_fixed_postcode_coverage_r1.zip", inner.getvalue())
+    return path
+
+
+def test_gigabit_is_the_share_of_a_towns_homes_that_can_have_it(tmp_path):
+    from hah.cities.extras import town_gigabit
+
+    f = ofcom_zip(tmp_path / "o.zip", [("AA11AA", "100.0"), ("AA11AB", "50.0"), ("BB11BB", "0.0"), ("ZZ99ZZ", "100.0"), ("AA11AC", "")])
+    points = {"AA11AA": (0.05, 52.05), "AA11AB": (0.06, 52.05), "AA11AC": (0.06, 52.06), "BB11BB": (1.05, 52.05)}
+    towns = [square_town("A", 0, 52), square_town("B", 1, 52), square_town("C", 2, 52)]
+    assert town_gigabit(f, points, towns) == [0.75, 0.0, None]
+
+
+def test_great_britain_calls_it_gigabit_not_full_fibre():
+    """Ofcom's figures below a council count cable as well: "full fibre" would overstate it."""
+    from hah.regions import gb
+
+    g, = [e for e in gb.city_extras() if e.id == "gigabit"]
+    assert (g.label, g.kind) == ("Gigabit broadband", "share")
+    assert "cable" in g.how and "Ofcom" in g.source["text"] and "Connected Nations 2026" in g.source["text"]

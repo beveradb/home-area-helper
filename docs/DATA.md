@@ -117,13 +117,15 @@ Not used: the Walk Score API. It needs keys at runtime and its terms don't allow
 pre-computed scores. Ours is fully open (ODbL-derived) and can be built for any region with an
 OSM extract.
 
-## `cities.json` (City Finder, from 2026-12-16)
+## `towns.json` (City Finder, from 2026-12-16)
 
 The region's towns of 5,000 people or more and what City Finder can filter them by. Written by the
 shared `cities` step (`pipeline/hah/cities/`), after `zones` and `walkability`, whose tiles it
 reads. The manifest's optional `cities: {file, count}` names it; versions published before that
-key may still hold the file (it was added to live versions), so the app looks for `cities.json`
-when the key is absent, and a 404 means the region has no City Finder yet.
+key may still hold the file (it was added to live versions), so the app looks for `towns.json`
+when the key is absent, and a 404 means the region has no City Finder yet. (Six versions also hold a `cities.json`, an earlier try
+without American suburbs that nothing reads; the CDN keeps an address's first answer for a year,
+hence the new name.)
 
 ```json
 {"version": 1, "built": "2026-12-16",
@@ -135,12 +137,23 @@ when the key is absent, and a 404 means the region has no City Finder yet.
 ```
 
 - **Which places are towns.** A built-up area is the 1 km cells of the Global Human Settlement
-  Layer's classes 22, 23 and 30, joined edge to edge. Its cells are shared between the OSM
+  Layer's class 21 (suburban) and up, joined edge to edge. Its cells are shared between the OSM
   `place=city|town` points inside it: each goes to the place whose edge is nearest, the edge being
-  a circle that holds the place's tagged population (10,000 without a tag) at the area's density.
+  a circle that holds the place's tagged population (10,000 without a tag) at the area's density its people live at.
   Cells on another country's land (Natural Earth) are left out, so El Paso isn't Ciudad Juárez too.
   An area with neither takes its largest village's or suburb's name. People are summed from the
   100 m population grid (2025).
+- A place mapped as a city with 50,000 people or more keeps its own ground beside a bigger one: what
+  is in its own circle and nearer to its middle than to the other's. So Jersey City isn't New York,
+  and Gatineau keeps its side of the river from Ottawa.
+- A place with no population tag takes GeoNames' figure (by name, within about 10 km) for its circle.
+  A town whose own middle, or most of its own circle, falls to bigger places is counted with them,
+  so no sliver of it is listed at a fraction of its size.
+- **Whose town it is.** The map reaches past a region's border. A US state has the towns whose own
+  point is inside it (Charlotte isn't South Carolina's); a country, every town not on another
+  country's land; Great Britain and Northern Ireland, the towns their own small areas cover. A
+  state's town is counted whole, people over the line included. `better` is left out for a town
+  where fewer than a fifth of the people live in an area with a figure.
 - **`values`**: counts; shares of people from 0 to 1; money in the criterion's `unit`. A town with
   no figure has no entry (not a zero). `missing` lists what other regions have and this one doesn't.
 - **`coffee`** leaves out chains: a `brand` tag, or a name found five times or more in the region.

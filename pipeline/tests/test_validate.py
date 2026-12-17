@@ -435,9 +435,9 @@ def test_a_region_holds_at_least_what_the_region_it_replaces_did(tmp_path, monke
 def test_a_city_finder_with_no_towns_is_refused(tmp_path):
     d = make_build(tmp_path) / "gb"
     m = json.loads((d / "manifest.json").read_text())
-    m["cities"] = {"file": "cities.json", "count": 0}
+    m["cities"] = {"file": "towns.json", "count": 0}
     _w(d / "manifest.json", m)
-    _w(d / "cities.json", {"version": 1, "towns": []})
+    _w(d / "towns.json", {"version": 1, "towns": []})
     r = v.run(tmp_path, "gb", against=None, known={}, echo=False)
     assert any(check == "cities" for _, check, _ in r.failed)
 
@@ -445,8 +445,8 @@ def test_a_city_finder_with_no_towns_is_refused(tmp_path):
 def test_towns_are_counted_so_a_drop_from_live_shows(tmp_path):
     d = make_build(tmp_path) / "gb"
     m = json.loads((d / "manifest.json").read_text())
-    _w(d / "cities.json", {"version": 1, "towns": [{}, {}, {}]})
-    assert v.build_counts(d, {**m, "cities": {"file": "cities.json", "count": 3}})["cities.towns"] == 3
+    _w(d / "towns.json", {"version": 1, "towns": [{}, {}, {}]})
+    assert v.build_counts(d, {**m, "cities": {"file": "towns.json", "count": 3}})["cities.towns"] == 3
 
 
 @pytest.mark.parametrize("outline,ok", [(b"", True), (None, False)])
@@ -455,8 +455,8 @@ def test_city_finder_passes_with_towns_and_fails_when_too_heavy_for_a_phone(tmp_
 
     d = make_build(tmp_path) / "gb"
     m = json.loads((d / "manifest.json").read_text())
-    m["cities"] = {"file": "cities.json", "count": 1}
+    m["cities"] = {"file": "towns.json", "count": 1}
     _w(d / "manifest.json", m)
-    _w(d / "cities.json", {"version": 1, "towns": [{"name": "A", "x": os.urandom(1_200_000).hex() if outline is None else ""}]})
+    _w(d / "towns.json", {"version": 1, "towns": [{"name": "A", "x": os.urandom(1_200_000).hex() if outline is None else ""}]})
     r = v.run(tmp_path, "gb", against=None, known={}, echo=False)
     assert [s for s, check, _ in r.lines if check == "cities"] == ["PASS" if ok else "FAIL"]
