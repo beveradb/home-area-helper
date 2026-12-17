@@ -75,11 +75,23 @@ export function useCityLayer(mapRef: RefObject<MLMap | null>, ready: boolean, ms
     for (const id of ANSWER) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "none" : "visible");
   }, [mapRef, ready, on]);
 
-  // comparing starts from the whole region, not from wherever the last search left the map
+  // the towns that fit, and where the journey goes, in view; all of them is the whole region. Not
+  // while one town is being looked at
   const bbox = useApp((s) => s.manifest?.bbox);
+  const goal = filters.journey?.at;
+  const looking = !!selected;
   useEffect(() => {
-    if (on && ready && bbox) mapRef.current?.fitBounds(bbox, { padding: 24, duration: 0 });
-  }, [mapRef, ready, on, bbox]);
+    const map = mapRef.current;
+    if (!map || !on || !ready || !bbox || looking) return;
+    map.resize(); // the map has only now been shown, or changed its height
+    const b = new maplibregl.LngLatBounds();
+    if (towns.length && towns.length < (file?.towns.length ?? 0)) {
+      for (const t of towns) b.extend(t.point);
+      if (goal) b.extend(goal);
+    }
+    map.fitBounds(b.isEmpty() ? bbox : b, { padding: 32, maxZoom: 9, duration: ms(400) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapRef, ready, on, bbox, towns, goal, file]);
 
   // a town chosen from the list comes into view, with some of what is round it
   useEffect(() => {

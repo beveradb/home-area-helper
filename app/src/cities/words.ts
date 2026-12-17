@@ -1,8 +1,12 @@
 /** City Finder's phrases: one place, so a filter, a row and the empty list say the same thing. */
 
 import type { CityCriterion, CityTown } from "@homearea/engine";
+import { FROM_STATION } from "../state/types";
 import { byMode } from "../words";
 import type { CityFilters, TownMinutes } from "./filter";
+
+/** With less time to spare than this, only the streets near the station are within the limit. */
+const TIGHT_MIN = 8;
 
 const number = (n: number) => n.toLocaleString("en-GB");
 
@@ -40,7 +44,12 @@ export function fact(c: CityCriterion, town: CityTown): string {
 export function facts(town: CityTown, f: CityFilters, criteria: CityCriterion[], minutes: TownMinutes, sort: string, locale?: string | null): string[] {
   const out = [people(town.people)];
   const m = minutes?.[town.id];
-  if (f.journey && m) out.push(`${m} min ${byMode(f.journey.mode, locale)} to ${f.journey.label}`);
+  if (f.journey && m) {
+    const { mode, minutes: most, toStation, label } = f.journey;
+    // what is left of the time is a short walk from the station: say so before someone goes looking for areas
+    const tight = FROM_STATION.includes(mode) && (toStation ?? "walk") === "walk" && most - m < TIGHT_MIN;
+    out.push(`${m} min ${byMode(mode, locale)} to ${label}${tight ? ", only close to the station" : ""}`);
+  }
   for (const c of criteria) if ((f.values[c.id] ?? 0) > 0 || sort === c.id) out.push(fact(c, town));
   return out;
 }

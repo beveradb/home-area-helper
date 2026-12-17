@@ -7,6 +7,7 @@ vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: 
 import { citiesPath, isCitiesPath, regionFromPath } from "../data/region";
 import { canRun, toQuery, useApp } from "../state/store";
 import { hasCities, loadCities } from "./data";
+import { facts } from "./words";
 import { blockingFilter, matchTowns, misses, noCityFilters, sortTowns, townAtPoint } from "./filter";
 import { useCities } from "./state";
 
@@ -101,6 +102,17 @@ describe("filters", () => {
     expect(ids(sortTowns(file.towns, "price", file, null))).toEqual(["mid", "big", "scot"]);
     expect(ids(sortTowns(file.towns, "coffee", file, null))).toEqual(["big", "mid", "scot"]);
     expect(ids(sortTowns(file.towns, "journey", file, { big: 70, mid: null, scot: 20 }))).toEqual(["scot", "big", "mid"]);
+  });
+});
+
+describe("a town's journey in words", () => {
+  const f = (minutes: number, more = {}) => ({ ...none(), journey: { label: "London", at: [0, 51] as [number, number], mode: "train" as const, minutes, ...more } });
+  const said = (filters: ReturnType<typeof f>, m: number) => facts(file.towns[0], filters, file.criteria, { big: m }, "people")[1];
+  test("says when only the streets by the station are near enough", () => {
+    expect(said(f(60), 58)).toBe("58 min by train to London, only close to the station");
+    expect(said(f(60), 45)).toBe("45 min by train to London");
+    expect(said(f(60, { toStation: "drive" }), 58)).toBe("58 min by train to London"); // a ride reaches further
+    expect(said(f(60, { mode: "drive" }), 58)).toBe("58 min by car to London");
   });
 });
 

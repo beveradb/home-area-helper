@@ -10,7 +10,7 @@ import { useCities } from "./state";
 import { facts, filterName, level, people, townsFit } from "./words";
 
 /** Shown without opening "More filters": the ones most people start from, where the region has them. */
-const UP_FRONT = ["coffee", "price", "fibre", "walkable"];
+const UP_FRONT = ["coffee", "price", "gigabit", "walkable"];
 const FIRST = 40;
 const TRANSIT: Mode[] = ["bus", "coach", "train", "transit"];
 
@@ -87,7 +87,7 @@ function Journey({ manifest }: { manifest: RegionManifest }) {
               ? "Working out the journeys…"
               : status === "error"
                 ? `${error} The list isn’t limited by this journey.`
-                : `From the middle of each town, ${TRANSIT.includes(journey.mode) ? `the quickest journey that gets in between ${arrivalWindow(manifest)}` : `arriving by ${clock(manifest.arriveBy, manifest.locale)}`} on a weekday.`}
+                : `From the best spot within ${manifest.units === "imperial" ? "half a mile" : "800 m"} of each town’s middle, ${TRANSIT.includes(journey.mode) ? `the quickest journey that gets in between ${arrivalWindow(manifest)}` : `arriving by ${clock(manifest.arriveBy, manifest.locale)}`} on a weekday.`}
           </p>
           <button className="btn" onClick={() => void setJourney(null)}>
             Remove this journey

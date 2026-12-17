@@ -11,6 +11,9 @@ test("compare towns: filter, add a journey, and go on to the areas of one", asyn
   await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
   expect(await rows(page)).toEqual(["Peterborough", "Westwood", "Woodston", "Fletton"]);
 
+  // what people most often start from is in view without opening anything
+  for (const name of ["Size", "Independent cafés", "Typical house price", "Gigabit broadband", "Very walkable streets"]) await expect(page.getByLabel(name, { exact: true })).toBeVisible();
+
   await page.getByLabel("Independent cafés", { exact: true }).selectOption("3");
   await expect(page.getByRole("heading", { name: "2 towns fit" })).toBeVisible();
   await expect(page.locator(".town").first()).toContainText(/180,000 people\s*12 independent cafés/);

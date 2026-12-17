@@ -290,6 +290,15 @@ describe("QueryEngine on the fixture region", () => {
     expect(m).not.toBeNull();
   });
 
+  test("a town is timed from the best spot near its middle: a station ten minutes' walk off counts", async () => {
+    // 600 m south of the target: a nine minute walk from there, but half a mile takes in the target
+    const e = engine();
+    const [middle] = await e.minutesAt({ ...target, modes: { walk: 30 } }, [[-0.25, 52.5666]]);
+    expect(middle).toBe(1);
+    const [far] = await e.minutesAt({ ...target, modes: { walk: 30 } }, [[-0.25, 52.555]]);
+    expect(far).toBeNull(); // over a mile away, off the test town's streets
+  });
+
   test("explain reads walkability under the point", async () => {
     const e = engine();
     const extent = { kind: "circle" as const, at: [-0.25, 52.572] as LngLat, radiusM: 1500, label: "Peterborough" };

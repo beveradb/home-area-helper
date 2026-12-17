@@ -29,15 +29,19 @@ const MAX_LABELS = 6;
 /** half the room a place's pin takes on the map, with a little air: no "why" label goes over it */
 const PIN_R = 20;
 
-/** Everything a result should keep in view: the answer (or what stands in for it) and the pins. */
+/**
+ * Everything a result should keep in view: the answer (or what stands in for it) and the pins. A
+ * search limited to one place shows that place: the pin it travels to may be an hour away, and
+ * would leave the answer a speck.
+ */
 function resultBounds(result: QueryResult | null): maplibregl.LngLatBounds | null {
   if (!result) return null;
   const pts: LngLat[] = [];
   const add = (g: GeoJSON.MultiPolygon) => g.coordinates.forEach((p) => p[0].forEach((c) => pts.push(c as LngLat)));
-  if (result.result.coordinates.length) add(result.result);
-  else if (result.extent) add(result.extent);
+  if (result.extent) add(result.extent);
+  else if (result.result.coordinates.length) add(result.result);
   else result.targets.forEach((t) => Object.values(t.modes).forEach((g) => g && add(g)));
-  result.targets.forEach((t) => pts.push(t.at));
+  if (!result.extent) result.targets.forEach((t) => pts.push(t.at));
   if (!pts.length) return null;
   const b = new maplibregl.LngLatBounds(pts[0], pts[0]);
   pts.forEach((p) => b.extend(p));
