@@ -149,6 +149,14 @@ hence the new name.)
 - A place with no population tag takes GeoNames' figure (by name, within about 10 km) for its circle.
   A town whose own middle, or most of its own circle, falls to bigger places is counted with them,
   so no sliver of it is listed at a fraction of its size.
+- A few cities whose districts are mapped as towns are put back together by name (`PARTS` in
+  `hah/cities/build.py`: Canberra, Darwin, Tauranga).
+- **Known cases** (first files, 2026-12-17). A town is its continuous built-up area, so its people can
+  differ from the official count. Read low: New York (7.5 million: Staten Island's streets fall
+  outside its outline), Kansas City, Kansas (64,000 of 153,000) and Jersey City (169,000 of 264,000),
+  divided from a bigger twin by a straight line; Brasília, Halifax and Victoria, listed beside their
+  own districts or neighbours; Tauranga until New Zealand's next whole refresh. Read high: towns whose
+  limits sit inside a wider built-up area (much of South Carolina, Georgia, Virginia).
 - **Whose town it is.** The map reaches past a region's border. A US state has the towns whose own
   point is inside it (Charlotte isn't South Carolina's); a country, every town not on another
   country's land; Great Britain and Northern Ireland, the towns their own small areas cover. A

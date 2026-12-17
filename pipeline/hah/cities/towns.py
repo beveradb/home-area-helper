@@ -314,8 +314,24 @@ def _once(places: list[OsmPlace]) -> list[OsmPlace]:
     return out
 
 
+#: A city's own districts are this near its middle (degrees, about 25 km).
+PART_DEG = 0.25
+
+
+def _parts(places: list[OsmPlace], parts: dict[str, tuple[str, ...]]) -> dict[int, int]:
+    """Districts to count as their city: ``{district's index: city's index}``."""
+    out = {}
+    for c, city in enumerate(places):
+        names = parts.get(city.name, ()) if city.kind == "city" else ()
+        for i, p in enumerate(places):
+            if p.name in names and abs(p.lon - city.lon) < PART_DEG and abs(p.lat - city.lat) < PART_DEG:
+                out[i] = c
+    return out
+
+
 def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list[OsmPlace], rasters: Rasters,
-               abroad: BaseGeometry | None = None, country: str | None = None) -> tuple[list[Town], Cells]:
+               abroad: BaseGeometry | None = None, country: str | None = None,
+               parts: dict[str, tuple[str, ...]] | None = None) -> tuple[list[Town], Cells]:
     """The region's towns and the cells their people live in. A town is the region's when its own
     point is (``bbox`` and, where the region has one, ``within``); the places beyond the edge
     still take their share of an area that crosses it. Cells on ``abroad`` (other countries' land)
@@ -341,6 +357,8 @@ def find_towns(bbox, within: Callable[[float, float], bool] | None, places: list
         smod[r[over], c[over]] = 0
     xy = list(zip(*to_moll([p.lon for p in places], [p.lat for p in places]))) if places else []
     owner = split_cells(smod, (x0, y1), cell, places, xy, rasters.pop1k(bounds))
+    for i, whole in _parts(places, parts or {}).items():
+        owner[owner == i] = whole
 
     rows, cols = np.nonzero(owner >= 0)
     own = owner[rows, cols]

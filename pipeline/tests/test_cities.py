@@ -219,6 +219,20 @@ def test_a_place_with_no_population_on_the_map_takes_the_official_one(monkeypatc
     assert [p.people for p in tagged] == [290_000, 5, None]
 
 
+def test_a_citys_districts_mapped_as_towns_are_the_city():
+    """Canberra is mapped as a small middle and half a dozen towns; some stand apart from it."""
+    smod = [[30, 30, 30, 11, 23, 23]]
+    people = [[9000, 9000, 9000, 0, 9000, 9000]]
+    places = [("Canberra", "city", (0, 0), 60_000), ("Belconnen", "town", (0, 2), 30_000), ("Tuggeranong", "town", (0, 4), 30_000)]
+    r = FakeRasters(smod, people)
+    ps = [OsmPlace(n, k, *r.at(*rc), pop) for n, k, rc, pop in places]
+    got, cells = find_towns(EVERYWHERE, None, ps, r, parts={"Canberra": ("Belconnen", "Tuggeranong")})
+    assert [(t.name, t.people) for t in got] == [("Canberra", 45_000)]
+    assert len(cells.lon) == 500
+    # a district of that name by another city is its own town
+    assert len(find_towns(EVERYWHERE, None, ps, r, parts={"Darwin": ("Belconnen",)})[0]) == 3
+
+
 def test_one_place_mapped_twice_is_one_town():
     got, _ = towns([[23]], [[9000]], [("A", "town", (0, 0), None), ("A", "town", (0, 0), 9000)])
     assert [(t.id, t.people) for t in got] == [("a", 9000)]

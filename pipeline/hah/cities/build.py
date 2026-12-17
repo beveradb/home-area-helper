@@ -28,6 +28,12 @@ GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R202
         "url": "https://human-settlement.emergency.copernicus.eu/"}
 OURS = {"text": "homearea.info, from OpenStreetMap"}
 SHARES = [0.25, 0.5, 0.75]
+#: Districts OpenStreetMap maps as towns that nobody would choose instead of their city, by region.
+PARTS = {
+    "au": {"Canberra": ("North Canberra", "South Canberra", "Woden", "Belconnen", "Gungahlin", "Weston Creek", "Molonglo Valley", "Tuggeranong"),
+           "Darwin": ("Alawa",)},
+    "nz": {"Tauranga": ("Mount Maunganui", "Bayfair", "Greerton", "Bethlehem", "Welcome Bay", "Tauriko", "Pāpāmoa")},
+}
 #: A share of a town's people is worked out only where at least this part of them has a figure.
 MIN_COVERED = 0.2
 
@@ -100,7 +106,8 @@ def own_towns(region: dict, towns: list[Town], covered: list[float]) -> list[int
 
 def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras: list[Extra] | tuple = ()) -> dict:
     pbf = prefilter(pbf)
-    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region), country_code(region["id"]))
+    towns, cells = find_towns(region["bbox"], within, read_town_places(pbf), GhslRasters(), land_abroad(region), country_code(region["id"]),
+                              PARTS.get(region["id"]))
     counts = count_places(pbf, towns)
     walkable, better, covered = band_shares(out_dir, len(towns), cells)
     better = [b if c >= MIN_COVERED else None for b, c in zip(better, covered)]
