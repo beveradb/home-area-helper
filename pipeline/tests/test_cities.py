@@ -213,13 +213,13 @@ def test_outline_covers_the_town():
 # ---- what is in a town ----------------------------------------------------------------------------
 
 
-def write_osm(path, nodes=(), ways=()):
+def write_osm(path, nodes=(), ways=(), first=0):
     """``nodes``: (lon, lat, tags); ``ways``: (ring of lon/lat, tags), closed here."""
     import osmium
     from osmium.osm import mutable
 
     with osmium.SimpleWriter(str(path)) as w:
-        n = 0
+        n = first  # two files to be merged need ids of their own
         rings = []
         for lon, lat, tags in nodes:
             n += 1

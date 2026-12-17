@@ -126,6 +126,7 @@ def small_extract(state) -> Path:
     is inside a town is counted."""
     parts = [prefilter(fetch(s)) for s in state.osm_extracts]
     out = cache_dir() / f"us/{state.id}-small.cities.osm.pbf"
+    out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["osmium", "merge", "--overwrite", "-o", str(out), *map(str, parts)], check=True)
     return out
 

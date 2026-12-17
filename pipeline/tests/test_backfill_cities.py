@@ -223,7 +223,7 @@ def test_a_states_small_extract_is_filtered_before_it_is_merged(tmp_path, monkey
     from test_cities import write_osm
 
     a = write_osm(tmp_path / "a-latest.osm.pbf", [(-80.0, 34.0, {"amenity": "cafe", "name": "A"}), (-80.1, 34.0, {"highway": "stop"})])
-    b = write_osm(tmp_path / "b-latest.osm.pbf", [(-81.0, 34.0, {"place": "town", "name": "B"})])
+    b = write_osm(tmp_path / "b-latest.osm.pbf", [(-81.0, 34.0, {"place": "town", "name": "B"})], first=10)
     monkeypatch.setattr(bf, "fetch", lambda src: src)
     monkeypatch.setattr(bf, "cache_dir", lambda: tmp_path)
     state = types.SimpleNamespace(id="us-zz", osm_extracts=[a, b])
