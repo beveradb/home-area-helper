@@ -21,6 +21,7 @@ class Site:
     def __init__(self, files):
         self.files = {"regions.json": {"regions": [{"id": "lu", "version": "v1", "path": "lu/v1"}, {"id": "gb", "version": "v1", "path": "gb/v1"}]}, **files}
         self.uploads = []
+        self.replaced = []
 
     def get(self, path):
         f = self.files.get(path)
@@ -28,6 +29,10 @@ class Site:
 
     def upload(self, folder, dest):
         self.uploads.append((dest, {p.name: p.read_bytes() for p in Path(folder).rglob("*") if p.is_file()}))
+
+    def replace(self, folder, dest):
+        assert [p.name for p in Path(folder).iterdir()] == ["cities.json"]
+        self.replaced.append(dest)
 
 
 def site(**extra):
@@ -138,6 +143,43 @@ def test_the_biggest_towns_are_listed_to_be_looked_at(tmp_path, monkeypatch, cap
     monkeypatch.setattr(bf, "build_step", build)
     bf.backfill(["lu"], site(), tmp_path, upload=False)
     assert "TOWNS lu: T19 19,000; T18 18,000;" in capsys.readouterr().out
+
+
+def test_populations_are_compared_with_official_ones():
+    """GeoNames' figures, by name and place: the median, and the worst each way for someone to look at."""
+    t = lambda name, lon, people: {"name": name, "point": [lon, 50.0], "people": people}  # noqa: E731
+    towns = [t("Ayton", 1.0, 50_000), t("Beeton", 2.0, 20_000), t("Ceeton", 3.0, 300_000), t("Nowhere", 4.0, 9_000), t("Ayton", 9.0, 7)]
+    official = [["Ayton", 1.01, 50.0, 100_000, "LU", "1"], ["Beeton", 2.0, 50.01, 20_000, "LU", "1"], ["Ceeton", 3.0, 50.0, 100_000, "LU", "1"],
+                ["Tiny", 4.0, 50.0, 15_500, "LU", "1"], ["Deeton", 5.0, 50.0, 90_000, "LU", "1"]]
+    got = bf.compare(towns, official, [0, 49, 8, 51])
+    assert (got["matched"], got["median"], got["within"]) == (3, 1.0, 1)
+    assert got["low"][0] == "Ayton 0.50" and got["high"][0] == "Ceeton 3.00"
+    assert got["absent"] == ["Deeton 90,000"]
+
+
+def test_only_the_regions_own_places_are_compared():
+    """The box round Luxembourg holds Trier; round South Carolina, Charlotte."""
+    rows = [["Trier", 6.6, 49.7, 100_000, "DE", "08"], ["Luxembourg", 6.1, 49.6, 76_000, "LU", "LU"], ["Charlotte", -80.8, 35.2, 9, "US", "NC"],
+            ["Columbia", -81.0, 34.0, 9, "US", "SC"], ["Derry", -7.3, 55.0, 9, "GB", "NIR"], ["Leeds", -1.5, 53.8, 9, "GB", "ENG"]]
+    names = lambda r: [x[0] for x in bf.own(r, rows)]  # noqa: E731
+    assert (names("lu"), names("us-sc"), names("gb"), names("nir")) == (["Luxembourg"], ["Columbia"], ["Leeds"], ["Derry"])
+
+
+def test_one_replacement_needs_its_exact_key_named(tmp_path, step):
+    old = {"lu/v1/cities.json": {"towns": []}, "gb/v1/cities.json": {"towns": []}}
+    s = site(**old)
+    got = bf.backfill(["lu", "gb"], s, tmp_path, upload=True, replace={"lu/v1/cities.json"})
+    assert got == {"lu": "replaced: 1 towns", "gb": "has towns already"}
+    assert s.replaced == ["lu/v1"] and s.uploads == []
+
+
+def test_replacing_names_one_file_and_no_other(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(bf, "rclone_env", dict)
+    monkeypatch.setattr(bf.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    bf.Live().replace(tmp_path, "lu/v1")
+    cmd, = calls
+    assert cmd[:2] == ["rclone", "copyto"] and cmd[2].endswith("/cities.json") and cmd[3].endswith("/lu/v1/cities.json")
 
 
 def test_the_biggest_countries_go_last():
