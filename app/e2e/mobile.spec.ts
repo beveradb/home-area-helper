@@ -201,3 +201,12 @@ test("on a phone: when homes can't be fetched, the apology and its email are fin
   await expect(sheet.getByRole("note").getByRole("button", { name: "Report a problem" })).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
 });
+
+test("on a phone: comparing towns, the map above the choices, every control a finger wide", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
+  await expect(page.getByTestId("map")).toBeVisible();
+  for (const name of ["More to compare", "How these are counted"]) await page.getByText(name).click();
+  expect(await tooSmall(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

@@ -1,6 +1,10 @@
 # Phase: City Finder
 
-**Status:** designed (spec §12), not built. The legacy "Target Cities" page was retired.
+**Status:** built 2026-12-17 for every region. Design:
+`docs/superpowers/specs/2026-12-14-city-finder-design.md`; data: `docs/DATA.md`, "towns.json".
+What is left: full-fibre coverage (Ofcom's file has to be downloaded by hand; the FCC's needs a free
+account), house prices beyond England and Wales, pages for search engines. The sketch below is
+the original one.
 
 Andrew's intent (2026-11-28): help someone choose *which city* to live in, in a country they may
 not know, by filtering cities on criteria and plotting the matches on a map, then hand the chosen

@@ -58,8 +58,11 @@ for each detail; the four marked "every" are a person's clicks and are sent each
 | `portal/<id>` (every) | a property site's own search opened (portal links, fallback links) | `HomesSheet.tsx`, `HomesFallback.tsx` |
 | `saved/<id>` (every) | a search saved in this browser | `store.save` |
 | `shared/<id>` (every) | a search's link copied | `store.shareUrl` |
+| `cities/<id>` | City Finder ("Compare towns") opened (Andrew OK'd these three, 2026-12-16) | `cities/state.ts` |
+| `cities-filter/<people\|journey\|criterion id>` | one of its filters switched on: which filter, never its value or a place | `cities/state.ts` |
+| `cities-pick/<id>` (every) | "Find areas here" pressed on a town (never which town) | `cities/state.ts` |
 | `help/<info\|method\|why>` | How this works, How the scores are made, Why these areas? opened | `store.openSheet` |
-| `error/<data-load\|script\|homes>` | map data didn't load; an uncaught script error; a homes lookup threw | `store`, `analytics.ts`, `HomesController` |
+| `error/<data-load\|script\|homes\|cities-load>` | map data didn't load; an uncaught script error; a homes lookup threw | `store`, `analytics.ts`, `HomesController` |
 
 The funnel for one region reads: page view `/<path>` → `search/<id>` → `homes/<id>` → `listing/<id>`.
 GoatCounter shows each event's **visitors** (unique per day) and **pageviews** (raw count).

@@ -143,6 +143,15 @@ Britain).
   am now", all from the region's own files. A place in another region is offered there.
   Google's short links can't be read without asking Google, so the app says how to get the
   full link.
+- City Finder, "Compare towns in <region>" (`/gb/cities`; 2026-12-17, from Andrew's own case: every
+  town within an hour by train of London, then the ones he could afford): for someone who doesn't
+  know which town yet. Filters, all optional: a journey to one place, size, house price and gigabit
+  broadband where a region has them, independent cafés, walkability, better-off neighbourhoods, and
+  counts of everyday places. Every town that fits is in a list and on the map with the figures that
+  were asked about; "Find areas here" opens the search for that town and keeps the journey. Towns
+  are described and put in order by one plain number the person picks: never scored, never "best".
+  What is counted, and from where, is said on the page; a figure a town hasn't got is "No figure",
+  not a zero.
 - Getting to the station: a journey by train, coach or any public transport can start with a walk, a
   bike ride (up to 20 minutes) or a drive (up to 30), all inside the one time limit (Andrew,
   2026-12-16). The app says it can't tell whether a station has parking.

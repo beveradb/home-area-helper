@@ -4,7 +4,7 @@ import { nameAreas, townsIn } from "../areaNames";
 import { exampleFor } from "../examples";
 import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
-import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
+import { decideRegion, isCitiesPath, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
@@ -14,7 +14,7 @@ import { decodeSearch, encodeSearch, linkRegion } from "./url";
 import { track } from "../analytics";
 
 export type Status = "idle" | "running" | "done" | "error";
-export type View = "search" | "areas" | "saved";
+export type View = "search" | "areas" | "saved" | "cities";
 /** How the first question was answered: one place to get to, several, or none. */
 export type SearchKind = "one" | "many" | "none";
 export type Sheet =
@@ -345,7 +345,8 @@ export const useApp = create<AppState>((set, get) => {
     }
     // the address names the region (no reload), keeping any search in it
     const path = pathFor(entry.id);
-    if (path && location.pathname !== path) history.replaceState(null, "", `${path}${location.search}${location.hash}`);
+    // (an address that names the region's towns keeps them: App opens them once this is done)
+    if (path && location.pathname !== path && !(isCitiesPath(location.pathname) && regionFromPath(location.pathname) === entry.id)) history.replaceState(null, "", `${path}${location.search}${location.hash}`);
     return true;
   };
 
@@ -366,7 +367,8 @@ export const useApp = create<AppState>((set, get) => {
     result: null,
     error: null,
     resultFor: null,
-    view: "search",
+    // an address that names the towns shows them from the start, not the first question on the way
+    view: typeof location !== "undefined" && isCitiesPath(location.pathname) ? "cities" : "search",
     wizard: { active: true, step: 1, kind: null },
     sheet: null,
     selectedArea: null,
@@ -396,7 +398,7 @@ export const useApp = create<AppState>((set, get) => {
       const hash = location.hash;
       const path = regionFromPath(location.pathname);
       const id = decideRegion(regions, { link: regionOfLink(hash), path, remembered: rememberedRegion() });
-      set({ regions, regionPending: false });
+      set({ regions, regionPending: false, ...(get().view === "cities" && id !== path ? { view: "search" as const } : {}) });
       if (!id) {
         // nothing decides it and there's a choice: ask, as the first of four questions
         set({ regionAsk: { from: "first", view: "search" }, regionLevel: null, wizard: { ...get().wizard, region: true } });
@@ -460,7 +462,7 @@ export const useApp = create<AppState>((set, get) => {
               set({ notice: null });
               rememberRegion(regionId);
               runSeq++;
-              set({ ...blank(), regionAsk: null });
+              set({ ...blank(), regionAsk: null, view: before.view });
               if (await enterRegion(regionId)) set(rest); // the search runs again by itself
             },
           },
@@ -533,7 +535,13 @@ export const useApp = create<AppState>((set, get) => {
     setWhy: (patch) => set({ why: { ...get().why, ...patch } }),
     setFilters: (filters) => mutate((s) => ({ ...s, filters })),
     // leaving Search while "Where are you looking?" is up to change region means not changing it
-    setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
+    setView: (view) => {
+      const { regionId, manifest, search, resultFor } = get();
+      const path = regionId && pathFor(regionId);
+      // City Finder has an address of its own: leaving it puts the region's back, with its search
+      if (view !== "cities" && path && isCitiesPath(location.pathname)) history.pushState(null, "", `${path}${resultFor && manifest ? `#${encodeSearch(search, manifest.id)}` : ""}`);
+      set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view });
+    },
     // the checked spot goes with its sheet: another sheet, or none, takes the pin away
     openSheet: (sheet) => {
       if (sheet?.kind === "info" || sheet?.kind === "method" || sheet?.kind === "why") track("help", sheet.kind);
@@ -688,6 +696,10 @@ export const useApp = create<AppState>((set, get) => {
         view: "areas",
         sheet: null,
       });
+      // loaded from the towns: the address goes back to being the region's, so its link is this search
+      const id = get().regionId;
+      const path = id && pathFor(id);
+      if (path && isCitiesPath(location.pathname)) history.replaceState(null, "", `${path}${location.hash}`);
       const undo = prior
         ? () => {
             runSeq++;

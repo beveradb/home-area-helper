@@ -16,6 +16,9 @@ import { type Box, placeEdgeLabels, type EdgeShape } from "./edgeLabels";
 import { reachLayers } from "./whyLayers";
 import { PATHS } from "../components/Icon";
 import { areaChip } from "../words";
+import { useCities } from "../cities/state";
+import { resultBox } from "./bounds";
+import { townAt, useCityLayer } from "./cityLayer";
 import { initialBounds } from "./initialView";
 
 let protocolAdded = false;
@@ -26,21 +29,6 @@ const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureColl
 const MAX_LABELS = 6;
 /** half the room a place's pin takes on the map, with a little air: no "why" label goes over it */
 const PIN_R = 20;
-
-/** Everything a result should keep in view: the answer (or what stands in for it) and the pins. */
-function resultBounds(result: QueryResult | null): maplibregl.LngLatBounds | null {
-  if (!result) return null;
-  const pts: LngLat[] = [];
-  const add = (g: GeoJSON.MultiPolygon) => g.coordinates.forEach((p) => p[0].forEach((c) => pts.push(c as LngLat)));
-  if (result.result.coordinates.length) add(result.result);
-  else if (result.extent) add(result.extent);
-  else result.targets.forEach((t) => Object.values(t.modes).forEach((g) => g && add(g)));
-  result.targets.forEach((t) => pts.push(t.at));
-  if (!pts.length) return null;
-  const b = new maplibregl.LngLatBounds(pts[0], pts[0]);
-  pts.forEach((p) => b.extend(p));
-  return b;
-}
 
 /** Grey diagonal hatching for "ruled out", drawn once into an image the map can repeat. */
 function hatch(): { width: number; height: number; data: Uint8Array } {
@@ -112,6 +100,8 @@ export function MapView() {
   // the view before a check moved the camera, to go back to when the check closes (null: the person moved the map since)
   const beforeCheck = useRef<{ center: maplibregl.LngLat; zoom: number } | null>(null);
   const [ready, setReady] = useState(false);
+
+  useCityLayer(mapRef, ready, ms);
 
   // the region's outline, once its map is ready (a small bundled file per region, loaded with it)
   const regionId = manifest?.id;
@@ -194,6 +184,11 @@ export function MapView() {
     });
     map.on("click", (e: MapMouseEvent) => {
       const st = useApp.getState();
+      if (st.view === "cities") {
+        const id = townAt(map, e);
+        useCities.getState().select(id === useCities.getState().selected?.id ? null : id, "map");
+        return;
+      }
       // An unplaced "around a place" area takes the click first: in a search without a
       // commute there's always an empty target, which would otherwise claim it.
       const a = st.search.area;
@@ -267,7 +262,7 @@ export function MapView() {
     const map = mapRef.current;
     if (!map) return;
     map.resize();
-    const b = resultBounds(useApp.getState().result);
+    const b = resultBox(useApp.getState().result);
     if (b && view === "areas") map.fitBounds(b, { padding: window.innerWidth < 900 ? 28 : 60, maxZoom: 15, duration: 0 });
   }, [view, ready]);
 
@@ -414,7 +409,7 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !result) return;
-    const b = resultBounds(result);
+    const b = resultBox(result);
     if (!b) return;
     map.resize();
     map.fitBounds(b, { padding: window.innerWidth < 900 ? 28 : 60, maxZoom: 15, duration: ms(600) });

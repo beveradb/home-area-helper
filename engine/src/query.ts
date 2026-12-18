@@ -137,8 +137,12 @@ export const MAX_EXTENT_RADIUS_M = 50 * 1609.344;
 export const MAX_EXTENT_SIDE_M = 160_000;
 
 const MAX_CELLS = 2_500_000;
-/** How far from a town's point its quickest street may be (`minutesAt`). */
-const MINUTES_AT_M = 250;
+/**
+ * A town is timed from the best spot this near its middle (`minutesAt`; half a mile). The question is
+ * whether it could be a commuter town: Peterborough's middle is a nine minute walk from its station,
+ * which put it at 62 minutes from King's Cross when much of its centre is under an hour.
+ */
+const MINUTES_AT_M = 800;
 const EMPTY: MultiPolygon = { type: "MultiPolygon", coordinates: [] };
 
 export class QueryEngine {
@@ -230,8 +234,7 @@ export class QueryEngine {
 
   /**
    * Minutes from each point to a target by its quickest mode (null: over the mode's limit, or no
-   * way there), for comparing towns. A point's own cell may hold no road (a pedestrian square, a
-   * river), so the quickest cell within `MINUTES_AT_M` speaks for it. The last search's answer,
+   * way there), for comparing towns: from the quickest spot within `MINUTES_AT_M` of each. The last search's answer,
    * and what `explain` says of it, are left alone.
    */
   async minutesAt(t: TargetQuery, points: LngLat[]): Promise<(number | null)[]> {

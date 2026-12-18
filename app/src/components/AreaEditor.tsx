@@ -3,6 +3,8 @@ import { distance } from "../words";
 import { MAX_AREA_MILES } from "../state/url";
 import { PlaceSearch } from "./PlaceSearch";
 
+/** The label of an area taken from the map; any other is the name of the town it is. */
+const MAP_VIEW = "the map view";
 const MILES = [0.5, 1, 2, 3, 5, 10, 15, 25, 50];
 
 /** Where to look: around a place, or the area the map shows. Needed when there's no commute. */
@@ -22,9 +24,9 @@ export function AreaEditor({ label = "Which town or area do you want to look in?
   if (area?.kind === "bbox")
     return (
       <section className="editor" aria-label="Where to look">
-        <p className="field-label">Looking in the area the map showed</p>
+        <p className="field-label">Looking in {area.label && area.label !== MAP_VIEW ? area.label : "the area the map showed"}</p>
         <div className="btn-row">
-          <button className="btn" disabled={!viewBBox} onClick={() => viewBBox && setArea({ ...area, bbox: viewBBox })}>
+          <button className="btn" disabled={!viewBBox} onClick={() => viewBBox && setArea({ ...area, label: MAP_VIEW, bbox: viewBBox })}>
             Use the map as it is now
           </button>
           <button className="btn" onClick={() => setArea({ kind: "circle", label: "", at: null, miles: 3 })}>
@@ -59,7 +61,7 @@ export function AreaEditor({ label = "Which town or area do you want to look in?
         </select>
       </label>
       <div className="btn-row">
-        <button className={inQuestions ? "btn desk-only" : "btn"} disabled={!viewBBox} onClick={() => viewBBox && setArea({ kind: "bbox", label: "the map view", bbox: viewBBox })}>
+        <button className={inQuestions ? "btn desk-only" : "btn"} disabled={!viewBBox} onClick={() => viewBBox && setArea({ kind: "bbox", label: MAP_VIEW, bbox: viewBBox })}>
           Use the area shown on the map
         </button>
         {hasTarget && area && (

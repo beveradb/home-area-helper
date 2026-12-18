@@ -18,7 +18,11 @@ import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
 import { RegionStep } from "./components/RegionStep";
 import { OverviewMap } from "./components/OverviewMap";
+import { CitiesView } from "./cities/CitiesView";
+import { useCities } from "./cities/state";
+import { isCitiesPath, regionFromPath } from "./data/region";
 import { loadMap } from "./map/lazy";
+import { decodeSearch, linkRegion } from "./state/url";
 import { earlyRegion, canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import NAMES from "./seo/names.json";
 import { cap } from "./words";
@@ -118,6 +122,31 @@ export function App() {
     void init();
   }, [init]);
 
+  // City Finder has an address of its own (/gb/cities): opened from it once the region is in, and
+  // followed by the browser's Back and Forward
+  const base = useApp((s) => s.regionBase);
+  useEffect(() => {
+    if (base && isCitiesPath(location.pathname) && !linkRegion(location.hash) && useApp.getState().view !== "cities") void useCities.getState().open({ replace: true });
+  }, [base]);
+  useEffect(() => {
+    const follow = () => {
+      const s = useApp.getState();
+      const region = regionFromPath(location.pathname);
+      // an entry from before the region was changed: that region's page is loaded afresh
+      if (s.regionId && region && region !== s.regionId) location.reload();
+      else if (isCitiesPath(location.pathname)) void useCities.getState().open({ replace: true });
+      else if (s.view === "cities") {
+        // forward to an answer, or back to the first question
+        const m = s.manifest;
+        const there = m && decodeSearch(location.hash, m, m.zones.indicators.map((i) => i.id));
+        if (there) void s.load(there, { run: true });
+        else useCities.getState().leave();
+      }
+    };
+    addEventListener("popstate", follow);
+    return () => removeEventListener("popstate", follow);
+  }, []);
+
   const queryKey = useMemo(() => JSON.stringify(toQuery(search)), [search]);
   const ready = readyToRun(search, fallbackOk);
 
@@ -148,7 +177,7 @@ export function App() {
   // on a phone the map joins the questions once it has something to show
   const live = view === "search" && !asking && (wizard.active ? wizard.step > 1 : true) && (hasResult || busy);
   // back: to the question before, which on the first of the three is "Where are you looking?" when it was asked
-  const back = !inWizard || asking ? null : wizard.step > 1 ? () => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1) : wizard.region && canChoose ? askRegion : null;
+  const back = view === "cities" ? () => useCities.getState().leave() : !inWizard || asking ? null : wizard.step > 1 ? () => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1) : wizard.region && canChoose ? askRegion : null;
   return (
     <div className="shell" data-view={view} data-live={live ? "1" : undefined}>
       <header className="top" data-back={back ? "1" : undefined}>
@@ -213,7 +242,7 @@ export function App() {
           </p>
         )}
         {/* hidden while its sheet is open, where it would only cover a layer's name */}
-        {manifest && hasResult && !asking && !whyOpen && (
+        {manifest && hasResult && !asking && !whyOpen && view !== "cities" && (
           <button className="map-why" onClick={() => openSheet({ kind: "why" })}>
             <Icon name="layers" size={18} /> Why these areas?
           </button>
@@ -246,6 +275,7 @@ export function App() {
         {manifest && view === "search" && !wizard.active && !asking && <SearchSummary manifest={manifest} />}
         {manifest && view === "areas" && <AreasView manifest={manifest} />}
         {manifest && view === "saved" && <SavedView />}
+        {manifest && view === "cities" && <CitiesView manifest={manifest} />}
       </div>
 
       <TabBar />

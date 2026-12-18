@@ -63,7 +63,7 @@ export function explainPoint(facts: PointFacts, manifest: RegionManifest, search
   // 2. Where you chose to look
   if (facts.extent) {
     const a = search.area;
-    const where = a?.kind === "circle" ? `${distance(a.miles, imperial)} of ${a.label || "the place you chose"}` : "the map area you chose";
+    const where = a?.kind === "circle" ? `${distance(a.miles, imperial)} of ${a.label || "the place you chose"}` : a?.kind === "bbox" && a.label && a.label !== "the map view" ? a.label : "the map area you chose";
     rows.push({ met: facts.extent.inside, text: facts.extent.inside ? `Within ${where}` : `Outside ${where}` });
   }
 
