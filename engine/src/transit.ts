@@ -33,6 +33,8 @@ export const CAT = { bus: 1, coach: 2, rail: 3, metro: 4, tram: 5, ferry: 6, oth
 export const NO_BOARD = 0x40;
 export const NO_ALIGHT = 0x80;
 const CAT_MASK = 0x3f;
+/** What leaves from a station someone would cycle or drive to; buses and trams leave from the street. */
+export const STATION_CATS: ReadonlySet<number> = new Set<number>([CAT.coach, CAT.rail, CAT.metro, CAT.ferry]);
 
 export interface TransitLayerMeta {
   id: string;
@@ -245,6 +247,8 @@ export interface TransitReach {
   limitS: number;
   /** per stop: seconds from being at the stop to arriving at the target, on the quickest journey that counts (Infinity: none) */
   need: Float32Array;
+  /** the same for boarding a train, metro, ferry or coach there (Infinity: only buses or trams, or not in time) */
+  stationNeed: Float32Array;
   stops: Stops;
   tuning: TransitTuning;
   bbox: BBoxM;
@@ -340,6 +344,8 @@ export async function computeTransitReach(
   // stop near where you board, then on to it, is the first walk and keeps to its cap)
   const board = new Int32Array(stops.n);
   const need = new Float32Array(stops.n).fill(Infinity);
+  const stationBoard = new Int32Array(stops.n);
+  const stationNeed = new Float32Array(stops.n).fill(Infinity);
   while (todo.length && passes < MAX_PASSES) {
     const got = await Promise.all(todo.map((t) => data.tile(t.layer, t.x, t.y)));
     for (const t of got) if (t) tiles.push(t);
@@ -349,10 +355,12 @@ export async function computeTransitReach(
     // sorted once: the order is the same whenever the journey has to arrive
     const c = gather(tiles, cats, earliest);
     need.fill(Infinity);
+    stationNeed.fill(Infinity);
     for (const by of arrivals) {
       const from = earliestFor(by);
       for (let s = 0; s < stops.n; s++) tau[s] = tauStart[s] === NEVER ? NEVER : tauStart[s] - (A - by);
       board.fill(NEVER);
+      stationBoard.fill(NEVER);
       tripOK.fill(0);
       for (let j = c.n - 1; j >= 0; j--) {
         const i = c.order[j];
@@ -368,6 +376,7 @@ export async function computeTransitReach(
         const cand = c.dep[i] - tuning.boardS;
         if (cand < from) continue;
         if (cand > board[u]) board[u] = cand;
+        if (cand > stationBoard[u] && STATION_CATS.has(c.cat[i])) stationBoard[u] = cand;
         if (cand <= tau[u]) continue;
         tau[u] = cand;
         data.near(stops, u, tuning.transferM, nearBuf);
@@ -378,6 +387,7 @@ export async function computeTransitReach(
       }
       scanned += c.n;
       for (let s = 0; s < stops.n; s++) {
+        if (stationBoard[s] !== NEVER && by - stationBoard[s] <= limitS) stationNeed[s] = Math.min(stationNeed[s], by - stationBoard[s]);
         if (board[s] === NEVER) continue; // walking alone is the walk mode's area, added by the query
         const n = by - board[s];
         if (n <= limitS && n < need[s]) need[s] = n;
@@ -395,7 +405,7 @@ export async function computeTransitReach(
     extendBBox(bbox, x - pad, y - pad);
     extendBBox(bbox, x + pad, y + pad);
   }
-  return { mode, target, limitS, need, stops, tuning, bbox, scanned, passes, truncated: todo.length > 0 };
+  return { mode, target, limitS, need, stationNeed, stops, tuning, bbox, scanned, passes, truncated: todo.length > 0 };
 }
 
 interface Gathered {
@@ -405,6 +415,7 @@ interface Gathered {
   trip: Uint32Array;
   dep: Uint16Array;
   arr: Uint16Array;
+  cat: Uint8Array;
   /** NO_BOARD | NO_ALIGHT */
   flags: Uint8Array;
   /** indices, by arrival then departure ascending: scan it backwards */
@@ -422,6 +433,7 @@ export function gather(tiles: ConnTile[], cats: Set<number>, earliest: number): 
     trip: new Uint32Array(total),
     dep: new Uint16Array(total),
     arr: new Uint16Array(total),
+    cat: new Uint8Array(total),
     flags: new Uint8Array(total),
     order: new Uint32Array(total),
   };
@@ -434,6 +446,7 @@ export function gather(tiles: ConnTile[], cats: Set<number>, earliest: number): 
       g.trip[k] = t.trip[i];
       g.dep[k] = t.dep[i];
       g.arr[k] = t.arr[i];
+      g.cat[k] = t.cat[i] & CAT_MASK;
       g.flags[k] = t.cat[i] & (NO_BOARD | NO_ALIGHT);
       k++;
     }

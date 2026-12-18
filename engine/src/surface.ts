@@ -9,7 +9,7 @@
  */
 
 import type { DataSource } from "./data";
-import { type CostModel, edgeSeconds, reverseDijkstra, type SourceNode } from "./dijkstra";
+import { type CostModel, edgeSeconds, reverseDijkstra, type SourceNode, type ReachResult } from "./dijkstra";
 import { LocalProjection, type LngLat, haversineM, lonLatToTile, tileKey } from "./geo";
 import { type BBoxM, emptyBBox, extendBBox, type Grid } from "./grid";
 import { FOREIGN_BIT, type RoadMode, SLOT_SHIFT, TiledGraph } from "./roads";
@@ -59,6 +59,8 @@ export interface Reach {
   limitS: number;
   graph: TiledGraph;
   seconds: Float32Array[];
+  /** a ride to a station: how much longer each junction's ride could have been, so roads stop where it must */
+  left?: Float32Array[];
   tuning: ModeTuning;
   /** Bounding box of everything reachable, in metres around the target (includes walking cap). */
   bbox: BBoxM;
@@ -106,6 +108,11 @@ export async function computeReach(
   const g = new TiledGraph(ds, mode, meta[mode].z);
   const sources = await snapToGraph(g, target, tuning);
   const res = await reverseDijkstra(g, sources, limitS, tuning.costs);
+  return reachFrom(g, res, mode, target, limitS, tuning);
+}
+
+/** A finished search as a reach around `target`, with the box everything reached lies in. */
+export function reachFrom(g: TiledGraph, res: ReachResult, mode: RoadMode, target: LngLat, limitS: number, tuning: ModeTuning): Reach {
   const proj = new LocalProjection(target);
   const bbox = emptyBBox();
   extendBBox(bbox, 0, 0);
@@ -146,6 +153,7 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
     for (let v = 0; v < t.n; v++) {
       const tv = sec[v];
       if (tv > limitS) continue;
+      const spare = reach.left ? reach.left[s][v] : Infinity;
       const vLL: LngLat = [t.lonE6[v] / 1e6, t.latE6[v] / 1e6];
       const [vx, vy] = proj.toXY(vLL);
       if (t.flags[v] & 1) put(vx, vy, tv);
@@ -171,7 +179,7 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
         for (let k = 1; k < n; k++) {
           const f = k / n;
           const tp = tv + c * (1 - f);
-          if (tp > limitS) continue;
+          if (tp > limitS || c * (1 - f) > spare) continue;
           put(ux + (vx - ux) * f, uy + (vy - uy) * f, tp);
         }
       }

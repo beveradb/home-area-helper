@@ -143,6 +143,9 @@ Britain).
   am now", all from the region's own files. A place in another region is offered there.
   Google's short links can't be read without asking Google, so the app says how to get the
   full link.
+- Getting to the station: a journey by train, coach or any public transport can start with a walk, a
+  bike ride (up to 20 minutes) or a drive (up to 30), all inside the one time limit (Andrew,
+  2026-12-16). The app says it can't tell whether a station has parking.
 - "Where to look": around a place with a radius, or the current map view. Required when there
   is no commute target.
 - Walkability: a 0 to 100 score like Walk Score, from OpenStreetMap; minimum-score filter and

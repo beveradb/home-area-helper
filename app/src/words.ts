@@ -1,9 +1,10 @@
 /** Plain-language phrases shared by chips, cards and sheets. */
 
 import type { AreaInfo, Mode, RegionManifest } from "@homearea/engine";
-import { DEFAULT_TRANSIT_TUNING } from "@homearea/engine";
+import { STATION_CATS, type TransitMode, DEFAULT_TRANSIT_TUNING } from "@homearea/engine";
 import { activeCriteria, chipText, type Criterion } from "./criteria";
 import type { AreaDraft, NeighbourhoodFilters, TargetDraft } from "./state/types";
+import { FROM_STATION, stationRide } from "./state/types";
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120];
 export const DEFAULT_MINUTES: Partial<Record<Mode, number>> = { walk: 20, cycle: 30, drive: 30, bus: 30, coach: 60, train: 45, transit: 45 };
@@ -139,6 +140,13 @@ export function areaSize(km2: number, imperial: boolean): string {
   return `${x.toFixed(x < 10 ? 1 : 0)} ${imperial ? "sq miles" : "km²"}`;
 }
 
+/** The region's ways of travelling that start at a station someone could ride to: not where they are all buses and trams. */
+export function stationModes(manifest?: RegionManifest): Mode[] {
+  if (!manifest) return FROM_STATION;
+  const cats = manifest.transit?.modes;
+  return FROM_STATION.filter((m) => manifest.modes[m]?.enabled !== false && (!cats?.[m as TransitMode] || cats[m as TransitMode]!.some((c) => STATION_CATS.has(c))));
+}
+
 /** "30 min cycle to Leeds station", "20 min bike ride to Work" (or just the place until a way to travel is chosen). */
 export function targetChip(target: TargetDraft, manifest?: RegionManifest): string {
   // ways of travelling the region can't answer yet (from older links) are left out of the words
@@ -146,7 +154,8 @@ export function targetChip(target: TargetDraft, manifest?: RegionManifest): stri
   const place = target.label || "a place";
   if (!modes.length) return place;
   const noun = t(manifest?.locale).modeNoun;
-  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}`;
+  const ride = modes.some(([m]) => stationModes(manifest).includes(m)) ? stationRide(target) : null;
+  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}${ride ? `, ${ride === "drive" ? "driving" : "cycling"} to the station` : ""}`;
 }
 
 /** A distance stored in miles, said in the region's units: "3 miles", "1 mile", "4.8 km". */

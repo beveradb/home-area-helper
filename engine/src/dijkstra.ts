@@ -9,6 +9,8 @@ import { FOREIGN_BIT, SLOT_SHIFT, type TiledGraph } from "./roads";
 export interface SourceNode {
   id: number; // graph node id (slot * 2^22 + local)
   seconds: number; // time from this node to the target (e.g. the short walk to the exact pin)
+  /** for a ride to a station (ride.ts): the part of `seconds` that comes after the ride (the station, the train) */
+  baseS?: number;
 }
 
 /** Per-class multipliers on free-flow edge time (index = class & 0x7f, urban flag separately). */

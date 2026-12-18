@@ -276,6 +276,8 @@ input:focus-visible, select:focus-visible { border-color: var(--action); outline
 .modes { display: flex; flex-direction: column; gap: 0.5rem; }
 .mode { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .mode select { flex: 1; min-width: 9.5rem; }
+.to-station { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-weight: 600; }
+.to-station select { flex: 1; min-width: 12rem; font-weight: 400; }
 .level { display: flex; flex-direction: column; gap: 0.15rem; }
 .editor > .level + .level, details.more > .level + .level { margin-top: 0.6rem; }
 .level .hint { margin-bottom: 0.4rem; }

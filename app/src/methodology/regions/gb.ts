@@ -139,7 +139,7 @@ export const methodology: Methodology = {
       "Transport's Bus Open Data Service, which covers Scotland and Wales as well as England. Trains, including " +
       "the London Overground and the Elizabeth line, come from the Rail Delivery Group's National Rail timetable, " +
       "converted by the open-source gb-transit project. They are read for an ordinary Tuesday away from public " +
-      "holidays, for journeys arriving by 9am, with up to 15 minutes' walk at each end. These are timetables as " +
+      "holidays, for journeys arriving by 9am, with up to 15 minutes' walk at each end (or a ride to the station, where you choose one). These are timetables as " +
       "planned: delays and cancellations aren't counted.",
   },
   search:

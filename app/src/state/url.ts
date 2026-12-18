@@ -1,6 +1,6 @@
 /**
  * Shareable search URLs: `#s=<base64url(JSON)>`, compact and versioned.
- *   v3: {v:3, c:"all"|"any", t:[{l, a:[lon,lat], m:{walk:20}, r:fallbackMiles, x:maxMiles}],
+ *   v3: {v:3, c:"all"|"any", t:[{l, a:[lon,lat], m:{walk:20}, r:fallbackMiles, x:maxMiles, s:"cycle"|"drive" to the station}],
  *        f:{overall:7}, w:70, e:{k:"c", l, a, mi} | {k:"b", l, b:[w,s,e,n]}, p:{...prefs}}
  *        plus g:"us-sc", the region, on links for anywhere but Great Britain (a link without g
  *        means "gb", so Great Britain's links are what they always were).
@@ -12,9 +12,9 @@ import { sanitiseMore } from "../homes/filters";
 import { ALL_MODES, type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
 import { DEFAULT_REGION } from "../config";
 import { inRegion, type RegionExtent } from "../coords";
-import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, type TargetDraft } from "./types";
+import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, stationRide, type TargetDraft } from "./types";
 
-type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number };
+type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number; s?: "cycle" | "drive" };
 type LinkArea = { k: "c"; l: string; a: LngLat | null; mi: number } | { k: "b"; l: string; b: [number, number, number, number] };
 
 interface Link {
@@ -146,6 +146,7 @@ export function encodeSearch(s: SearchState, region?: string | null): string {
       m: nonZero(t.modes),
       ...(t.fallbackMiles !== 1 ? { r: t.fallbackMiles } : {}),
       ...(t.maxMiles ? { x: t.maxMiles } : {}),
+      ...(stationRide(t) ? { s: stationRide(t)! } : {}),
     })),
     f: nonZero(s.filters.deprivation),
     ...(s.filters.walkability > 0 ? { w: s.filters.walkability } : {}),
@@ -206,6 +207,7 @@ export function decodeSearch(hash: string, within?: RegionExtent | [number, numb
         modes: sanitiseModes(t.m),
         fallbackMiles: clamp(t.r, 0.1, MAX_FALLBACK_MILES) ?? 1,
         maxMiles: clamp(t.x, 0, MAX_RADIUS_MILES) ?? 0,
+        ...(t.s === "cycle" || t.s === "drive" ? { toStation: t.s } : {}),
       }),
     );
     const area = v.v === 3 ? sanitiseArea(v.e, region) : null;

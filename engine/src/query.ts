@@ -21,6 +21,7 @@ import { LRU } from "./lru";
 import { closeMask, fillHoles } from "./morph";
 import { ROAD_MODES, type Mode, type RegionManifest, type TransitMode } from "./manifest";
 import type { RoadMode } from "./roads";
+import { computeStationReach, type StationAccess, type StationRide } from "./station";
 import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach, WALK_MS } from "./surface";
 import {
   computeTransitReach,
@@ -50,6 +51,8 @@ export interface TargetQuery {
   fallbackRadiusM: number;
   /** optional cap on distance from the target (metres) */
   maxRadiusM?: number | null;
+  /** public transport: how to get from home to the station (absent: on foot). Walking to any stop always counts too. */
+  toStation?: StationAccess;
 }
 
 /** Where to look when there's no commute (and a limit when there is). */
@@ -134,6 +137,8 @@ export const MAX_EXTENT_RADIUS_M = 50 * 1609.344;
 export const MAX_EXTENT_SIDE_M = 160_000;
 
 const MAX_CELLS = 2_500_000;
+/** How far from a town's point its quickest street may be (`minutesAt`). */
+const MINUTES_AT_M = 250;
 const EMPTY: MultiPolygon = { type: "MultiPolygon", coordinates: [] };
 
 export class QueryEngine {
@@ -146,6 +151,7 @@ export class QueryEngine {
   private transitData: TransitData | null;
   private transitTuning: TransitTuning;
   private transitReaches = new LRU<string, Promise<TransitReach>>(4);
+  private stationReaches = new LRU<string, Promise<Reach>>(2);
 
   constructor(
     private readonly ds: DataSource,
@@ -205,6 +211,44 @@ export class QueryEngine {
     this.transitReaches.set(key, next);
     next.catch(() => this.transitReaches.delete(key));
     return Promise.all([next, walk]).then(([transit, walk]) => ({ transit, walk }));
+  }
+
+  /** The ride to every station of a transit search, kept with it. */
+  private stationReach(how: StationRide, mode: TransitMode, at: LngLat, transit: TransitReach): Promise<Reach> {
+    const key = `${how}|${mode}|${at[0].toFixed(6)}|${at[1].toFixed(6)}|${transit.limitS}`;
+    let p = this.stationReaches.get(key);
+    if (!p) {
+      p = computeStationReach(this.ds, this.manifest.roads, how, transit, transit.limitS, this.tuning[how]).then((r) => {
+        this.bytesLoaded += r.graph.bytesLoaded;
+        return r;
+      });
+      this.stationReaches.set(key, p);
+      p.catch(() => this.stationReaches.delete(key));
+    }
+    return p;
+  }
+
+  /**
+   * Minutes from each point to a target by its quickest mode (null: over the mode's limit, or no
+   * way there), for comparing towns. A point's own cell may hold no road (a pedestrian square, a
+   * river), so the quickest cell within `MINUTES_AT_M` speaks for it. The last search's answer,
+   * and what `explain` says of it, are left alone.
+   */
+  async minutesAt(t: TargetQuery, points: LngLat[]): Promise<(number | null)[]> {
+    const { grid, times } = await this.runTarget(t);
+    const r = Math.ceil(MINUTES_AT_M / grid.cellM);
+    return points.map((p) => {
+      const [x, y] = grid.proj.toXY(p);
+      let best = Infinity;
+      for (let dx = -r; dx <= r; dx++)
+        for (let dy = -r; dy <= r; dy++) {
+          if (Math.hypot(dx, dy) * grid.cellM > MINUTES_AT_M && (dx || dy)) continue;
+          const c = grid.cellAt(x + dx * grid.cellM, y + dy * grid.cellM);
+          if (c < 0) continue;
+          for (const { secs, limitS } of times) if (secs[c] <= limitS && secs[c] < best) best = secs[c];
+        }
+      return best < Infinity ? Math.max(1, Math.round(best / 60)) : null;
+    });
   }
 
   /** The last result's grid and cell labels, kept for `areaWalkability`. */
@@ -443,19 +487,29 @@ export class QueryEngine {
         if (transit.truncated)
           warnings.push(`${this.manifest.modes[m]?.label ?? m}: the furthest journeys may be missing, so the area may be a little small at its edges.`);
         const tn = this.transitTuning;
+        const how = t.toStation && t.toStation !== "walk" && this.usable(t.toStation) ? t.toStation : null;
+        const all = how ? await this.stationReach(how, m as TransitMode, t.at, transit) : null;
+        const ride = all?.settled ? all : null; // no station in time (a bus search): as on foot
+        // a shape drawn along roads is closed as that mode's own is
+        const shape = how && ride ? this.tuning[how] : tn;
+        const bbox = unionBBox(walk.bbox, transit.bbox);
         return {
           mode: m,
           min,
-          bbox: unionBBox(walk.bbox, transit.bbox),
+          bbox: ride ? unionBBox(bbox, ride.bbox) : bbox,
           // walking all the way counts too
           raster: (g, l) => {
             const a = rasterizeTransit(transit, g, l);
             const b = rasterizeReach(walk, g, Math.min(l, walk.limitS, tn.walkOnlyCapS));
             for (let c = 0; c < a.length; c++) if (b[c] < a[c]) a[c] = b[c];
+            if (ride) {
+              const r = rasterizeReach(ride, g, l);
+              for (let c = 0; c < a.length; c++) if (r[c] < a[c]) a[c] = r[c];
+            }
             return a;
           },
-          closeRadiusM: tn.closeRadiusM,
-          fillHolesM2: tn.fillHolesM2,
+          closeRadiusM: shape.closeRadiusM,
+          fillHolesM2: shape.fillHolesM2,
         };
       }),
     );
