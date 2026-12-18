@@ -95,6 +95,64 @@ the wait at the end; the timetabled ride in brackets, from the operators' own ti
 | UT Austin | Downtown Austin / Mueller | 20 / 29 min | ~10–15 / ~20 |
 | Market St, San Francisco | Oakland 12th St / Palo Alto | 22 / 79 min | ~15 / ~45–60 + Muni |
 
+### Counting the journey, not the wait after it (2026-12-17)
+
+Until 2026-12-17 a public transport time ran from setting off to 09:00 itself, so a train that got
+in at 08:35 counted 25 minutes of standing about. Andrew chose to count the journey alone
+(2026-12-16: "it captures what people generally mean … places to live which plausibly could be a
+commuter town"): each stop keeps its quickest journey arriving between 08:30 and 09:00
+(`arriveSpanS`, tried every 5 minutes, `arriveStepS`). Set `arriveSpanS` to 0 for the old rule.
+
+**TravelTime counts that wait, so this is a different question from its, and the scores above are
+the old rule's.** On the same references (`bench/transit-accuracy.ts`, Netherlands):
+
+| Mode | Old rule: median IoU, area ratio | New rule: median IoU, area ratio |
+|---|---|---|
+| bus | 0.77, 1.04 | 0.59, 1.53 |
+| train | 0.75, 1.05 | 0.62, 1.34 |
+| transit | 0.77, 1.04 | 0.55, 1.69 |
+
+To check the search itself against TravelTime, run the bench with `--tuning '{"arriveSpanS":0}'`: it
+must still give the old rule's scores. Live data, old to new, in km²:
+
+| To | 30 minutes | 60 minutes | Search time, 60 min |
+|---|---|---|---|
+| King's Cross, train | 119 → 145 | 816 → 999 | 320 → 414 ms |
+| Leeds station, train | 20 → 46 | 133 → 193 | 322 → 315 ms |
+| Utrecht Centraal, train | 44 → 67 | 330 → 418 | 314 → 345 ms |
+| Grand Central, train | 60 → 77 | 360 → 494 | 336 → 367 ms |
+| Praça da Sé, São Paulo, any transit | 97 → 114 | 647 → 790 | 471 → 605 ms |
+
+Peterborough station to King's Cross is 53 minutes (it was 78); Leeds from York 41 (52).
+(Times on a Mac, data already loaded; the search downloads the same files. On a
+simulated mid-range phone on 9 Mbit/s, opening a link to its answer: King's Cross 13.0 s before and
+after, São Paulo 13.8 and 14.1 s.)
+
+The journeys in the table above this section were timed by the old rule.
+
+**Above 90 minutes the rule fades out**: timetables are read from 07:00, so a 110 minute journey
+counts only if it arrives from 08:50, and at a 120 minute limit the old rule and the new one are
+nearly the same (King's Cross gains 9 stops of 2,425). Nothing is worse than before; the app says
+"Only journeys setting off after 07:00 are included". Reading from 06:30 would fix it, at a rebuild.
+
+**Is it the wait, or the luckiest train?** Nearly all of it is the wait. Measured minute by minute on
+live data (areas in km² at 60 minutes; "same trip" is the journey someone would take to be there
+by 09:00, without its wait; "typical" the median over arrivals from 08:30 to 09:00):
+
+| To | Old rule | Same trip, wait dropped | Typical | Best | What ships |
+|---|---|---|---|---|---|
+| King's Cross, train | 810 | 1043 | 1064 | 1113 | 999 |
+| Leeds station, train | 134 | 214 | 210 | 222 | 193 |
+| Leeds station, bus | 218 | 349 | 364 | 381 | |
+| Utrecht, any transit | 1030 | 1560 | 1515 | 1689 | |
+| Grand Central, train | 360 | 514 | 511 | 547 | 494 |
+| Praça da Sé, any transit | 647 | 782 | 812 | 854 | 790 |
+
+Picking the best adds 4 to 8% to dropping the wait in most of these (9% at worst). What ships looks
+every five minutes, so it still counts up to five minutes of waiting, which roughly cancels that: it
+comes out near or a little under the typical trip. Peterborough station to King's Cross: 78 minutes
+by the old rule, 53 for the same trip and the typical one, 51 for the best, 53 as shipped.
+
 ## United States (unmeasured)
 
 South Carolina (`us-sc`) and North Carolina (`us-nc`) are built with the `us` road profile (`pipeline/hah/roads/profiles.py`):

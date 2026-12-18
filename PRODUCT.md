@@ -134,7 +134,9 @@ Britain).
 - Commute: one or more targets (workplace, station, school), minutes per mode (walk, cycle,
   drive, and where the region has timetables bus, coach, train and any public transport),
   combined as "near all" or "near any". Travel time means arriving at the target by 09:00 on a
-  weekday; public transport times follow one ordinary Tuesday's timetable and include the wait.
+  weekday; public transport times follow one ordinary Tuesday's timetable and are the quickest door-to-door
+  journey that arrives between 08:30 and 09:00: walks and waits for connections count, the wait after
+  arriving doesn't (Andrew, 2026-12-16: "it captures what people generally mean").
 - Driving times are less accurate than walking and cycling (see `docs/ACCURACY.md`).
 - Finding a place: one box takes what people copy from a map app (an address, a business or
   building, a postcode or ZIP code, a town, coordinates, a map link, a Plus Code) or "where I

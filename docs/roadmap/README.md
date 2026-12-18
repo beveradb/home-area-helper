@@ -74,7 +74,9 @@ Data refresh, analytics and feedback are lanes A and B above, not separate phase
   allowed where our own data can't answer as well (Andrew, 2026-12-06); every third-party API
   call goes through our backend, capped below the provider's limits and cached (2026-12-07).
   Every host the page talks to is in the CSP.
-- Travel time means **arriving** at the target by 09:00 (the region's `arriveBy`) on a weekday.
+- Travel time means **arriving** at the target by 09:00 (the region's `arriveBy`) on a weekday. By
+  public transport it is the quickest journey arriving in the last half hour before it; the wait
+  after arriving isn't counted (2026-12-16).
 - Area measures are ranked within the region (or its nations, provinces or states); a published
   index is used as published (2026-12-08).
 - Results are rasters combined with AND/OR, vectorised at the end; portal links use keyholes.

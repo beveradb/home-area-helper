@@ -1,6 +1,7 @@
 /** Plain-language phrases shared by chips, cards and sheets. */
 
 import type { AreaInfo, Mode, RegionManifest } from "@homearea/engine";
+import { DEFAULT_TRANSIT_TUNING } from "@homearea/engine";
 import { activeCriteria, chipText, type Criterion } from "./criteria";
 import type { AreaDraft, NeighbourhoodFilters, TargetDraft } from "./state/types";
 
@@ -117,6 +118,15 @@ export function clock(hhmm: string, locale?: string | null): string {
   return `${h % 12 || 12}${min ? `:${String(min).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
 }
 
+/** Which journey a public transport time is: the engine's rule (`arriveSpanS`), in words. */
+export function journeyCounted(manifest: RegionManifest): string {
+  const [h, m] = manifest.arriveBy.split(":").map(Number);
+  const first = h * 60 + m - DEFAULT_TRANSIT_TUNING.arriveSpanS / 60;
+  const from = `${String(Math.floor(first / 60)).padStart(2, "0")}:${String(first % 60).padStart(2, "0")}`;
+  const us = t(manifest.locale).locale === "en-US";
+  return `the quickest ${us ? "trip" : "journey"} that gets in between ${clock(from, manifest.locale)} and ${clock(manifest.arriveBy, manifest.locale)}, with the walks and any wait for a connection. Waiting after you arrive isn’t counted.`;
+}
+
 // the same in every locale so far
 const BY: Record<string, string> = { walk: "on foot", cycle: "by bike", drive: "by car", bus: "by bus", coach: "by coach", train: "by train", transit: "by public transport" };
 
@@ -187,9 +197,15 @@ export function timetableNote(manifest: RegionManifest, modes: Partial<Record<Mo
   const d = new Date(`${tr.date}T12:00:00Z`);
   const us = t(manifest.locale).locale === "en-US";
   const day = d.toLocaleDateString(us ? "en-US" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  // timetables hold a morning: a limit that could start before it finds only the later arrivals
+  const longest = Math.max(...TRANSIT_MODES.map((m) => modes[m] ?? 0));
+  const starts = tr.windowStartS;
+  const early = starts !== undefined && longest * 60 > tr.windowS - DEFAULT_TRANSIT_TUNING.arriveSpanS
+    ? ` Only ${us ? "trips" : "journeys"} setting off after ${clock(`${String(Math.floor(starts / 3600)).padStart(2, "0")}:${String((starts / 60) % 60).padStart(2, "0")}`, manifest.locale)} are included.`
+    : "";
   return us
-    ? `Transit times follow the schedule for ${day}, and include waiting for the connection and walking.`
-    : `Public transport times follow the timetable for ${day}, and include waiting for the connection and walking.`;
+    ? `Transit times follow the schedule for ${day}: ${journeyCounted(manifest)}${early}`
+    : `Public transport times follow the timetable for ${day}: ${journeyCounted(manifest)}${early}`;
 }
 
 /** "walkability and deprivation", "walkability and hardship": what the region's criteria are about. */
