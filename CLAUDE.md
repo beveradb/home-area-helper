@@ -45,7 +45,9 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   and a fake Turnstile script; unit tests hand `fetch` in. A lookup sends only region, channel,
   polygon and filters.
 - **Travel time means arriving at the target** (by `manifest.arriveBy`). Road graphs store
-  incoming edges for that reason.
+  incoming edges for that reason. Public transport counts the journey itself: the quickest one
+  arriving in the half hour before `arriveBy` (`arriveSpanS` in `DEFAULT_TRANSIT_TUNING`), not
+  any wait after it (Andrew, 2026-12-18).
 - Engine numbers: distances are stored as Float32; round with `Math.fround` before comparing
   (see the regression test in `dijkstra.test.ts`).
 - Before changing speeds or tuning, run the accuracy benchmark (`docs/ACCURACY.md`) and record
