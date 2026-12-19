@@ -55,3 +55,21 @@ def test_nothing_is_sent_where_the_file_is_there_or_without_upload(tmp_path):
     dry = Site({"gb/v1/towns.json": TOWNS})
     assert bp.one(dry, side([]), tmp_path, upload=False).startswith("would add gb/v1/prices.json")
     assert not there.uploads and not dry.uploads
+
+
+def test_no_upload_while_the_nightly_refresh_may_run():
+    """03:15 to 06:30 UTC, by the clock itself: a misread time sent a file at 04:24 (2026-12-19)."""
+    import datetime as dt
+
+    import pytest
+
+    at = lambda h, m: dt.datetime(2026, 12, 19, h, m, tzinfo=dt.UTC)
+    for h, m in [(3, 15), (4, 24), (6, 29)]:
+        with pytest.raises(SystemExit, match="03:15"):
+            bp.Live(now=lambda h=h, m=m: at(h, m)).upload(Path("."), "gb/v1")
+    calls = []
+    for h, m, force in [(3, 14, False), (6, 30, False), (4, 24, True)]:
+        live = bp.Live(now=lambda h=h, m=m: at(h, m), force_window=force)
+        live._copy = lambda folder, dest: calls.append(dest)
+        live.upload(Path("."), "gb/v1")
+    assert calls == ["gb/v1"] * 3
