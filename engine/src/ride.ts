@@ -15,8 +15,10 @@ import { FOREIGN_BIT, SLOT_SHIFT, type TiledGraph } from "./roads";
 export interface RideResult {
   /** seconds[slot][local]: the quickest train that can be ridden to from there, Infinity when none can */
   seconds: Float32Array[];
-  /** left[slot][local]: how much longer the ride could have been to any of them (seconds) */
+  /** left[slot][local]: how much longer the ride to that train's station could have been (seconds) */
   left: Float32Array[];
+  /** the same for the station with the most ride left, so roads are drawn as far as any ride reaches, never at a quicker train than reaches that far */
+  alt: { seconds: Float32Array[]; left: Float32Array[] };
   settled: number;
 }
 
@@ -96,14 +98,25 @@ export async function cappedRides(g: TiledGraph, sources: SourceNode[], costs: C
   }
   ensure();
 
+  // the labels left at a junction are a Pareto front: the quickest train has the longest ride, and the
+  // shortest ride the slowest train, so each of the two is one label
   const seconds = first.map((f) => new Float32Array(f.length).fill(Infinity));
   const left = first.map((f) => new Float32Array(f.length));
+  const alt = { seconds: first.map((f) => new Float32Array(f.length).fill(Infinity)), left: first.map((f) => new Float32Array(f.length).fill(-1)) };
   for (let l = 0; l < node.length; l++) {
     if (!alive[l]) continue;
     const slot = Math.floor(node[l] / SLOT_SHIFT);
     const v = node[l] % SLOT_SHIFT;
-    if (train[l] < seconds[slot][v]) seconds[slot][v] = train[l];
-    if (capS - ride[l] > left[slot][v]) left[slot][v] = capS - ride[l];
+    const spare = capS - ride[l];
+    if (train[l] < seconds[slot][v]) {
+      seconds[slot][v] = train[l];
+      left[slot][v] = spare;
+    }
+    if (spare > alt.left[slot][v]) {
+      alt.seconds[slot][v] = train[l];
+      alt.left[slot][v] = spare;
+    }
   }
-  return { seconds, left, settled };
+  for (const a of alt.left) for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0;
+  return { seconds, left, alt, settled };
 }

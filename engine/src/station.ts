@@ -90,5 +90,5 @@ export async function computeStationReach(
     });
   }
   const res = await cappedRides(g, sources, tuning.costs, access.capS);
-  return { ...reachFrom(g, res, mode, transit.target, limitS, tuning), left: res.left, flat: true };
+  return { ...reachFrom(g, res, mode, transit.target, limitS, tuning), left: res.left, alt: res.alt, flat: true };
 }
