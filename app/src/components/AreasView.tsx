@@ -1,7 +1,7 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeCriteria, buildCriteria, chipText, type Criterion, relaxed, withLevel } from "../criteria";
-import { canRun, useApp } from "../state/store";
+import { canRun, readyToRun, useApp } from "../state/store";
 import { areaSize, homesIn, journeyText, listWords } from "../words";
 import { Icon } from "./Icon";
 import { ReportLink } from "../feedback/ReportLink";
@@ -93,6 +93,8 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
   const result = useApp((s) => s.result);
   const error = useApp((s) => s.error);
   const search = useApp((s) => s.search);
+  const fallbackOk = useApp((s) => s.fallbackOk);
+  const openSheet = useApp((s) => s.openSheet);
   const setView = useApp((s) => s.setView);
   const shareUrl = useApp((s) => s.shareUrl);
   const clear = useApp((s) => s.clear);
@@ -106,6 +108,18 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
         <p className="lede">{error}</p>
         <button className="btn primary wide" onClick={() => setView("search")}>
           Change the search
+        </button>
+      </div>
+    );
+  // a place with no way to travel yet: the search waits for one, so ask for it rather than wait
+  const noWay = !result && canRun(search) && !readyToRun(search, fallbackOk) ? search.targets.find((t) => t.at && !fallbackOk[t.id] && !Object.values(t.modes).some((m) => (m ?? 0) > 0)) : undefined;
+  if (noWay)
+    return (
+      <div className="areas">
+        <h2 className="view-title">How would you get to {noWay.label || "your place"}?</h2>
+        <p className="lede">Choose a way to travel and how long for, and your areas appear here.</p>
+        <button className="btn primary wide" onClick={() => openSheet({ kind: "target", id: noWay.id })}>
+          Choose how you’d travel
         </button>
       </div>
     );

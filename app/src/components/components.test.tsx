@@ -360,6 +360,17 @@ describe("Chips", () => {
 });
 
 describe("AreasView", () => {
+  test("a place with no way to travel yet asks for one, instead of waiting for ever", async () => {
+    const u = userEvent.setup();
+    const t = newTarget({ label: "WC1X 8TP", at: [-0.115, 51.528], modes: {} });
+    useApp.setState({ search: { ...useApp.getState().search, targets: [t], area: null }, result: null, resultFor: null, status: "idle", fallbackOk: {}, view: "areas" });
+    render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("How would you get to WC1X 8TP?");
+    expect(screen.queryByText("Working it out…")).not.toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Choose how you’d travel" }));
+    expect(useApp.getState().sheet).toEqual({ kind: "target", id: t.id });
+  });
+
   test("names each area with its journey, walkability and size; selecting and Homes work", async () => {
     const u = userEvent.setup();
     useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Woodston & Fletton" }, areaWalk: [84] });

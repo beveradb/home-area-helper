@@ -279,3 +279,16 @@ test("public transport: a bus search uses the region's timetable, and says which
   await page.getByRole("button", { name: "Done" }).click();
   await expect.poll(() => listedSize(page), { timeout: 15_000 }).toBeGreaterThan(before);
 });
+
+test("the Areas tab before a way to travel is chosen asks for one, rather than working it out for ever", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await place(page).fill("PE1 1QL");
+  await page.getByRole("option", { name: /PE1 1QL/ }).first().click();
+  await page.getByRole("button", { name: /^Areas/ }).click();
+  await expect(page.getByRole("heading", { name: "How would you get to PE1 1QL?" })).toBeVisible();
+  await page.getByRole("button", { name: "Choose how you’d travel" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Walk" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("heading", { name: /\d+ areas? match|Nowhere matches/ })).toBeVisible({ timeout: 30_000 });
+});
