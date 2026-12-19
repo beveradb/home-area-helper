@@ -173,8 +173,11 @@ hence the new name.)
 Where the towns have a `price` (Great Britain), each town's typical price by type of home, for the
 "Type of home" choice. A file of its own so a live version could be given it without `towns.json`
 changing (`scripts/backfill_prices.py` added it to gb/2026-12-11); whole builds write it with the
-towns (`Side` in `hah/cities/build.py`). The app asks for it only when the towns have a price, and a
-404 means every type alone. A town has a type only where 20 or more sold.
+towns (`Side` in `hah/cities/build.py`) and name it on the criterion, `"byType": "prices.json"`. The
+app asks for it only where the towns name it (or for gb, whose live towns came before the name):
+the edge keeps a 404 like a file, so asking on the chance would hide a file added later. A timetable
+refresh copies it over with the rest of the version, and a whole build whose towns step fails keeps
+the live one with the live towns. A town has a type only where 20 or more sold.
 
 ```json
 {"version": 1, "built": "2026-12-18", "of": "price", "how": "…",

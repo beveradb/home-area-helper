@@ -78,9 +78,9 @@ describe("a type of home", () => {
 
   test("the file is beside the towns, and a region without it has none", async () => {
     const f = vi.fn(async () => new Response(JSON.stringify(PRICES)));
-    expect((await loadPrices("https://d/gb/1", f))!.types).toHaveLength(2);
+    expect((await loadPrices("https://d/gb/1", "prices.json", f))!.types).toHaveLength(2);
     expect(f.mock.calls[0]).toEqual(["https://d/gb/1/prices.json"]);
-    expect(await loadPrices("b", vi.fn(async () => new Response("", { status: 404 })))).toBeNull();
+    expect(await loadPrices("b", "prices.json", vi.fn(async () => new Response("", { status: 404 })))).toBeNull();
     // a type the file hasn't: as any type
     expect(ofType(file, PRICES, "castle")).toBe(file);
   });
@@ -204,11 +204,22 @@ describe("state", () => {
     expect([useCities.getState().homeType, useCities.getState().file!.towns[1].values.price]).toEqual([null, 180_000]);
   });
 
-  test("prices by type are asked for only where towns have a price", async () => {
-    const f = vi.fn(async (_url: string) => new Response(JSON.stringify({ ...file, criteria: file.criteria.filter((c) => c.id !== "price") })));
-    vi.stubGlobal("fetch", f);
-    await useCities.getState().open();
-    expect(f.mock.calls.map((c) => String(c[0])).filter((u) => u.endsWith("prices.json"))).toEqual([]);
+  test("prices by type are asked for only where the towns say they're there: a 404 is kept by the edge too", async () => {
+    const asked = async (towns: CitiesFile, region = "gb") => {
+      useCities.getState().reset();
+      useApp.setState({ regionId: region, regionBase: `https://d/${region}/1` });
+      const f = vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("prices.json") ? PRICES : towns)));
+      vi.stubGlobal("fetch", f);
+      await useCities.getState().load();
+      await new Promise((r) => setTimeout(r, 0));
+      return f.mock.calls.map((c) => String(c[0])).filter((u) => !u.endsWith("towns.json"));
+    };
+    const priced = file.criteria.map((c) => (c.id === "price" ? { ...c, byType: "prices.json" } : c));
+    expect(await asked({ ...file, criteria: priced }, "nl")).toEqual(["https://d/nl/1/prices.json"]);
+    // a price but no word of the file: nothing asked, but in Great Britain, whose live towns were made before the word
+    expect(await asked(file, "nl")).toEqual([]);
+    expect(await asked(file, "gb")).toEqual(["https://d/gb/1/prices.json"]);
+    expect(await asked({ ...file, criteria: file.criteria.filter((c) => c.id !== "price") })).toEqual([]);
   });
 
   test("a changed choice lets go of the town that was picked, so the map can follow", async () => {

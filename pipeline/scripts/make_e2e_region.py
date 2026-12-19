@@ -70,7 +70,7 @@ def add_cities(region: Path) -> dict:
     criteria += [{"id": i, "label": LABELS[i], "kind": "share", "how": "Made up for the tests.", "source": OSM, "levels": SHARES}
                  for i in ("walkable", "better", "gigabit")]
     criteria.append({"id": "price", "label": LABELS["price"], "kind": "money", "unit": "GBP", "how": "Made up for the tests.",
-                     "source": OSM, "levels": [200_000, 250_000, 300_000]})
+                     "source": OSM, "levels": [200_000, 250_000, 300_000], "byType": "prices.json"})
 
     def square(lon: float, lat: float, d: float = 0.005) -> list:
         w, s, e, n = round(lon - d, 4), round(lat - d, 4), round(lon + d, 4), round(lat + d, 4)

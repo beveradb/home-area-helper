@@ -22,6 +22,8 @@ log = logging.getLogger(__name__)
 #: Not "cities.json": six versions hold one of those without American suburbs (2026-12-17), and the
 #: CDN keeps whatever it first serves under an address for a year.
 FILE = "towns.json"
+#: files written beside it (``Side``), which go with it: a build that keeps the live towns keeps these too
+SIDE_FILES = ("prices.json",)
 OSM = {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"}
 GHSL = {"text": "Towns and their populations: Global Human Settlement Layer R2023A, European Commission, "
                 "Joint Research Centre (CC BY 4.0), shared between the towns of OpenStreetMap (some sizes from GeoNames, CC BY 4.0)",
@@ -147,7 +149,7 @@ def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras:
             if v is not None:
                 into[f.id] = v
         criteria.append({"id": f.id, "label": f.label, "kind": f.kind, **({"unit": f.unit} if f.unit else {}),
-                         "how": f.how, "source": f.source, "levels": f.levels})
+                         "how": f.how, "source": f.source, "levels": f.levels, **({"byType": f.side.name} if f.side else {})})
         if f.source not in credits and f.source != OURS:
             credits.append(f.source)
     have = {c["id"] for c in criteria}
@@ -179,8 +181,8 @@ def write_side(side: Side, towns: list[Town], out_dir: Path) -> dict:
     return doc
 
 
-def live_file(region_id: str) -> bytes | None:
-    """The live version's ``towns.json``, or None where it has none."""
+def live_file(region_id: str, name: str = FILE) -> bytes | None:
+    """The live version's ``towns.json`` (or a file beside it), or None where it has none."""
     import requests
 
     from ..publish import PUBLIC_URL
@@ -194,7 +196,7 @@ def live_file(region_id: str) -> bytes | None:
         if entry is None:
             return None
         # asked past the CDN, which would keep a 404 for the plain address
-        r = s.get(f"{PUBLIC_URL}/{entry['path']}/{FILE}", params={"fresh": secrets.token_hex(6)}, timeout=120)
+        r = s.get(f"{PUBLIC_URL}/{entry['path']}/{name}", params={"fresh": secrets.token_hex(6)}, timeout=120)
         if r.status_code == 404:
             return None
         r.raise_for_status()
@@ -222,10 +224,19 @@ def build_step_or_keep(mod, out_dir: Path) -> None:
             raise ValueError(f"{size:,} bytes compressed, limit {MAX_CITIES_BYTES:,}")
     except Exception as e:  # noqa: BLE001 - whatever it was, the region is worth more than its towns
         log.exception("the cities step failed")
-        (out_dir / FILE).unlink(missing_ok=True)
+        for name in (FILE, *SIDE_FILES):
+            (out_dir / name).unlink(missing_ok=True)
         if live:
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / FILE).write_bytes(live)
+            for name in SIDE_FILES:
+                try:
+                    side = live_file(mod.REGION["id"], name)
+                except Exception as e:  # noqa: BLE001 - the towns still stand without it
+                    log.warning("couldn't read the live %s: %s", name, e)
+                    side = None
+                if side:
+                    (out_dir / name).write_bytes(side)
         log.error("DEGRADED cities: %s; %s", str(e).splitlines()[0] if str(e) else type(e).__name__,
                   "kept the live version's" if live else "published without City Finder")
 

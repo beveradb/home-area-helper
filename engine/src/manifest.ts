@@ -180,6 +180,8 @@ export interface CityCriterion {
   source: { text: string; url?: string };
   /** the choices its filter offers: the least a town may have (money: the most) */
   levels: number[];
+  /** the file beside this one with its figures by type (`PricesFile`), where there is one */
+  byType?: string;
 }
 export interface CityTown {
   id: string;

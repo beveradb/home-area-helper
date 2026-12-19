@@ -52,6 +52,16 @@ const start = () => ({
 
 let journeySeq = 0;
 
+/** Regions whose live towns were made before towns.json named the file, which was added beside them (2026-12-18). */
+const PRICES_BEFORE_NAMED = new Set(["gb"]);
+
+/** The file of prices by type of home beside the towns, or null where there is none. */
+export function pricesFile(file: CitiesFile, regionId: string | null): string | null {
+  const price = file.criteria.find((c) => c.id === "price");
+  if (!price) return null;
+  return price.byType ?? (regionId && PRICES_BEFORE_NAMED.has(regionId) ? "prices.json" : null);
+}
+
 export const useCities = create<CitiesState>((set, get) => ({
   ...start(),
 
@@ -75,9 +85,11 @@ export const useCities = create<CitiesState>((set, get) => ({
       if (get().base !== base) return; // another region was chosen meanwhile
       if (file) {
         set({ file, raw: file, status: "ready" });
-        // the prices of each type of home, where the towns have a price: without them, every type's
-        if (file.criteria.some((c) => c.id === "price"))
-          void loadPrices(base)
+        // the prices of each type of home, only where the towns name the file: the edge keeps a 404 as
+        // long as a file, so asking on the chance would hide one added later
+        const byType = pricesFile(file, regionId);
+        if (byType)
+          void loadPrices(base, byType)
             .then((prices) => get().base === base && set({ prices }))
             .catch((e) => console.error("Couldn't load the prices by type of home", e));
         return;

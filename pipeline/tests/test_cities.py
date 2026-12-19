@@ -566,6 +566,8 @@ def test_the_prices_of_each_type_are_a_file_of_their_own(built):
                   lambda towns: [250_000, None], side)
     built([price])
     doc = json.loads((built.dir / "prices.json").read_text())
+    # the towns name it, so the app asks only where it is there
+    assert next(c for c in json.loads((built.dir / "towns.json").read_text())["criteria"] if c["id"] == "price")["byType"] == "prices.json"
     assert doc["of"] == "price" and doc["types"] == [{"id": "flat", "label": "Flat"}]
     assert doc["towns"] == {"a": {"flat": 150_000}}
     assert doc["version"] == 1 and doc["built"]

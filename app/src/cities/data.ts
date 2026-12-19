@@ -26,8 +26,8 @@ const american = (s: string) => US_WORDS.reduce((t, [from, to]) => t.replace(fro
 const americanised = (f: CitiesFile): CitiesFile => ({ ...f, criteria: f.criteria.map((c) => ({ ...c, label: american(c.label), how: american(c.how) })), missing: f.missing.map((m) => ({ ...m, label: american(m.label) })) });
 
 /** Each town's typical price by type of home (`prices.json`), or null where the version has none. Throws when it couldn't be read. */
-export async function loadPrices(base: string, fetchFn: typeof fetch = fetch): Promise<PricesFile | null> {
-  const url = `${base}/prices.json`;
+export async function loadPrices(base: string, name = "prices.json", fetchFn: typeof fetch = fetch): Promise<PricesFile | null> {
+  const url = `${base}/${name}`;
   const r = await fetchFn(url);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
