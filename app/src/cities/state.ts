@@ -1,19 +1,26 @@
 /** City Finder's own state: the region's towns, what was asked of them, and the journey times. */
 
-import type { CitiesFile, CityTown } from "@homearea/engine";
+import type { CitiesFile, CityTown, PricesFile } from "@homearea/engine";
 import { create } from "zustand";
 import { track } from "../analytics";
 import { citiesPath, isCitiesPath, pathFor } from "../data/region";
 import { canRun, useApp } from "../state/store";
 import { DEFAULT_PREFS, newTarget, noFilters } from "../state/types";
 import { engineWorker } from "../worker/client";
-import { loadCities } from "./data";
-import { type CityFilters, type CityJourney, noCityFilters, type TownMinutes } from "./filter";
+import { loadCities, loadPrices } from "./data";
+import { type CityFilters, type CityJourney, noCityFilters, ofType, type TownMinutes } from "./filter";
 
 interface CitiesState {
   /** the region version the towns are of */
   base: string | null;
+  /** the towns as they are shown: with the prices of `homeType` where one is chosen */
   file: CitiesFile | null;
+  /** the towns as the file has them */
+  raw: CitiesFile | null;
+  /** typical prices by type of home, where the region has them */
+  prices: PricesFile | null;
+  /** the type of home the prices are for (null: every type) */
+  homeType: string | null;
   status: "idle" | "loading" | "ready" | "error";
   filters: CityFilters;
   minutes: TownMinutes;
@@ -29,6 +36,7 @@ interface CitiesState {
   setValue(id: string, v: number): void;
   setJourney(j: CityJourney | null): Promise<void>;
   setSort(by: string): void;
+  setHomeType(type: string | null): void;
   select(id: string | null, from?: "map" | "list"): void;
   clearFilters(): void;
   /** Look for areas in a town, keeping the journey that was asked for. */
@@ -39,7 +47,7 @@ interface CitiesState {
 }
 
 const start = () => ({
-  base: null, file: null, status: "idle" as const, filters: noCityFilters(), minutes: null, journeyStatus: "idle" as const, journeyError: null, sort: "people", selected: null,
+  base: null, file: null, raw: null, prices: null, homeType: null, status: "idle" as const, filters: noCityFilters(), minutes: null, journeyStatus: "idle" as const, journeyError: null, sort: "people", selected: null,
 });
 
 let journeySeq = 0;
@@ -66,7 +74,12 @@ export const useCities = create<CitiesState>((set, get) => ({
       const file = await loadCities(base, manifest);
       if (get().base !== base) return; // another region was chosen meanwhile
       if (file) {
-        set({ file, status: "ready" });
+        set({ file, raw: file, status: "ready" });
+        // the prices of each type of home, where the towns have a price: without them, every type's
+        if (file.criteria.some((c) => c.id === "price"))
+          void loadPrices(base)
+            .then((prices) => get().base === base && set({ prices }))
+            .catch((e) => console.error("Couldn't load the prices by type of home", e));
         return;
       }
       set({ status: "idle" });
@@ -112,10 +125,16 @@ export const useCities = create<CitiesState>((set, get) => ({
   },
 
   setSort: (sort) => set({ sort }),
+  setHomeType(homeType) {
+    if (homeType) track("cities-filter", "home-type");
+    const { raw, prices } = get();
+    set({ homeType, file: raw && ofType(raw, prices, homeType), selected: null });
+  },
   select: (id, from = "list") => set({ selected: id ? { id, from } : null }),
   clearFilters() {
     journeySeq++;
-    set({ filters: noCityFilters(), minutes: null, journeyStatus: "idle", journeyError: null, sort: "people", selected: null });
+    const raw = get().raw;
+    set({ filters: noCityFilters(), minutes: null, journeyStatus: "idle", journeyError: null, sort: "people", selected: null, homeType: null, file: raw });
   },
 
   findAreas(town) {

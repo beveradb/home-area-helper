@@ -156,6 +156,19 @@ export interface CitiesFile {
   attribution: { text: string; url?: string }[];
   towns: CityTown[];
 }
+/**
+ * Beside towns.json where the towns have a price (pipeline/hah/cities/build.py, `Side`): each town's
+ * typical price by type of home, for the criterion `of`. A town has a type only where enough sold.
+ */
+export interface PricesFile {
+  version: 1;
+  built: string;
+  of: string;
+  how: string;
+  /** `price`: the criterion's name for that type, "Typical flat price" */
+  types: { id: string; label: string; price: string }[];
+  towns: Record<string, Record<string, number>>;
+}
 export interface CityCriterion {
   id: string;
   label: string;

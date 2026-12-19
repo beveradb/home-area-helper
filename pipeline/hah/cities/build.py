@@ -55,6 +55,16 @@ assert {c[0] for c in COUNTS} == set(COUNTED)
 LABELS = {"walkable": "Very walkable streets", "better": "Better-off neighbourhoods", "price": "Typical house price", "gigabit": "Gigabit broadband"}
 
 
+class Side(NamedTuple):
+    """A file of its own beside towns.json, of more figures about one criterion (``meta["of"]``):
+    ``values`` gives a dict for each town. Its own file, so a live version can be given it without its
+    towns file changing (the CDN keeps a file it has served for a year)."""
+
+    name: str
+    meta: dict
+    values: Callable[[list[Town]], list[dict]]
+
+
 class Extra(NamedTuple):
     """A figure only some regions have. ``values`` gives one per town, None where there's none."""
 
@@ -66,6 +76,7 @@ class Extra(NamedTuple):
     source: dict
     levels: list
     values: Callable[[list[Town]], list]
+    side: Side | None = None
 
 
 def region_inputs(mod):
@@ -150,7 +161,21 @@ def build_cities(region: dict, pbf: Path, out_dir: Path, *, within=None, extras:
                    "outline": _outline(t), "values": v} for t, v in zip(towns, values)],
     }
     (out_dir / FILE).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    for f in figures:
+        if f.side and f.id in have:
+            write_side(f.side, towns, out_dir)
     log.info("%s: %d towns, %d criteria, %.2f MB", FILE, len(towns), len(criteria), (out_dir / FILE).stat().st_size / 1e6)
+    return doc
+
+
+def write_side(side: Side, towns: list[Town], out_dir: Path) -> dict:
+    got = side.values(towns)
+    if len(got) != len(towns):
+        raise ValueError(f"{side.name}: {len(got)} entries for {len(towns)} towns")
+    doc = {"version": 1, "built": dt.datetime.now(dt.UTC).date().isoformat(), **side.meta,
+           "towns": {t.id: v for t, v in zip(towns, got) if v}}
+    (out_dir / side.name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    log.info("%s: %d towns", side.name, len(doc["towns"]))
     return doc
 
 

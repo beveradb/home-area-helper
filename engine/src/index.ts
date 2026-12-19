@@ -6,6 +6,7 @@ export { haversineM, LocalProjection, type LngLat } from "./geo";
 export {
   ALL_MODES,
   type CitiesFile,
+  type PricesFile,
   type CityCriterion,
   type CityTown,
   type IndicatorMeta,
