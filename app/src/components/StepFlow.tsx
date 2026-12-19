@@ -90,6 +90,8 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   return (
     <div className="steps">
       {pitch && <Pitch />}
+      {/* the other way in, before the questions: for people who don't know which town yet (Andrew, 2026-12-19) */}
+      {step === 1 && manifest && <CompareTowns manifest={manifest} base={base} as="door" />}
       <div className="progress-row">
         <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
           {Array.from({ length: count.of }, (_, i) => (
@@ -142,8 +144,6 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
         </button>
       )}
 
-      {step === 1 && manifest && <CompareTowns manifest={manifest} base={base} />}
-
       {/* last on the first screen: what the region's data is (and the text of its pre-rendered page) */}
       {step === 1 && manifest && <RegionAbout manifest={manifest} />}
 
@@ -172,6 +172,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
         <section className="card">
           <h2>Where would you like to look?</h2>
           <AreaEditor />
+          <CompareTowns manifest={manifest} base={base} as="hint" />
         </section>
       )}
 
