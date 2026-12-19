@@ -48,8 +48,12 @@ async function area(cat: number, m: "bus" | "train", minutes: number, toStation?
 }
 
 describe("a search by train with a ride to the station", () => {
+  test("a drive to the station comes on top of the limit, which is the train's", async () => {
+    // left at 08:19, so 41 minutes of train: within 45 minutes, walking to the station leaves 4
+    expect(await area(CAT.rail, "train", 45, "drive")).toBeGreaterThan(await area(CAT.rail, "train", 45) * 2);
+  });
+
   test("driving to the station reaches homes that walking doesn't, in the same time", async () => {
-    // left at 08:19, so 41 minutes of train: an hour leaves 5 to park and 14 to drive
     const walk = await area(CAT.rail, "train", 60);
     const drive = await area(CAT.rail, "train", 60, "drive");
     expect(walk).toBeGreaterThan(0);

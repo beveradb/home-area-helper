@@ -61,6 +61,8 @@ export interface Reach {
   seconds: Float32Array[];
   /** a ride to a station: how much longer each junction's ride could have been, so roads stop where it must */
   left?: Float32Array[];
+  /** a ride to a station: a street's time is its train's, so it doesn't grow along the roads or on foot from them */
+  flat?: boolean;
   tuning: ModeTuning;
   /** Bounding box of everything reachable, in metres around the target (includes walking cap). */
   bbox: BBoxM;
@@ -178,28 +180,29 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
         // point at fraction f from u towards v: time = tv + c * (1 - f)
         for (let k = 1; k < n; k++) {
           const f = k / n;
-          const tp = tv + c * (1 - f);
+          const tp = reach.flat ? tv : tv + c * (1 - f);
           if (tp > limitS || c * (1 - f) > spare) continue;
           put(ux + (vx - ux) * f, uy + (vy - uy) * f, tp);
         }
       }
     }
   }
-  spreadOnFoot(out, grid, Math.min(reach.tuning.offNetworkCapS, limitS), limitS);
+  spreadOnFoot(out, grid, Math.min(reach.tuning.offNetworkCapS, limitS), limitS, WALK_MS, !reach.flat);
   return out;
 }
 
 /**
  * Let travellers walk up to `capS` seconds from the network, never exceeding `limitS` in
  * total, at `speedMs` as the crow flies. Two-pass 8-neighbour chamfer transform carrying the off-network time used.
+ * `counted`: the walk adds to the time (not after a ride to a station, which comes on top).
  */
-export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number, speedMs: number = WALK_MS): void {
+export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number, speedMs: number = WALK_MS, counted = true): void {
   const { w, h } = grid;
   const off = new Float32Array(t.length);
   const orth = grid.cellM / speedMs;
   const diag = orth * Math.SQRT2;
   const relax = (c: number, nb: number, stepS: number) => {
-    const cand = t[nb] + stepS;
+    const cand = counted ? t[nb] + stepS : t[nb];
     if (cand < t[c] && cand <= limitS) {
       const o = off[nb] + stepS;
       if (o <= capS) {

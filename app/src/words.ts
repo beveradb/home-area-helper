@@ -152,7 +152,7 @@ export function stationModes(manifest?: RegionManifest): Mode[] {
   return FROM_STATION.filter((m) => manifest.modes[m]?.enabled !== false && (!cats?.[m as TransitMode] || cats[m as TransitMode]!.some((c) => STATION_CATS.has(c))));
 }
 
-/** "30 min cycle to Leeds station", "20 min bike ride to Work" (or just the place until a way to travel is chosen). */
+/** "30 min cycle to Leeds station", "20 min bike ride to Work", "60 min train to London, plus a cycle to the station" (or just the place until a way to travel is chosen). */
 export function targetChip(target: TargetDraft, manifest?: RegionManifest): string {
   // ways of travelling the region can't answer yet (from older links) are left out of the words
   const modes = (Object.entries(target.modes) as [Mode, number][]).filter(([m, v]) => v > 0 && manifest?.modes[m]?.enabled !== false);
@@ -160,7 +160,7 @@ export function targetChip(target: TargetDraft, manifest?: RegionManifest): stri
   if (!modes.length) return place;
   const noun = t(manifest?.locale).modeNoun;
   const ride = modes.some(([m]) => stationModes(manifest).includes(m)) ? stationRide(target) : null;
-  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}${ride ? `, ${ride === "drive" ? "driving" : "cycling"} to the station` : ""}`;
+  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}${ride ? `, plus a ${noun[ride]} to the station` : ""}`;
 }
 
 /** A distance stored in miles, said in the region's units: "3 miles", "1 mile", "4.8 km". */

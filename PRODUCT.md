@@ -153,8 +153,9 @@ Britain).
   What is counted, and from where, is said on the page; a figure a town hasn't got is "No figure",
   not a zero.
 - Getting to the station: a journey by train, coach or any public transport can start with a walk, a
-  bike ride (up to 20 minutes) or a drive (up to 30), all inside the one time limit (Andrew,
-  2026-12-16). The app says it can't tell whether a station has parking.
+  bike ride (up to 20 minutes) or a drive (up to 30). A walk counts inside the time limit; a ride
+  comes on top of it, so the limit is the train's ("within an hour's train ride", Andrew,
+  2026-12-18). The app says it can't tell whether a station has parking.
 - "Where to look": around a place with a radius, or the current map view. Required when there
   is no commute target.
 - Walkability: a 0 to 100 score like Walk Score, from OpenStreetMap; minimum-score filter and
