@@ -5,7 +5,7 @@ import { PlaceSearch } from "../components/PlaceSearch";
 import { useApp } from "../state/store";
 import { arrivalWindow, clock, DEFAULT_MINUTES, listWords, MINUTE_CHOICES, modeLabel, stationModes } from "../words";
 import { hasCities } from "./data";
-import { blockingFilter, leftOut, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint, townNames, unknown } from "./filter";
+import { type CityJourney, blockingFilter, leftOut, matchTowns, misses, PEOPLE_LEVELS, sortTowns, townAtPoint, townNames, unknown } from "./filter";
 import { useCities } from "./state";
 import { facts, filterName, leftOutText, level, people, townsFit } from "./words";
 
@@ -379,10 +379,17 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
 /** The region versions known to have towns: the first screen asks once, however often it is shown. */
 const offered = new Set<string>();
 
-/** The way in, on a region's first screen. Nothing where the region has no towns to compare. */
-export function CompareTowns({ manifest, base }: { manifest: RegionManifest; base: string | null }) {
-  const [has, setHas] = useState(!!manifest.cities?.count || (!!base && offered.has(base)));
+/**
+ * The way in. Nothing where the region has no towns to compare. `door`: on the first screen beside
+ * the first question, for people who don't know which town yet; `hint`: a line where someone is
+ * about to name a town; `journey`: under a commute search's areas, taking the journey along.
+ */
+export function CompareTowns({ manifest, base, as, journey }: { manifest: RegionManifest; base: string | null; as: "door" | "hint" | "journey"; journey?: CityJourney }) {
+  // shown from the start unless the manifest says otherwise (every region has towns since 2026-12-17),
+  // so the first question doesn't jump down when the answer comes; taken away if it is no
+  const [has, setHas] = useState(manifest.cities ? manifest.cities.count > 0 : true);
   const open = useCities((s) => s.open);
+  const setJourney = useCities((s) => s.setJourney);
   useEffect(() => {
     let live = true;
     if (base && !offered.has(base))
@@ -395,10 +402,31 @@ export function CompareTowns({ manifest, base }: { manifest: RegionManifest; bas
     };
   }, [base, manifest]);
   if (!has) return null;
+  if (as === "door")
+    return (
+      <button className="option door" onClick={() => void open()}>
+        <span>
+          Not sure which town yet?
+          <small>Compare towns: the journey, the size and what’s in them</small>
+        </span>
+        <Icon name="next" />
+      </button>
+    );
+  if (as === "hint")
+    return (
+      <p className="hint">
+        Not sure which town?{" "}
+        <button className="link" onClick={() => void open()}>
+          Compare towns
+        </button>
+      </p>
+    );
   return (
-    <button className="btn wide compare-towns" onClick={() => void open()}>
-      <span>Not sure which town? Compare towns</span>
-      <Icon name="next" />
-    </button>
+    <p className="hint">
+      Not sure which town?{" "}
+      <button className="link" onClick={() => void open().then(() => journey && setJourney(journey))}>
+        Compare the towns within this journey
+      </button>
+    </p>
   );
 }

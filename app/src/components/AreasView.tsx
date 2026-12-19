@@ -1,4 +1,6 @@
-import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
+import type { AreaInfo, Mode, QueryResult, RegionManifest } from "@homearea/engine";
+import { CompareTowns } from "../cities/CitiesView";
+import type { CityJourney } from "../cities/filter";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeCriteria, buildCriteria, chipText, type Criterion, relaxed, withLevel } from "../criteria";
 import { canRun, readyToRun, useApp } from "../state/store";
@@ -93,6 +95,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
   const result = useApp((s) => s.result);
   const error = useApp((s) => s.error);
   const search = useApp((s) => s.search);
+  const base = useApp((s) => s.regionBase);
   const fallbackOk = useApp((s) => s.fallbackOk);
   const openSheet = useApp((s) => s.openSheet);
   const setView = useApp((s) => s.setView);
@@ -139,12 +142,19 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
     );
 
   const { main, pockets } = splitAreas(result.areas);
+  const placed = search.targets.filter((t) => t.at);
+  const firstMode = placed.length === 1 && !search.area ? (Object.entries(placed[0].modes) as [Mode, number][]).find(([, v]) => v > 0) : undefined;
+  const regionWide: CityJourney | undefined = firstMode && placed[0].at
+    ? { label: placed[0].label || "your place", at: placed[0].at, mode: firstMode[0], minutes: firstMode[1], ...(placed[0].toStation ? { toStation: placed[0].toStation } : {}) }
+    : undefined;
   const warnings = [...new Set([...result.targets.flatMap((t) => t.warnings), ...(result.warnings ?? [])])];
   const n = result.parts ? main.length : 0;
   return (
     <div className="areas" aria-live="polite" aria-busy={status === "running"}>
       <h2 className="view-title">{n === 0 ? "Nowhere matches yet" : n === 1 ? "1 area matches" : `${n} areas match`}</h2>
       {status === "error" && error && <p className="hint warn">{error}</p>}
+      {/* a journey over the whole region: its towns side by side may help choose where to look */}
+      {regionWide && <CompareTowns manifest={manifest} base={base} as="journey" journey={regionWide} />}
       {/* the way to "why not here?": the map itself, or a search for a place */}
       <div className="check-invite">
         <p className="hint">Wondering why somewhere isn’t in? Tap it on the map, or look it up.</p>

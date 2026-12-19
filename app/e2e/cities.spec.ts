@@ -6,7 +6,8 @@ const rows = (p: Page) => p.locator(".town b").allTextContents();
 
 test("compare towns: filter, add a journey, and go on to the areas of one", async ({ page }) => {
   await page.goto("/gb");
-  await page.getByRole("button", { name: "Not sure which town? Compare towns" }).click();
+  // a door of its own beside the first question, for people who don't know which town yet
+  await page.getByRole("button", { name: /^Not sure which town yet\? Compare towns/ }).click();
   await expect(page).toHaveURL(/\/gb\/cities$/);
   await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
   expect(await rows(page)).toEqual(["Peterborough", "Westwood", "Woodston", "Fletton"]);
@@ -58,7 +59,7 @@ test("the towns have an address, and Back from it is the region's first question
 
 test("a version without the manifest's word for it is found; one with no towns offers nothing", async ({ page }) => {
   await page.goto("/us/sc"); // its manifest doesn't name towns.json, which is there
-  await expect(page.getByRole("button", { name: /Compare towns/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Compare towns" })).toBeVisible();
   await page.route("**/us-sc/towns.json", (r) => r.fulfill({ status: 404 }));
   await page.goto("/us/sc");
   await expect(page.getByRole("button", { name: "Yes, one place" })).toBeVisible();
@@ -126,4 +127,27 @@ test("a type of home: its own typical price, filtered and said", async ({ page }
   await page.getByRole("button", { name: "Set all back to Any" }).click();
   await expect(page.getByLabel("Type of home", { exact: true })).toHaveValue("");
   await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
+});
+
+test("someone looking for a good area who hasn't chosen a town is pointed to the towns", async ({ page }) => {
+  await page.goto("/gb");
+  await page.getByRole("button", { name: /No, just a good area/ }).click();
+  await page.getByRole("button", { name: "Compare towns" }).click();
+  await expect(page).toHaveURL(/\/gb\/cities$/);
+});
+
+test("a commute search over the whole region offers its towns, with the journey filled in", async ({ page }) => {
+  await page.goto("/gb");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await page.getByRole("combobox", { name: "Where do you need to get to?" }).fill("PE1 1QL");
+  await page.getByRole("option", { name: /PE1 1QL/ }).first().click();
+  await page.getByRole("checkbox", { name: "Drive" }).check();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: /^(Show (my|\d+) areas?|Working it out…)$/ }).click();
+  await expect(page.getByRole("heading", { name: /\d+ areas? match/ })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Compare the towns within this journey" }).click();
+  await expect(page).toHaveURL(/\/gb\/cities$/);
+  await expect(page.getByRole("combobox", { name: "Near enough to somewhere you need to get to?" })).toHaveValue("PE1 1QL");
+  await expect(page.getByLabel("Travelling", { exact: true })).toHaveValue("drive");
+  await expect(page.locator(".town").first()).toContainText(/min by car to PE1 1QL/);
 });

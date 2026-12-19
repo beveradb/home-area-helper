@@ -241,6 +241,7 @@ button:disabled { cursor: not-allowed; }
 }
 .option small { display: block; font-size: var(--t1); font-weight: 600; color: var(--ink-2); }
 .option .icon { color: var(--action); }
+.steps > .door { background: #fff; }
 .option:hover, .option[data-hover] { background: var(--action-soft); }
 .step-nav { display: flex; flex-direction: column; gap: 0.25rem; }
 .step-nav .hint { text-align: center; margin-bottom: 0.4rem; }
@@ -633,9 +634,6 @@ details.homes-filters > summary .hint { font-weight: 600; }
 
 
 /* ---------- comparing towns (cities/CitiesView.tsx) ---------- */
-.compare-towns { justify-content: space-between; text-align: left; }
-.steps > .compare-towns { background: #fff; min-height: 60px; padding: 0.75rem 1.1rem; }
-.compare-towns .icon { color: var(--action); }
 .city-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.9rem 0.75rem; align-items: end; }
 .city-grid select { width: 100%; min-width: 0; }
 .cities .card { display: flex; flex-direction: column; gap: 1rem; }

@@ -152,6 +152,9 @@ Britain).
   are described and put in order by one plain number the person picks: never scored, never "best".
   What is counted, and from where, is said on the page; a figure a town hasn't got is "No figure",
   not a zero.
+- The first screen has two ways in (Andrew, 2026-12-19): the questions for people who know roughly
+  where they want to live, and "Not sure which town yet?" for those who don't. Picking a town in
+  Compare towns hands over to the questions; a commute search over the whole region offers its towns.
 - Getting to the station: a journey by train, coach or any public transport can start with a walk, a
   bike ride (up to 20 minutes) or a drive (up to 30). A walk counts inside the time limit; a ride
   comes on top of it, so the limit is the train's ("within an hour's train ride", Andrew,
