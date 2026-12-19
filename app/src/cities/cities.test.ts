@@ -6,9 +6,9 @@ vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: 
 
 import { citiesPath, isCitiesPath, regionFromPath } from "../data/region";
 import { canRun, toQuery, useApp } from "../state/store";
-import { hasCities, loadCities } from "./data";
+import { hasCities, loadCities, loadPrices } from "./data";
 import { facts } from "./words";
-import { blockingFilter, matchTowns, leftOut, misses, noCityFilters, sortTowns, townAtPoint, townNames, unknown } from "./filter";
+import { blockingFilter, matchTowns, leftOut, misses, noCityFilters, ofType, sortTowns, townAtPoint, townNames, unknown } from "./filter";
 import { useCities } from "./state";
 
 const crit = (id: string, kind: "count" | "share" | "money", levels: number[]) => ({ id, label: id, kind, how: "Counted.", source: { text: "x" }, levels });
@@ -56,6 +56,33 @@ describe("the file", () => {
     expect(ask.mock.calls[0]).toEqual(["b/towns.json", { method: "HEAD" }]);
     expect(await hasCities("b", m(), at(404))).toBe(false);
     expect(await hasCities("b", m(), vi.fn(async () => Promise.reject(new TypeError("offline"))))).toBe(false);
+  });
+});
+
+const PRICES = {
+  version: 1 as const, built: "2026-12-18", of: "price", how: "The middle price of that type.",
+  types: [{ id: "flat", label: "Flat", price: "Typical flat price" }, { id: "detached", label: "Detached house", price: "Typical detached house price" }],
+  towns: { big: { flat: 150_000, detached: 600_000 }, mid: { detached: 250_000 } },
+};
+
+describe("a type of home", () => {
+  test("its prices stand in for every type's, under its own name", () => {
+    const flats = ofType(file, PRICES, "flat");
+    const price = flats.criteria.find((c) => c.id === "price")!;
+    expect([price.label, price.how, price.levels]).toEqual(["Typical flat price", "The middle price of that type.", [200_000, 300_000]]);
+    expect(flats.towns.map((t) => t.values.price)).toEqual([150_000, undefined, undefined]); // too few flats sold in the others
+    expect(flats.towns[0].values.coffee).toBe(9); // the rest as it was
+    expect(ofType(file, PRICES, null)).toBe(file);
+    expect(ofType(file, null, "flat")).toBe(file);
+  });
+
+  test("the file is beside the towns, and a region without it has none", async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify(PRICES)));
+    expect((await loadPrices("https://d/gb/1", "prices.json", f))!.types).toHaveLength(2);
+    expect(f.mock.calls[0]).toEqual(["https://d/gb/1/prices.json"]);
+    expect(await loadPrices("b", "prices.json", vi.fn(async () => new Response("", { status: 404 })))).toBeNull();
+    // a type the file hasn't: as any type
+    expect(ofType(file, PRICES, "castle")).toBe(file);
   });
 });
 
@@ -162,6 +189,37 @@ describe("state", () => {
     expect(useApp.getState().view).toBe("search");
     expect(location.pathname).toBe("/gb");
     expect(useApp.getState().notice?.text).toBe("Comparing towns isn’t ready for Great Britain yet.");
+  });
+
+  test("a type of home changes the prices, and Set all back to Any forgets it", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("prices.json") ? PRICES : file))));
+    await useCities.getState().open();
+    // they come after the towns, which don't wait for them
+    await vi.waitFor(() => expect(useCities.getState().prices?.types).toHaveLength(2));
+    useCities.getState().select("big");
+    useCities.getState().setHomeType("flat");
+    const s = useCities.getState();
+    expect([s.homeType, s.selected, s.file!.towns[1].values.price]).toEqual(["flat", null, undefined]);
+    useCities.getState().clearFilters();
+    expect([useCities.getState().homeType, useCities.getState().file!.towns[1].values.price]).toEqual([null, 180_000]);
+  });
+
+  test("prices by type are asked for only where the towns say they're there: a 404 is kept by the edge too", async () => {
+    const asked = async (towns: CitiesFile, region = "gb") => {
+      useCities.getState().reset();
+      useApp.setState({ regionId: region, regionBase: `https://d/${region}/1` });
+      const f = vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("prices.json") ? PRICES : towns)));
+      vi.stubGlobal("fetch", f);
+      await useCities.getState().load();
+      await new Promise((r) => setTimeout(r, 0));
+      return f.mock.calls.map((c) => String(c[0])).filter((u) => !u.endsWith("towns.json"));
+    };
+    const priced = file.criteria.map((c) => (c.id === "price" ? { ...c, byType: "prices.json" } : c));
+    expect(await asked({ ...file, criteria: priced }, "nl")).toEqual(["https://d/nl/1/prices.json"]);
+    // a price but no word of the file: nothing asked, but in Great Britain, whose live towns were made before the word
+    expect(await asked(file, "nl")).toEqual([]);
+    expect(await asked(file, "gb")).toEqual(["https://d/gb/1/prices.json"]);
+    expect(await asked({ ...file, criteria: file.criteria.filter((c) => c.id !== "price") })).toEqual([]);
   });
 
   test("a changed choice lets go of the town that was picked, so the map can follow", async () => {

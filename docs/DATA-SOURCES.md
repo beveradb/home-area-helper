@@ -1048,6 +1048,10 @@ Census TIGER are in the index, so neither may grade search.
   `prod1.publicdata.landregistry.gov.uk`; the older `prod.` address redirects there. Postcodes place
   each sale and aren't published. Showing typical prices is the use the address terms name
   ("residential property price information services").
+- **By type of home (2026-12-18):** the same sales split by the register's property type (flat,
+  terraced, semi-detached, detached; "other" is left out of the types but stays in the all-types
+  figure), each from 20 sales up, in `prices.json`. Of Great Britain's 1,314 towns, 1,136 have at
+  least one type: semis 1,080, detached 1,052, terraced 1,039, flats 608. Bedrooms aren't recorded.
 - **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
   the door.
 

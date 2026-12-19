@@ -96,7 +96,7 @@ def _fake_region(monkeypatch, calls):
     fake.osm_pbf = lambda: Path("x.osm.pbf")
     monkeypatch.setitem(sys.modules, "hah.regions.fake", fake)
     monkeypatch.setattr("hah.cities.build.build_cities", lambda region, pbf, out, **kw: calls.append("cities") or {"towns": []})
-    monkeypatch.setattr("hah.cities.build.live_file", lambda region: None)  # never the network
+    monkeypatch.setattr("hah.cities.build.live_file", lambda region, name="towns.json": None)  # never the network
     return fake
 
 
@@ -123,7 +123,7 @@ def test_a_timetable_refresh_keeps_city_finder(tmp_path, monkeypatch):
 LIVE_CITIES = {"version": 1, "built": "2026-10-01", "towns": [{"id": str(i)} for i in range(10)], "attribution": []}
 
 
-def _broken_cities(monkeypatch, tmp_path, *, live, made=None, calls=None):
+def _broken_cities(monkeypatch, tmp_path, *, live, made=None, calls=None, prices=None):
     """A build whose cities step fails (or makes ``made``), over a live version holding ``live``."""
     fake = _fake_region(monkeypatch, calls if calls is not None else [])
 
@@ -135,7 +135,8 @@ def _broken_cities(monkeypatch, tmp_path, *, live, made=None, calls=None):
         return made
 
     monkeypatch.setattr("hah.cities.build.build_cities", step)
-    monkeypatch.setattr("hah.cities.build.live_file", lambda region: json.dumps(live).encode() if live else None)
+    files = {"towns.json": live, "prices.json": prices}
+    monkeypatch.setattr("hah.cities.build.live_file", lambda region, name="towns.json": json.dumps(files[name]).encode() if files[name] else None)
     return fake
 
 
@@ -146,6 +147,14 @@ def test_a_cities_failure_keeps_the_live_towns_and_the_rest_of_the_build(tmp_pat
     assert calls[-1] == "manifest"
     assert json.loads((tmp_path / "fake/towns.json").read_text()) == LIVE_CITIES
     assert "DEGRADED cities: the grids didn't answer" in caplog.text
+
+
+def test_a_cities_failure_keeps_the_live_prices_by_type_too(tmp_path, monkeypatch):
+    """prices.json goes with the towns it is about: the live version's stand in together."""
+    prices = {"version": 1, "of": "price", "towns": {"a": {"flat": 1}}}
+    _broken_cities(monkeypatch, tmp_path, live=LIVE_CITIES, prices=prices)
+    cli.main(["build", "fake", "--out", str(tmp_path), "--skip-validate"])
+    assert json.loads((tmp_path / "fake/prices.json").read_text()) == prices
 
 
 def test_a_cities_failure_with_nothing_live_leaves_them_out(tmp_path, monkeypatch):

@@ -1,5 +1,5 @@
 import { ALL_MODES, type CityCriterion, type CityTown, type Mode, type RegionManifest, STATION_ACCESS, type StationAccess } from "@homearea/engine";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { PlaceSearch } from "../components/PlaceSearch";
 import { useApp } from "../state/store";
@@ -34,6 +34,24 @@ function CriterionChoice({ c }: { c: CityCriterion }) {
       {c.levels.map((l) => (
         <option key={l} value={l}>
           {level(c, l)}
+        </option>
+      ))}
+    </Choice>
+  );
+}
+
+/** Which type of home the prices are for, where the region has prices by type. */
+function HomeTypeChoice() {
+  const prices = useCities((s) => s.prices);
+  const homeType = useCities((s) => s.homeType);
+  const setHomeType = useCities((s) => s.setHomeType);
+  if (!prices) return null;
+  return (
+    <Choice label="Type of home" value={homeType ?? ""} onChange={(v) => setHomeType(v || null)}>
+      <option value="">Any type</option>
+      {prices.types.map((t) => (
+        <option key={t.id} value={t.id}>
+          {t.label}
         </option>
       ))}
     </Choice>
@@ -193,7 +211,7 @@ function LookUp({ manifest, sort, names }: { manifest: RegionManifest; sort: str
 
 /** Towns side by side (City Finder): what matters to you, the towns that have it, and on to the areas of one. */
 export function CitiesView({ manifest }: { manifest: RegionManifest }) {
-  const { file, status, filters, minutes, journeyStatus, sort, selected } = useCities();
+  const { file, status, filters, minutes, journeyStatus, sort, selected, prices, homeType } = useCities();
   const load = useCities((s) => s.load);
   // the towns on screen are always this region's: Undo, or a region changed from here, brings another's
   const base = useCities((s) => s.base);
@@ -234,7 +252,7 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
   const up = UP_FRONT.map((id) => file.criteria.find((c) => c.id === id)).filter((c): c is CityCriterion => !!c);
   const more = file.criteria.filter((c) => !up.includes(c));
   const moreOn = more.filter((c) => (filters.values[c.id] ?? 0) > 0).length;
-  const anyOn = !!filters.journey || filters.people > 0 || Object.values(filters.values).some((v) => v > 0);
+  const anyOn = !!homeType || !!filters.journey || filters.people > 0 || Object.values(filters.values).some((v) => v > 0);
   const block = towns.length ? null : blockingFilter(file, filters, minutes);
   const drop = (id: string) => (id === "people" ? setPeople(0) : id === "journey" ? void setJourney(null) : setValue(id, 0));
   // a town chosen on the map is in the list even when it would be below "Show all"
@@ -257,7 +275,10 @@ export function CitiesView({ manifest }: { manifest: RegionManifest }) {
             ))}
           </Choice>
           {up.map((c) => (
-            <CriterionChoice key={c.id} c={c} />
+            <Fragment key={c.id}>
+              {c.id === prices?.of && <HomeTypeChoice />}
+              <CriterionChoice c={c} />
+            </Fragment>
           ))}
         </div>
         <details className="more">

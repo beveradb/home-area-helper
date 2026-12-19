@@ -14,7 +14,7 @@ import numpy as np
 from pyproj import Transformer
 
 from ..sources import Source, fetch
-from .build import LABELS, Extra
+from .build import LABELS, Extra, Side
 from .towns import Town
 
 log = logging.getLogger(__name__)
@@ -44,32 +44,51 @@ def postcode_points(codepoint_zip: Path) -> dict[str, tuple[float, float]]:
     return dict(zip(codes, zip(lon.tolist(), lat.tolist())))
 
 
-def town_prices(files: list[Path], points: dict[str, tuple[float, float]], towns: list[Town]) -> list[int | None]:
+#: Land Registry's property types ("O", other, is offices, garages and the like: left out of a type's own price)
+TYPES = {"F": "flat", "T": "terraced", "S": "semi", "D": "detached"}
+HOME_TYPES = [
+    {"id": "flat", "label": "Flat", "price": "Typical flat price"},
+    {"id": "terraced", "label": "Terraced house", "price": "Typical terraced house price"},
+    {"id": "semi", "label": "Semi-detached house", "price": "Typical semi-detached house price"},
+    {"id": "detached", "label": "Detached house", "price": "Typical detached house price"},
+]
+
+
+def town_prices_by_type(files: list[Path], points: dict[str, tuple[float, float]], towns: list[Town]) -> list[dict[str, int]]:
     """The middle price of each town's ordinary sales in the last twelve whole months before the
-    newest month on file. None for a town with fewer than ``MIN_SALES``."""
+    newest month on file, of every type together ("all") and of each type of home. A figure needs
+    ``MIN_SALES``."""
     import shapely
     from shapely import STRtree
 
-    # price, date, postcode; category A is an ordinary sale at the full market price, D a deleted record
-    sales: list[tuple[int, str, str]] = []
+    # price, date, postcode, type; category A is an ordinary sale at the full market price, D a deleted record
+    sales: list[tuple[int, str, str, str]] = []
     for f in files:
         with open(f, encoding="utf-8", newline="") as fh:
-            sales += [(int(r[1]), r[2][:7], r[3].replace(" ", "")) for r in csv.reader(fh) if r[14] == "A" and r[15] != "D"]
+            sales += [(int(r[1]), r[2][:7], r[3].replace(" ", ""), r[4]) for r in csv.reader(fh) if r[14] == "A" and r[15] != "D"]
     if not sales:
         raise ValueError("no sales in the price files")
-    newest = dt.date.fromisoformat(max(m for _, m, _ in sales) + "-01")
+    newest = dt.date.fromisoformat(max(s[1] for s in sales) + "-01")
     first = f"{newest.year - 1}-{newest.month:02d}"
-    kept = [(p, points[pc]) for p, m, pc in sales if first <= m < newest.strftime("%Y-%m") and pc in points]
-    out: list[int | None] = [None] * len(towns)
+    kept = [(p, points[pc], kind) for p, m, pc, kind in sales if first <= m < newest.strftime("%Y-%m") and pc in points]
+    out: list[dict[str, int]] = [{} for _ in towns]
     if not kept:
         return out
-    price = np.array([p for p, _ in kept])
-    which, where = STRtree([t.outline for t in towns]).query(shapely.points([at for _, at in kept]), predicate="within")
-    for t, n in Counter(where.tolist()).items():
-        if n >= MIN_SALES:
-            out[t] = int(round(float(np.median(price[which[where == t]])), -3))
-    log.info("prices: %d sales from %s, %d of %d towns have a figure", len(kept), first, sum(v is not None for v in out), len(towns))
+    price = np.array([p for p, _, _ in kept])
+    kind = np.array([TYPES.get(k, "") for _, _, k in kept])
+    which, where = STRtree([t.outline for t in towns]).query(shapely.points([at for _, at, _ in kept]), predicate="within")
+    for t in set(where.tolist()):
+        mine = which[where == t]
+        for name, sold in [("all", mine), *((ty, mine[kind[mine] == ty]) for ty in TYPES.values())]:
+            if len(sold) >= MIN_SALES:
+                out[t][name] = int(round(float(np.median(price[sold])), -3))
+    log.info("prices: %d sales from %s, %d of %d towns have a figure", len(kept), first, sum("all" in v for v in out), len(towns))
     return out
+
+
+def town_prices(files: list[Path], points: dict[str, tuple[float, float]], towns: list[Town]) -> list[int | None]:
+    """Every type together: None for a town with fewer than ``MIN_SALES``."""
+    return [v.get("all") for v in town_prices_by_type(files, points, towns)]
 
 
 OFCOM = Source(
@@ -119,16 +138,33 @@ def ofcom_gigabit(codepoint: Source) -> Extra:
         [0.5, 0.75, 0.9], lambda towns: town_gigabit(fetch(OFCOM), postcode_points(fetch(codepoint)), towns))
 
 
+def price_files() -> list[Path]:
+    year = dt.date.today().year
+    # this year's file is replaced each month; January's may not be there yet
+    files = [fetch(price_file(y), max_age_days=25) for y in (year - 1, year - 2)]
+    try:
+        files.append(fetch(price_file(year), max_age_days=25))
+    except Exception as e:  # noqa: BLE001 - the year before still makes twelve months
+        log.warning("no price file for %d yet (%s)", year, e)
+    return files
+
+
+TYPES_HOW = "The middle price of the homes of that type sold in the town over twelve months. No figure where fewer than 20 sold."
+
+
 def land_registry_prices(codepoint: Source) -> Extra:
+    found: dict[int, list[dict[str, int]]] = {}  # read once for both files
+
+    def by_type(towns: list[Town]) -> list[dict[str, int]]:
+        if id(towns) not in found:
+            found[id(towns)] = town_prices_by_type(price_files(), postcode_points(fetch(codepoint)), towns)
+        return found[id(towns)]
+
     def values(towns: list[Town]) -> list[int | None]:
-        year = dt.date.today().year
-        # this year's file is replaced each month; January's may not be there yet
-        files = [fetch(price_file(y), max_age_days=25) for y in (year - 1, year - 2)]
-        try:
-            files.append(fetch(price_file(year), max_age_days=25))
-        except Exception as e:  # noqa: BLE001 - the year before still makes twelve months
-            log.warning("no price file for %d yet (%s)", year, e)
-        return town_prices(files, postcode_points(fetch(codepoint)), towns)
+        return [v.get("all") for v in by_type(towns)]
+
+    def types(towns: list[Town]) -> list[dict[str, int]]:
+        return [{k: p for k, p in v.items() if k != "all"} for v in by_type(towns)]
 
     return Extra(
         "price", LABELS["price"], "money", "GBP",
@@ -137,4 +173,5 @@ def land_registry_prices(codepoint: Source) -> Extra:
         {"text": f"Contains HM Land Registry data © Crown copyright and database right {dt.date.today().year}. "
                  "This data is licensed under the Open Government Licence v3.0.",
          "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"},
-        [150_000, 200_000, 250_000, 300_000, 400_000, 500_000, 750_000], values)
+        [150_000, 200_000, 250_000, 300_000, 400_000, 500_000, 750_000], values,
+        Side("prices.json", {"of": "price", "how": TYPES_HOW, "types": HOME_TYPES}, types))

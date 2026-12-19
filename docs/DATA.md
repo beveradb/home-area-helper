@@ -168,6 +168,23 @@ hence the new name.)
 - Checks: `hah validate` fails a file with no towns, one over 1 MB compressed, or a town count well
   below the live version's. A timetable refresh restores the file and names it again.
 
+### `prices.json` (beside `towns.json`, from 2026-12-18)
+
+Where the towns have a `price` (Great Britain), each town's typical price by type of home, for the
+"Type of home" choice. A file of its own so a live version could be given it without `towns.json`
+changing (`scripts/backfill_prices.py` added it to gb/2026-12-11); whole builds write it with the
+towns (`Side` in `hah/cities/build.py`) and name it on the criterion, `"byType": "prices.json"`. The
+app asks for it only where the towns name it (or for gb, whose live towns came before the name):
+the edge keeps a 404 like a file, so asking on the chance would hide a file added later. A timetable
+refresh copies it over with the rest of the version, and a whole build whose towns step fails keeps
+the live one with the live towns. A town has a type only where 20 or more sold.
+
+```json
+{"version": 1, "built": "2026-12-18", "of": "price", "how": "…",
+ "types": [{"id": "flat", "label": "Flat", "price": "Typical flat price"}],
+ "towns": {"peterborough": {"flat": 123000, "terraced": 190000, "semi": 237000, "detached": 318000}}}
+```
+
 ## `roads/<mode>/<z>/<x>/<y>.bin` (HAHR v1)
 
 Road graph tiles: the graph nodes inside one Web Mercator tile and every edge whose

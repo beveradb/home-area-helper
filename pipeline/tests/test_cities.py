@@ -424,6 +424,7 @@ def built(tmp_path, monkeypatch):
         build.build_cities({"id": region, "bbox": EVERYWHERE}, tmp_path / "x.osm.pbf", tmp_path, extras=extras)
         return json.loads((tmp_path / "towns.json").read_text(), parse_constant=lambda c: pytest.fail(f"{c} isn't JSON"))
 
+    make.dir = tmp_path
     return make
 
 
@@ -511,8 +512,8 @@ def test_every_region_has_an_extract_to_count_from():
 # ---- house prices (England and Wales) -------------------------------------------------------------
 
 
-def sale(price, date, postcode="AA1 1AA", category="A", status="A"):
-    return f'"{{id}}","{price}","{date} 00:00","{postcode}","T","N","F","8","","STREET","","TOWN","D","C","{category}","{status}"\n'
+def sale(price, date, postcode="AA1 1AA", category="A", status="A", kind="T"):
+    return f'"{{id}}","{price}","{date} 00:00","{postcode}","{kind}","N","F","8","","STREET","","TOWN","D","C","{category}","{status}"\n'
 
 
 def prices(tmp_path, rows, points=None):
@@ -541,6 +542,37 @@ def test_prices_leave_out_odd_sales_and_unknown_postcodes(tmp_path):
     assert prices(tmp_path, rows)[0] == 250_000
 
 
+def test_each_type_of_home_has_its_own_typical_price_where_20_sold(tmp_path):
+    from hah.cities.extras import town_prices_by_type
+
+    f = tmp_path / "pp.csv"
+    rows = [sale(150_000, "2026-05-01", kind="F")] * 20 + [sale(250_000, "2026-05-01", kind="T")] * 25
+    rows += [sale(600_000, "2026-05-01", kind="D")] * 19 + [sale(9_000_000, "2026-05-01", kind="O")] * 30  # "other": offices, garages
+    f.write_text("".join([*rows, sale(1, "2026-10-20", "ZZ9 9ZZ")]))
+    a, b = town_prices_by_type([f], {"AA11AA": (0.05, 52.05)}, [square_town("A", 0, 52), square_town("B", 1, 52)])
+    # every type together is the figure already in towns.json
+    assert a == {"all": 600_000, "flat": 150_000, "terraced": 250_000}
+    assert b == {}
+
+
+def test_the_prices_of_each_type_are_a_file_of_their_own(built):
+    """Beside towns.json, so a live version can have it added without its towns file changing."""
+    import json
+
+    from hah.cities.build import Extra, Side
+
+    side = Side("prices.json", {"of": "price", "types": [{"id": "flat", "label": "Flat"}]}, lambda towns: [{"flat": 150_000}, {}])
+    price = Extra("price", "Typical house price", "money", "GBP", "The middle price.", {"text": "Registry"}, [200_000],
+                  lambda towns: [250_000, None], side)
+    built([price])
+    doc = json.loads((built.dir / "prices.json").read_text())
+    # the towns name it, so the app asks only where it is there
+    assert next(c for c in json.loads((built.dir / "towns.json").read_text())["criteria"] if c["id"] == "price")["byType"] == "prices.json"
+    assert doc["of"] == "price" and doc["types"] == [{"id": "flat", "label": "Flat"}]
+    assert doc["towns"] == {"a": {"flat": 150_000}}
+    assert doc["version"] == 1 and doc["built"]
+
+
 def test_great_britain_offers_prices_with_the_credit_they_ask_for(monkeypatch):
     from hah.regions import gb
 
@@ -548,6 +580,8 @@ def test_great_britain_offers_prices_with_the_credit_they_ask_for(monkeypatch):
     assert (price.kind, price.unit) == ("money", "GBP")
     assert "HM Land Registry data © Crown copyright" in price.source["text"]
     assert "Scotland" in price.how
+    assert price.side.name == "prices.json"
+    assert [t["id"] for t in price.side.meta["types"]] == ["flat", "terraced", "semi", "detached"]
 
 
 # ---- gigabit broadband (Great Britain) ------------------------------------------------------------

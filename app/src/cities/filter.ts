@@ -1,6 +1,6 @@
 /** Which towns fit, and in what order. Towns are never scored: each filter and each order is one plain number. */
 
-import { type CitiesFile, type CityTown, haversineM, type LngLat, type Mode, type StationAccess } from "@homearea/engine";
+import { type CitiesFile, type CityTown, haversineM, type LngLat, type Mode, type PricesFile, type StationAccess } from "@homearea/engine";
 
 export interface CityJourney {
   label: string;
@@ -54,6 +54,25 @@ function tests(file: CitiesFile, f: CityFilters, minutes: TownMinutes): Test[] {
     });
   }
   return out;
+}
+
+/**
+ * The towns with one type of home's prices in place of every type's: the filter, the order and the
+ * words then all follow it. The file as it is for any type, or a type it hasn't.
+ */
+export function ofType(file: CitiesFile, prices: PricesFile | null, type: string | null): CitiesFile {
+  const kind = prices?.types.find((t) => t.id === type);
+  if (!prices || !kind || !file.criteria.some((c) => c.id === prices.of)) return file;
+  const of = prices.of;
+  return {
+    ...file,
+    criteria: file.criteria.map((c) => (c.id === of ? { ...c, label: kind.price, how: prices.how } : c)),
+    towns: file.towns.map((t) => {
+      const { [of]: _, ...rest } = t.values;
+      const v = prices.towns[t.id]?.[kind.id];
+      return { ...t, values: v === undefined ? rest : { ...rest, [of]: v } };
+    }),
+  };
 }
 
 /** The filters a town doesn't meet, by id. One it has no figure for is `unknown`, not missed. */

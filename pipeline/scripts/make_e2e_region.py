@@ -70,7 +70,7 @@ def add_cities(region: Path) -> dict:
     criteria += [{"id": i, "label": LABELS[i], "kind": "share", "how": "Made up for the tests.", "source": OSM, "levels": SHARES}
                  for i in ("walkable", "better", "gigabit")]
     criteria.append({"id": "price", "label": LABELS["price"], "kind": "money", "unit": "GBP", "how": "Made up for the tests.",
-                     "source": OSM, "levels": [200_000, 250_000, 300_000]})
+                     "source": OSM, "levels": [200_000, 250_000, 300_000], "byType": "prices.json"})
 
     def square(lon: float, lat: float, d: float = 0.005) -> list:
         w, s, e, n = round(lon - d, 4), round(lat - d, 4), round(lon + d, 4), round(lat + d, 4)
@@ -80,7 +80,22 @@ def add_cities(region: Path) -> dict:
            "towns": [{"id": name.lower(), "name": name, "point": list(at), "people": people, "outline": [square(*at)], "values": v}
                      for name, at, people, v in CITIES]}
     (region / "towns.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    add_prices(region)
     return {"file": "towns.json", "count": len(CITIES)}
+
+
+#: made-up typical prices by type of home; Woodston sold too few semis and detached houses, Fletton nothing
+PRICES = {"peterborough": {"flat": 120_000, "terraced": 190_000, "semi": 240_000, "detached": 330_000},
+          "woodston": {"flat": 110_000, "terraced": 180_000},
+          "westwood": {"flat": 200_000, "terraced": 280_000, "semi": 330_000, "detached": 450_000}}
+
+
+def add_prices(region: Path) -> None:
+    """prices.json as the ``cities`` step writes it beside towns.json."""
+    from hah.cities.extras import HOME_TYPES, TYPES_HOW
+
+    doc = {"version": 1, "built": "2026-12-18", "of": "price", "how": TYPES_HOW, "types": HOME_TYPES, "towns": PRICES}
+    (region / "prices.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
 
 
 def add_us_region(out: Path) -> None:

@@ -115,3 +115,15 @@ test("a place picked keeps the keyboard where it was", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Remove this journey" })).toBeVisible();
   await expect(box).toBeFocused();
 });
+
+test("a type of home: its own typical price, filtered and said", async ({ page }) => {
+  await page.goto("/gb/cities");
+  await page.getByLabel("Type of home", { exact: true }).selectOption("terraced");
+  await page.getByLabel("Typical terraced house price", { exact: true }).selectOption("200000");
+  expect(await rows(page)).toEqual(["Peterborough", "Woodston"]);
+  await expect(page.locator(".town").first()).toContainText("£190,000 typical terraced house price");
+  await expect(page.getByText("1 town has no figure for typical terraced house price, so it isn’t in the list.")).toBeVisible();
+  await page.getByRole("button", { name: "Set all back to Any" }).click();
+  await expect(page.getByLabel("Type of home", { exact: true })).toHaveValue("");
+  await expect(page.getByRole("heading", { name: "4 towns fit" })).toBeVisible();
+});
