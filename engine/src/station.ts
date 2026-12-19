@@ -1,10 +1,11 @@
 /**
  * Cycling or driving to the station at the home end of a public transport journey.
  *
- * The timetable search gives, for every station, how long before the arrive-by time someone has to
- * be there (`TransitReach.stationNeed`). The road search then runs backwards from all of them at
- * once, each starting at that time plus a fixed time at the station (parking, reaching the
- * platform), so what comes out is door to door: the ride, the station and the train.
+ * The time limit is the train's: the timetable search gives, for every station, how long the
+ * journey from it takes (`TransitReach.stationNeed`), and a station counts when that is within the
+ * limit. The ride to it comes on top, up to a cap. The road search runs backwards from all of them at
+ * once, and each street gets the quickest train it can ride to (Andrew, 2026-12-18: "within an
+ * hour's train ride" is how people say it).
  */
 
 import type { DataSource } from "./data";
@@ -19,10 +20,10 @@ import type { TransitReach } from "./transit";
 export type StationAccess = "walk" | "cycle" | "drive";
 export type StationRide = Exclude<StationAccess, "walk">;
 
-/** The longest ride to a station, so "by train" doesn't become driving most of the way, and the time to park and reach the platform. */
-export const STATION_ACCESS: Record<StationRide, { capS: number; overheadS: number }> = {
-  cycle: { capS: 1200, overheadS: 120 },
-  drive: { capS: 1800, overheadS: 300 },
+/** The longest ride to a station, so "by train" doesn't become driving most of the way. */
+export const STATION_ACCESS: Record<StationRide, { capS: number }> = {
+  cycle: { capS: 1200 },
+  drive: { capS: 1800 },
 };
 
 /** A station further than this from any road the mode can use is left out. */
@@ -35,15 +36,15 @@ export async function computeStationReach(
   transit: TransitReach,
   limitS: number,
   tuning: ModeTuning,
-  access: { capS: number; overheadS: number } = STATION_ACCESS[mode],
+  access: { capS: number } = STATION_ACCESS[mode],
 ): Promise<Reach> {
   const g = new TiledGraph(ds, mode, meta[mode].z);
   const { stops, stationNeed } = transit;
   // a station is many stops, one a platform: the one that can be left latest stands for those within a few metres
   const best = new Map<string, { at: [number, number]; need: number }>();
   for (let s = 0; s < stops.n; s++) {
-    const need = stationNeed[s] + access.overheadS;
-    if (!(need < limitS)) continue;
+    const need = stationNeed[s];
+    if (!(need <= limitS)) continue;
     const key = `${stops.lon[s].toFixed(4)},${stops.lat[s].toFixed(4)}`;
     const known = best.get(key);
     if (!known || need < known.need) best.set(key, { at: [stops.lon[s], stops.lat[s]], need });
@@ -88,6 +89,6 @@ export async function computeStationReach(
       if (k < SNAP_NEAREST || m <= tuning.snapRadiusM) sources.push({ id, seconds: st.need + m / WALK_MS, baseS: st.need });
     });
   }
-  const res = await cappedRides(g, sources, limitS, tuning.costs, access.capS);
-  return { ...reachFrom(g, res, mode, transit.target, limitS, tuning), left: res.left };
+  const res = await cappedRides(g, sources, tuning.costs, access.capS);
+  return { ...reachFrom(g, res, mode, transit.target, limitS, tuning), left: res.left, alt: res.alt, flat: true };
 }

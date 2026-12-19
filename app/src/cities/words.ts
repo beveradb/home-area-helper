@@ -2,7 +2,7 @@
 
 import type { CityCriterion, CityTown } from "@homearea/engine";
 import { FROM_STATION } from "../state/types";
-import { byMode } from "../words";
+import { byMode, t } from "../words";
 import type { CityFilters, TownMinutes } from "./filter";
 
 /** With less time to spare than this, only the streets near the station are within the limit. */
@@ -47,8 +47,11 @@ export function facts(town: CityTown, f: CityFilters, criteria: CityCriterion[],
   if (f.journey && m) {
     const { mode, minutes: most, toStation, label } = f.journey;
     // what is left of the time is a short walk from the station: say so before someone goes looking for areas
-    const tight = FROM_STATION.includes(mode) && (toStation ?? "walk") === "walk" && most - m < TIGHT_MIN;
-    out.push(`${m} min ${byMode(mode, locale)} to ${label}${tight ? ", only close to the station" : ""}`);
+    const station = FROM_STATION.includes(mode);
+    const ride = station && toStation && toStation !== "walk" ? toStation : null;
+    const tight = station && !ride && most - m < TIGHT_MIN;
+    // a ride to the station comes on top of the limit, and isn't in the time
+    out.push(`${m} min ${byMode(mode, locale)} to ${label}${tight ? ", only close to the station" : ride ? `, plus a ${t(locale).modeNoun[ride]} to the station` : ""}`);
   }
   for (const c of criteria) if ((f.values[c.id] ?? 0) > 0 || sort === c.id) out.push(fact(c, town));
   return out;

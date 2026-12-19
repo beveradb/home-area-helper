@@ -23,7 +23,9 @@ means nothing in the code or history says it was done; check before starting.
   a simulated Pixel 7 (4x CPU slowdown, 9 Mbit/s), first search, on 2026-12-17. It was the same before and
   after the journey-time change (2.65.0); São Paulo went from 13.8 to 14.1 s. Getting to the station by
   bike took 28 s and by car 26 s, mostly for the extra 13 to 16 MB of roads around every station. Those
-  two were measured before 2.66.0's exact route search: measure again first. Not tried on a real phone.
+  two were measured before 2.66.0's exact route search, and from 2.68.0 the ride comes on top of the
+  limit, so the areas and the roads fetched are two to three times bigger (`docs/ACCURACY.md`): a
+  drive to the station with Grand Central took 10.6 s on a Mac. Measure again first. Not tried on a real phone.
 - **Open. "Merge nearby parts" setting** from spec §6.4 isn't implemented (the UI suggests widening the
   search instead).
 - **Done 2026-12-13 (app 2.63.0). Bundle size:** the map (MapLibre, the basemap style, pmtiles) is its own

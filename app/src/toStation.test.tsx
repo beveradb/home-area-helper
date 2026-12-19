@@ -47,6 +47,10 @@ describe("getting to the station", () => {
     await userEvent.selectOptions(choice()!, "drive");
     expect(toQuery(useApp.getState().search).targets[0].toStation).toBe("drive");
     expect(screen.getByText(/can’t tell whether a station has parking/)).toBeInTheDocument();
+    // the limit is the train's, and the drive comes on top
+    expect(screen.getByText("Your limit is for the journey from the station. Driving to it, up to 30 minutes, comes on top. We can’t tell whether a station has parking, or space in it.")).toBeInTheDocument();
+    await userEvent.selectOptions(choice()!, "cycle");
+    expect(screen.getByText("Your limit is for the journey from the station. Cycling to it, up to 20 minutes, comes on top.")).toBeInTheDocument();
   });
 
   test("a search that walks is the query it always was", () => {
@@ -74,13 +78,13 @@ describe("getting to the station", () => {
     const facts = (modes: object[], more = {}) => ({ at: [0, 52], inResult: false, combine: "all", targets: [{ label: "Work", ok: true, modes, ...more }], extent: null, zone: null, walkability: null, filters: { deprivation: {} } }) as unknown as PointFacts;
     const say = (f: PointFacts) => explainPoint(f, { ...manifest, zones: { indicators: [], nations: {} } } as unknown as RegionManifest, search({ label: "Work", modes: { drive: 30, train: 60 }, toStation: "drive" })).rows[0].text;
     expect(say(facts([{ mode: "drive", limitMin: 30, minutes: 20 }, { mode: "train", limitMin: 60, minutes: 50 }]))).toBe("20 min by car to Work (up to 30 is fine)");
-    expect(say(facts([{ mode: "train", limitMin: 60, minutes: 50 }]))).toBe("50 min by train (walking or driving to the station) to Work (up to 60 is fine)");
+    expect(say(facts([{ mode: "train", limitMin: 60, minutes: 50 }]))).toBe("50 min by train (not counting a drive to the station) to Work (up to 60 is fine)");
     expect(say(facts([{ mode: "train", limitMin: 60, minutes: 50 }], { ok: false, beyondRadius: true }))).toBe("Further from Work than the distance you set");
   });
 
   test("the search's own words say it", () => {
-    expect(targetChip(newTarget({ label: "London", modes: { train: 60 }, toStation: "drive" }), manifest)).toBe("60 min train to London, driving to the station");
-    expect(targetChip(newTarget({ label: "London", modes: { train: 60 }, toStation: "cycle" }), manifest)).toBe("60 min train to London, cycling to the station");
+    expect(targetChip(newTarget({ label: "London", modes: { train: 60 }, toStation: "drive" }), manifest)).toBe("60 min train to London, plus a drive to the station");
+    expect(targetChip(newTarget({ label: "London", modes: { train: 60 }, toStation: "cycle" }), manifest)).toBe("60 min train to London, plus a cycle to the station");
     expect(targetChip(newTarget({ label: "London", modes: { bus: 60 }, toStation: "cycle" }), manifest)).toBe("60 min bus to London");
   });
 });

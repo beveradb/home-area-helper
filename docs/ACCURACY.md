@@ -154,31 +154,33 @@ comes out near or a little under the typical trip. Peterborough station to King'
 by the old rule, 53 for the same trip and the typical one, 51 for the best, 53 as shipped.
 ### Cycling or driving to the station (2026-12-17, unmeasured)
 
-A public transport search may start with a ride to a station (`engine/src/station.ts`): the road
-search runs backwards from every station that has a train, metro, ferry or coach in time, each
-starting at what its journey needs plus time at the station (5 minutes by car, 2 by bike). The ride
-is at most 30 minutes by car, 20 by bike. Walking to any stop always counts as well, and a bus stop is
-never ridden to. There is no reference to score it against.
+A public transport search may start with a ride to a station (`engine/src/station.ts`). Since
+2026-12-18 (app 2.68.0) the time limit is the train's and the ride comes on top: a station counts
+when its journey fits the limit, and the road search runs backwards from all of them, giving each
+street the quickest train it can ride to. The ride is at most 30 minutes by car, 20 by bike, and
+nothing is added for parking. Walking to any stop always counts as well, and a bus stop is never
+ridden to. There is no reference to score it against. (Until then the limit covered the whole
+journey, with 5 minutes to park or 2 to lock a bike: Peterborough to King's Cross took 58 of 60
+minutes by train, so cycling to the station added nothing, and Andrew read it as broken.)
 
-Each junction keeps every way on that is quicker or a shorter ride than the others there
+Each junction keeps every way on that has a quicker train or a shorter ride than the others there
 (`engine/src/ride.ts`). Keeping only the quickest lost whole towns: a fast station 25 minutes off
 hid the local one, and drivers further out found the first too far and the second forgotten
 (Rotherham, Maltby and Penistone to Leeds). Checked against every station searched alone, on random
 networks (`ride.test.ts`).
 
-Live data, 60 minutes, areas in km² (search time on a Mac, files already fetched):
+Live data, 60 minutes, areas in km² (search time on a Mac, roads fetched afresh), before and after the
+ride came on top of the limit (2026-12-18):
 
-| To | On foot | By bike | By car |
+| To | On foot | By bike, before → after | By car, before → after |
 |---|---|---|---|
-| King's Cross, train | 999 | 3,644 (1.4 s) | 6,239 (1.6 s) |
-| Leeds station, train | 193 | 2,031 (0.6 s) | 4,609 (1.0 s) |
-| Utrecht Centraal, any transit | 1,462 | 2,626 (1.0 s) | 7,759 (1.8 s) |
-| Grand Central, train | 494 | 1,308 (0.8 s) | 3,508 (3.3 s) |
+| King's Cross, train | 999 | 3,644 → 7,005 (3.9 s) | 6,239 → 21,062 (7.3 s) |
+| Leeds station, train | 193 | 2,031 → 3,550 (2.5 s) | 4,609 → 12,342 (3.5 s) |
+| Utrecht Centraal, any transit | 1,462 | 2,626 → 4,541 (2.4 s) | 7,759 → 15,962 (6.2 s) |
+| Grand Central, train | 494 | 1,308 → 2,508 (1.6 s) | 3,508 → 8,798 (10.6 s) |
 
-It downloads the roads round every station: for King's Cross 27 MB by bike and 24 by car against 11
-on foot, much the same at any ride limit. On a simulated mid-range phone at 9 Mbit/s the first
-answer took 28 and 26 s against 13 (measured before the exact search, which adds up to a second or
-so on a Mac).
+The "before" times were 0.6 to 3.3 s. Every station whose train fits the limit now gets the whole ride
+round it, so the roads fetched grow with the area; on a phone this is the slow part (roadmap 07).
 
 ## United States (unmeasured)
 

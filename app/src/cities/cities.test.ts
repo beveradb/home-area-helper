@@ -126,7 +126,10 @@ describe("a town's journey in words", () => {
   test("says when only the streets by the station are near enough", () => {
     expect(said(f(60), 58)).toBe("58 min by train to London, only close to the station");
     expect(said(f(60), 45)).toBe("45 min by train to London");
-    expect(said(f(60, { toStation: "drive" }), 58)).toBe("58 min by train to London"); // a ride reaches further
+    // a ride comes on top: the time is the train's
+    expect(said(f(60, { toStation: "drive" }), 58)).toBe("58 min by train to London, plus a drive to the station");
+    expect(said(f(60, { toStation: "cycle" }), 30)).toBe("30 min by train to London, plus a cycle to the station");
+    expect(said(f(60, { mode: "bus", toStation: "cycle" }), 30)).toBe("30 min by bus to London"); // nobody cycles to a bus stop
     expect(said(f(60, { mode: "drive" }), 58)).toBe("58 min by car to London");
   });
 });

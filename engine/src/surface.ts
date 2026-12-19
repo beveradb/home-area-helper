@@ -61,6 +61,10 @@ export interface Reach {
   seconds: Float32Array[];
   /** a ride to a station: how much longer each junction's ride could have been, so roads stop where it must */
   left?: Float32Array[];
+  /** a ride to a station: a street's time is its train's, so it doesn't grow along the roads or on foot from them */
+  flat?: boolean;
+  /** a ride to a station: the station with the most ride left, at its own train (`ride.ts`) */
+  alt?: { seconds: Float32Array[]; left: Float32Array[] };
   tuning: ModeTuning;
   /** Bounding box of everything reachable, in metres around the target (includes walking cap). */
   bbox: BBoxM;
@@ -140,66 +144,72 @@ export function reachFrom(g: TiledGraph, res: ReachResult, mode: RoadMode, targe
 export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.limitS): Float32Array {
   if (limitS > reach.limitS) throw new Error("rasterizeReach: limit exceeds the computed reach");
   const out = new Float32Array(grid.size).fill(Infinity);
-  const { graph: g, seconds, mode } = reach;
+  const { graph: g, mode } = reach;
   const proj = grid.proj;
   const step = grid.cellM * 0.7;
   const put = (x: number, y: number, t: number) => {
     const c = grid.cellAt(x, y);
     if (c >= 0 && t < out[c]) out[c] = t;
   };
-  for (let s = 0; s < g.tiles.length; s++) {
-    const t = g.tiles[s];
-    const sec = seconds[s];
-    for (let v = 0; v < t.n; v++) {
-      const tv = sec[v];
-      if (tv > limitS) continue;
-      const spare = reach.left ? reach.left[s][v] : Infinity;
-      const vLL: LngLat = [t.lonE6[v] / 1e6, t.latE6[v] / 1e6];
-      const [vx, vy] = proj.toXY(vLL);
-      if (t.flags[v] & 1) put(vx, vy, tv);
-      for (let e = t.inOffset[v], end = t.inOffset[v + 1]; e < end; e++) {
-        if (!parkable(mode, t.cls[e])) continue;
-        const ref = t.srcRef[e];
-        let ut, ui;
-        if (ref & FOREIGN_BIT) {
-          const k = ref & ~FOREIGN_BIT;
-          const slot = g.slotOf(t.foreignTile[k]);
-          if (slot === undefined) continue;
-          ut = g.tiles[slot];
-          ui = t.foreignIndex[k];
-        } else {
-          ut = t;
-          ui = ref;
-        }
-        const [ux, uy] = proj.toXY([ut.lonE6[ui] / 1e6, ut.latE6[ui] / 1e6]);
-        const c = edgeSeconds(t.costDs[e], t.cls[e], reach.tuning.costs);
-        const len = Math.hypot(ux - vx, uy - vy);
-        const n = Math.ceil(len / step);
-        // point at fraction f from u towards v: time = tv + c * (1 - f)
-        for (let k = 1; k < n; k++) {
-          const f = k / n;
-          const tp = tv + c * (1 - f);
-          if (tp > limitS || c * (1 - f) > spare) continue;
-          put(ux + (vx - ux) * f, uy + (vy - uy) * f, tp);
+  const draw = (seconds: Float32Array[], left: Float32Array[] | undefined) => {
+    for (let s = 0; s < g.tiles.length; s++) {
+      const t = g.tiles[s];
+      const sec = seconds[s];
+      for (let v = 0; v < t.n; v++) {
+        const tv = sec[v];
+        if (tv > limitS) continue;
+        const spare = left ? left[s][v] : Infinity;
+        const vLL: LngLat = [t.lonE6[v] / 1e6, t.latE6[v] / 1e6];
+        const [vx, vy] = proj.toXY(vLL);
+        if (t.flags[v] & 1) put(vx, vy, tv);
+        for (let e = t.inOffset[v], end = t.inOffset[v + 1]; e < end; e++) {
+          if (!parkable(mode, t.cls[e])) continue;
+          const ref = t.srcRef[e];
+          let ut, ui;
+          if (ref & FOREIGN_BIT) {
+            const k = ref & ~FOREIGN_BIT;
+            const slot = g.slotOf(t.foreignTile[k]);
+            if (slot === undefined) continue;
+            ut = g.tiles[slot];
+            ui = t.foreignIndex[k];
+          } else {
+            ut = t;
+            ui = ref;
+          }
+          const [ux, uy] = proj.toXY([ut.lonE6[ui] / 1e6, ut.latE6[ui] / 1e6]);
+          const c = edgeSeconds(t.costDs[e], t.cls[e], reach.tuning.costs);
+          const len = Math.hypot(ux - vx, uy - vy);
+          const n = Math.ceil(len / step);
+          // point at fraction f from u towards v: time = tv + c * (1 - f)
+          for (let k = 1; k < n; k++) {
+            const f = k / n;
+            const tp = reach.flat ? tv : tv + c * (1 - f);
+            if (tp > limitS || c * (1 - f) > spare) continue;
+            put(ux + (vx - ux) * f, uy + (vy - uy) * f, tp);
+          }
         }
       }
     }
-  }
-  spreadOnFoot(out, grid, Math.min(reach.tuning.offNetworkCapS, limitS), limitS);
+  };
+  draw(reach.seconds, reach.left);
+  // a ride to a station: as far as any of them reaches, at that one's train
+  if (reach.alt) draw(reach.alt.seconds, reach.alt.left);
+  spreadOnFoot(out, grid, Math.min(reach.tuning.offNetworkCapS, limitS), limitS, WALK_MS, !reach.flat);
   return out;
 }
 
 /**
  * Let travellers walk up to `capS` seconds from the network, never exceeding `limitS` in
  * total, at `speedMs` as the crow flies. Two-pass 8-neighbour chamfer transform carrying the off-network time used.
+ * `counted`: the walk adds to the time (not after a ride to a station, which comes on top).
  */
-export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number, speedMs: number = WALK_MS): void {
+export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number, speedMs: number = WALK_MS, counted = true): void {
   const { w, h } = grid;
   const off = new Float32Array(t.length);
   const orth = grid.cellM / speedMs;
   const diag = orth * Math.SQRT2;
   const relax = (c: number, nb: number, stepS: number) => {
-    const cand = t[nb] + stepS;
+    const cand = counted ? t[nb] + stepS : t[nb];
     if (cand < t[c] && cand <= limitS) {
       const o = off[nb] + stepS;
       if (o <= capS) {

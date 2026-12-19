@@ -74,10 +74,9 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
         )}
         {stations && stationRide(target) && (
           <p className="hint">
-            Your limit covers the whole journey from home
             {target.toStation === "drive"
-              ? `, with ${STATION_ACCESS.drive.overheadS / 60} minutes to park. We can’t tell whether a station has parking, or space in it.`
-              : `, with ${STATION_ACCESS.cycle.overheadS / 60} minutes to lock the bike up.`}
+              ? `Your limit is for the journey from the station. Driving to it, up to ${STATION_ACCESS.drive.capS / 60} minutes, comes on top. We can’t tell whether a station has parking, or space in it.`
+              : `Your limit is for the journey from the station. Cycling to it, up to ${STATION_ACCESS.cycle.capS / 60} minutes, comes on top.`}
           </p>
         )}
         <p className="hint">

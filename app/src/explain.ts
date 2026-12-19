@@ -7,7 +7,7 @@
 import type { Mode, PointFacts, RegionManifest } from "@homearea/engine";
 import { buildCriteria, getLevel, levelLabel } from "./criteria";
 import { FROM_STATION, type SearchState, stationRide } from "./state/types";
-import { byMode, distance } from "./words";
+import { byMode, distance, t } from "./words";
 
 export interface ExplainRow {
   /** true met, false not met, null for a fact that wasn't part of the search */
@@ -26,8 +26,8 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** "12 min by bike to Work", or what it misses by. */
 function travelRow(f: PointFacts["targets"][number], label: string, locale?: string | null, ride?: "cycle" | "drive" | null): ExplainRow {
-  // the quickest start may have been the walk or the ride: the times don't say which
-  const by = (m: Mode) => `${byMode(m, locale)}${ride && FROM_STATION.includes(m) ? ` (walking or ${ride === "drive" ? "driving" : "cycling"} to the station)` : ""}`;
+  // a ride to the station comes on top of the limit, so the time leaves it out
+  const by = (m: Mode) => `${byMode(m, locale)}${ride && FROM_STATION.includes(m) ? ` (not counting a ${t(locale).modeNoun[ride]} to the station)` : ""}`;
   const modes = f.modes;
   if (!modes.length) return { met: f.ok, text: f.ok ? `Close enough to ${label}` : `Too far from ${label}` };
   if (f.beyondRadius) return { met: false, text: `Further from ${label} than the distance you set` };
