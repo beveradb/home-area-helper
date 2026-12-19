@@ -25,9 +25,9 @@ from types import SimpleNamespace
 import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from backfill_cities import Live, live_regions  # noqa: E402
+from backfill_cities import Live, live_regions
 
-from hah.cities.build import FILE, Side, write_side  # noqa: E402
+from hah.cities.build import FILE, Side, write_side
 
 log = logging.getLogger("backfill_prices")
 REGION = "gb"
@@ -60,11 +60,12 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--upload", action="store_true", help="add the file to the live version (else only work it out)")
+    ap.add_argument("--force-window", action="store_true", help="upload even between 03:15 and 06:30 UTC (an emergency)")
     ap.add_argument("--keep", help="also write the file to this folder, to look at")
     args = ap.parse_args()
     side = next(e.side for e in gb.city_extras() if e.side)
     with tempfile.TemporaryDirectory() as tmp:
-        print(f"BACKFILL prices: {one(Live(), side, Path(tmp), upload=args.upload)}", flush=True)
+        print(f"BACKFILL prices: {one(Live(force_window=args.force_window), side, Path(tmp), upload=args.upload)}", flush=True)
         if args.keep and (Path(tmp) / side.name).exists():
             Path(args.keep).mkdir(parents=True, exist_ok=True)
             (Path(args.keep) / side.name).write_bytes((Path(tmp) / side.name).read_bytes())

@@ -87,7 +87,8 @@ an old timetable. Since 2026-12-13:
 
 ## How it runs
 
-`.github/workflows/refresh.yml`, daily at 03:15 UTC:
+`.github/workflows/refresh.yml`, daily at 03:15 UTC (the backfill scripts, `scripts/backfill_*.py`, refuse to
+upload from then until 06:30 UTC by the clock itself; `--force-window` overrides that in an emergency):
 
 1. **plan**: `hah refresh plan` (reads the live site) → two lists, timetables and whole.
 2. **timetables**: one runner per region (6 at a time), the pipeline image built with the

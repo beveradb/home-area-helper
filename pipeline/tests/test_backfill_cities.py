@@ -123,7 +123,8 @@ def test_uploads_never_replace_a_published_file(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(bf, "rclone_env", dict)
     monkeypatch.setattr(bf.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
-    bf.Live().upload(tmp_path, "lu/v1")
+    noon = __import__("datetime").datetime(2026, 12, 19, 12, tzinfo=__import__("datetime").UTC)
+    bf.Live(now=lambda: noon).upload(tmp_path, "lu/v1")
     cmd, = calls
     assert cmd[:2] == ["rclone", "copy"] and "--ignore-existing" in cmd and cmd[3].endswith("/lu/v1")
 

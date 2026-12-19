@@ -18,6 +18,7 @@ DIR --upload`` then adds those very files, once someone has looked at them.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import gzip
 import importlib
 import json
@@ -36,10 +37,10 @@ from pathlib import Path
 
 import requests
 
-from hah.cli import DEFAULT_OUT
 from hah.area import country_code
 from hah.cities.build import FILE, build_cities, build_step
 from hah.cities.counts import prefilter
+from hah.cli import DEFAULT_OUT
 from hah.publish import BUCKET, IMMUTABLE, PUBLIC_URL, rclone_env
 from hah.sources import USER_AGENT, cache_dir, fetch
 from hah.validate import MAX_CITIES_BYTES
@@ -49,8 +50,17 @@ log = logging.getLogger("backfill_cities")
 OFFICIAL = Path(__file__).resolve().parents[2] / "engine/plausible/towns.json"
 
 
+#: the nightly refresh (03:15 UTC) and the live checks after it (06:30): no uploads between
+QUIET = (dt.time(3, 15), dt.time(6, 30))
+
+
 class Live:
-    """The published data: read over the public address, added to through R2."""
+    """The published data: read over the public address, added to through R2. Refuses to upload while
+    the nightly refresh may be running, by the UTC clock (``force_window`` for an emergency)."""
+
+    def __init__(self, now=lambda: dt.datetime.now(dt.UTC), force_window: bool = False):
+        self.now = now
+        self.force_window = force_window
 
     def get(self, path: str) -> bytes | None:
         # asked afresh each time: an edge remembers a 404 for minutes
@@ -61,6 +71,13 @@ class Live:
         return r.content
 
     def upload(self, folder: Path, dest: str) -> None:
+        t = self.now().astimezone(dt.UTC).time()
+        if QUIET[0] <= t < QUIET[1] and not self.force_window:
+            raise SystemExit(f"It is {t:%H:%M} UTC: no uploads between 03:15 and 06:30, while the nightly refresh and "
+                             "its checks run. Try again later, or pass --force-window in an emergency.")
+        self._copy(folder, dest)
+
+    def _copy(self, folder: Path, dest: str) -> None:
         subprocess.run(["rclone", "copy", str(folder), f"hahr2:{BUCKET}/{dest}", "--ignore-existing", "--s3-no-check-bucket",
                         "--header-upload", f"Cache-Control: {IMMUTABLE}", "--header-upload", "Content-Encoding: gzip"],
                        check=True, env=rclone_env())
@@ -204,7 +221,7 @@ def backfill(regions: list[str], site, work: Path, *, upload: bool, keep: Path |
         t0 = time.time()
         try:
             done[region] = one(region, site, work, upload, keep, prebuilt)
-        except Exception as e:  # noqa: BLE001 - the other regions still get theirs
+        except Exception as e:
             log.exception("%s", region)
             done[region] = f"FAILED: {e}"
         shutil.rmtree(work / region, ignore_errors=True)
@@ -219,9 +236,10 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="every live region")
     ap.add_argument("--upload", action="store_true", help="add the file to the live version (else only build it)")
     ap.add_argument("--keep", action="store_true", help="leave each file in pipeline/out/<region>")
+    ap.add_argument("--force-window", action="store_true", help="upload even between 03:15 and 06:30 UTC (an emergency)")
     ap.add_argument("--prebuilt", help="add these files (DIR/<region>/towns.json, made with --keep and looked at) instead of building")
     args = ap.parse_args()
-    site = Live()
+    site = Live(force_window=args.force_window)
     regions = in_order(live_regions(site)) if args.all else args.regions
     if not regions:
         ap.error("name regions, or --all")
