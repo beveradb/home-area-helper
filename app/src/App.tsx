@@ -26,6 +26,7 @@ import { decodeSearch, linkRegion } from "./state/url";
 import { earlyRegion, canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import NAMES from "./seo/names.json";
 import { cap } from "./words";
+import { track } from "./analytics";
 import { FeedbackFrom } from "./feedback/FeedbackFrom";
 
 // Homes on the map (and everything it needs: the listings client, Turnstile, the clipper) is
@@ -145,6 +146,25 @@ export function App() {
     };
     addEventListener("popstate", follow);
     return () => removeEventListener("popstate", follow);
+  }, []);
+  // a shared link pasted into a tab already on the site: only the part after # changes, so the
+  // browser doesn't load the page again (2026-12-25: nothing happened, on every browser)
+  useEffect(() => {
+    const pasted = () => {
+      const s = useApp.getState();
+      if (!/^#(s=|\{|%7b)/i.test(location.hash) || s.view === "cities") return; // towns: `follow` has it
+      const m = s.manifest;
+      const link = m && decodeSearch(location.hash, m, m.zones.indicators.map((i) => i.id));
+      const region = linkRegion(location.hash) ?? (link ? "gb" : null); // a link that names none is Great Britain's
+      // another region's, a 2019 link, or the region still loading: start from the address
+      if (!link || (region && region !== s.regionId)) return location.reload();
+      // Back and Forward come here too: to the search already on screen there's nothing to do
+      if (JSON.stringify(toQuery(link)) === JSON.stringify(toQuery(s.search))) return;
+      track("link-opened", s.regionId);
+      void s.load(link, { run: true, undoable: true });
+    };
+    addEventListener("hashchange", pasted);
+    return () => removeEventListener("hashchange", pasted);
   }, []);
 
   const queryKey = useMemo(() => JSON.stringify(toQuery(search)), [search]);

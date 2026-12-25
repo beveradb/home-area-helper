@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "iphone", use: { ...devices["iPhone 13"] } },
     { name: "pixel", use: { ...devices["Pixel 7"], ...chrome } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 }, ...chrome } },
-    { name: "safari", use: { ...devices["Desktop Safari"] } },
+    { name: "safari", use: { ...devices["Desktop Safari"], hasTouch: true } /* pressed with taps: e2e/launch/fingers.ts */ },
     { name: "firefox", use: { ...devices["Desktop Firefox"] } },
   ],
 });

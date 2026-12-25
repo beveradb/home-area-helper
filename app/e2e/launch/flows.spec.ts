@@ -5,6 +5,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
+import { fingers } from "./fingers";
 
 const OUT = `test-results/launch/${process.env.HAH_RUN ?? "latest"}`;
 mkdirSync(OUT, { recursive: true });
@@ -15,7 +16,8 @@ const shot = (p: Page, n: string) => p.screenshot({ path: `${OUT}/flow-${n}.jpg`
 const only = (...names: string[]) => test.beforeEach(({ page: _ }, info) => test.skip(!names.includes(info.project.name), "another device"));
 
 let errors: string[];
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  fingers(page, info);
   errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route(/goatcounter\.com|gc\.zgo\.at|cloudflareinsights\.com/, (r) => r.abort());
@@ -82,6 +84,13 @@ test.describe("sharing and coming back", () => {
     await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: /^Search/ }).click();
     await page.goBack();
     await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+  });
+  test("a link pasted into a tab that's already on the site opens", async ({ page }) => {
+    await page.goto("/gb");
+    await expect(page.getByRole("button", { name: /Yes, one place/ })).toBeVisible();
+    await page.waitForTimeout(3000);
+    await page.goto(`/gb${LEEDS}`);
+    await expect(answer(page)).toContainText(/areas? match/, { timeout: 60_000 });
   });
   test("saved, closed, and found again", async ({ page }) => {
     await page.goto(`/gb${LEEDS}`);

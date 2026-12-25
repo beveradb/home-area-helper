@@ -20,8 +20,8 @@ npx tsx scripts/landmarks.ts [region…]
 ```
 Results and screenshots: `test-results/launch/<HAH_RUN>/`. Run it before a launch or after a big
 change to search or the first screens; it isn't in CI (it needs live data and some judgement). It
-never counts as a visit and never presses "Show homes". On a busy Mac, headless Safari times out on
-clicks: use fewer workers before believing it. If Chrome can't reach the site (this Mac's IPv6), set
+never counts as a visit and never presses "Show homes". The phones press with taps, not clicks
+(`fingers.ts`): headless Safari's mouse can land off the page. If Chrome can't reach the site (this Mac's IPv6), set
 `HAH_CHROME_ARGS="--host-resolver-rules=MAP data.homearea.info 104.21.10.149, MAP homearea.info 172.67.163.155"`.
 
 ## What it found on 2026-12-25, and what was done (app 2.71.0)
@@ -34,6 +34,7 @@ clicks: use fewer workers before believing it. If Chrome can't reach the site (t
 | On a phone, the areas and their Homes buttons sat under two side prompts | The areas come first |
 | In regions with property-site links only (Great Britain, Norway, Belgium, Luxembourg), a phone showed a long filter form before the links | Rent or buy, folded filters, then the links (as the other regions since #152) |
 | When the signal dropped: "Failed to fetch", and no way to try again | "We couldn't load the map data. Check your connection, then try again.", with Try again |
+| A shared link pasted into a tab already on the site did nothing, on every browser | It opens, with Undo for the search it replaced (2.71.1) |
 | Google knew none of the region pages: nothing linked to them | "Every place we cover" at the foot of the first screen: a real link to each |
 
 ## What was fine

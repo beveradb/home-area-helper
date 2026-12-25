@@ -8,6 +8,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fingers } from "./fingers";
 import { PEOPLE, type Person, type Way } from "./people";
 
 const OUT = `test-results/launch/${process.env.HAH_RUN ?? "latest"}`;
@@ -148,6 +149,7 @@ for (const p of PEOPLE) {
     test.use({ timezoneId: p.tz });
     test(p.id, async ({ page }, info) => {
       test.skip(info.project.name !== device, "another device");
+      fingers(page, info);
       expect(await journey(page, p)).toEqual([]);
     });
   });

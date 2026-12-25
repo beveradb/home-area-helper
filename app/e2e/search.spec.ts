@@ -292,3 +292,23 @@ test("the Areas tab before a way to travel is chosen asks for one, rather than w
   await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("heading", { name: /\d+ areas? match|Nowhere matches/ })).toBeVisible({ timeout: 30_000 });
 });
+
+test("a shared link pasted into a tab already on the site opens, here and in another region", async ({ page }) => {
+  const link = (o: object) => `#s=${Buffer.from(JSON.stringify({ v: 3, c: "all", f: {}, p: { channel: "rent", propertyType: "any" }, ...o })).toString("base64url")}`;
+  const t = [{ l: "PE1 1QL", a: [-0.2499, 52.57453], m: { walk: 15 } }];
+  await page.goto("/gb");
+  await expect(page.getByRole("button", { name: "Yes, one place" })).toBeVisible();
+  await page.waitForTimeout(500);
+  await page.goto(`/gb${link({ t })}`); // only the part after # differs: the page isn't loaded again
+  await expect(page.locator(".chips")).toContainText("15 min walk to PE1 1QL");
+  await expect(page.getByRole("heading", { level: 2, name: /areas? match/ })).toBeVisible({ timeout: 30_000 });
+  // another link over that answer: the new search, and the old one is a press away
+  await page.goto(`/gb${link({ t: [{ ...t[0], m: { walk: 30 } }] })}`);
+  await expect(page.locator(".chips")).toContainText("30 min walk to PE1 1QL");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.locator(".chips")).toContainText("15 min walk to PE1 1QL");
+  // one from another region starts there
+  await page.goto(`/gb${link({ g: "us-sc", t })}`);
+  await expect(page).toHaveURL(/\/us\/sc/, { timeout: 20_000 });
+  await expect(page.locator(".chips")).toContainText("PE1 1QL", { timeout: 20_000 });
+});
