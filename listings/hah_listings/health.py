@@ -8,8 +8,11 @@ For each source, at most once a day (RentCast, a metered API with 50 calls a mon
   lock, pace, budget and breaker) but charging no visitor's quota and writing nothing to the cache.
 Not between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
 
-Two failed checks in a row (no homes, an error or a block), three hours apart, send one alert; the
-next success sends one "working again". Nothing repeats nightly. `/healthz` shows each source's state.
+A failed check (no homes, an error or a block) is retried three hours later. Andrew hears only when
+there is something to do (2026-12-25; before, each refusal pushed, most evenings):
+- a region with no working source for a kind of listing for a day: one push, until it works again;
+- a source failing for three days while others may cover for it: one GitHub issue, closed when it recovers;
+- anything shorter, and every recovery: the log and `/healthz` only.
 """
 
 from __future__ import annotations
@@ -19,9 +22,11 @@ import logging
 import math
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from typing import Protocol
 
 from .adapters.base import Blocked, SourceError
 from .config import REGIONS
+from .feedback import GitHubUnavailable
 from .geo import Cell, cell_bbox, cell_ring
 from .models import Filters
 
@@ -29,7 +34,9 @@ log = logging.getLogger("hah_listings")
 
 DAY_S = 86400
 RETRY_S = 3 * 3600  # after a failed check, the next one comes this soon
-FAILS_TO_ALERT = 2
+PUSH_AFTER_S = DAY_S  # a region with no working source for this long
+ISSUE_AFTER_S = 3 * DAY_S  # one source failing for this long
+ISSUE_LABELS = ["broken"]
 TICK_S = 600  # how often the loop looks for a source that is due
 START_DELAY_S = 300  # a deploy's restart doesn't start with a burst
 EVERY_S = {"rentcast": 7 * DAY_S}
@@ -100,11 +107,18 @@ def probe_channel(source: str, region_id: str) -> str:
     return "buy" if "buy" in served else served[0]
 
 
+class Issues(Protocol):
+    async def open(self, title: str, body: str, labels: list[str]) -> int: ...
+
+    async def close(self, number: int, comment: str) -> None: ...
+
+
 class Health:
     """The checks' state, kept in the store (table `health`) so a restart neither repeats nor forgets them."""
 
-    def __init__(self, deps):
+    def __init__(self, deps, issues: Issues | None = None):
         self.deps = deps
+        self.issues = issues  # None (no GitHub token): long failures show only in the log and /healthz
 
     def due(self, source: str, now: float) -> bool:
         row = self.deps.store.get_health(source)
@@ -137,7 +151,7 @@ class Health:
         when its turn didn't come (another lookup held it too long, or it became paused).
 
         The visitor's rules, without a visitor's side effects: the source's lock, pace, budget and
-        breaker apply (a block opens the breaker and alerts, as for a visitor), but no visitor's
+        breaker apply (a block opens the breaker, as for a visitor), but no visitor's
         quota is charged and nothing is written to the cache (a probe's answer must never replace
         the cell a region's first source filled).
         """
@@ -152,7 +166,6 @@ class Health:
             await asyncio.wait_for(lock.acquire(), LOCK_WAIT_S)
         except asyncio.TimeoutError:
             return NOT_ASKED
-        alerts: list[tuple[str, str]] = []
         try:
             if limits.breaker_open(source) or not limits.budget_ok(source):
                 return NOT_ASKED
@@ -161,15 +174,14 @@ class Health:
                 await limits.sleep(wait)
             limits.mark_called(source)
             if limits.spend(source):
-                alerts.append(("Budget at 80%", f"FYI: {source} has used 80% of its request budget."))
+                log.warning("health: %s has used 80%% of its request budget", source)
             try:
                 listings, _ = await asyncio.wait_for(
                     adapter.search(channel, cell_ring(cell, s), cell_bbox(cell, s), Filters(), region), PROBE_TIMEOUT_S
                 )
             except Blocked as exc:
                 hours = limits.record_block(source) / 3600
-                log.warning("health: blocked by %s: %s", source, exc)
-                alerts.append(("Source blocked", f"FYI: {source} refused a request. Paused for {hours:g} h; no action needed."))
+                log.warning("health: blocked by %s, paused for %g h: %s", source, hours, exc)
                 return None
             except (SourceError, asyncio.TimeoutError) as exc:
                 log.warning("health: error from %s: %s", source, type(exc).__name__)
@@ -183,32 +195,20 @@ class Health:
             return len(listings)
         finally:
             lock.release()
-            for title, message in alerts:
-                await deps.notify(title, message)
 
     async def _record(self, source: str, now: float, homes: int | None, ok: bool | None, via: str) -> str:
         deps = self.deps
-        row = deps.store.get_health(source) or {"failures": 0, "alerted": 0}
-        failures, alerted = row["failures"], row["alerted"]
+        row = deps.store.get_health(source) or {"failures": 0}
+        failures = row["failures"]
         if ok is None:  # paused: not a failure, not a success
             state = "paused"
         elif ok:
             state, failures = "ok", 0
-            if alerted:
-                alerted = 0
-                await deps.notify(f"{source} returns homes again", f"FYI: {source} returned homes again ({via}). No action needed.")
+            deps.store.source_recovered(source)
         else:
             state, failures = "failing", failures + 1
-            if failures >= FAILS_TO_ALERT and not alerted:
-                alerted = 1
-                place = PROBES[source].place
-                await deps.notify(
-                    f"No homes from {source}",
-                    f"{source} gave no homes for {place} in {failures} checks, {RETRY_S // 3600} h apart "
-                    f"({'no homes' if homes == 0 else 'an error or a refusal'}). It may have changed its site. "
-                    "See /healthz and the service log.",
-                )
-        await asyncio.to_thread(deps.store.put_health, source, now, homes, failures, alerted, state, via)
+            deps.store.source_failed(source, now)
+        await asyncio.to_thread(deps.store.put_health, source, now, homes, failures, 0, state, via)
         log.info("health %s: %s (%s, homes=%s)", source, state, via, homes)
         return state
 
@@ -223,6 +223,67 @@ class Health:
             )
         return out
 
+    async def report(self) -> None:
+        """Tell Andrew about what has lasted: a push per region left with nothing, an issue per broken source."""
+        now = self.deps.clock()
+        rows = self.deps.store.sources_down()
+        await self._report_regions({source: since for source, since, _, recovered in rows if not recovered}, now)
+        if self.issues is None:
+            return
+        for source, since, issue, recovered in rows:
+            try:
+                if recovered and issue is not None:
+                    await self.issues.close(issue, f"{source} returns homes again.")
+                    self.deps.store.forget_down(source)
+                elif issue is None and now - since >= ISSUE_AFTER_S:
+                    self.deps.store.set_down_issue(source, await self.issues.open(*self._issue(source, since), ISSUE_LABELS))
+            except GitHubUnavailable:
+                log.warning("health: the issue for %s waits for GitHub", source)  # tried again at the next tick
+
+    async def _report_regions(self, down: dict[str, float], now: float) -> None:
+        store = self.deps.store
+        told = store.regions_down()
+        new: list[tuple[str, str]] = []
+        for region in self.deps.regions.values():
+            for channel in ("buy", "rent"):
+                sources = [n for n in region.adapters_for(channel) if n in self.deps.adapters]
+                if not sources:
+                    continue
+                key = (region.id, channel)
+                # a month's budget spent is no cover (RentCast's 50 calls, behind Redfin and Realtor)
+                failing = [n for n in sources if n in down]
+                spent = [n for n in sources if n not in down and self._month_spent(n)]
+                if failing and len(failing) + len(spent) == len(sources):
+                    if key not in told and all(now - down[n] >= PUSH_AFTER_S for n in failing):
+                        new.append(key)
+                elif key in told:
+                    store.mark_region_down(*key, False)
+        if not new:
+            return
+        ids = sorted({region for region, _ in new})
+        shown = ", ".join(ids[:8]) + (f" and {len(ids) - 8} more" if len(ids) > 8 else "")
+        kinds = {channel for _, channel in new}
+        kind = "homes" if len(kinds) == 2 else "homes to buy" if "buy" in kinds else "homes to rent"
+        for key in new:
+            store.mark_region_down(*key, True)
+        await self.deps.notify(
+            f"No {kind}: {shown}",
+            f"ACTION: no source has returned {kind} for a day in {shown}. See /healthz and the service log.",
+        )
+
+    def _month_spent(self, source: str) -> bool:
+        return self.deps.settings.budget(source)[1] == "month" and not self.deps.limits.budget_ok(source)
+
+    def _issue(self, source: str, since: float) -> tuple[str, str]:
+        used = sorted(r.id for r in self.deps.regions.values() if source in r.adapters)
+        where = ", ".join(used[:8]) + (f" and {len(used) - 8} more" if len(used) > 8 else "")
+        return (
+            f"Homes source not working: {source}",
+            f"`{source}` has failed its checks since {_iso(since)} (asked for {PROBES[source].place}). "
+            f"It may have changed its site.\n\nRegions that use it: {where}.\n\n"
+            "Opened by the listings service (`listings/hah_listings/health.py`), which closes it when the source returns homes.",
+        )
+
     async def run_due(self) -> None:
         """Check every source that is due, one after another (none in the live checks' window)."""
         hour = (self.deps.clock() % DAY_S) / 3600
@@ -231,6 +292,7 @@ class Health:
         for source in list(self.deps.adapters):
             if self.due(source, self.deps.clock()):
                 await self.check(source)
+        await self.report()
 
     async def loop(self) -> None:
         await asyncio.sleep(START_DELAY_S)

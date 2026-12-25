@@ -70,7 +70,7 @@ async def test_blocked_falls_through_and_opens_breaker():
     assert r.source == "realtor" and r.listings[0].source == "realtor"
     assert r.attribution.text == "Listings via Realtor"
     assert deps.limits.breaker_open("redfin")
-    assert deps.sent and deps.sent[0][0] == "Source blocked" and "1 h" in deps.sent[0][1]
+    assert deps.sent == []  # logged, not pushed
 
     fresh_area = iter(range(100))
 
@@ -120,11 +120,11 @@ async def test_unavailable_when_nothing():
     with pytest.raises(Unavailable) as e:
         await run(deps)
     assert e.value.retry_after == 3601
-    assert [t for t, _ in deps.sent] == ["Source blocked", "Every source down"]
+    assert deps.sent == []  # health.py pushes if it lasts a day
     with pytest.raises(Unavailable):
         await run(deps)
     assert len(deps.adapters["redfin"].calls) == 1
-    assert [t for t, _ in deps.sent].count("Every source down") == 1  # one alert an hour, not one per request
+    assert deps.sent == []
 
 
 async def test_source_errors_are_retryable_and_leave_the_breaker_closed():
@@ -162,7 +162,7 @@ async def test_budget_spent_skips_source():
     assert (len(redfin.calls), len(realtor.calls), r.source) == (2, 0, "redfin")
     r = await run(deps, req(box(-80.5, 33.0, -80.3, 33.05)))  # four new cells
     assert (len(redfin.calls), len(realtor.calls)) == (5, 1)
-    assert ("Budget at 80%", "FYI: redfin has used 80% of its request budget.") in deps.sent
+    assert deps.sent == []
     r = await run(deps, req(box(-81.0, 33.0, -80.95, 33.05)))
     assert (len(redfin.calls), len(realtor.calls), r.source) == (5, 2, "realtor")
 
@@ -345,7 +345,7 @@ async def test_a_block_stops_calls_already_queued_and_counts_once():
     assert len(redfin.calls) == 1
     assert deps.store.get_breaker("redfin") == (1, T0 + 3600)  # step 1, not ten steps
     assert deps.clock.slept == []  # the queued calls did not even wait out the pace
-    assert [t for t, _ in deps.sent].count("Source blocked") == 1
+    assert deps.sent == []
 
 
 async def test_budget_is_not_overshot_by_concurrent_lookups():

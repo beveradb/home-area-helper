@@ -158,7 +158,7 @@ def _give_up(run: _Run) -> None:
     run.out_of_time = run.retryable = True
 
 
-async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list[tuple[str, str]]) -> CachedCell | None:
+async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps) -> CachedCell | None:
     """One upstream call, or none if it is no longer allowed once this request gets its turn.
 
     The source's lock is held from the checks to the answer. So a budget cannot be overshot,
@@ -200,15 +200,14 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
         limits.mark_called(name)
         run.calls += 1
         if limits.spend(name):
-            alerts.append(("Budget at 80%", f"FYI: {name} has used 80% of its request budget."))
+            log.warning("%s has used 80%% of its request budget", name)
         try:
             listings, capped = await adapter.search(
                 run.req.channel, cell_ring(cell, s), cell_bbox(cell, s), run.req.filters, run.region
             )
         except Blocked as exc:
             hours = limits.record_block(name) / 3600
-            log.warning("blocked by %s: %s", name, exc)
-            alerts.append(("Source blocked", f"FYI: {name} refused a request. Paused for {hours:g} h; no action needed."))
+            log.warning("blocked by %s, paused for %g h: %s", name, hours, exc)
             return None
         except SourceError as exc:
             log.warning("error from %s: %s", name, exc)
@@ -248,12 +247,7 @@ async def _fetch(cell: Cell, run: _Run, deps: Deps) -> CachedCell | None:
                 run.out_of_quota = exc
                 run.retryable = True
                 return None
-        alerts: list[tuple[str, str]] = []
-        try:
-            fetched = await _ask(adapter, cell, run, deps, alerts)
-        finally:
-            for title, message in alerts:  # sent after the source's lock is released
-                await deps.notify(title, message)
+        fetched = await _ask(adapter, cell, run, deps)
         if fetched is not None or run.stopped():
             return fetched
     return None
@@ -410,8 +404,8 @@ async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> Se
         if run.retryable:
             raise Unavailable(60)
         waits = [limits.breaker_remaining(a.name) for a in adapters if limits.breaker_open(a.name)]
-        if store.incr("alert:all-down", _iso(started)[:13]) == 1:
-            await deps.notify("Every source down", f"ACTION: no listings source is available for {region.id}.")
+        # Not a push: most of these pass in an hour. health.py pushes when a region has had nothing for a day.
+        log.warning("no listings source is available for %s", region.id)
         raise Unavailable(int(min(waits)) + 1 if waits else 3600)
 
     if req.channel == "rent" and deps.addresses is not None:

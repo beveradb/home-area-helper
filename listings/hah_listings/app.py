@@ -29,7 +29,7 @@ from .alerts import AlertError, Alerts
 from .bait import AddressBook
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
-from .feedback import FeedbackRequest, GitHubUnavailable, body_of, create_issue, labels_of, title_of
+from .feedback import FeedbackRequest, GitHubIssues, GitHubUnavailable, body_of, create_issue, labels_of, title_of
 from .geo import BadPolygon, cells_for, validate_polygon
 from .guarded import TRAVELTIME_ENDPOINTS, GuardRefused, Guarded, UpstreamError, traveltime, traveltime_hits
 from .health import Health
@@ -215,7 +215,7 @@ def create_app(
             chain.attach(deps.limits, deps.notify)
     # every call to TravelTime goes through this guard: our caps, the ledger, the record of answers
     tt_guard = guard or traveltime(deps.store, s, http, clock or deps.clock, deps.notify)
-    health = Health(deps)
+    health = Health(deps, GitHubIssues(s, http) if s.github_feedback_token else None)
     if mailer is None:
         mailer = PostmarkMailer(s.postmark_token, s.alerts_from, http, s.postmark_stream) if s.postmark_token else NoMailer()
     alerts = Alerts(deps, mailer)

@@ -724,10 +724,11 @@ ProxyEmpire only. The four sources added in 0.12.0 share `adapters/chained.py`.
   it fetches `firecrawl_max_pages` (1) page.
 
 A refusal (the adapter's `refused`: HTTP 403/429 or its bot check page) opens that pair's breaker
-(`funda@direct`, the usual 1 h, 6 h, 24 h steps) and the next transport is tried, with an FYI
-alert. When every transport refuses, the chain raises `Blocked` and the source's own breaker
+(`funda@direct`, the usual 1 h, 6 h, 24 h steps) and the next transport is tried;
+it is logged, not pushed. When every transport refuses, the chain raises `Blocked` and the source's own breaker
 opens. A transport's failure (timeout, proxy down) is a `SourceError`: the lookup can be repeated.
-Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
+Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION push, once a week per
+transport however many sources use it.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -738,8 +739,8 @@ Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
 | `transports_goplaceit` | `direct,proxyempire` | a Chilean IP after the direct route |
 | `transports_portalinmobiliario` | `proxyempire` | a Chilean residential IP only (Mercado Libre's wall turns the direct route away) |
 | `transports_city24` | `direct,firecrawl` | City24's API is behind Cloudflare's managed challenge: Firecrawl gets through |
-| `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
-| `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
+| `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (logged at 80%) |
+| `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (logged at 80%) |
 | `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
 | `firecrawl_timeout_s` | 30 | Firecrawl's own timeout for a page |
 

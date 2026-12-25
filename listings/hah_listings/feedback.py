@@ -140,12 +140,13 @@ class GitHubUnavailable(Exception):
     pass
 
 
-async def create_issue(s: Settings, client: httpx.AsyncClient, title: str, body: str, labels: list[str]) -> tuple[int, str]:
-    """The new issue's number and address. Raises GitHubUnavailable."""
+async def _github(s: Settings, client: httpx.AsyncClient, method: str, path: str, payload: dict, expect: int) -> dict:
+    """One call on the repo's issues. Raises GitHubUnavailable unless it answers `expect`."""
     try:
-        r = await client.post(
-            f"{GITHUB_API}/repos/{s.feedback_repo}/issues",
-            json={"title": title, "body": body, "labels": labels},
+        r = await client.request(
+            method,
+            f"{GITHUB_API}/repos/{s.feedback_repo}/issues{path}",
+            json=payload,
             headers={
                 "Authorization": f"Bearer {s.github_feedback_token}",
                 "Accept": "application/vnd.github+json",
@@ -157,8 +158,28 @@ async def create_issue(s: Settings, client: httpx.AsyncClient, title: str, body:
     except Exception as exc:
         log.warning("feedback: GitHub unreachable: %s", type(exc).__name__)
         raise GitHubUnavailable() from exc
-    if r.status_code != 201:
+    if r.status_code != expect:
         log.warning("feedback: GitHub answered HTTP %s", r.status_code)
         raise GitHubUnavailable()
-    data = r.json()
+    return r.json()
+
+
+async def create_issue(s: Settings, client: httpx.AsyncClient, title: str, body: str, labels: list[str]) -> tuple[int, str]:
+    """The new issue's number and address. Raises GitHubUnavailable."""
+    data = await _github(s, client, "POST", "", {"title": title, "body": body, "labels": labels}, 201)
     return int(data["number"]), str(data["html_url"])
+
+
+class GitHubIssues:
+    """Issues the service opens and closes itself (health.py). Raises GitHubUnavailable."""
+
+    def __init__(self, s: Settings, client: httpx.AsyncClient):
+        self.s, self.client = s, client
+
+    async def open(self, title: str, body: str, labels: list[str]) -> int:
+        return (await create_issue(self.s, self.client, title, body, labels))[0]
+
+    async def close(self, number: int, comment: str) -> None:
+        # closed first: if the comment then fails, a retry closes again and comments once
+        await _github(self.s, self.client, "PATCH", f"/{number}", {"state": "closed", "state_reason": "completed"}, 200)
+        await _github(self.s, self.client, "POST", f"/{number}/comments", {"body": comment}, 201)

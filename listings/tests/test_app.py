@@ -283,7 +283,7 @@ def test_module_level_app_refuses_without_secret(monkeypatch):
 
 
 @respx.mock
-def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
+def test_refusals_push_nothing_with_the_real_wiring(tmp_path, monkeypatch):
     monkeypatch.setenv("HAH_LISTINGS_DEV", "1")
     monkeypatch.setenv("HAH_LISTINGS_DB", str(tmp_path / "l.sqlite"))
     monkeypatch.setenv("HAH_LISTINGS_PACE_S", "0")
@@ -303,10 +303,7 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     # Each source in the region's order, once, and no further.
     assert r.status_code == 503 and (redfin.call_count, realtor.call_count, rentcast.call_count) == (1, 1, 1)
     assert rentcast.calls.last.request.headers["x-api-key"] == "rc-wiring-key"
-    assert [c.request.headers["title"] for c in ntfy.calls] == ["[homearea-listings] Source blocked"] * 3 + [
-        "[homearea-listings] Every source down",
-    ]
-    assert all("rc-wiring-key" not in c.request.content.decode() for c in ntfy.calls)
+    assert ntfy.call_count == 0  # logged; a region left with nothing for a day is pushed by health.py
     # every US source is paused; Funda (the Netherlands) is still there, so the service is still of use
     assert health(client.get("/healthz")) == {
         "ok": True, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok",

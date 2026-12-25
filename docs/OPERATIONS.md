@@ -281,7 +281,7 @@ Homes for sale or to rent inside a polygon, for regions whose portals take no dr
 | Host | hf2 (`ssh homefanless2local`), Compose project `/home/andrew/services`, container `homearea-listings`, volume `homearea-listings-data` (SQLite cache and counters) |
 | Secrets | `/home/andrew/services/homearea-listings.env` on hf2 (mode 600, not in git): `TURNSTILE_SECRET`, `SESSION_KEY`, `NTFY_TOKEN`, `RENTCAST_KEY` (set 2026-12-01 from `RENTCAST_API_KEY` in the Mac clone's git-ignored `.envrc`), `PROXYEMPIRE_PROXY` (from `PROXYEMPIRE_PROXY_ONE`) and `FIRECRAWL_API_KEY` (both set 2026-12-06; listings `transport.py`) |
 | Human check | Cloudflare Turnstile widget "homearea listings" (personal account). Site key `0x4AAAAAAGaPe-iw1hojtmwr` (public); hostnames `homearea.info`, `localhost`, `127.0.0.1` |
-| Alerts | ntfy topic `homelab-andrew`: a source blocked, a budget past 80%, all sources down |
+| Alerts | ntfy topic `homelab-andrew`, only for something to do ("What reaches Andrew's phone" below) |
 
 **Email alerts** (`hah_listings/alerts.py`, from listings 0.29.0; README "Email alerts"). Turned on by
 `HAH_LISTINGS_ALERTS_ENABLED=1` in the env file, which also needs `POSTMARK_TOKEN` (the Postmark
@@ -332,13 +332,24 @@ that time, that is the answer and nothing is asked; otherwise it looks up one ce
 breaker), charging no visitor's quota and writing nothing to the cache, so a probe can't replace the
 cell a region's first source filled. A blocked, out-of-budget or busy source is left alone (`paused`).
 No checks between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
-Two failed checks in a row, three hours apart, send one ntfy alert ("No homes from …"); the next
-success sends "… returns homes again". `/healthz` → `health` gives each source's `state` (`ok`,
+A failed check is tried again every three hours. `/healthz` → `health` gives each source's `state` (`ok`,
 `failing`, `paused`, `unchecked`), `via` (`visitors` or `probe`), `homes` and `checked`. State is kept
-in the database (table `health`), so a restart neither repeats nor forgets a check. A new source
+in the database (tables `health`, `source_down`, `region_down`), so a restart neither repeats nor forgets a check. A new source
 needs a `PROBES` entry (`tests/test_health.py` fails without one). Off with
 `HAH_LISTINGS_HEALTH_CHECKS=0`, and always off in development mode. To stop everything: `docker compose stop homearea-listings`.
 The site keeps working without it; only homes on the map go away.
+
+**What reaches Andrew's phone** (from 0.30.0, 2026-12-25: refusals were pushing him most evenings).
+A push means there is something to do:
+- **No homes: <regions>**: no source has returned homes there (or none to buy, or to rent) for a day.
+  One push, naming every region it covers; not again until they have worked in between.
+- **Transport unavailable**: Firecrawl refused our key or credits. Once a week.
+- Email alerts failing, TravelTime's cap, and new feedback, as described in their own sections.
+
+A source that fails for three days gets one GitHub issue, "Homes source not working: …", labelled
+`broken`, whether or not others cover for it; the service comments and closes it when the source
+returns homes. Everything shorter (a refusal, an hour's pause, a budget at 80%, every source paused
+at once, a recovery) is only in the log and on `/healthz`.
 
 "Report a problem" (`hah_listings/feedback.py`, from 0.28.0): `POST /v1/feedback` turns the app's form
 into a GitHub issue in `beveradb/home-area-helper`, labelled `feedback` plus `broken` or `idea`, and

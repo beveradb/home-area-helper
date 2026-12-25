@@ -6,6 +6,7 @@ import math
 
 
 from hah_listings.config import REGIONS, Settings
+from hah_listings.feedback import GitHubUnavailable
 from hah_listings.health import DAY_S, EVERY_S, PROBES, RETRY_S, Health, probe_cell, probe_channel
 
 from fakes import Blocked, FakeAdapter, FakeClock, SourceError, make_deps
@@ -75,43 +76,133 @@ async def test_visitors_getting_homes_means_nothing_is_asked():
     assert health.summary()["funda"]["via"] == "visitors"
 
 
-async def test_no_homes_twice_in_a_row_alerts_once_then_recovery_alerts_once():
+class FakeIssues:
+    def __init__(self):
+        self.opened, self.closed, self.down = [], [], False
+
+    async def open(self, title, body, labels):
+        if self.down:
+            raise GitHubUnavailable()
+        self.opened.append((title, body, labels))
+        return 100 + len(self.opened)
+
+    async def close(self, number, comment):
+        if self.down:
+            raise GitHubUnavailable()
+        self.closed.append(number)
+
+
+async def pass_time(health, clock, hours):
+    """The loop's ticks, one an hour."""
+    for _ in range(hours):
+        clock.now += 3600
+        await health.run_due()
+
+
+async def test_a_failure_is_retried_in_three_hours_and_a_short_one_tells_no_one():
     deps, adapter, clock, health = setup()
     adapter.homes = []  # the source answers, with nothing
     assert await health.check("funda") == "failing"
-    assert deps.sent == []  # one failure is not enough
-    assert not health.due("funda", clock.now + RETRY_S - 1)
-    clock.now += RETRY_S
-    assert health.due("funda", clock.now)
-    assert await health.check("funda") == "failing"
-    assert [t for t, _ in deps.sent] == ["No homes from funda"]
-    assert "Amsterdam" in deps.sent[0][1]
-    clock.now += RETRY_S
-    await health.check("funda")
-    clock.now += RETRY_S
-    await health.check("funda")
-    assert len(deps.sent) == 1  # never repeated while it stays broken
+    assert not health.due("funda", clock.now + RETRY_S - 1) and health.due("funda", clock.now + RETRY_S)
+    await pass_time(health, clock, 22)
+    assert health.summary()["funda"]["state"] == "failing"
     adapter.homes = None  # back to normal
-    clock.now += RETRY_S
-    assert await health.check("funda") == "ok"
-    assert [t for t, _ in deps.sent] == ["No homes from funda", "funda returns homes again"]
+    await pass_time(health, clock, 30)
+    assert health.summary()["funda"]["state"] == "ok"
+    assert deps.sent == [] and deps.store.sources_down() == []
 
 
-async def test_errors_count_as_failures():
+async def test_a_region_with_nothing_for_a_day_is_pushed_once_until_it_works_again():
     deps, adapter, clock, health = setup()
+    adapter.fail = Blocked("403")  # its breaker opens, for 1 h, 6 h, 24 h: the time paused counts too
+    await health.run_due()
+    await pass_time(health, clock, 23)
+    assert deps.sent == []
+    await pass_time(health, clock, 40)
+    assert [t for t, _ in deps.sent] == ["No homes: nl"] and "ACTION" in deps.sent[0][1]
+    assert told_after_restart(deps) == [("nl", "buy"), ("nl", "rent")]
+    adapter.fail = None
+    await pass_time(health, clock, 60)
+    assert len(deps.sent) == 1 and deps.store.regions_down() == set()  # no "works again" push
     adapter.fail = SourceError("timeout")
-    await health.check("funda")
-    clock.now += RETRY_S
-    await health.check("funda")
-    assert [t for t, _ in deps.sent] == ["No homes from funda"]
-    assert "an error or a refusal" in deps.sent[0][1]
+    await pass_time(health, clock, 60)
+    assert len(deps.sent) == 2  # a new outage is a new push
+
+
+def told_after_restart(deps):
+    return sorted(Health(deps).deps.store.regions_down())
+
+
+async def test_a_source_others_cover_for_gets_an_issue_after_three_days_not_a_push():
+    clock = FakeClock()
+    good, bad = FakeAdapter("quintoandar", clock), FakeAdapter("zapimoveis", clock)
+    deps = make_deps([good, bad], clock=clock)
+    issues = FakeIssues()
+    health = Health(deps, issues)
+    bad.fail = SourceError("timeout")
+    await health.run_due()
+    await pass_time(health, clock, 70)
+    assert issues.opened == []
+    issues.down = True  # GitHub is unreachable at first
+    await pass_time(health, clock, 5)
+    issues.down = False
+    await pass_time(health, clock, 30)
+    assert [t for t, _, _ in issues.opened] == ["Homes source not working: zapimoveis"]
+    assert issues.opened[0][2] == ["broken"] and "Regions that use it: br." in issues.opened[0][1]
+    bad.fail = None
+    issues.down = True
+    await pass_time(health, clock, 5)
+    assert issues.closed == [] and deps.store.sources_down()[0][3]  # recovered, still to be closed
+    issues.down = False
+    await pass_time(health, clock, 2)
+    assert issues.closed == [101] and deps.store.sources_down() == []
+    assert deps.sent == []
+
+
+async def test_a_relapse_before_the_issue_closes_keeps_the_one_issue():
+    deps, adapter, clock, _ = setup()
+    issues = FakeIssues()
+    health = Health(deps, issues)
+    adapter.fail = SourceError("timeout")
+    await health.run_due()
+    await pass_time(health, clock, 80)
+    issues.down, adapter.fail = True, None
+    await pass_time(health, clock, 5)
+    issues.down, adapter.fail = False, SourceError("timeout")
+    assert await health.check("funda") == "failing"
+    await pass_time(health, clock, 80)
+    assert len(issues.opened) == 1 and issues.closed == []
+
+
+async def test_a_source_with_its_month_spent_is_no_cover():
+    clock = FakeClock()
+    redfin, rentcast = FakeAdapter("redfin", clock), FakeAdapter("rentcast", clock)
+    redfin.fail = SourceError("timeout")
+    for budget, pushes in ((50, 0), (0, 1)):
+        deps = make_deps([redfin, rentcast], clock=clock, budget_rentcast_month=budget)
+        health = Health(deps)
+        await health.run_due()
+        await pass_time(health, clock, 48)
+        us = [t for t, _ in deps.sent if "us-" in t]
+        assert len(us) == pushes, budget
+
+
+async def test_many_regions_losing_one_source_are_one_push():
+    clock = FakeClock()
+    redfin = FakeAdapter("redfin", clock)
+    deps = make_deps([redfin], clock=clock)
+    redfin.fail = SourceError("timeout")
+    health = Health(deps)
+    await health.run_due()
+    await pass_time(health, clock, 48)
+    assert len(deps.sent) == 1 and "more" in deps.sent[0][0]
 
 
 async def test_a_block_opens_the_breaker_and_then_the_source_is_left_alone():
     deps, adapter, clock, health = setup()
     adapter.fail = Blocked("403")
     assert await health.check("funda") == "failing"
-    assert [t for t, _ in deps.sent] == ["Source blocked"]  # the service's own alert
+    assert deps.sent == []
     adapter.calls.clear()
     clock.now += 60
     assert await health.check("funda") == "paused"
