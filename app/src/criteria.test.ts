@@ -261,6 +261,18 @@ describe("area names", () => {
     expect(townsIn([small], [big], towns, nameAreas([small], [big], towns, station))).toEqual({});
   });
 
+  test("a big area goes by the city people know, not a borough or a district of it", () => {
+    const london: NearPlace[] = [["London", "city", -0.1277, 51.5074, 8900000], ["Greenwich", "town", -0.0098, 51.4779, 290000], ["Ilford", "town", 0.0762, 51.5588, 168000], ["Bow", "suburb", -0.02, 51.53, 30000]];
+    const whole = [[[-0.3, 51.35], [0.2, 51.35], [0.2, 51.65], [-0.3, 51.65], [-0.3, 51.35]]];
+    const wharf = { label: "Canary Wharf", at: [-0.0195, 51.5049] as [number, number] };
+    expect(nameAreas([area(0, [-0.02, 51.5], 400)], [whole], london, wharf)[0]).toBe("Around London");
+    // Paris's own point is in the river: a district mustn't name 234 km² round it
+    const paris: NearPlace[] = [["Paris", "city", 2.3484, 48.8535, 2133111], ["15e Arrondissement", "suburb", 2.2928, 48.8411, 227746]];
+    const seine = [[[2.2, 48.8], [2.45, 48.8], [2.45, 48.92], [2.2, 48.92], [2.2, 48.8]], [[2.345, 48.852], [2.351, 48.852], [2.351, 48.855], [2.345, 48.855], [2.345, 48.852]]];
+    expect(nameAreas([area(0, [2.33, 48.86], 234)], [seine], paris, null)[0]).toBe("Around Paris");
+    expect(nameAreas([area(0, [2.33, 48.86], 8)], [seine], paris, null)[0]).toBe("15e Arrondissement");
+  });
+
   test("nothing inside: the nearest place within reach, else its position, else a number", () => {
     const polys = [sq(-0.27, 52.515, 0.005), sq(0.5, 53, 0.005)];
     const origin = { label: "Peterborough station", at: [-0.25, 52.575] as [number, number] };
@@ -316,4 +328,10 @@ describe("public transport words", () => {
 
 test("lists in words", () => {
   expect([listWords([]), listWords(["Lisburn"]), listWords(["Lisburn", "Bangor"]), listWords(["Lisburn", "Bangor", "Holywood"])]).toEqual(["", "Lisburn", "Lisburn and Bangor", "Lisburn, Bangor and Holywood"]);
+});
+
+test("a lost connection is said in our words, whichever browser's it was", async () => {
+  const { searchError } = await import("./words");
+  for (const raw of ["Failed to fetch", "TypeError: Load failed", "NetworkError when attempting to fetch resource.", "HTTP 503"]) expect(searchError(raw)).toMatch(/Check your connection, then try again/);
+  expect(searchError("No roads near that pin.")).toBe("No roads near that pin.");
 });

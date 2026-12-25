@@ -561,3 +561,21 @@ test("placeInRanges keeps to the right side of the street and the right block", 
   expect(placeInRanges(201, ranges)).toEqual([1, 0]);
   expect(placeInRanges(5, ranges)).toBeNull();
 });
+
+describe("of two places called the same, the big city's", () => {
+  const search = async (rows: unknown[], q: string) => {
+    const files: Record<string, unknown> = { [`geocode/names/${q.slice(0, 2).toLowerCase()}.json`]: rows };
+    const g = new Geocoder("https://data.test/x", (async (url: string) => {
+      const body = files[String(url).replace("https://data.test/x/", "")];
+      return body ? new Response(JSON.stringify(body)) : new Response("", { status: 404 });
+    }) as never);
+    return (await g.search(q)).map((r) => r.detail);
+  };
+  test("a station in Copenhagen before its namesake in Aarhus", async () => {
+    expect((await search([["Norreport", "station", 10.21, 56.16, 33000, "Aarhus"], ["Norreport", "station", 12.57, 55.68, 30000, "Kobenhavn"]], "Norreport"))[0]).toContain("Kobenhavn");
+  });
+  test("but a village of that name before a neighbourhood of a middling city; and a megacity's before a small town", async () => {
+    expect((await search([["Salinas", "village", -0.91, 38.52, 1500, "Alicante"], ["Salinas", "neighbourhood", -5.99, 37.39, 500, "Sevilla"]], "Salinas"))[0]).toContain("Alicante");
+    expect((await search([["Ipanema", "town", -41.71, -19.8, 20000, "Minas"], ["Ipanema", "suburb", -43.2, -22.98, 5000, "Rio de Janeiro"]], "Ipanema"))[0]).toContain("Rio de Janeiro");
+  });
+});

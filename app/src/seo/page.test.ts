@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REGIONS } from "../config";
-import { homeHead, regionPages } from "./page";
+import { homeHead, homeLinks, regionPages } from "./page";
 
 const INDEX = resolve(__dirname, "../../index.html");
 const BLOCK = /(<!-- page:[^\n]*-->\n)([\s\S]*?)\n\s*<!-- \/page -->/;
@@ -38,4 +38,12 @@ describe("regionPages", () => {
     expect(gb.head).toContain("<title>Find the right area to rent or buy in Great Britain | Home Area Helper</title>");
     expect(gb.head).not.toMatch(/content="[^"]*<[^"]*"/);
   });
+});
+
+it("every region's page, and the home page without scripts, link to every other region", async () => {
+  const links = (html: string) => [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+  const paths = Object.values(REGIONS).map((r) => r.path).sort();
+  expect(links(homeLinks()).sort()).toEqual(paths);
+  const gb = (await regionPages()).find((p) => p.id === "gb")!;
+  expect(links(gb.body).sort()).toEqual(paths);
 });

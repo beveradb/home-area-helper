@@ -8,10 +8,11 @@ import { Sheet } from "../components/Sheet";
 import { LISTINGS_URL, TURNSTILE_SITE_KEY } from "../config";
 import { useMapInstance } from "../map/instance";
 import { isPending, useApp, useWords } from "../state/store";
+import { usePhone } from "../usePhone";
 import { homesIn, type Phrases } from "../words";
 import { ListingsClient, safeUrl } from "./client";
 import { HomesController, type HomesState } from "./controller";
-import { FilterChips, FilterNotes, FilterPanel } from "./FilterPanel";
+import { FilterChips, FilterNotes, FilterPanel, FoldedFilters } from "./FilterPanel";
 import { activeCount, effective, sourceFor, withLegacy } from "./filters";
 import { baitText, detailsOf, factsOf, homeName, priceText, saysText, sortHomes, viewLabel } from "./format";
 import { bboxOf, fitsInOneRequest, zoomByFor } from "./geometry";
@@ -70,19 +71,6 @@ function serviceFor(url: string): Service {
 export function resetHomes(): void {
   asked = false;
   services.clear();
-}
-
-const PHONE = "(max-width: 899px)";
-function usePhone(): boolean {
-  const [phone, setPhone] = useState(() => typeof matchMedia === "function" && matchMedia(PHONE).matches);
-  useEffect(() => {
-    if (typeof matchMedia !== "function") return;
-    const m = matchMedia(PHONE);
-    const on = () => setPhone(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return phone;
 }
 
 const reduced = (): boolean => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -354,12 +342,6 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
       check by Cloudflare that you’re a person. Photos load from those sites. Nothing else about your search is sent, there are no accounts and no cookies.
     </p>
   );
-  // the choices made before Show homes, beyond rent or buy: the folded "Filters" opens itself when any is set
-  const setBefore =
-    activeCount(withLegacy(prefs, source), source, channel) +
-    (prefs.minBeds != null || prefs.maxBeds != null ? 1 : 0) +
-    (prefs.minPrice != null || prefs.maxPrice != null ? 1 : 0) +
-    (filters.more?.types ? 1 : 0);
   const notes = started && <FilterNotes prefs={prefs} source={source} channel={channel} without={state.without} unchecked={state.unchecked} lookupsLeft={state.lookupsLeft} count={n} ready={status.kind === "ready"} />;
   const hide = (
     <button className="btn" onClick={hideHomes}>
@@ -407,13 +389,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           <button className="btn primary wide" onClick={show}>
             Show homes
           </button>
-          <details className="more homes-filters" open={setBefore > 0 || undefined}>
-            <summary>
-              <span>Filters{setBefore > 0 ? ` · ${setBefore} on` : ""}</span>
-              <span className="hint">Bedrooms, price, type and more</span>
-            </summary>
-            <FilterPanel prefs={prefs} channels={listings.channels} source={source} part="rest" />
-          </details>
+          <FoldedFilters prefs={prefs} channels={listings.channels} source={source} />
           {privacy}
           {portals}
         </>

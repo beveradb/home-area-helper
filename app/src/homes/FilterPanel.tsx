@@ -1,5 +1,5 @@
 import type { PropertyPrefs } from "@homearea/engine";
-import { type JSX, useId } from "react";
+import { type JSX, useId, useState } from "react";
 import { Icon } from "../components/Icon";
 import { useApp, useWords } from "../state/store";
 import { activeCount, choicesFor, effective, entriesFor, entry, type Entry, type FilterValue, type More, SECTIONS, withLegacy } from "./filters";
@@ -174,6 +174,31 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
         </label>
       );
   }
+}
+
+/**
+ * Everything but rent or buy, folded under the one thing to press on a phone (Andrew, 2026-12-13).
+ * Says how many choices are set, and opens itself when any is.
+ */
+export function FoldedFilters({ prefs, channels, source }: { prefs: PropertyPrefs; channels?: readonly Channel[]; source: string | null }) {
+  const more = withLegacy(prefs, source);
+  const channel = !channels || channels.includes(prefs.channel) ? prefs.channel : channels[0];
+  const set =
+    activeCount(more, source, channel) +
+    (prefs.minBeds != null || prefs.maxBeds != null ? 1 : 0) +
+    (prefs.minPrice != null || prefs.maxPrice != null ? 1 : 0) +
+    (more.types ? 1 : 0);
+  // opened by what was already set, then left to the person: clearing the last choice mustn't fold it shut
+  const [opens] = useState(set > 0);
+  return (
+    <details className="more homes-filters" open={opens || undefined}>
+      <summary>
+        <span>Filters{set > 0 ? ` · ${set} on` : ""}</span>
+        <span className="hint">Bedrooms, price, type and more</span>
+      </summary>
+      <FilterPanel prefs={prefs} channels={channels} source={source} part="rest" />
+    </details>
+  );
 }
 
 /**

@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(app, process.argv[2] ?? "dist");
-const { regionPages } = await import(pathToFileURL(join(app, "dist-ssr", "page.js")).href);
+const { homeLinks, regionPages } = await import(pathToFileURL(join(app, "dist-ssr", "page.js")).href);
 
 const index = readFileSync(join(out, "index.html"), "utf8");
 const BLOCK = /(<!-- page:[^\n]*-->\n)[\s\S]*?\n(\s*<!-- \/page -->)/;
@@ -34,4 +34,6 @@ for (const p of pages) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
+// last: the pages above start from an index.html with an empty #root
+writeFileSync(join(out, "index.html"), index.replace(ROOT, () => `${ROOT}\n    <noscript>${homeLinks()}</noscript>`));
 console.log(`${pages.length} region pages → ${out}/<path>.html`);

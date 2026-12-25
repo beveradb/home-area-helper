@@ -5,7 +5,7 @@
  */
 
 import type { LngLat } from "@homearea/engine";
-import { geocoderFor, type Geocoder, type PlaceResult } from "../geocode";
+import { bigCities, geocoderFor, type Geocoder, normalise, type PlaceResult } from "../geocode";
 import { REGIONS } from "../config";
 import { inRegion, inRing } from "../coords";
 import { loadManifest, type RegionEntry } from "./region";
@@ -88,8 +88,11 @@ export function namedRegions(others: RegionEntry[], query: string): RegionEntry[
  * names, when it names any; then every other country (there are few), then this country's other
  * regions from the nearest out (a place that isn't here is most often just over the line).
  */
-export function askRounds(regions: RegionEntry[], current: string | null, query: string): RegionEntry[][] {
-  const named = namedRegions(regions.filter((r) => r.id !== current), query).slice(0, ROUND);
+export function askRounds(regions: RegionEntry[], current: string | null, query: string, cityRegions: string[] = []): RegionEntry[][] {
+  const away = regions.filter((r) => r.id !== current);
+  const byName = namedRegions(away, query);
+  // "Eiffel Tower, Paris" is in France: not Eiffelton Place, New Zealand, which answered first (2026-12-25)
+  const named = [...byName, ...away.filter((r) => cityRegions.includes(r.id) && !byName.includes(r))].slice(0, ROUND);
   const others = regions.filter((r) => r.id !== current && !named.includes(r));
   const here = regions.find((r) => r.id === current);
   const country = (id: string) => id.split("-")[0];
@@ -112,8 +115,16 @@ export function askRounds(regions: RegionEntry[], current: string | null, query:
  * regions (every US state) not all are asked: see `askRounds`. It stops at the first round that
  * finds anything, or when `wanted` says the answer is no longer waited for.
  */
+let cityNames: { words: string; people: number; region: string }[] | undefined;
+/** The regions of the big cities a query names, the biggest city first ("Eiffel Tower, Paris": France). */
+export async function regionsOfCities(query: string): Promise<string[]> {
+  const q = ` ${normalise(query)} `;
+  cityNames ??= (await bigCities()).map(([, , people, name, region]) => ({ words: ` ${normalise(name)} `, people, region })).sort((a, b) => b.people - a.people);
+  return [...new Set(cityNames.filter((c) => q.includes(c.words)).map((c) => c.region))];
+}
+
 export async function searchElsewhere(regions: RegionEntry[], current: string | null, query: string, limit = 3, wanted: () => boolean = () => true): Promise<FoundElsewhere[]> {
-  for (const round of askRounds(regions, current, query)) {
+  for (const round of askRounds(regions, current, query, await regionsOfCities(query))) {
     if (!wanted()) return [];
     const found = await Promise.all(
       round.map(async (region) => {
