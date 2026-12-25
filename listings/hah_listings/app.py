@@ -194,8 +194,8 @@ def create_app(
         clock = clock or time.time
         store = Store(s.db, clock=clock, cache_keep_s=s.cache_stale_s, keep_s=s.log_retention_days * 86400)
 
-        async def send_alert(title: str, message: str) -> None:
-            await notify(s, title, message, client=http)
+        async def send_alert(title: str, message: str) -> bool:
+            return await notify(s, title, message, client=http)
 
         deps = Deps(
             settings=s,

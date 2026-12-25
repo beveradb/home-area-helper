@@ -330,7 +330,8 @@ Does each source still return homes? (`hah_listings/health.py`, from 0.27.0.) On
 that time, that is the answer and nothing is asked; otherwise it looks up one cell at a busy spot
 (`PROBES`, a city centre per source) under the visitor's rules (the source's lock, pace, budget and
 breaker), charging no visitor's quota and writing nothing to the cache, so a probe can't replace the
-cell a region's first source filled. A blocked, out-of-budget or busy source is left alone (`paused`).
+cell a region's first source filled. A blocked, out-of-budget or busy source is left alone (`paused`);
+if it is blocked or spent and has given no one homes in a day, that counts as failing.
 No checks between 06:00 and 07:30 UTC, while the live checks' contract run uses the sources.
 A failed check is tried again every three hours. `/healthz` → `health` gives each source's `state` (`ok`,
 `failing`, `paused`, `unchecked`), `via` (`visitors` or `probe`), `homes` and `checked`. State is kept

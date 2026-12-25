@@ -26,7 +26,6 @@ from typing import Protocol
 
 from .adapters.base import Blocked, SourceError
 from .config import REGIONS
-from .feedback import GitHubUnavailable
 from .geo import Cell, cell_bbox, cell_ring
 from .models import Filters
 
@@ -36,6 +35,7 @@ DAY_S = 86400
 RETRY_S = 3 * 3600  # after a failed check, the next one comes this soon
 PUSH_AFTER_S = DAY_S  # a region with no working source for this long
 ISSUE_AFTER_S = 3 * DAY_S  # one source failing for this long
+ISSUE_RETRY_S = 6 * 3600
 ISSUE_LABELS = ["broken"]
 TICK_S = 600  # how often the loop looks for a source that is due
 START_DELAY_S = 300  # a deploy's restart doesn't start with a burst
@@ -200,8 +200,13 @@ class Health:
         deps = self.deps
         row = deps.store.get_health(source) or {"failures": 0}
         failures = row["failures"]
-        if ok is None:  # paused: not a failure, not a success
+        if ok is None:  # paused: left alone this time
             state = "paused"
+            if self._shut(source):
+                # No homes for anyone in a day (`check` would have said ok) and visitors' lookups keep it
+                # blocked or spent, so a probe may never get its turn: that is an outage too.
+                failures = max(failures, 1)
+                deps.store.source_failed(source, now)
         elif ok:
             state, failures = "ok", 0
             deps.store.source_recovered(source)
@@ -235,10 +240,14 @@ class Health:
                 if recovered and issue is not None:
                     await self.issues.close(issue, f"{source} returns homes again.")
                     self.deps.store.forget_down(source)
-                elif issue is None and now - since >= ISSUE_AFTER_S:
+                elif issue is None and now - since >= ISSUE_AFTER_S and self._may_open(source, now):
                     self.deps.store.set_down_issue(source, await self.issues.open(*self._issue(source, since), ISSUE_LABELS))
-            except GitHubUnavailable:
-                log.warning("health: the issue for %s waits for GitHub", source)  # tried again at the next tick
+            except Exception as exc:  # one source's trouble must not hide the others'
+                log.warning("health: the issue for %s waits: %s", source, type(exc).__name__)
+
+    def _may_open(self, source: str, now: float) -> bool:
+        """One try in six hours: a timeout can hide an issue GitHub did make, and each retry could make another."""
+        return self.deps.store.incr(f"issue-try:{source}", str(int(now // ISSUE_RETRY_S))) == 1
 
     async def _report_regions(self, down: dict[str, float], now: float) -> None:
         store = self.deps.store
@@ -264,12 +273,20 @@ class Health:
         shown = ", ".join(ids[:8]) + (f" and {len(ids) - 8} more" if len(ids) > 8 else "")
         kinds = {channel for _, channel in new}
         kind = "homes" if len(kinds) == 2 else "homes to buy" if "buy" in kinds else "homes to rent"
-        for key in new:
-            store.mark_region_down(*key, True)
-        await self.deps.notify(
+        sent = await self.deps.notify(
             f"No {kind}: {shown}",
             f"ACTION: no source has returned {kind} for a day in {shown}. See /healthz and the service log.",
         )
+        if sent is False:  # ntfy didn't take it: tried again at the next tick
+            return
+        for key in new:
+            store.mark_region_down(*key, True)
+
+    def _shut(self, source: str) -> bool:
+        """Blocked, or its day's budget spent (a budget of 0 is a source turned off, not broken)."""
+        limits = self.deps.limits
+        limit, window = self.deps.settings.budget(source)
+        return limits.breaker_open(source) or (window == "day" and bool(limit) and not limits.budget_ok(source))
 
     def _month_spent(self, source: str) -> bool:
         return self.deps.settings.budget(source)[1] == "month" and not self.deps.limits.budget_ok(source)

@@ -187,6 +187,32 @@ async def test_a_source_with_its_month_spent_is_no_cover():
         assert len(us) == pushes, budget
 
 
+async def test_a_source_visitors_keep_blocked_is_an_outage_too():
+    deps, adapter, clock, health = setup()
+    await health.check("funda")
+    for _ in range(72):  # someone's lookup is refused each time the breaker closes, before a probe gets there
+        clock.now += 3600
+        if not deps.limits.breaker_open("funda"):
+            deps.limits.record_block("funda")
+        await health.run_due()
+    assert len(adapter.calls) == 1 and [t for t, _ in deps.sent] == ["No homes: nl"]
+
+
+async def test_a_push_ntfy_didnt_take_is_sent_again():
+    deps, adapter, clock, health = setup()
+    adapter.fail = SourceError("timeout")
+    tries = []
+
+    async def flaky(title, message):
+        tries.append(title)
+        return len(tries) > 2
+
+    deps.notify = flaky
+    await health.run_due()
+    await pass_time(health, clock, 48)
+    assert tries == ["No homes: nl"] * 3
+
+
 async def test_many_regions_losing_one_source_are_one_push():
     clock = FakeClock()
     redfin = FakeAdapter("redfin", clock)
