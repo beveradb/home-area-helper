@@ -52,6 +52,13 @@ CREATE TABLE IF NOT EXISTS health (
   source TEXT PRIMARY KEY, checked_at REAL NOT NULL, homes INTEGER, failures INTEGER NOT NULL,
   alerted INTEGER NOT NULL, state TEXT NOT NULL, via TEXT NOT NULL
 );
+-- sources failing their checks (health.py): since when, the GitHub issue opened for it, and whether it has
+-- recovered but the issue is still to be closed
+CREATE TABLE IF NOT EXISTS source_down (
+  source TEXT PRIMARY KEY, since REAL NOT NULL, issue INTEGER, recovered INTEGER NOT NULL DEFAULT 0
+);
+-- regions already pushed about for having no working source for a kind of listing (health.py)
+CREATE TABLE IF NOT EXISTS region_down (region TEXT NOT NULL, channel TEXT NOT NULL, PRIMARY KEY (region, channel));
 CREATE TABLE IF NOT EXISTS addresses (
   region TEXT NOT NULL, street TEXT NOT NULL, found INTEGER, checked_at REAL NOT NULL,
   PRIMARY KEY (region, street)
@@ -164,6 +171,38 @@ class Store:
             "INSERT OR REPLACE INTO health (source, checked_at, homes, failures, alerted, state, via) VALUES (?,?,?,?,?,?,?)",
             (source, checked_at, homes, failures, alerted, state, via),
         )
+
+    def source_failed(self, source: str, now: float) -> None:
+        """A failed check. The first one sets `since`; so does a new failure after a recovery."""
+        self._run(
+            "INSERT INTO source_down (source, since) VALUES (?,?) ON CONFLICT (source) DO UPDATE SET "
+            "since = CASE WHEN recovered THEN excluded.since ELSE since END, recovered = 0",
+            (source, now),
+        )
+
+    def source_recovered(self, source: str) -> None:
+        self._run("DELETE FROM source_down WHERE source=? AND issue IS NULL", (source,))
+        self._run("UPDATE source_down SET recovered=1 WHERE source=?", (source,))
+
+    def sources_down(self) -> list[tuple[str, float, int | None, bool]]:
+        """(source, failing since, its issue, recovered with the issue still open)."""
+        rows = self._run("SELECT source, since, issue, recovered FROM source_down ORDER BY source")
+        return [(source, since, issue, bool(recovered)) for source, since, issue, recovered in rows]
+
+    def set_down_issue(self, source: str, issue: int) -> None:
+        self._run("UPDATE source_down SET issue=? WHERE source=?", (issue, source))
+
+    def forget_down(self, source: str) -> None:
+        self._run("DELETE FROM source_down WHERE source=? AND recovered=1", (source,))
+
+    def regions_down(self) -> set[tuple[str, str]]:
+        return set(self._run("SELECT region, channel FROM region_down"))
+
+    def mark_region_down(self, region: str, channel: str, down: bool) -> None:
+        if down:
+            self._run("INSERT OR IGNORE INTO region_down (region, channel) VALUES (?,?)", (region, channel))
+        else:
+            self._run("DELETE FROM region_down WHERE region=? AND channel=?", (region, channel))
 
     # Counters
 

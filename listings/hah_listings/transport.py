@@ -28,6 +28,7 @@ import asyncio
 import logging
 import secrets
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable, Protocol
 
 import httpx
@@ -48,6 +49,10 @@ Notifier = Callable[[str, str], Awaitable[None]]
 
 class Unavailable(Exception):
     """The transport itself can't be used now (no credits, bad key): try the next, alert Andrew."""
+
+
+class Unsupported(Unavailable):
+    """This transport can't make this kind of request: nothing for anyone to fix."""
 
 
 @dataclass(frozen=True)
@@ -152,7 +157,7 @@ class Firecrawl:
 
     async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page:
         if body is not None:
-            raise Unavailable("firecrawl fetches pages: it can't send a request body")
+            raise Unsupported("firecrawl fetches pages: it can't send a request body")
         ask: dict = {
             "url": url,
             "formats": ["rawHtml"],
@@ -267,19 +272,21 @@ class Chain:
             return
         units = max(1, round(page.size / 1000)) if t.name == "proxyempire" else 1
         if self.limits.spend(t.name, units):
-            self._alert("Budget at 80%", f"FYI: {t.name} has used 80% of its daily budget (listings).")
+            log.warning("%s has used 80%% of its daily budget", t.name)
 
     def _block(self, t: Transport, why: str, following: list[Transport]) -> None:
-        log.warning("%s refused %s: %s", self.source, t.name, why)
+        """Rest a transport the source turned away. Logged, never pushed: the next one usually answers."""
         if self.limits is None:
+            log.warning("%s refused %s: %s", self.source, t.name, why)
             return
         key = self._key(t)
         if self.limits.breaker_open(key):
+            log.warning("%s refused %s: %s", self.source, t.name, why)
             return
         hours = self.limits.record_block(key) / 3600
         nxt = next((x.name for x in following if self._usable(x)), None)
-        then = f"Using {nxt} meanwhile." if nxt else "No other way left: the source pauses."
-        self._alert("Transport refused", f"FYI: {self.source} refused {t.name}; it rests {hours:g} h. {then}")
+        then = f"using {nxt} meanwhile" if nxt else "no other way left"
+        log.warning("%s refused %s: %s; it rests %g h, %s", self.source, t.name, why, hours, then)
 
     def usable(self) -> list[str]:
         return [t.name for t in self.transports if self._usable(t)]
@@ -305,7 +312,10 @@ class Chain:
                 log.warning("%s: %s unavailable: %s", self.source, t.name, exc)
                 if self.limits is not None and not self.limits.breaker_open(self._key(t)):
                     self.limits.record_block(self._key(t))
-                    self._alert("Transport unavailable", f"ACTION: {t.name} can't be used for {self.source}: {exc}")
+                    # our key or credits: one push a week for the transport, however many sources use it
+                    week = "%d-W%02d" % datetime.fromtimestamp(self.limits.clock(), timezone.utc).isocalendar()[:2]
+                    if not isinstance(exc, Unsupported) and self.limits.store.incr(f"alert:{t.name}", week) == 1:
+                        self._alert("Transport unavailable", f"ACTION: {t.name} can't be used for {self.source}: {exc}")
                 continue
             except Blocked as exc:
                 self._block(t, str(exc), self.transports[i + 1 :])

@@ -15,7 +15,7 @@ from hah_listings.adapters.base import Blocked, SourceError
 from hah_listings.config import Settings, load_settings
 from hah_listings.limits import Limits
 from hah_listings.store import Store
-from hah_listings.transport import Chain, Firecrawl, Page, ProxyEmpire, Unavailable
+from hah_listings.transport import Chain, Firecrawl, Page, ProxyEmpire, Unavailable, Unsupported
 
 S = Settings()
 # a made-up proxy, built from parts so secret scanners don't take the URLs made from it for real ones
@@ -91,7 +91,7 @@ async def test_a_refusal_rests_that_transport_and_the_next_answers():
     assert page.via == "proxyempire" and limits.breaker_open("funda@direct") and direct.renewed == 1
     assert limits.store.get("budget:proxyempire", "2027-01-15") == 190  # kB
     await settle()
-    assert alerts == [("Transport refused", "FYI: funda refused direct; it rests 1 h. Using proxyempire meanwhile.")]
+    assert alerts == []  # logged, not pushed
     # while direct rests it isn't asked
     assert (await c.get(URL, "nl")).via == "proxyempire" and len(direct.asked) == 1
     # after its rest it is asked first again
@@ -111,19 +111,19 @@ async def test_every_transport_refusing_is_blocked():
     with pytest.raises(Blocked, match="direct, proxyempire, firecrawl"):
         await c.get(URL, "nl")
     await settle()
-    assert [m for _, m in alerts][-1] == "FYI: funda refused firecrawl; it rests 1 h. No other way left: the source pauses."
+    assert alerts == []
     with pytest.raises(Blocked, match="none usable"):
         await c.get(URL, "nl")
 
 
-async def test_a_spent_budget_skips_the_transport_and_alerts_at_80_percent():
+async def test_a_spent_budget_skips_the_transport_quietly():
     s = replace(S, budget_firecrawl=5)
     fire = Fake("firecrawl", *[(200, "<html>ok</html>")] * 5)
     c, limits, alerts, _ = chain(Fake("direct", *[(403, "")] * 9), fire, s=s)
     for _ in range(5):
         assert (await c.get(URL, "nl")).via == "firecrawl"
     await settle()
-    assert ("Budget at 80%", "FYI: firecrawl has used 80% of its daily budget (listings).") in alerts
+    assert alerts == []
     assert c.usable() == []  # direct rests, firecrawl's budget is spent
     with pytest.raises(Blocked):
         await c.get(URL, "nl")
@@ -134,6 +134,22 @@ async def test_an_unavailable_transport_is_skipped_with_an_action_alert():
     assert (await c.get(URL, "nl")).via == "proxyempire"
     await settle()
     assert limits.breaker_open("funda@firecrawl") and alerts == [("Transport unavailable", "ACTION: firecrawl can't be used for funda: HTTP 402")]
+
+
+async def test_an_unavailable_transport_is_pushed_once_a_week_whatever_uses_it():
+    c, limits, alerts, clock = chain(Fake("firecrawl", *[Unavailable("HTTP 402")] * 3), Fake("proxyempire", *[(200, "ok")] * 3))
+    for wait in (3601, 7 * 86400, 0):  # Friday, an hour later, the week after
+        await c.get(URL, "nl")
+        clock.now += wait
+    await settle()
+    assert len(alerts) == 2
+
+
+async def test_a_request_a_transport_cant_make_is_no_alarm():
+    c, limits, alerts, _ = chain(Fake("firecrawl", Unsupported("no body")), Fake("proxyempire", (200, "ok")))
+    assert (await c.get(URL, "nl")).via == "proxyempire"
+    await settle()
+    assert alerts == []
 
 
 async def test_a_transport_failing_is_a_source_error_not_a_refusal():

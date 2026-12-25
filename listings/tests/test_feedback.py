@@ -3,12 +3,14 @@
 import json
 
 import httpx
+import pytest
 import respx
 from fastapi.testclient import TestClient
 
 from fakes import make_deps
 from hah_listings.app import create_app
-from hah_listings.feedback import FeedbackRequest, body_of, labels_of, scrub, title_of
+from hah_listings.config import Settings
+from hah_listings.feedback import FeedbackRequest, GitHubIssues, GitHubUnavailable, body_of, labels_of, scrub, title_of
 
 ISSUES = "https://api.github.com/repos/beveradb/home-area-helper/issues"
 IP = {"CF-Connecting-IP": "203.0.113.7"}
@@ -182,3 +184,20 @@ def test_contacts_are_forgotten_after_90_days():
     send(client, contact="me@example.com")
     deps.store.purge(deps.clock() + 91 * 86400)
     assert deps.store.feedback_contact(151) is None
+
+
+@respx.mock
+async def test_the_service_closes_its_own_issue_with_a_comment():
+    s = Settings(github_feedback_token="gh")
+    base = f"https://api.github.com/repos/{s.feedback_repo}/issues"
+    respx.post(base).respond(201, json={"number": 7, "html_url": "https://github.com/x/7"})
+    closed = respx.patch(f"{base}/7").respond(200, json={})
+    comment = respx.post(f"{base}/7/comments").respond(201, json={})
+    async with httpx.AsyncClient() as client:
+        issues = GitHubIssues(s, client)
+        assert await issues.open("t", "b", ["broken"]) == 7
+        await issues.close(7, "works again")
+        assert closed.call_count == comment.call_count == 1
+        closed.respond(500)
+        with pytest.raises(GitHubUnavailable):
+            await issues.close(7, "works again")
