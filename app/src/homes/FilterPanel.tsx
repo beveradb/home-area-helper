@@ -1,5 +1,5 @@
 import type { PropertyPrefs } from "@homearea/engine";
-import { type JSX, useId } from "react";
+import { type JSX, useId, useState } from "react";
 import { Icon } from "../components/Icon";
 import { useApp, useWords } from "../state/store";
 import { activeCount, choicesFor, effective, entriesFor, entry, type Entry, type FilterValue, type More, SECTIONS, withLegacy } from "./filters";
@@ -188,8 +188,10 @@ export function FoldedFilters({ prefs, channels, source }: { prefs: PropertyPref
     (prefs.minBeds != null || prefs.maxBeds != null ? 1 : 0) +
     (prefs.minPrice != null || prefs.maxPrice != null ? 1 : 0) +
     (more.types ? 1 : 0);
+  // opened by what was already set, then left to the person: clearing the last choice mustn't fold it shut
+  const [opens] = useState(set > 0);
   return (
-    <details className="more homes-filters" open={set > 0 || undefined}>
+    <details className="more homes-filters" open={opens || undefined}>
       <summary>
         <span>Filters{set > 0 ? ` · ${set} on` : ""}</span>
         <span className="hint">Bedrooms, price, type and more</span>

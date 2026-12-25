@@ -115,11 +115,12 @@ export function askRounds(regions: RegionEntry[], current: string | null, query:
  * regions (every US state) not all are asked: see `askRounds`. It stops at the first round that
  * finds anything, or when `wanted` says the answer is no longer waited for.
  */
+let cityNames: { words: string; people: number; region: string }[] | undefined;
 /** The regions of the big cities a query names, the biggest city first ("Eiffel Tower, Paris": France). */
 export async function regionsOfCities(query: string): Promise<string[]> {
   const q = ` ${normalise(query)} `;
-  const hits = (await bigCities()).filter(([, , , name]) => q.includes(` ${normalise(name)} `)).sort((a, b) => b[2] - a[2]);
-  return [...new Set(hits.map(([, , , , region]) => region))];
+  cityNames ??= (await bigCities()).map(([, , people, name, region]) => ({ words: ` ${normalise(name)} `, people, region })).sort((a, b) => b.people - a.people);
+  return [...new Set(cityNames.filter((c) => q.includes(c.words)).map((c) => c.region))];
 }
 
 export async function searchElsewhere(regions: RegionEntry[], current: string | null, query: string, limit = 3, wanted: () => boolean = () => true): Promise<FoundElsewhere[]> {

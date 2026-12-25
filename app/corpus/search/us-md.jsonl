@@ -842,7 +842,7 @@
 {"q": "Riviera Beach, MD", "cat": "cdp", "at": [-76.52742, 39.16454], "km": 2.0, "src": "census-place-gazetteer"}
 {"q": "Parsonsburg", "cat": "cdp-bare", "at": [-75.47958, 38.39167], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
 {"q": "Parsonsburg, MD", "cat": "cdp", "at": [-75.47958, 38.39167], "km": 2.0, "src": "census-place-gazetteer"}
-{"q": "Reisterstown", "cat": "cdp-bare", "at": [-76.81602, 39.45411], "km": 2.05, "src": "census-place-gazetteer", "top": 5}
+{"q": "Reisterstown", "cat": "cdp-bare", "at": [-76.81602, 39.45411], "km": 2.1, "src": "census-place-gazetteer", "top": 5}
 {"q": "Reisterstown, MD", "cat": "cdp", "at": [-76.81602, 39.45411], "km": 2.05, "src": "census-place-gazetteer"}
 {"q": "Flower Hill", "cat": "cdp-bare", "at": [-77.18444, 39.16844], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
 {"q": "Flower Hill, MD", "cat": "cdp", "at": [-77.18444, 39.16844], "km": 2.0, "src": "census-place-gazetteer"}
