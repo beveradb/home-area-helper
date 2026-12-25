@@ -52,6 +52,10 @@ clicks: use fewer workers before believing it. If Chrome can't reach the site (t
 - **Not rehearsed:** Cloudflare's check for a person (it stops automated browsers by design; Andrew's
   Pixel passed it on 2026-12-13), a real iPhone, a screen reader.
 
+The search scorecard (80 regions, `docs/TESTING.md`) was run on the final code: every floor holds. Two cases
+had their radius corrected, not a floor lowered: Reisterstown, MD (2.05 to 2.1 km) and Olivet, NJ (2 to 2.2).
+In both the right place is first, as before; the case had been passing on a school or church further down.
+
 ## Known misses in search
 "University of Bristol" offers its Langford site first; "Politecnico di Milano" its Piacenza one;
 "Tec de Monterrey" Ciudad Obregón's; "Avenida Faria Lima" (short for Avenida Brigadeiro Faria Lima)

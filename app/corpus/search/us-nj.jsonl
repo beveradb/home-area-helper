@@ -840,7 +840,7 @@
 {"q": "Mount Royal, NJ", "cat": "cdp", "at": [-75.2147, 39.80997], "km": 2.0, "src": "census-place-gazetteer"}
 {"q": "Yorketown", "cat": "cdp-bare", "at": [-74.3389, 40.30591], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
 {"q": "Yorketown, NJ", "cat": "cdp", "at": [-74.3389, 40.30591], "km": 2.0, "src": "census-place-gazetteer"}
-{"q": "Olivet", "cat": "cdp-bare", "at": [-75.17633, 39.5381], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Olivet", "cat": "cdp-bare", "at": [-75.17633, 39.5381], "km": 2.2, "src": "census-place-gazetteer", "top": 5}
 {"q": "Olivet, NJ", "cat": "cdp", "at": [-75.17633, 39.5381], "km": 2.0, "src": "census-place-gazetteer"}
 {"q": "North Middletown", "cat": "cdp-bare", "at": [-74.11852, 40.43899], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
 {"q": "North Middletown, NJ", "cat": "cdp", "at": [-74.11852, 40.43899], "km": 2.0, "src": "census-place-gazetteer"}
