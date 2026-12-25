@@ -53,6 +53,12 @@ export function relativeName(centre: LngLat, origin: Origin, imperial: boolean):
 export const HUGE_KM2 = 250;
 /** a place this close to the search's place stands for it in "Around …" ("Belfast", not "Belfast City Hall") */
 const STANDS_FOR_M = 5000;
+/** a far bigger city this close is the name people know: "Around London", not "Around Greenwich" from Canary Wharf */
+const CITY_M = 20_000;
+const FAR_BIGGER = 5;
+const CITY_PEOPLE = 100_000;
+/** an area at least this big round a city whose middle is ruled out (or is the river) is "Around" that city */
+const ROUND_CITY_KM2 = 60;
 
 /** The towns and cities in an area, biggest first. */
 function townsInside(rings: Position[][], places: NearPlace[]): NearPlace[] {
@@ -74,6 +80,8 @@ function hugeName(area: AreaInfo, rings: Position[][], places: NearPlace[], orig
       const d = haversineM([p[2], p[3]], origin.at);
       if (BIG.has(p[1]) && d < best) [town, best] = [p, d];
     }
+    const city = townsInside(rings.slice(0, 1), places).find((p) => p[4] >= CITY_PEOPLE && haversineM([p[2], p[3]], origin.at) < CITY_M);
+    if (city && (!town || city[4] >= FAR_BIGGER * town[4])) town = city;
     return `Around ${town ? town[0] : origin.label}`;
   }
   return `Around ${towns[0][0]}`;
@@ -100,6 +108,11 @@ function nameOne(area: AreaInfo, rings: Position[][], places: NearPlace[], origi
   const byRankThenNear = (a: NearPlace, b: NearPlace) =>
     b[4] - a[4] || haversineM([a[2], a[3]], area.centre) - haversineM([b[2], b[3]], area.centre);
   const inside = places.filter((p) => inPolygon([p[2], p[3]], rings)).sort(byRankThenNear);
+  // the city it goes round, when its middle isn't in it: "Around Paris", not "15e Arrondissement"
+  if (area.areaKm2 >= ROUND_CITY_KM2) {
+    const city = townsInside(rings.slice(0, 1), places)[0];
+    if (city && city[4] >= CITY_PEOPLE && !inside.includes(city) && city[4] >= FAR_BIGGER * (inside[0]?.[4] ?? 0)) return `Around ${city[0]}`;
+  }
   if (inside.length) {
     const [first, second] = inside;
     // a town or city inside the area names it alone; otherwise the two leading places do

@@ -22,6 +22,7 @@ import { t } from "../words";
 import { Flag } from "../components/Flag";
 import { Icon } from "../components/Icon";
 import { HowItWorks, Pitch } from "../components/Intro";
+import { PlacesIndex } from "../components/PlacesIndex";
 import { RegionAboutView } from "../components/RegionAbout";
 import { type About, aboutRegion, inName, type RegionFacts } from "./about";
 import snapshot from "./regions.json";
@@ -147,6 +148,7 @@ export function FirstScreen({ id, facts, about }: { id: string; facts: RegionFac
             </button>
           )}
           <RegionAboutView about={about} />
+          <PlacesIndex />
         </div>
       </div>
       <nav className="tabbar" aria-label="Sections">
@@ -188,6 +190,9 @@ export async function regionPages(): Promise<RegionPage[]> {
   }
   return out;
 }
+
+/** Links to every region for readers that run no scripts: in the home page's <noscript>. */
+export const homeLinks = (): string => renderToStaticMarkup(<PlacesIndex />);
 
 /** The home page's own head, as index.html carries it (`page.test.ts` checks the two agree). */
 export function homeHead(): string {

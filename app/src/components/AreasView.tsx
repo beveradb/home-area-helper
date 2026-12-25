@@ -109,7 +109,10 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
       <div className="areas" role="alert">
         <h2 className="view-title">That search didn’t work</h2>
         <p className="lede">{error}</p>
-        <button className="btn primary wide" onClick={() => setView("search")}>
+        <button className="btn primary wide" onClick={() => void useApp.getState().run()}>
+          Try again
+        </button>
+        <button className="btn wide" onClick={() => setView("search")}>
           Change the search
         </button>
       </div>
@@ -153,15 +156,6 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
     <div className="areas" aria-live="polite" aria-busy={status === "running"}>
       <h2 className="view-title">{n === 0 ? "Nowhere matches yet" : n === 1 ? "1 area matches" : `${n} areas match`}</h2>
       {status === "error" && error && <p className="hint warn">{error}</p>}
-      {/* a journey over the whole region: its towns side by side may help choose where to look */}
-      {regionWide && <CompareTowns manifest={manifest} base={base} as="journey" journey={regionWide} />}
-      {/* the way to "why not here?": the map itself, or a search for a place */}
-      <div className="check-invite">
-        <p className="hint">Wondering why somewhere isn’t in? Tap it on the map, or look it up.</p>
-        <button className="btn" onClick={() => useApp.getState().openSheet({ kind: "check" })}>
-          <Icon name="search" size={18} /> Check a place
-        </button>
-      </div>
       {n === 0 && (
         <>
           <p className="lede">{emptyLine(result, criteria)}</p>
@@ -181,6 +175,16 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
           ))}
         </ul>
       )}
+      {/* after the areas: on a phone these two pushed the answer and its Homes buttons out of sight (2026-12-25) */}
+      {/* the way to "why not here?": the map itself, or a search for a place */}
+      <div className="check-invite">
+        <p className="hint">Wondering why somewhere isn’t in? Tap it on the map, or look it up.</p>
+        <button className="btn" onClick={() => useApp.getState().openSheet({ kind: "check" })}>
+          <Icon name="search" size={18} /> Check a place
+        </button>
+      </div>
+      {/* a journey over the whole region: its towns side by side may help choose where to look */}
+      {regionWide && <CompareTowns manifest={manifest} base={base} as="journey" journey={regionWide} />}
       {pockets.length > 0 && (
         <details className="more pockets">
           <summary>

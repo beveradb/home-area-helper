@@ -121,6 +121,17 @@ const KIND_HINTS: Record<string, string> = table({
   hospital: "hospital", university: "university", uni: "university",
 });
 /**
+ * The local words, for names that leave them out: "Gare de Luxembourg" is the station called
+ * Luxembourg. Only for the gazetteer: in a street they are its name ("Avenue de la Gare").
+ */
+const NAME_HINTS: Record<string, string> = table({
+  ...KIND_HINTS,
+  gare: "station", estacion: "station", estacio: "station", estacao: "station", stazione: "station", bahnhof: "station",
+  dworzec: "station", nadrazi: "station", rautatieasema: "station",
+  hopital: "hospital", sjukhuset: "hospital", sykehuset: "hospital", sygehus: "hospital", krankenhaus: "hospital",
+  ospedale: "hospital", szpital: "hospital", nemocnice: "hospital", ziekenhuis: "hospital",
+});
+/**
  * Words naming a kind of thing, and the words of our kind labels that answer them ("Stamford
  * Bridge stadium", "BMW plant", "CAE airport"): a typed word that isn't in a name may be its kind.
  */
@@ -1063,6 +1074,51 @@ function startsWithWords(words: string[], typed: string[]): boolean {
   return t.length > 0 && t.every((x, i) => w[i] === x);
 }
 
+/**
+ * Cities of 150,000 or more in the countries we cover (scripts/make-big-cities.mjs, from GeoNames).
+ * Loaded with the first search.
+ */
+type BigCity = [lon: number, lat: number, thousands: number, name: string, region: string];
+let bigCitiesP: Promise<BigCity[]> | undefined;
+export const bigCities = () => (bigCitiesP ??= import("./data/big-cities.json").then((m) => m.default as BigCity[]));
+
+/** Kinds the city's size speaks for. Not villages: Wick is the town in Caithness, not a village outside Bristol. */
+const CITY_KINDS = new Set(["town", "station", "suburb", "quarter", "neighbourhood", "university", "hospital", "street", "poi"]);
+
+/**
+ * Of two places called the same, the one in the bigger city is usually meant: "Nørreport" is
+ * Copenhagen's station, not Aarhus's; "Ipanema" is Rio's. Rank points for being in a big city
+ * (within 12 km of its middle, fading over the next 15), so they settle equal names only, never a
+ * better match. A town counts only within the 12 km: Sha Tin in Hong Kong, not Araquari by Joinville. They grow with the square of its doublings past 150,000 people: 3,400 for Málaga,
+ * 27,000 for Rio, so a middling city's district doesn't pass a town of its own (El Ejido). A tenth
+ * for named things, whose ranks are small: Barcelona's Sagrada Familia, not a nursery in Madrid.
+ */
+function cityPoints(at: LngLat, kind: string, cities: BigCity[]): number {
+  return CITY_KINDS.has(kind) ? cityFor(at, kind === "town" ? 0 : 8, cities).points / (kind === "poi" ? 10 : 1) : 0;
+}
+
+/** The big city a place belongs to: its points there (`fade` km beyond the first 12), and how far from its middle. */
+function cityFor(at: LngLat, fade: number, cities: BigCity[]): { points: number; km: number } {
+  let best = { points: 0, km: Infinity };
+  for (const [lon, lat, thousands] of cities) {
+    if (Math.abs(lat - at[1]) > 0.4 || Math.abs(lon - at[0]) > 0.8) continue;
+    const d = km(at, [lon, lat]);
+    const beyond = Math.max(0, d - 12);
+    const points = 900 * Math.log2(thousands / 150) ** 2 * (beyond && !fade ? 0 : Math.exp(-((beyond / (fade || 1)) ** 2)));
+    if (points > best.points) best = { points, km: d };
+  }
+  return best;
+}
+
+/**
+ * A short word with more typed after it is finished: "La Fe, Valencia" is not Ferris. True when such
+ * a word only starts one of the row's words.
+ */
+function cutShort(typed: string[], words: string[]): boolean {
+  return typed.slice(0, -1).some((t) => t.length <= 3 && !STOP.has(t) && !/\d/.test(t) && !words.includes(t) && words.some((w) => w.startsWith(t)));
+}
+const CUT_SHORT = 1e9;
+
 /** The most index files one lookup fetches. */
 const MAX_SHARDS = 8;
 
@@ -1257,19 +1313,20 @@ export class Geocoder {
   private async scoredNames(query: string, around?: LngLat, fuzzy = true, afterComma: string[] = []): Promise<{ result: PlaceResult; score: number }[]> {
     // words as the names are compared: "Mt Pleasant" is "mount pleasant", "Ft Mill" "fort mill"
     const all = streetWords(query);
-    const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
+    const hinted = all.map((t) => NAME_HINTS[t]).find(Boolean);
     // hint words only count when they aren't the whole query ("station" alone still searches)
-    const tokens = all.filter((t) => !(KIND_HINTS[t] && all.length > 1));
+    const tokens = all.filter((t) => !(NAME_HINTS[t] && all.length > 1));
     const articles = this.lang?.nameStop;
     const keyTok = tokens.find((t) => t.length >= 2 && !STOP.has(t) && !articles?.has(t)) ?? tokens.find((t) => t.length >= 2);
     // "the of": nothing to look for
     if (!keyTok || tokens.every((t) => STOP.has(t))) return [];
     // the shard is named by the word as typed (and the expanded word: "mt" is filed under "mo")
-    const raw = normalise(query).split(" ").find((t) => t.length >= 2 && !STOP.has(t) && !articles?.has(t) && !(KIND_HINTS[t] && all.length > 1));
+    const raw = normalise(query).split(" ").find((t) => t.length >= 2 && !STOP.has(t) && !articles?.has(t) && !(NAME_HINTS[t] && all.length > 1));
     const keys = [...new Set([keyTok, ...(raw ? [raw] : [])].map((w) => nameKey(w, this.opts.namesSplit)))];
-    const [shard, areas] = await Promise.all([
+    const [shard, areas, cities] = await Promise.all([
       Promise.all(keys.map((k) => this.getJSON<NameEntry[]>(`geocode/names/${k}.json`).catch(() => null))).then((s) => [...new Set(s.flatMap((x) => x ?? []))]),
       this.admin(),
+      bigCities(),
     ]);
     const out: { result: PlaceResult; score: number }[] = [];
     const prepared = this.wordsOf(shard);
@@ -1300,7 +1357,7 @@ export class Geocoder {
       // a place under its own name a little before one that only had it once (Araquari was "Paraty"
       // until 1943; Paraty, Rio de Janeiro, is 40 people smaller): a tenth more of its rank
       const rank = fit > 0 && e[6] && nameFit(all, e[0]) >= fit ? rank0 * 1.1 : rank0;
-      out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
+      out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + cityPoints([e[2], e[3]], e[1], cities) - (cutShort(tokens, words) ? CUT_SHORT : 0) + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
     // same first two letters (this shard) within an edit or two, spaces ignored; never strong.
@@ -1308,7 +1365,7 @@ export class Geocoder {
     if (!out.length && fuzzy && tokens.length <= 3 && !tokens.some((t) => /\d/.test(t))) {
       const want = normalise(query)
         .split(" ")
-        .filter((t) => !(KIND_HINTS[t] && all.length > 1))
+        .filter((t) => !(NAME_HINTS[t] && all.length > 1))
         .join("");
       const most = want.length >= 11 ? 3 : want.length >= 8 ? 2 : want.length >= 5 ? 1 : 0;
       if (most)
@@ -1413,7 +1470,7 @@ export class Geocoder {
     const head = streetWords(first);
     const town = streetWords(after.join(" "));
     const out: { result: PlaceResult; score: number }[] = [];
-    const [found, areas] = await Promise.all([this.rows<NameEntry>(meta.findKeys, meta.find, keyWords), this.admin()]);
+    const [found, areas, cities] = await Promise.all([this.rows<NameEntry>(meta.findKeys, meta.find, keyWords), this.admin(), bigCities()]);
     for (const e of found) {
       const area = e[7] !== undefined ? areas[e[7]] : undefined;
       const words = [...streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`), ...(area?.words ?? [])];
@@ -1442,6 +1499,8 @@ export class Geocoder {
           Math.min(contextFit(own, e, town, true), kindTyped ? 2 : 3) * 1e9 +
           (kindTyped ? 1e8 : 0) +
           (area?.away ? this.awayRank(e[4]) : e[4]) +
+          cityPoints([e[2], e[3]], "poi", cities) -
+          (cutShort(own, words) ? CUT_SHORT : 0) +
           this.closeness([e[2], e[3]], around) -
           extraPenalty(own, e[0]),
       });
@@ -1624,6 +1683,7 @@ export class Geocoder {
       return !same.length || same.some((t) => points(t).some((p) => km(p, s.number!.at) <= 3));
     });
     for (const s of raise) s.town += s.adminNear;
+    const cities = await bigCities();
     const streets = found
       .sort(
         (a, b) =>
@@ -1636,6 +1696,7 @@ export class Geocoder {
           numberRank(b.number) - numberRank(a.number) ||
           a.fromTown - b.fromTown ||
           this.closeness(b.at, around) - this.closeness(a.at, around) ||
+          cityPoints(b.at, "street", cities) - cityPoints(a.at, "street", cities) ||
           b.r[2].length - a.r[2].length,
       );
     return streets.map(({ r, at, town, number, named }) => {
@@ -1979,7 +2040,21 @@ export class Geocoder {
     const building = exact[0] ? [...whole, ...partial].find((p) => p.kind !== "street" && km(p.at, exact[0].at) < reach) : undefined;
     const numbered = exact.filter((r) => r.kind === "address");
     const hamlet = await hamletP;
-    const order = [...(building ? [building] : []), ...numbered, ...(hamlet ? [hamlet] : []), ...whole, ...exact, ...strong, ...partial];
+    const bare = (s: string) => streetWords(s).filter((w) => !STOP.has(w)).join(" ");
+    // things of that name elsewhere come after the street in the town asked for: "Plaça de Catalunya,
+    // Barcelona" is not the park in Sabadell, which is in Barcelona's province
+    // (the whole name typed: "Hyde Park, Austin" is not Hyde Street)
+    const elsewhere = nameQuery.includes(",") && exact[0]?.kind === "street" && bare(exact[0].label) === bare(nameQuery.split(",")[0]) ? whole.filter((p) => p.kind !== "city" && p.kind !== "town" && km(p.at, exact[0].at) > 5) : [];
+    // no town typed: the big city's street or square before a small thing called the same in a lesser place
+    const cities = await bigCities();
+    const small = whole[0]?.kind === "poi" && !nameQuery.includes(",") ? cityFor(whole[0].at, 8, cities) : null;
+    const bigger = (small ? streets.filter((s) => s.kind === "street" && bare(s.label) === bare(nameQuery)) : [])
+      .map((s) => ({ s, ...cityFor(s.at, 8, cities) }))
+      .filter((s) => s.points > small!.points + 3000 || (s.points > 0 && s.points >= small!.points && s.km + 3 < small!.km))
+      .sort((a, b) => b.points - a.points || a.km - b.km)
+      .slice(0, 1)
+      .map((s) => s.s);
+    const order = [...(building ? [building] : []), ...numbered, ...(hamlet ? [hamlet] : []), ...bigger, ...whole.filter((p) => !elsewhere.includes(p)), ...exact, ...elsewhere, ...strong, ...partial];
     // nothing matched well: a typo? ("Collage St", "King Stret", "Picadilly Circus")
     if (!order.length && fixTypos) {
       const fixed = await this.corrected(nameQuery);

@@ -9,7 +9,7 @@ import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft, stationRide } from "./types";
-import { type Phrases, t } from "../words";
+import { type Phrases, t, searchError } from "../words";
 import { decodeSearch, encodeSearch, linkRegion } from "./url";
 import { track } from "../analytics";
 
@@ -660,7 +660,7 @@ export const useApp = create<AppState>((set, get) => {
           status: "error",
           error: updated
             ? "The map data has been updated since this page loaded. Reload the page to use the new data."
-            : out.error ?? "Something went wrong running the search.",
+            : searchError(out.error),
         });
       }
     },

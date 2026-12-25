@@ -156,3 +156,12 @@ describe("which other regions are asked, with every US state published", () => {
     expect(fetched).not.toHaveBeenCalled();
   });
 });
+
+test("a big city named in the query says which country to ask first", async () => {
+  const { regionsOfCities, askRounds } = await import("./elsewhere");
+  expect(await regionsOfCities("Eiffel Tower, Paris")).toEqual(["fr"]);
+  expect(await regionsOfCities("Marienplatz München")).toEqual([]); // GeoNames' English names only
+  expect((await regionsOfCities("Alexanderplatz, Berlin"))[0]).toBe("de");
+  const r = (id: string, name: string) => ({ id, name, bbox: [0, 0, 1, 1] }) as never;
+  expect(askRounds([r("gb", "Great Britain"), r("nz", "New Zealand"), r("fr", "France")], "gb", "Eiffel Tower, Paris", ["fr"])[0].map((x: { id: string }) => x.id)).toEqual(["fr"]);
+});

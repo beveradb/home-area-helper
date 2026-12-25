@@ -1,8 +1,9 @@
-import { FilterPanel } from "../homes/FilterPanel";
+import { FilterPanel, FoldedFilters } from "../homes/FilterPanel";
 import { rightmoveOnly, sourceFor } from "../homes/filters";
 import { areaLinks, HONOURS_HOLES, type PortalId } from "@homearea/engine";
 import { useMemo } from "react";
 import { useApp } from "../state/store";
+import { usePhone } from "../usePhone";
 import { areaSize, homesIn } from "../words";
 import { HomesFallback } from "./HomesFallback";
 import { Icon } from "./Icon";
@@ -66,11 +67,20 @@ export function HomesSheet({ index, onClose }: { index: number; onClose(): void 
   const prefs = useApp((s) => s.search.prefs);
   const manifest = useApp((s) => s.manifest);
   const hasPortals = (manifest?.portals?.length ?? 0) > 0;
+  const phone = usePhone();
+  const source = manifest ? sourceFor(manifest) : null;
   return (
     <Sheet title={homesIn(name)} onClose={onClose}>
-      {hasPortals ? (
+      {hasPortals && phone ? (
+        // the property sites first, as Show homes is elsewhere: they were below the fold (2026-12-25)
         <>
-          <FilterPanel prefs={prefs} source={manifest ? sourceFor(manifest) : null} />
+          <FilterPanel prefs={prefs} source={source} part="channel" />
+          <FoldedFilters prefs={prefs} source={source} />
+          <PortalLinks index={index} />
+        </>
+      ) : hasPortals ? (
+        <>
+          <FilterPanel prefs={prefs} source={source} />
           <PortalLinks index={index} />
         </>
       ) : (

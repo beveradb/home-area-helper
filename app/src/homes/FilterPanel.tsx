@@ -177,6 +177,29 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
 }
 
 /**
+ * Everything but rent or buy, folded under the one thing to press on a phone (Andrew, 2026-12-13).
+ * Says how many choices are set, and opens itself when any is.
+ */
+export function FoldedFilters({ prefs, channels, source }: { prefs: PropertyPrefs; channels?: readonly Channel[]; source: string | null }) {
+  const more = withLegacy(prefs, source);
+  const channel = !channels || channels.includes(prefs.channel) ? prefs.channel : channels[0];
+  const set =
+    activeCount(more, source, channel) +
+    (prefs.minBeds != null || prefs.maxBeds != null ? 1 : 0) +
+    (prefs.minPrice != null || prefs.maxPrice != null ? 1 : 0) +
+    (more.types ? 1 : 0);
+  return (
+    <details className="more homes-filters" open={set > 0 || undefined}>
+      <summary>
+        <span>Filters{set > 0 ? ` · ${set} on` : ""}</span>
+        <span className="hint">Bedrooms, price, type and more</span>
+      </summary>
+      <FilterPanel prefs={prefs} channels={channels} source={source} part="rest" />
+    </details>
+  );
+}
+
+/**
  * What someone is looking for: renting or buying, price and bedrooms, the kind of home, and
  * behind "More filters" everything else the region's listings can be filtered by, in sections.
  * Built from the catalogue, so a region shows only what its source can apply.

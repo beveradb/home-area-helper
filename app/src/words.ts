@@ -233,3 +233,9 @@ export function criteriaNames(criteria: Criterion[]): string {
 export function listWords(items: string[]): string {
   return items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
+
+/** A failed search in our words: the browser's own for a lost connection ("Failed to fetch", "Load failed") help no one. */
+export function searchError(raw: string | null | undefined): string {
+  if (!raw) return "Something went wrong running the search.";
+  return /failed to fetch|load failed|networkerror|network (error|connection)|^HTTP \d/i.test(raw) ? "We couldn’t load the map data. Check your connection, then try again." : raw;
+}

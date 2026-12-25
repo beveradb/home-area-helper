@@ -14,6 +14,7 @@ the code against fixtures written to fit it. So there are two kinds of test here
 | Real searches, named | real queries people typed, hand-checked | `app/src/search.data.test.ts` | nightly, after publish |
 | Search corpus, scored | how often search is right, by kind of query | `app/src/search.corpus.test.ts`, `app/corpus/search/` | nightly, after publish |
 | Persona journeys, real data | each person in PRODUCT.md, start to answer, with real inputs; time to answer | `app/e2e/live/personas.spec.ts` | nightly, after deploy |
+| Launch rehearsal | 66 people in every country on five devices, everyday flows, 174 famous places | `app/e2e/launch/`, `docs/LAUNCH.md` | by hand, before a launch or a big change |
 | Listings contract | the live listings service takes every request the live app builds (defaults and every filter, each region and channel); its filter catalogue is main's | `app/scripts/listings-contract.ts` → `POST /v1/check` | nightly, after deploy, after each `listings/deploy.sh` |
 | Adversarial runs | what nobody thought to test | agents with outside sources (below) | after big search changes |
 

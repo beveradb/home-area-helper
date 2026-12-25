@@ -10,6 +10,7 @@ import { CompareTowns } from "../cities/CitiesView";
 import { FIRST_QUESTION, KINDS } from "../firstScreen";
 import { Icon } from "./Icon";
 import { HowItWorks, Pitch } from "./Intro";
+import { PlacesIndex } from "./PlacesIndex";
 import { RegionAbout } from "./RegionAbout";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { RegionStep } from "./RegionStep";
@@ -146,6 +147,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
       {/* last on the first screen: what the region's data is (and the text of its pre-rendered page) */}
       {step === 1 && manifest && <RegionAbout manifest={manifest} />}
+      {intro && <PlacesIndex />}
 
       {step > 1 && !manifest && <p className="lede">Loading map data…</p>}
 
